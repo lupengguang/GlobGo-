@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>非洲 · Africa | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #D4A574; /* 撒哈拉沙漠金 */
+            --c2: #C1440E; /* 马赛红橙 */
+            --c3: #F4A261; /* 沙漠橙 */
+            --c4: #F8F4E9; /* 象牙白 */
+            --c5: #1A1410; /* 深色木碳 */
+            --c6: #264653; /* 尼罗河深蓝绿 */
+            --c7: #2A9D8F; /* 绿洲翠绿 */
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Georgia', 'Noto Serif SC', serif; background: var(--c5); color: var(--c4); overflow-x: hidden; }
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+            padding: 18px 48px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(26, 20, 16, 0.5); backdrop-filter: blur(14px); transition: all 0.4s ease;
+        }
+        .header.scrolled { background: rgba(26, 20, 16, 0.95); padding: 12px 48px; }
+        .logo { font-size: 1.35rem; font-weight: 800; background: linear-gradient(135deg, var(--c1), var(--c2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 22px; }
+        .nav a {
+            color: rgba(248,244,233,0.85); text-decoration: none; font-size: 0.88rem;
+            padding: 8px 18px; background: rgba(248,244,233,0.05);
+            border: 1px solid rgba(212,165,116,0.15); border-radius: 22px;
+            backdrop-filter: blur(10px); transition: all 0.3s;
+        }
+        .nav a:hover { background: rgba(212,165,116,0.1); color: var(--c1); border-color: rgba(212,165,116,0.35); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, var(--c1), var(--c3)); color: var(--c5); border: 1px solid rgba(193,68,14,0.4); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(212,165,116,0.45); }
+        .btn-secondary { background: transparent; color: var(--c4); border: 2px solid var(--c1); }
+        .btn-secondary:hover { background: var(--c1); color: var(--c5); }
+        .back {
+            position: fixed; top: 84px; left: 30px; z-index: 998;
+            padding: 10px 22px; background: rgba(26, 20, 16, 0.7); backdrop-filter: blur(14px);
+            border: 1px solid rgba(212,165,116,0.22); border-radius: 28px;
+            color: var(--c4); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: all 0.3s;
+        }
+        .back:hover { background: rgba(193,68,14,0.2); border-color: var(--c2); transform: translateX(-5px); }
+        .hero {
+            min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center;
+            background: linear-gradient(rgba(26,20,16,0.4), rgba(26,20,16,0.8)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=serengeti%20national%20park%20safari%20lion%20acacia%20tree%20sunset%20african%20savannah&image_size=landscape_16_9');
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+        .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, transparent 0%, rgba(26,20,16,0.55) 100%); }
+        .hero-inner { position: relative; z-index: 2; max-width: 950px; padding: 0 28px; animation: fadeUp 1.1s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag { display: inline-block; padding: 8px 24px; margin-bottom: 22px; background: rgba(212,165,116,0.15); border: 1px solid rgba(212,165,116,0.35); border-radius: 28px; color: var(--c1); font-size: 0.88rem; letter-spacing: 4px; }
+        .hero h1 { font-size: 5rem; margin-bottom: 18px; font-weight: 700; line-height: 1.05; }
+        .hero h1 span { background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero p { font-size: 1.25rem; margin-bottom: 32px; color: rgba(248,244,233,0.85); font-style: italic; }
+        .hero-btns { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+        .hbtn { padding: 15px 38px; font-size: 1rem; border-radius: 32px; font-weight: 600; border: none; cursor: pointer; transition: all 0.3s; }
+        .hbtn.p { background: linear-gradient(135deg, var(--c1), var(--c3)); color: var(--c5); border: 1px solid rgba(193,68,14,0.4); }
+        .hbtn.p:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(212,165,116,0.45); }
+        .hbtn.s { background: rgba(248,244,233,0.08); backdrop-filter: blur(12px); color: var(--c4); border: 1px solid rgba(248,244,233,0.2); }
+        .hbtn.s:hover { border-color: var(--c1); }
+        .scroll { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); color: var(--c1); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0);} 50%{transform: translateX(-50%) translateY(15px);} }
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 { font-size: 2.4rem; margin-bottom: 12px; background: linear-gradient(135deg, var(--c1), var(--c2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .sec-head p { color: rgba(248,244,233,0.7); font-size: 1rem; }
+        .stats { background: linear-gradient(180deg, var(--c5) 0%, #241C15 100%); }
+        .stat-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+        .stat-card {
+            padding: 36px 24px; text-align: center; background: rgba(248,244,233,0.03);
+            border: 1px solid rgba(212,165,116,0.1); border-radius: 22px; transition: all 0.4s;
+        }
+        .stat-card:hover { transform: translateY(-6px); border-color: rgba(193,68,14,0.35); background: rgba(193,68,14,0.04); }
+        .stat-num { font-size: 2.8rem; font-weight: 800; color: var(--c1); margin-bottom: 8px; }
+        .stat-label { color: rgba(248,244,233,0.7); font-size: 0.9rem; }
+        .destinations { background: #241C15; }
+        .dest-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; max-width: 1300px; margin: 0 auto; }
+        .dest-card { position: relative; border-radius: 24px; overflow: hidden; cursor: pointer; aspect-ratio: 4/5; transition: all 0.5s cubic-bezier(.2,.8,.2,1); }
+        .dest-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .dest-card:hover { transform: translateY(-10px) scale(1.02); }
+        .dest-card:hover img { transform: scale(1.08); }
+        .dest-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(26,20,16,0.95) 100%); padding: 28px; display: flex; flex-direction: column; justify-content: flex-end; }
+        .dest-overlay h3 { font-size: 1.7rem; color: var(--c1); margin-bottom: 6px; }
+        .dest-overlay h4 { font-size: 0.95rem; color: rgba(248,244,233,0.8); margin-bottom: 10px; font-weight: 400; }
+        .dest-overlay p { font-size: 0.82rem; color: rgba(248,244,233,0.65); line-height: 1.6; }
+        .culture { background: var(--c5); }
+        .cult-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1250px; margin: 0 auto; }
+        .cult-card {
+            padding: 32px 24px; background: rgba(248,244,233,0.03);
+            border: 1px solid rgba(212,165,116,0.15); border-radius: 20px;
+            transition: all 0.4s; text-align: center;
+        }
+        .cult-card:hover { transform: translateY(-6px); border-color: rgba(193,68,14,0.35); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+        .cult-icon { font-size: 2.8rem; margin-bottom: 16px; }
+        .cult-card h3 { font-size: 1.1rem; color: var(--c2); margin-bottom: 10px; }
+        .cult-card p { font-size: 0.82rem; color: rgba(248,244,233,0.65); line-height: 1.7; }
+        .experiences { background: #241C15; }
+        .exp-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 30px; max-width: 1300px; margin: 0 auto; }
+        .exp-card { display: flex; gap: 24px; padding: 28px; background: rgba(248,244,233,0.04); border: 1px solid rgba(212,165,116,0.12); border-radius: 24px; transition: all 0.4s; }
+        .exp-card:hover { border-color: rgba(193,68,14,0.5); transform: translateX(8px); }
+        .exp-card img { width: 180px; height: 180px; object-fit: cover; border-radius: 18px; flex-shrink: 0; }
+        .exp-content h3 { font-size: 1.3rem; color: var(--c1); margin-bottom: 8px; }
+        .exp-content p { font-size: 0.88rem; color: rgba(248,244,233,0.7); line-height: 1.75; }
+        .exp-tags { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+        .tag { padding: 5px 12px; font-size: 0.75rem; background: rgba(212,165,116,0.15); border: 1px solid rgba(212,165,116,0.3); border-radius: 16px; color: var(--c1); }
+        .food { background: var(--c5); }
+        .food-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 18px; max-width: 1300px; margin: 0 auto; }
+        .food-item { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 1; cursor: pointer; transition: all 0.4s; }
+        .food-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .food-item:hover { transform: scale(1.05); }
+        .food-item:hover img { transform: scale(1.12); }
+        .food-overlay { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 18px; background: linear-gradient(180deg, transparent 50%, rgba(26,20,16,0.95) 100%); }
+        .food-overlay span { color: var(--c1); font-weight: 700; font-size: 0.95rem; }
+        .faq { background: #241C15; padding-bottom: 120px; }
+        .faq-wrap { max-width: 850px; margin: 0 auto; }
+        .faq-item { background: rgba(248,244,233,0.03); border: 1px solid rgba(212,165,116,0.1); border-radius: 16px; margin-bottom: 12px; overflow: hidden; transition: all 0.3s; }
+        .faq-item:hover { border-color: rgba(212,165,116,0.3); }
+        .faq-item.on { border-color: var(--c2); }
+        .faq-q { padding: 20px 26px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 0.95rem; }
+        .faq-item.on .faq-q { color: var(--c2); }
+        .faq-ico { font-size: 1.2rem; transition: transform 0.4s; }
+        .faq-item.on .faq-ico { transform: rotate(45deg); color: var(--c2); }
+        .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.5s, padding 0.3s; padding: 0 26px; font-size: 0.88rem; color: rgba(248,244,233,0.65); line-height: 1.8; }
+        .faq-item.on .faq-a { max-height: 300px; padding: 0 26px 22px; }
+        .foot { padding: 60px 56px 40px; border-top: 1px solid rgba(212,165,116,0.1); background: var(--c5); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 32px; }
+        .foot-sec h5 { color: var(--c1); margin-bottom: 16px; font-size: 0.95rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 10px; }
+        .foot-sec a { color: rgba(248,244,233,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c2); }
+        .foot-bot { max-width: 1200px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid rgba(248,244,233,0.08); text-align: center; font-size: 0.8rem; color: rgba(248,244,233,0.4); }
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.9s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+        .switcher {
+            position: fixed; right: 28px; top: 50%; transform: translateY(-50%); z-index: 950;
+            display: flex; flex-direction: column; gap: 10px;
+            padding: 14px 10px; background: rgba(26, 20, 16, 0.75); backdrop-filter: blur(18px);
+            border: 1px solid rgba(212,165,116,0.15); border-radius: 30px;
+        }
+        .switcher a {
+            width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; text-decoration: none; color: rgba(248,244,233,0.6); transition: all 0.3s;
+        }
+        .switcher a:hover, .switcher a.on { background: rgba(193,68,14,0.2); color: var(--c2); transform: scale(1.1); }
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .stat-grid { grid-template-columns: repeat(2,1fr); }
+            .dest-grid { grid-template-columns: repeat(2,1fr); }
+            .cult-grid { grid-template-columns: repeat(2,1fr); }
+            .exp-grid { grid-template-columns: 1fr; }
+            .food-grid { grid-template-columns: repeat(3,1fr); }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .hero h1 { font-size: 3.2rem; }
+            .section { padding: 70px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe</div>
+        <nav><ul class="nav">
+            <li><a href="#destinations">目的地</a></li>
+            <li><a href="#culture">文化</a></li>
+            <li><a href="#experiences">体验</a></li>
+            <li><a href="#food">美食</a></li>
+            <li><a href="#faq">常见问题</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="index.html" class="back">← 返回首页</a>
+    <div class="switcher">
+        <a href="asia.html" title="亚洲">🏯</a>
+        <a href="europe.html" title="欧洲">🏛️</a>
+        <a href="americas.html" title="美洲">🗽</a>
+        <a href="oceania.html" title="大洋洲">🏝️</a>
+        <a href="africa.html" class="on" title="非洲">🦁</a>
+    </div>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <span class="hero-tag">OUT OF AFRICA · 人类摇篮</span>
+            <h1>非洲 <span>Africa</span></h1>
+            <p>54国，撒哈拉以南的草原大迁徙，金字塔的文明起源，维多利亚瀑布的雷鸣水雾。</p>
+            <div class="hero-btns">
+                <button class="hbtn p">🦒 开启Safari之旅</button>
+                <button class="hbtn s" onclick="document.getElementById('destinations').scrollIntoView({behavior:'smooth'})">🗺️ 查看目的地</button>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <section class="section stats">
+        <div class="stat-grid">
+            <div class="stat-card sa"><div class="stat-num" data-c="54">0</div><div class="stat-label">主权国家</div></div>
+            <div class="stat-card sa"><div class="stat-num" data-c="14">0</div><div class="stat-label">亿总人口</div></div>
+            <div class="stat-card sa"><div class="stat-num" data-c="3037">0</div><div class="stat-label">万km² 沙漠</div></div>
+            <div class="stat-card sa"><div class="stat-num" data-c="6650">0</div><div class="stat-label">km尼罗河长</div></div>
+        </div>
+    </section>
+
+    <section class="section destinations" id="destinations">
+        <div class="sec-head sa"><h2>九国必游</h2><p>Safari五国+北非文明+海岛天堂</p></div>
+        <div class="dest-grid">
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=maasai%20mara%20kenya%20hot%20air%20balloon%20safari%20wildebeest%20migration&image_size=portrait_4_3" alt="肯尼亚"><div class="dest-overlay"><h3>肯尼亚</h3><h4>Kenya · Safari王国</h4><p>马赛马拉动物大迁徙、安博塞利乞力马扎罗大象、纳库鲁湖火烈鸟粉红盛宴、桑布鲁五特</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=serengeti%20tanzania%20kilimanjaro%20snow%20peak%20lion%20savanna&image_size=portrait_4_3" alt="坦桑尼亚"><div class="dest-overlay"><h3>坦桑尼亚</h3><h4>Tanzania · 非洲屋脊</h4><p>塞伦盖蒂大迁徙产犊季、恩戈罗恩戈罗火山口Safari、桑给巴尔石头城、5895米乞力马扎罗</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=pyramid%20giza%20cairo%20egypt%20sunset%20sphinx%20desert%20camel&image_size=portrait_4_3" alt="埃及"><div class="dest-overlay"><h3>埃及</h3><h4>Egypt · 法老之国</h4><p>吉萨金字塔与狮身人面像、卢克索帝王谷图坦卡蒙、阿布辛贝神庙、尼罗河游轮夜游</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=marrakech%20morocco%20majorelle%20garden%20blue%20yves%20saint%20laurent&image_size=portrait_4_3" alt="摩洛哥"><div class="dest-overlay"><h3>摩洛哥</h3><h4>Morocco · 北非花园</h4><p>马拉喀什麦地那迷宫、菲斯老城门、舍夫沙万蓝色山城、撒哈拉沙漠梅尔祖卡星空帐篷</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=table%20mountain%20cape%20town%20south%20africa%20cape%20point%20atlantic&image_size=portrait_4_3" alt="南非"><div class="dest-overlay"><h3>南非</h3><h4>South Africa · 彩虹之国</h4><p>开普敦桌山缆车、好望角大西洋印度洋交汇、克留格尔国家公园Big 5、花园大道自驾</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=sossusvlei%20namibia%20deadvlei%20acacia%20trees%20desert%20dune%2045&image_size=portrait_4_3" alt="纳米比亚"><div class="dest-overlay"><h3>纳米比亚</h3><h4>Namibia · 红沙漠星空</h4><p>纳米布红沙漠Sossusvlei死亡谷、埃托沙国家公园水洞看大兽、纳米布峡谷、星空露营</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=lalibela%20ethiopia%20rock%20hewn%20churches%20orthodox%20cross%20stone&image_size=portrait_4_3" alt="埃塞俄比亚"><div class="dest-overlay"><h3>埃塞俄比亚</h3><h4>Ethiopia · 文明发源地</h4><p>拉利贝拉11座凿岩教堂、达纳基尔洼地盐湖和活火山、奥莫河谷原始部落、青尼罗河源头</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=seychelles%20la%20digue%20anse%20source%20dargent%20beach%20granite%20rocks%20palm&image_size=portrait_4_3" alt="塞舌尔"><div class="dest-overlay"><h3>塞舌尔</h3><h4>Seychelles · 人间伊甸园</h4><p>普拉兰五月谷海椰子国宝、拉迪格岛德阿让海滩粉沙、圣安妮海洋公园浮潜、豪华酒店</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=madagascar%20baobab%20trees%20avenue%20morondava%20sunset%20lemur&image_size=portrait_4_3" alt="马达加斯加"><div class="dest-overlay"><h3>马达加斯加</h3><h4>Madagascar · 生物孤岛</h4><p>穆龙达瓦猴面包树大道日落、诺西贝岛观鲸、昂达西贝看狐猴、石林地质公园</p></div></div>
+        </div>
+    </section>
+
+    <section class="section culture" id="culture">
+        <div class="sec-head sa"><h2>文明与文化</h2><p>人类起源之地，千年文明与原始部落</p></div>
+        <div class="cult-grid">
+            <div class="cult-card sa"><div class="cult-icon">🏺</div><h3>古埃及文明</h3><p>世界最古老文明之一，5000年前法老金字塔、象形文字、木乃伊、太阳神Ra祭祀体系</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🗣️</div><h3>马赛文化</h3><p>肯尼亚坦桑尼亚的游牧民族，红色束腰披风Shúkà、马赛跳跃舞Adumu、牛只财富观</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🎨</div><h3>努比亚与岩画</h3><p>撒哈拉沙漠Tassili n'Ajjer 1.5万幅史前岩画，描绘绿撒哈拉时期的长颈鹿和猎人</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🐘</div><h3>桑人布须曼</h3><p>南部非洲科伊桑人20万年原住民，Click搭嘴音语言、卡拉哈里沙漠追踪狩猎传统</p></div>
+            <div class="cult-card sa"><div class="cult-icon">⛪</div><h3>阿克苏姆与埃塞正教</h3><p>埃塞俄比亚3000年所罗门王朝，约柜传说，岩石凿刻教堂、Teff谷物英吉拉饮食</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🛕</div><h3>马里与桑海帝国</h3><p>西非廷巴克图黄金王朝、曼萨·穆萨1324年麦加朝圣、桑科雷大学伊斯兰学术中心</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🏖️</div><h3>斯瓦希里海岸</h3><p>东非印度洋阿拉伯-班图混合文明，桑给巴尔石头城、Lamu古镇、香料贸易史</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🎵</div><h3>非洲鼓与艺术</h3><p>曼丁族Djembe金杯鼓、西非Griot口头文学、尼日利亚诺莱坞、南非爵士乐</p></div>
+        </div>
+    </section>
+
+    <section class="section experiences" id="experiences">
+        <div class="sec-head sa"><h2>独特体验</h2><p>Safari、沙漠、海岛、文化</p></div>
+        <div class="exp-grid">
+            <div class="exp-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=masai%20mara%20hot%20air%20balloon%20safari%20breakfast%20bush%20wildebeest&image_size=square" alt="热气球Safari"><div class="exp-content"><h3>马赛马拉热气球+大迁徙过河</h3><p>每年7-10月季节限定：清晨5点热气球从草原上升空，2小时俯瞰百万角马斑马大迁徙和猎豹狮群，降落后草原香槟早餐，下午坐敞篷Safari车追马拉河天河之渡。</p><div class="exp-tags"><span class="tag">热气球2小时</span><span class="tag">草原香槟早餐</span><span class="tag">全天Game Drive</span></div></div></div>
+            <div class="exp-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=morocco%20sahara%20desert%20merzouga%20luxury%20camp%20tent%20night%20stars%20camel&image_size=square" alt="撒哈拉星空"><div class="exp-content"><h3>梅尔祖卡豪华沙漠营+骆驼日落</h3><p>从马拉喀什驱车翻越阿特拉斯山到达梅尔祖卡，骑单峰骆驼1小时穿越金色沙丘到达豪华星空帐篷营地，晚饭摩洛哥塔吉锅+柏柏尔鼓乐，深夜看银河。</p><div class="exp-tags"><span class="tag">骆驼队骑行</span><span class="tag">豪华星空帐篷</span><span class="tag">塔吉锅晚宴</span></div></div></div>
+            <div class="exp-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=victoria%20falls%20zimbabwe%20devils%20pool%20zambia%20edge%20waterfall&image_size=square" alt="维多利亚瀑布"><div class="exp-content"><h3>维多利亚瀑布魔鬼池悬崖游泳</h3><p>赞比亚利文斯敦侧，从利文斯敦岛坐快艇到瀑布边缘天然岩石池Devil's Pool，瀑布108米落差咆哮就在你脚边，旱季（9-12月）开放，最惊险的天然泳池体验。</p><div class="exp-tags"><span class="tag">悬崖边泳池</span><span class="tag">快艇接送</span><span class="tag">直升机瀑布全景</span></div></div></div>
+            <div class="exp-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=giza%20pyramid%20sound%20light%20show%20night%20egypt%20sphinx%20projection&image_size=square" alt="金字塔声光秀"><div class="exp-content"><h3>吉萨金字塔声光秀+尼罗河游轮晚宴</h3><p>傍晚金字塔场的Sound & Light Show，狮身人面像和三座金字塔投影讲述5000年前法老故事，随后登Nile Maxim游轮5层甲板，肚皮舞+埃及国菜Koshary自助餐。</p><div class="exp-tags"><span class="tag">金字塔灯光秀</span><span class="tag">尼罗河游轮</span><span class="tag">肚皮舞演出</span></div></div></div>
+        </div>
+    </section>
+
+    <section class="section food" id="food">
+        <div class="sec-head sa"><h2>非洲美食图鉴</h2><p>香料、香料、更多香料</p></div>
+        <div class="food-grid">
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=moroccan%20tagine%20lamb%20dried%20fruit%20spices%20tajine%20pot&image_size=square"><div class="food-overlay"><span>🍲 塔吉锅 · 摩洛哥</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ethiopian%20injera%20platter%20doro%20wat%20berbere%20spices%20teff%20bread&image_size=square"><div class="food-overlay"><span>🫓 英吉拉 · 埃塞</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=egyptian%20koshary%20rice%20lentils%20pasta%20tomato%20onion&image_size=square"><div class="food-overlay"><span>🍚 库莎丽 · 埃及</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=south%20african%20braai%20barbecue%20boerewors%20sausage%20meat%20grid&image_size=square"><div class="food-overlay"><span>🥩 Braai烤肉 · 南非</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=kenyan%20nyama%20choma%20roasted%20goat%20meat%20ugali%20sukuma%20wiki&image_size=square"><div class="food-overlay"><span>🔥 Nyama Choma · 肯</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=west%20african%20jollof%20rice%20tomato%20pepper%20nigeria%20ghana&image_size=square"><div class="food-overlay"><span>🍛 Jollof饭 · 西非</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=nigerian%20suya%20kebab%20peanut%20spice%20skewers%20street%20food&image_size=square"><div class="food-overlay"><span>🍢 苏亚烤肉 · 尼</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=moroccan%20couscous%20royal%20vegetables%20lamb%20chickpeas%20tagine&image_size=square"><div class="food-overlay"><span>🌾 古斯米 · 马格里布</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=seychelles%20coconut%20fish%20curry%20tropical%20seafood%20island&image_size=square"><div class="food-overlay"><span>🥥 塞舌尔椰咖 · 塞</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=egyptian%20ful%20medames%20fava%20beans%20breakfast%20pita&image_size=square"><div class="food-overlay"><span>🫘 富尔梅达梅斯 · 埃</span></div></div>
+        </div>
+    </section>
+
+    <section class="section faq" id="faq">
+        <div class="sec-head sa"><h2>常见问题</h2><p>签证、黄热病、Safari季节</p></div>
+        <div class="faq-wrap">
+            <div class="faq-item sa"><div class="faq-q">去非洲Safari安全吗？<span class="faq-ico">+</span></div><div class="faq-a">非常安全，正规游猎团全程有专业向导持枪跟随，车辆改装加高且敞篷，动物早已习惯车辆不会主动攻击。晚上营地有电网围栏，外出都有马赛保镖。建议选择正规OTA或本地知名旅行社（如Kenya Safari Booking、andBeyond）。</div></div>
+            <div class="faq-item sa"><div class="faq-q">黄热病疫苗和签证要求？<span class="faq-ico">+</span></div><div class="faq-a">肯尼亚、坦桑尼亚、乌干达、埃塞俄比亚入境必须携带黄热病国际接种证书（黄皮书），出发前10天接种；南非、纳米比亚、摩洛哥、塞舌尔免黄热病。签证：肯尼亚/坦桑尼亚电子签2-5工作日出，摩洛哥对中国护照免签90天，塞舌尔免签，南非电子签，埃塞落地签。</div></div>
+            <div class="faq-item sa"><div class="faq-q">动物大迁徙最佳季节？<span class="faq-ico">+</span></div><div class="faq-a">1-3月坦桑尼亚塞伦盖蒂南部产犊季（捕食者密度最高）；4-5月雨季兽群向西迁；6-7月进入肯尼亚马赛马拉；8-10月马赛马拉马拉河天河之渡（最壮观也最贵）；11-12月返回坦桑尼亚短草平原。</div></div>
+            <div class="faq-item sa"><div class="faq-q">Safari带什么装备？<span class="faq-ico">+</span></div><div class="faq-a">中性色衣服（卡其、橄榄、深灰）、长焦200-600mm镜头+大光圈单反、双筒望远镜8x42、防蚊衣和DEET驱蚊水、防晒霜+遮阳帽+墨镜、充电宝（营地多限时供电）、药品（抗疟疾Malaria药物遵医嘱）。</div></div>
+            <div class="faq-item sa"><div class="faq-q">最佳预算水平？<span class="faq-ico">+</span></div><div class="faq-a">经济型Safari（公共帐篷营地+mini bus）人均150-250美元/天；中档（私人帐篷营地+专用车+厨师）400-700美元/天；奢华级（andBeyond/Singita一价全含+专属向导+私人飞机接驳）1500-4000美元/人/晚。</div></div>
+        </div>
+    </section>
+
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="boats-rental.html">船只租赁</a></li><li><a href="car-rental.html">汽车租赁</a></li><li><a href="shipping.html">海上航行</a></li><li><a href="motorcycle-rental.html">摩托租赁</a></li></ul></div>
+            <div class="foot-sec"><h5>企业</h5><ul><li><a href="shenzhen-shipping.html">深圳航运集团</a></li><li><a href="chinatrans.html">华运国际物流</a></li><li><a href="longsailing.html">长帆国际物流</a></li></ul></div>
+            <div class="foot-sec"><h5>会员</h5><ul><li><a href="login.html">登录账号</a></li><li><a href="register.html">注册新账号</a></li><li><a href="membership.html">会员权益</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助</h5><ul><li><a href="#">联系客服</a></li><li><a href="#">签证咨询</a></li><li><a href="#">退款政策</a></li><li><a href="#">隐私条款</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe · 云栖原境 · 非洲站 Africa</div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 60));
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('on');
+                    e.target.querySelectorAll('.stat-num').forEach(n => {
+                        if (n.dataset.counted) return;
+                        n.dataset.counted = '1';
+                        const target = parseInt(n.dataset.c);
+                        const steps = 60; const step = target / steps;
+                        let i = 0;
+                        const run = () => {
+                            i++;
+                            n.textContent = Math.round(i * step).toLocaleString();
+                            if (i < steps) requestAnimationFrame(run);
+                            else n.textContent = target.toLocaleString();
+                        };
+                        run();
+                    });
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+        document.querySelectorAll('.faq-item').forEach(it => {
+            it.querySelector('.faq-q').addEventListener('click', () => {
+                const was = it.classList.contains('on');
+                document.querySelectorAll('.faq-item').forEach(x => x.classList.remove('on'));
+                if (!was) it.classList.add('on');
+            });
+        });
+        document.querySelectorAll('.hbtn.p').forEach(b => b.addEventListener('click', () => alert('（演示页面）即将打开Safari定制行程页面...')));
+    </script>
+</body>
+</html>

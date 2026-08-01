@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>亚洲 · Asia | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #C0392B; /* 朱红 */
+            --c2: #D4AF37; /* 金黄 */
+            --c3: #F39C12; /* 琥珀 */
+            --c4: #FDF2E9; /* 米色 */
+            --c5: #2C1810; /* 深棕 */
+            --c6: #8E2F23; /* 暗红 */
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Georgia', 'Noto Serif SC', serif;
+            background: var(--c5);
+            color: var(--c4);
+            overflow-x: hidden;
+        }
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+            padding: 18px 48px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(44, 24, 16, 0.45); backdrop-filter: blur(14px);
+            transition: all 0.4s ease;
+        }
+        .header.scrolled { background: rgba(44, 24, 16, 0.92); padding: 12px 48px; }
+        .logo {
+            font-size: 1.35rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 22px; }
+        .nav a {
+            color: rgba(253, 242, 233, 0.85); text-decoration: none; font-size: 0.88rem;
+            padding: 8px 18px; background: rgba(253,242,233,0.06);
+            border: 1px solid rgba(212,175,55,0.15); border-radius: 22px;
+            backdrop-filter: blur(10px); transition: all 0.3s;
+        }
+        .nav a:hover { background: rgba(212,175,55,0.12); color: var(--c2); border-color: rgba(212,175,55,0.4); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, var(--c1), var(--c3)); color: var(--c4); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(192,57,43,0.4); }
+        .btn-secondary { background: transparent; color: var(--c4); border: 2px solid var(--c2); }
+        .btn-secondary:hover { background: var(--c2); color: var(--c5); }
+        .back {
+            position: fixed; top: 84px; left: 30px; z-index: 998;
+            padding: 10px 22px; background: rgba(44,24,16,0.65); backdrop-filter: blur(14px);
+            border: 1px solid rgba(212,175,55,0.22); border-radius: 28px;
+            color: var(--c4); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+            transition: all 0.3s;
+        }
+        .back:hover { background: rgba(192,57,43,0.15); border-color: var(--c1); transform: translateX(-5px); }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh; position: relative;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            background:
+                linear-gradient(rgba(44,24,16,0.35), rgba(44,24,16,0.75)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=fushimi%20inari%20kyoto%20shrine%20red%20torii%20gates%20japan%20morning%20mist&image_size=landscape_16_9');
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 25% 45%, transparent 0%, rgba(44,24,16,0.5) 100%);
+        }
+        .hero-inner { position: relative; z-index: 2; max-width: 950px; padding: 0 28px; animation: fadeUp 1.1s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 24px; margin-bottom: 22px;
+            background: rgba(212,175,55,0.15); border: 1px solid rgba(212,175,55,0.35);
+            border-radius: 28px; color: var(--c2); font-size: 0.88rem; letter-spacing: 4px;
+        }
+        .hero h1 { font-size: 5rem; margin-bottom: 18px; font-weight: 700; line-height: 1.05; }
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero p { font-size: 1.25rem; margin-bottom: 32px; color: rgba(253,242,233,0.85); font-style: italic; }
+        .hero-btns { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+        .hbtn { padding: 15px 38px; font-size: 1rem; border-radius: 32px; font-weight: 600; border: none; cursor: pointer; transition: all 0.3s; }
+        .hbtn.p { background: linear-gradient(135deg, var(--c1), var(--c3)); color: var(--c4); }
+        .hbtn.p:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(192,57,43,0.4); }
+        .hbtn.s { background: rgba(253,242,233,0.1); backdrop-filter: blur(12px); color: var(--c4); border: 1px solid rgba(253,242,233,0.2); }
+        .hbtn.s:hover { border-color: var(--c2); }
+        .scroll { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); color: var(--c2); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0);} 50%{transform: translateX(-50%) translateY(15px);} }
+
+        /* 板块通用 */
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 {
+            font-size: 2.4rem; margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--c2), var(--c1));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .sec-head p { color: rgba(253,242,233,0.7); font-size: 1rem; }
+
+        /* 数据统计 */
+        .stats {
+            background: linear-gradient(180deg, var(--c5) 0%, #3A2317 100%);
+        }
+        .stat-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+        .stat-card {
+            padding: 36px 24px; text-align: center;
+            background: rgba(253,242,233,0.04); border: 1px solid rgba(212,175,55,0.1); border-radius: 22px;
+            transition: all 0.4s;
+        }
+        .stat-card:hover { transform: translateY(-6px); border-color: rgba(212,175,55,0.35); background: rgba(212,175,55,0.05); }
+        .stat-num { font-size: 2.8rem; font-weight: 800; color: var(--c2); margin-bottom: 8px; }
+        .stat-label { color: rgba(253,242,233,0.7); font-size: 0.9rem; }
+
+        /* 热门目的地卡片 */
+        .destinations { background: #3A2317; }
+        .dest-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; max-width: 1300px; margin: 0 auto; }
+        .dest-card {
+            position: relative; border-radius: 24px; overflow: hidden; cursor: pointer;
+            aspect-ratio: 4/5; transition: all 0.5s cubic-bezier(.2,.8,.2,1);
+        }
+        .dest-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .dest-card:hover { transform: translateY(-10px) scale(1.02); }
+        .dest-card:hover img { transform: scale(1.08); }
+        .dest-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, transparent 40%, rgba(44,24,16,0.95) 100%);
+            padding: 28px; display: flex; flex-direction: column; justify-content: flex-end;
+        }
+        .dest-overlay h3 { font-size: 1.7rem; color: var(--c2); margin-bottom: 6px; }
+        .dest-overlay h4 { font-size: 0.95rem; color: rgba(253,242,233,0.8); margin-bottom: 10px; font-weight: 400; }
+        .dest-overlay p { font-size: 0.82rem; color: rgba(253,242,233,0.65); line-height: 1.6; }
+
+        /* 文化 */
+        .culture { background: var(--c5); }
+        .cult-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1250px; margin: 0 auto; }
+        .cult-card {
+            padding: 32px 24px; background: rgba(253,242,233,0.03);
+            border: 1px solid rgba(192,57,43,0.12); border-radius: 20px;
+            transition: all 0.4s; text-align: center;
+        }
+        .cult-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212,175,55,0.35);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        .cult-icon { font-size: 2.8rem; margin-bottom: 16px; }
+        .cult-card h3 { font-size: 1.1rem; color: var(--c2); margin-bottom: 10px; }
+        .cult-card p { font-size: 0.82rem; color: rgba(253,242,233,0.65); line-height: 1.7; }
+
+        /* 特色体验 */
+        .experiences { background: #3A2317; }
+        .exp-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 30px; max-width: 1300px; margin: 0 auto; }
+        .exp-card {
+            display: flex; gap: 24px; padding: 28px;
+            background: rgba(253,242,233,0.04);
+            border: 1px solid rgba(212,175,55,0.12); border-radius: 24px;
+            transition: all 0.4s;
+        }
+        .exp-card:hover { border-color: rgba(192,57,43,0.4); transform: translateX(8px); }
+        .exp-card img { width: 180px; height: 180px; object-fit: cover; border-radius: 18px; flex-shrink: 0; }
+        .exp-content h3 { font-size: 1.3rem; color: var(--c2); margin-bottom: 8px; }
+        .exp-content p { font-size: 0.88rem; color: rgba(253,242,233,0.7); line-height: 1.75; }
+        .exp-tags { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+        .tag {
+            padding: 5px 12px; font-size: 0.75rem;
+            background: rgba(192,57,43,0.1); border: 1px solid rgba(192,57,43,0.25);
+            border-radius: 16px; color: var(--c1);
+        }
+
+        /* 美食 */
+        .food { background: var(--c5); }
+        .food-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 18px; max-width: 1300px; margin: 0 auto; }
+        .food-item {
+            position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 1;
+            cursor: pointer; transition: all 0.4s;
+        }
+        .food-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .food-item:hover { transform: scale(1.05); }
+        .food-item:hover img { transform: scale(1.12); }
+        .food-overlay {
+            position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 18px;
+            background: linear-gradient(180deg, transparent 50%, rgba(44,24,16,0.95) 100%);
+        }
+        .food-overlay span { color: var(--c2); font-weight: 700; font-size: 0.95rem; }
+
+        /* FAQ */
+        .faq { background: #3A2317; padding-bottom: 120px; }
+        .faq-wrap { max-width: 850px; margin: 0 auto; }
+        .faq-item {
+            background: rgba(253,242,233,0.03); border: 1px solid rgba(212,175,55,0.1);
+            border-radius: 16px; margin-bottom: 12px; overflow: hidden; transition: all 0.3s;
+        }
+        .faq-item:hover { border-color: rgba(212,175,55,0.3); }
+        .faq-item.on { border-color: var(--c1); }
+        .faq-q {
+            padding: 20px 26px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            font-weight: 600; font-size: 0.95rem;
+        }
+        .faq-item.on .faq-q { color: var(--c2); }
+        .faq-ico { font-size: 1.2rem; transition: transform 0.4s; }
+        .faq-item.on .faq-ico { transform: rotate(45deg); color: var(--c1); }
+        .faq-a {
+            max-height: 0; overflow: hidden; transition: max-height 0.5s, padding 0.3s;
+            padding: 0 26px; font-size: 0.88rem; color: rgba(253,242,233,0.65); line-height: 1.8;
+        }
+        .faq-item.on .faq-a { max-height: 300px; padding: 0 26px 22px; }
+
+        /* 页脚 */
+        .foot {
+            padding: 60px 56px 40px; border-top: 1px solid rgba(212,175,55,0.1);
+            background: var(--c5);
+        }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 32px; }
+        .foot-sec h5 { color: var(--c2); margin-bottom: 16px; font-size: 0.95rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 10px; }
+        .foot-sec a { color: rgba(253,242,233,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c2); }
+        .foot-bot { max-width: 1200px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid rgba(253,242,233,0.08); text-align: center; font-size: 0.8rem; color: rgba(253,242,233,0.4); }
+
+        /* 滚动动画 */
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.9s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        /* 大洲切换栏 */
+        .switcher {
+            position: fixed; right: 28px; top: 50%; transform: translateY(-50%);
+            z-index: 950; display: flex; flex-direction: column; gap: 10px;
+            padding: 14px 10px; background: rgba(44,24,16,0.7); backdrop-filter: blur(18px);
+            border: 1px solid rgba(212,175,55,0.15); border-radius: 30px;
+        }
+        .switcher a {
+            width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; text-decoration: none;
+            color: rgba(253,242,233,0.6); transition: all 0.3s;
+        }
+        .switcher a:hover, .switcher a.on {
+            background: rgba(212,175,55,0.2); color: var(--c2);
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .stat-grid { grid-template-columns: repeat(2,1fr); }
+            .dest-grid { grid-template-columns: repeat(2,1fr); }
+            .cult-grid { grid-template-columns: repeat(2,1fr); }
+            .exp-grid { grid-template-columns: 1fr; }
+            .food-grid { grid-template-columns: repeat(3,1fr); }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .hero h1 { font-size: 3.2rem; }
+            .section { padding: 70px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe</div>
+        <nav><ul class="nav">
+            <li><a href="#destinations">目的地</a></li>
+            <li><a href="#culture">文化</a></li>
+            <li><a href="#experiences">体验</a></li>
+            <li><a href="#food">美食</a></li>
+            <li><a href="#faq">常见问题</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+
+    <a href="index.html" class="back">← 返回首页</a>
+
+    <div class="switcher">
+        <a href="asia.html" class="on" title="亚洲">🏯</a>
+        <a href="europe.html" title="欧洲">🏛️</a>
+        <a href="americas.html" title="美洲">🗽</a>
+        <a href="oceania.html" title="大洋洲">🏝️</a>
+        <a href="africa.html" title="非洲">🦁</a>
+    </div>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <span class="hero-tag">ORIENT · ORIGIN OF CIVILIZATION</span>
+            <h1>亚洲 <span>Asia</span></h1>
+            <p>穿越千年文明，探索最古老的大陆。从京都千本鸟居到印度泰姬陵，从长城到吴哥窟。</p>
+            <div class="hero-btns">
+                <button class="hbtn p">✈️ 开启亚洲之旅</button>
+                <button class="hbtn s">📜 探索文化</button>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <section class="section stats">
+        <div class="stat-grid">
+            <div class="stat-card sa"><div class="stat-num" data-c="48">0</div><div class="stat-label">国家与地区</div></div>
+            <div class="stat-card sa"><div class="stat-num" data-c="45">0</div><div class="stat-label">亿总人口</div></div>
+            <div class="stat-card sa"><div class="stat-num" data-c="2300">0</div><div class="stat-label">世界遗产地</div></div>
+            <div class="stat-card sa"><div class="stat-num" data-c="7">0</div><div class="stat-label">大洲第一大</div></div>
+        </div>
+    </section>
+
+    <section class="section destinations" id="destinations">
+        <div class="sec-head sa"><h2>九国必游</h2><p>从东亚到西亚，东南亚到中亚，9大国家18座城市</p></div>
+        <div class="dest-grid">
+            <div class="dest-card sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=kyoto%20fushimi%20inari%20shrine%20red%20torii&image_size=portrait_4_3" alt="日本">
+                <div class="dest-overlay">
+                    <h3>日本</h3><h4>Japan · 樱花·古都·现代</h4>
+                    <p>京都岚山、东京涩谷、富士山河口湖、大阪道顿堀、冲绳离岛</p>
+                </div>
+            </div>
+            <div class="dest-card sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=taj%20mahal%20india%20marble%20mausoleum%20sunrise%20reflection&image_size=portrait_4_3" alt="印度">
+                <div class="dest-overlay">
+                    <h3>印度</h3><h4>India · 神庙·香料·恒河</h4>
+                    <p>泰姬陵、德里红堡、瓦拉纳西恒河、斋浦尔粉红之城、喀拉拉回水</p>
+                </div>
+            </div>
+            <div class="dest-card sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=great%20wall%20of%20china%20autumn%20mountains%20panorama&image_size=portrait_4_3" alt="中国">
+                <div class="dest-overlay">
+                    <h3>中国</h3><h4>China · 山河·古镇·美食</h4>
+                    <p>万里长城、故宫紫禁城、桂林山水、丽江古城、张家界、西藏布达拉宫</p>
+                </div>
+            </div>
+            <div class="dest-card sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=angkor%20wat%20cambodia%20temple%20sunrise%20ancient&image_size=portrait_4_3" alt="柬埔寨">
+                <div class="dest-overlay">
+                    <h3>柬埔寨</h3><h4>Cambodia · 吴哥·古寺</h4>
+                    <p>吴哥窟日出、巴戎寺千面笑、塔布隆寺古树、金边王宫、西哈努克港</p>
+                </div>
+            </div>
+            <div class="dest-card sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=petra%20jordan%20red%20rose%20city%20sandstone%20architecture&image_size=portrait_4_3" alt="约旦">
+                <div class="dest-overlay">
+                    <h3>约旦</h3><h4>Jordan · 玫瑰红城·死海</h4>
+                    <p>佩特拉卡兹尼神殿、死海漂浮、杰拉什罗马古城、瓦迪拉姆沙漠火星营地</p>
+                </div>
+            </div>
+            <div class="dest-card sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=istanbul%20turkey%20hagia%20sophia%20bosphorus%20blue%20mosque&image_size=portrait_4_3" alt="土耳其">
+                <div class="dest-overlay">
+                    <h3>土耳其</h3><h4>Turkey · 欧亚·热气球</h4>
+                    <p>圣索菲亚大教堂、卡帕多奇亚热气球、棉花堡温泉、以弗所古城、博斯普鲁斯海峡</p>
+                </div>
+            </div>
+            <div class="dest-card sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=seoul%20south%20korea%20night%20city%20palace%20street%20food&image_size=portrait_4_3" alt="韩国">
+                <div class="dest-overlay">
+                    <h3>韩国</h3><h4>South Korea · 韩流·美食</h4>
+                    <p>首尔景福宫、釜山甘川洞、济州岛城山日出峰、全州韩屋村、明洞购物</p>
+                </div>
+            </div>
+            <div class="dest-card sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=bali%20indonesia%20rice%20terraces%20temple%20tropical&image_size=portrait_4_3" alt="印尼">
+                <div class="dest-overlay">
+                    <h3>印尼</h3><h4>Indonesia · 万岛之国</h4>
+                    <p>巴厘岛梯田、婆罗浮屠、科莫多龙岛、龙目岛火山、日惹皇宫</p>
+                </div>
+            </div>
+            <div class="dest-card sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=bangkok%20thailand%20grand%20palace%20emerald%20buddha%20temple%20boat&image_size=portrait_4_3" alt="泰国">
+                <div class="dest-overlay">
+                    <h3>泰国</h3><h4>Thailand · 佛国·海岛</h4>
+                    <p>大皇宫玉佛寺、普吉岛、清迈古城、皮皮岛、拜县、甲米岛跳岛</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section culture" id="culture">
+        <div class="sec-head sa"><h2>东方文明</h2><p>6大宗教起源，数千种语言，人类文明的摇篮</p></div>
+        <div class="cult-grid">
+            <div class="cult-card sa"><div class="cult-icon">⛩️</div><h3>神道与佛教</h3><p>日本神道教神社与佛教寺庙交融，枯山水庭院与樱花文化，茶道花道武士道精神</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🛕</div><h3>印度教文明</h3><p>恒河流域的吠陀文化，种姓制度与轮回观，排灯节、洒红节等色彩斑斓的节日</p></div>
+            <div class="cult-card sa"><div class="cult-icon">☯️</div><h3>儒道中华</h3><p>儒家礼义与道家无为，五千年未断的文明传承，汉服、书法、茶艺、国画艺术</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🕌</div><h3>伊斯兰文化</h3><p>阿拉伯半岛起源，中东到中亚，奥斯曼建筑、波斯细密画、苏菲神秘主义</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🙏</div><h3>上座部佛教</h3><p>东南亚泰柬老缅斯，小乘佛教信仰，泼水节、出雨安居、僧侣托钵传统</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🎎</div><h3>汉学文化圈</h3><p>中日朝越共用汉字历史，筷子文化、阴历节庆、儒家科举传统的变体</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🪔</div><h3>波斯与中亚</h3><p>丝绸之路枢纽，粟特商队与波斯文明，撒马尔罕蓝瓷砖、布哈拉经学院</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🌙</div><h3>游牧草原</h3><p>蒙古高原与中亚草原，成吉思汗的子孙，马头琴、搏克跤、毡包生活</p></div>
+        </div>
+    </section>
+
+    <section class="section experiences" id="experiences">
+        <div class="sec-head sa"><h2>独特体验</h2><p>深度定制，不只是到此一游</p></div>
+        <div class="exp-grid">
+            <div class="exp-card sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=japanese%20tea%20ceremony%20matcha%20green%20traditional%20kimono&image_size=square" alt="茶道">
+                <div class="exp-content">
+                    <h3>京都町屋茶道体验</h3>
+                    <p>百年町屋中跟随里千家茶道老师，学习和敬清寂的抹茶仪轨，品尝生菓子，穿和服在哲学之道散步，傍晚去岚山竹林。</p>
+                    <div class="exp-tags"><span class="tag">2小时私教</span><span class="tag">和服租赁</span><span class="tag">中文讲解</span></div>
+                </div>
+            </div>
+            <div class="exp-card sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cappadocia%20hot%20air%20balloon%20sunrise%20fairy%20chimneys%20turkey&image_size=square" alt="热气球">
+                <div class="exp-content">
+                    <h3>卡帕多奇亚热气球日出</h3>
+                    <p>凌晨四点驱车前往起飞点，在100多个彩色热气球升空时从空中俯瞰怪石阵仙女烟囱，落地后香槟庆祝与飞行证书。</p>
+                    <div class="exp-tags"><span class="tag">首飞名额</span><span class="tag">香槟早餐</span><span class="tag">保险保障</span></div>
+                </div>
+            </div>
+            <div class="exp-card sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=thai%20cooking%20class%20market%20tour%20curry%20pad%20thai&image_size=square" alt="泰餐">
+                <div class="exp-content">
+                    <h3>曼谷泰菜烹饪学校</h3>
+                    <p>先去当地市场认识香茅青柠叶等食材，再学习冬阴功、绿咖喱、芒果糯米饭4道菜的做法，配椰子鸡汤与泰式茶。</p>
+                    <div class="exp-tags"><span class="tag">市场导览</span><span class="tag">4道菜</span><span class="tag">带回家食谱</span></div>
+                </div>
+            </div>
+            <div class="exp-card sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=varanasi%20ganges%20river%20ghat%20evening%20aarti%20ceremony%20lamps&image_size=square" alt="恒河">
+                <div class="exp-content">
+                    <h3>瓦拉纳西恒河夜祭</h3>
+                    <p>Dasaswamedh河坛在黄昏时举行千年Ganga Aarti祭祀，七位婆罗门祭司持圣火诵经，随后坐船放河灯祈福。</p>
+                    <div class="exp-tags"><span class="tag">前排座位</span><span class="tag">河灯许愿</span><span class="tag">祭司合影</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section food" id="food">
+        <div class="sec-head sa"><h2>亚洲美食图鉴</h2><p>从寿司到咖喱，从拉面到沙威玛，214种饮食文化</p></div>
+        <div class="food-grid">
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=japanese%20sushi%20nigiri%20platter%20tuna%20salmon&image_size=square"><div class="food-overlay"><span>🍣 寿司 · 日本</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=indian%20curry%20thali%20rice%20naan%20spices&image_size=square"><div class="food-overlay"><span>🍛 咖喱塔利 · 印度</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=korean%20bbq%20bulgogi%20grilled%20pork%20side%20dishes&image_size=square"><div class="food-overlay"><span>🥩 韩式烤肉 · 韩国</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=thai%20pad%20thai%20noodles%20shrimp%20peanut&image_size=square"><div class="food-overlay"><span>🍜 泰式炒粉 · 泰国</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20hot%20pot%20sichuan%20spicy%20ingredients&image_size=square"><div class="food-overlay"><span>🍲 川味火锅 · 中国</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=turkish%20kebab%20doner%20shawarma%20meat%20plate&image_size=square"><div class="food-overlay"><span>🥙 土耳其烤肉 · 土</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=vietnamese%20pho%20noodle%20soup%20beef%20herbs&image_size=square"><div class="food-overlay"><span>🍜 越式河粉 · 越南</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=arabic%20shawarma%20meze%20hummus%20plate%20middle%20east&image_size=square"><div class="food-overlay"><span>🧆 沙威玛 · 中东</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=singapore%20chili%20crab%20seafood%20restaurant&image_size=square"><div class="food-overlay"><span>🦀 辣椒螃蟹 · 新</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=indonesian%20nasi%20goreng%20fried%20rice%20satay&image_size=square"><div class="food-overlay"><span>🍚 印尼炒饭 · 印</span></div></div>
+        </div>
+    </section>
+
+    <section class="section faq" id="faq">
+        <div class="sec-head sa"><h2>常见问题</h2><p>出行前须知</p></div>
+        <div class="faq-wrap">
+            <div class="faq-item sa"><div class="faq-q">去亚洲旅行最佳季节？<span class="faq-ico">+</span></div><div class="faq-a">东南亚11月-次年2月最舒适（凉季少雨）；日本3-4月樱花、11月红叶；土耳其4-5月和9-10月；印度10-3月避开夏季酷暑和雨季；约旦春秋最舒服。</div></div>
+            <div class="faq-item sa"><div class="faq-q">签证是否方便办理？<span class="faq-ico">+</span></div><div class="faq-a">泰国/印尼/柬埔寨等国对中国护照落地签或免签；日本/韩国需提前办理单次或多次；印度电子签约3-5天出；土耳其电子签3分钟秒出；约旦可落地签。</div></div>
+            <div class="faq-item sa"><div class="faq-q">宗教文化禁忌有哪些？<span class="faq-ico">+</span></div><div class="faq-a">进入寺庙需脱鞋、遮盖肩膝；清真寺需包头巾（女）；印度教不吃牛肉；伊斯兰教不食猪肉不饮酒；日本神社手水舍净手顺序；泰国不可触碰他人头部。</div></div>
+            <div class="faq-item sa"><div class="faq-q">语言不通怎么办？<span class="faq-ico">+</span></div><div class="faq-a">中日韩大城市汉字基本能读；东南亚旅游区英语普及度高；中东主要用阿拉伯语和英语；建议下载翻译App+离线语言包，搭配手势和翻译机。</div></div>
+            <div class="faq-item sa"><div class="faq-q">银联/微信/支付宝能用吗？<span class="faq-ico">+</span></div><div class="faq-a">日韩新马泰微信支付宝普及度极高；东南亚小城市仍需现金和Visa/Master；印度统一用UPI；中东部分国家刷卡为主，需备美元现金换汇。</div></div>
+        </div>
+    </section>
+
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul>
+                <li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li>
+                <li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li>
+                <li><a href="africa.html">非洲</a></li><li><a href="australia.html">澳大利亚</a></li>
+            </ul></div>
+            <div class="foot-sec"><h5>服务</h5><ul>
+                <li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li>
+                <li><a href="boats-rental.html">船只租赁</a></li><li><a href="car-rental.html">汽车租赁</a></li>
+                <li><a href="shipping.html">海上航行</a></li><li><a href="motorcycle-rental.html">摩托租赁</a></li>
+            </ul></div>
+            <div class="foot-sec"><h5>企业</h5><ul>
+                <li><a href="shenzhen-shipping.html">深圳航运集团</a></li>
+                <li><a href="chinatrans.html">华运国际物流</a></li>
+                <li><a href="longsailing.html">长帆国际物流</a></li>
+            </ul></div>
+            <div class="foot-sec"><h5>会员</h5><ul>
+                <li><a href="login.html">登录账号</a></li>
+                <li><a href="register.html">注册新账号</a></li>
+                <li><a href="membership.html">会员权益</a></li>
+            </ul></div>
+            <div class="foot-sec"><h5>帮助</h5><ul>
+                <li><a href="#">联系客服</a></li><li><a href="#">签证咨询</a></li>
+                <li><a href="#">退款政策</a></li><li><a href="#">隐私条款</a></li>
+            </ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe · 云栖原境 · 亚洲站 Asia</div>
+    </footer>
+
+    <script>
+        // Header scroll
+        window.addEventListener('scroll', () => {
+            document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        // Scroll animations
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('on');
+                    // Numbers animate
+                    e.target.querySelectorAll('.stat-num').forEach(n => {
+                        if (n.dataset.counted) return;
+                        n.dataset.counted = '1';
+                        const target = parseInt(n.dataset.c);
+                        const steps = 60; const step = target / steps;
+                        let i = 0;
+                        const run = () => {
+                            i++;
+                            n.textContent = Math.round(i * step).toLocaleString();
+                            if (i < steps) requestAnimationFrame(run);
+                            else n.textContent = target.toLocaleString();
+                        };
+                        run();
+                    });
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+
+        // FAQ
+        document.querySelectorAll('.faq-item').forEach(it => {
+            it.querySelector('.faq-q').addEventListener('click', () => {
+                const was = it.classList.contains('on');
+                document.querySelectorAll('.faq-item').forEach(x => x.classList.remove('on'));
+                if (!was) it.classList.add('on');
+            });
+        });
+
+        // Hover buttons
+        document.querySelectorAll('.hbtn.p, .hbtn.s').forEach(b => {
+            b.addEventListener('click', () => alert('（演示页面）即将打开行程定制页面...'));
+        });
+    </script>
+</body>
+</html>

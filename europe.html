@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>欧洲 · Europe | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #1F3A5F; /* 靛蓝 */
+            --c2: #C9A961; /* 古典金 */
+            --c3: #E8DFD0; /* 象牙白 */
+            --c4: #F5F1EA; /* 米纸 */
+            --c5: #0E1A2E; /* 深夜蓝 */
+            --c6: #4F6D93; /* 雾蓝 */
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Georgia', 'Noto Serif SC', serif;
+            background: var(--c5);
+            color: var(--c4);
+            overflow-x: hidden;
+        }
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+            padding: 18px 48px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(14, 26, 46, 0.5); backdrop-filter: blur(14px);
+            transition: all 0.4s ease;
+        }
+        .header.scrolled { background: rgba(14, 26, 46, 0.93); padding: 12px 48px; }
+        .logo {
+            font-size: 1.35rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--c6), var(--c2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 22px; }
+        .nav a {
+            color: rgba(245,241,234,0.85); text-decoration: none; font-size: 0.88rem;
+            padding: 8px 18px; background: rgba(245,241,234,0.05);
+            border: 1px solid rgba(201,169,97,0.15); border-radius: 22px;
+            backdrop-filter: blur(10px); transition: all 0.3s;
+        }
+        .nav a:hover { background: rgba(201,169,97,0.1); color: var(--c2); border-color: rgba(201,169,97,0.35); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, var(--c1), var(--c6)); color: var(--c4); border: 1px solid rgba(201,169,97,0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(31,58,95,0.45); }
+        .btn-secondary { background: transparent; color: var(--c4); border: 2px solid var(--c2); }
+        .btn-secondary:hover { background: var(--c2); color: var(--c5); }
+        .back {
+            position: fixed; top: 84px; left: 30px; z-index: 998;
+            padding: 10px 22px; background: rgba(14,26,46,0.7); backdrop-filter: blur(14px);
+            border: 1px solid rgba(201,169,97,0.22); border-radius: 28px;
+            color: var(--c4); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+            transition: all 0.3s;
+        }
+        .back:hover { background: rgba(31,58,95,0.2); border-color: var(--c6); transform: translateX(-5px); }
+
+        .hero {
+            min-height: 100vh; position: relative;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            background:
+                linear-gradient(rgba(14,26,46,0.4), rgba(14,26,46,0.75)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=santorini%20greece%20white%20houses%20blue%20domes%20sunset%20aegean%20sea&image_size=landscape_16_9');
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 35% 55%, transparent 0%, rgba(14,26,46,0.55) 100%);
+        }
+        .hero-inner { position: relative; z-index: 2; max-width: 950px; padding: 0 28px; animation: fadeUp 1.1s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 24px; margin-bottom: 22px;
+            background: rgba(201,169,97,0.15); border: 1px solid rgba(201,169,97,0.35);
+            border-radius: 28px; color: var(--c2); font-size: 0.88rem; letter-spacing: 4px;
+        }
+        .hero h1 { font-size: 5rem; margin-bottom: 18px; font-weight: 700; line-height: 1.05; }
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--c6), var(--c2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero p { font-size: 1.25rem; margin-bottom: 32px; color: rgba(245,241,234,0.85); font-style: italic; }
+        .hero-btns { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+        .hbtn { padding: 15px 38px; font-size: 1rem; border-radius: 32px; font-weight: 600; border: none; cursor: pointer; transition: all 0.3s; }
+        .hbtn.p { background: linear-gradient(135deg, var(--c1), var(--c6)); color: var(--c4); border: 1px solid rgba(201,169,97,0.4); }
+        .hbtn.p:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(31,58,95,0.45); }
+        .hbtn.s { background: rgba(245,241,234,0.08); backdrop-filter: blur(12px); color: var(--c4); border: 1px solid rgba(245,241,234,0.2); }
+        .hbtn.s:hover { border-color: var(--c2); }
+        .scroll { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); color: var(--c2); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0);} 50%{transform: translateX(-50%) translateY(15px);} }
+
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 {
+            font-size: 2.4rem; margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--c2), var(--c6));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .sec-head p { color: rgba(245,241,234,0.7); font-size: 1rem; }
+
+        .stats { background: linear-gradient(180deg, var(--c5) 0%, #162843 100%); }
+        .stat-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+        .stat-card {
+            padding: 36px 24px; text-align: center;
+            background: rgba(245,241,234,0.03); border: 1px solid rgba(201,169,97,0.1); border-radius: 22px;
+            transition: all 0.4s;
+        }
+        .stat-card:hover { transform: translateY(-6px); border-color: rgba(201,169,97,0.35); background: rgba(201,169,97,0.04); }
+        .stat-num { font-size: 2.8rem; font-weight: 800; color: var(--c2); margin-bottom: 8px; }
+        .stat-label { color: rgba(245,241,234,0.7); font-size: 0.9rem; }
+
+        .destinations { background: #162843; }
+        .dest-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; max-width: 1300px; margin: 0 auto; }
+        .dest-card {
+            position: relative; border-radius: 24px; overflow: hidden; cursor: pointer;
+            aspect-ratio: 4/5; transition: all 0.5s cubic-bezier(.2,.8,.2,1);
+        }
+        .dest-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .dest-card:hover { transform: translateY(-10px) scale(1.02); }
+        .dest-card:hover img { transform: scale(1.08); }
+        .dest-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, transparent 40%, rgba(14,26,46,0.95) 100%);
+            padding: 28px; display: flex; flex-direction: column; justify-content: flex-end;
+        }
+        .dest-overlay h3 { font-size: 1.7rem; color: var(--c2); margin-bottom: 6px; }
+        .dest-overlay h4 { font-size: 0.95rem; color: rgba(245,241,234,0.8); margin-bottom: 10px; font-weight: 400; }
+        .dest-overlay p { font-size: 0.82rem; color: rgba(245,241,234,0.65); line-height: 1.6; }
+
+        .culture { background: var(--c5); }
+        .cult-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1250px; margin: 0 auto; }
+        .cult-card {
+            padding: 32px 24px; background: rgba(245,241,234,0.03);
+            border: 1px solid rgba(31,58,95,0.15); border-radius: 20px;
+            transition: all 0.4s; text-align: center;
+        }
+        .cult-card:hover { transform: translateY(-6px); border-color: rgba(201,169,97,0.35); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+        .cult-icon { font-size: 2.8rem; margin-bottom: 16px; }
+        .cult-card h3 { font-size: 1.1rem; color: var(--c2); margin-bottom: 10px; }
+        .cult-card p { font-size: 0.82rem; color: rgba(245,241,234,0.65); line-height: 1.7; }
+
+        .experiences { background: #162843; }
+        .exp-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 30px; max-width: 1300px; margin: 0 auto; }
+        .exp-card {
+            display: flex; gap: 24px; padding: 28px;
+            background: rgba(245,241,234,0.04);
+            border: 1px solid rgba(201,169,97,0.12); border-radius: 24px;
+            transition: all 0.4s;
+        }
+        .exp-card:hover { border-color: rgba(79,109,147,0.5); transform: translateX(8px); }
+        .exp-card img { width: 180px; height: 180px; object-fit: cover; border-radius: 18px; flex-shrink: 0; }
+        .exp-content h3 { font-size: 1.3rem; color: var(--c2); margin-bottom: 8px; }
+        .exp-content p { font-size: 0.88rem; color: rgba(245,241,234,0.7); line-height: 1.75; }
+        .exp-tags { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+        .tag {
+            padding: 5px 12px; font-size: 0.75rem;
+            background: rgba(79,109,147,0.15); border: 1px solid rgba(79,109,147,0.3);
+            border-radius: 16px; color: var(--c6);
+        }
+
+        .food { background: var(--c5); }
+        .food-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 18px; max-width: 1300px; margin: 0 auto; }
+        .food-item { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 1; cursor: pointer; transition: all 0.4s; }
+        .food-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .food-item:hover { transform: scale(1.05); }
+        .food-item:hover img { transform: scale(1.12); }
+        .food-overlay { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 18px; background: linear-gradient(180deg, transparent 50%, rgba(14,26,46,0.95) 100%); }
+        .food-overlay span { color: var(--c2); font-weight: 700; font-size: 0.95rem; }
+
+        .faq { background: #162843; padding-bottom: 120px; }
+        .faq-wrap { max-width: 850px; margin: 0 auto; }
+        .faq-item {
+            background: rgba(245,241,234,0.03); border: 1px solid rgba(201,169,97,0.1);
+            border-radius: 16px; margin-bottom: 12px; overflow: hidden; transition: all 0.3s;
+        }
+        .faq-item:hover { border-color: rgba(201,169,97,0.3); }
+        .faq-item.on { border-color: var(--c6); }
+        .faq-q { padding: 20px 26px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 0.95rem; }
+        .faq-item.on .faq-q { color: var(--c2); }
+        .faq-ico { font-size: 1.2rem; transition: transform 0.4s; }
+        .faq-item.on .faq-ico { transform: rotate(45deg); color: var(--c6); }
+        .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.5s, padding 0.3s; padding: 0 26px; font-size: 0.88rem; color: rgba(245,241,234,0.65); line-height: 1.8; }
+        .faq-item.on .faq-a { max-height: 300px; padding: 0 26px 22px; }
+
+        .foot { padding: 60px 56px 40px; border-top: 1px solid rgba(201,169,97,0.1); background: var(--c5); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 32px; }
+        .foot-sec h5 { color: var(--c2); margin-bottom: 16px; font-size: 0.95rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 10px; }
+        .foot-sec a { color: rgba(245,241,234,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c2); }
+        .foot-bot { max-width: 1200px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid rgba(245,241,234,0.08); text-align: center; font-size: 0.8rem; color: rgba(245,241,234,0.4); }
+
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.9s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        .switcher {
+            position: fixed; right: 28px; top: 50%; transform: translateY(-50%); z-index: 950;
+            display: flex; flex-direction: column; gap: 10px;
+            padding: 14px 10px; background: rgba(14,26,46,0.75); backdrop-filter: blur(18px);
+            border: 1px solid rgba(201,169,97,0.15); border-radius: 30px;
+        }
+        .switcher a {
+            width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; text-decoration: none; color: rgba(245,241,234,0.6); transition: all 0.3s;
+        }
+        .switcher a:hover, .switcher a.on { background: rgba(201,169,97,0.2); color: var(--c2); transform: scale(1.1); }
+
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .stat-grid { grid-template-columns: repeat(2,1fr); }
+            .dest-grid { grid-template-columns: repeat(2,1fr); }
+            .cult-grid { grid-template-columns: repeat(2,1fr); }
+            .exp-grid { grid-template-columns: 1fr; }
+            .food-grid { grid-template-columns: repeat(3,1fr); }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .hero h1 { font-size: 3.2rem; }
+            .section { padding: 70px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe</div>
+        <nav><ul class="nav">
+            <li><a href="#destinations">目的地</a></li>
+            <li><a href="#culture">文化</a></li>
+            <li><a href="#experiences">体验</a></li>
+            <li><a href="#food">美食</a></li>
+            <li><a href="#faq">常见问题</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="index.html" class="back">← 返回首页</a>
+    <div class="switcher">
+        <a href="asia.html" title="亚洲">🏯</a>
+        <a href="europe.html" class="on" title="欧洲">🏛️</a>
+        <a href="americas.html" title="美洲">🗽</a>
+        <a href="oceania.html" title="大洋洲">🏝️</a>
+        <a href="africa.html" title="非洲">🦁</a>
+    </div>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <span class="hero-tag">RENAISSANCE · CRADLE OF WESTERN CIVILIZATION</span>
+            <h1>欧洲 <span>Europe</span></h1>
+            <p>从圣托里尼的爱琴海蓝到阿尔卑斯的雪顶白，44国的艺术、建筑、历史与美食等着你。</p>
+            <div class="hero-btns">
+                <button class="hbtn p">✈️ 开启欧洲之旅</button>
+                <button class="hbtn s">🎨 艺术之旅</button>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <section class="section stats">
+        <div class="stat-grid">
+            <div class="stat-card sa"><div class="stat-num" data-c="44">0</div><div class="stat-label">主权国家</div></div>
+            <div class="stat-card sa"><div class="stat-num" data-c="7.5">0</div><div class="stat-label">亿总人口</div></div>
+            <div class="stat-card sa"><div class="stat-num" data-c="450">0</div><div class="stat-label">处世界遗产</div></div>
+            <div class="stat-card sa"><div class="stat-num" data-c="23">0</div><div class="stat-label">种官方语言</div></div>
+        </div>
+    </section>
+
+    <section class="section destinations" id="destinations">
+        <div class="sec-head sa"><h2>九国必游</h2><p>从南欧地中海到北欧极地光，东欧古典到西欧浪漫</p></div>
+        <div class="dest-grid">
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=eiffel%20tower%20paris%20sunset%20seine%20river%20romantic&image_size=portrait_4_3" alt="法国"><div class="dest-overlay"><h3>法国</h3><h4>France · 浪漫·艺术·美食</h4><p>巴黎铁塔、普罗旺斯薰衣草、卢浮宫、蔚蓝海岸、勃朗峰、圣米歇尔山</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=colosseum%20rome%20italy%20sunset%20ancient%20ruins%20historic&image_size=portrait_4_3" alt="意大利"><div class="dest-overlay"><h3>意大利</h3><h4>Italy · 文艺复兴·古罗</h4><p>罗马斗兽场、威尼斯水城、佛罗伦萨乌菲兹、托斯卡纳、西西里、五渔村</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=santorini%20greece%20sunset%20aegean%20sea%20blue%20domes&image_size=portrait_4_3" alt="希腊"><div class="dest-overlay"><h3>希腊</h3><h4>Greece · 爱琴·神话起源</h4><p>圣托里尼日落、雅典卫城帕特农神庙、米克诺斯岛、克里特岛、德尔斐遗址</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=swiss%20alps%20matterhorn%20zermatt%20mountain%20lake%20switzerland&image_size=portrait_4_3" alt="瑞士"><div class="dest-overlay"><h3>瑞士</h3><h4>Switzerland · 阿尔卑斯·湖光</h4><p>马特洪峰、少女峰、因特拉肯、日内瓦湖、琉森、冰川快车</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=spanish%20steps%20rome%20style%20piazza%20flamenco%20barcelona%20sagrada%20familia&image_size=portrait_4_3" alt="西班牙"><div class="dest-overlay"><h3>西班牙</h3><h4>Spain · 高迪·弗拉明戈</h4><p>巴塞罗那圣家堂、马德里普拉多、格拉纳达阿尔罕布拉宫、塞维利亚、伊比萨</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=northern%20lights%20aurora%20borealis%20norway%20fjord%20night%20sky&image_size=portrait_4_3" alt="挪威"><div class="dest-overlay"><h3>挪威</h3><h4>Norway · 峡湾·极光</h4><p>松恩峡湾、特罗姆瑟极光、布道石、罗弗敦群岛、奥斯陆、卑尔根</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=london%20big%20ben%20tower%20bridge%20thames%20red%20bus%20uk&image_size=portrait_4_3" alt="英国"><div class="dest-overlay"><h3>英国</h3><h4>UK · 绅士·古典</h4><p>伦敦大本钟、爱丁堡古城、牛津剑桥、湖区、约克大教堂、巨石阵</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=prague%20charles%20bridge%20czech%20republic%20old%20town%20sunset&image_size=portrait_4_3" alt="捷克"><div class="dest-overlay"><h3>捷克</h3><h4>Czech · 童话之城</h4><p>布拉格查理大桥、老城广场天文钟、克鲁姆洛夫CK小镇、卡罗维发利温泉</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=iceland%20blue%20lagoon%20geothermal%20waterfall%20nordic%20landscape&image_size=portrait_4_3" alt="冰岛"><div class="dest-overlay"><h3>冰岛</h3><h4>Iceland · 冰与火</h4><p>蓝湖温泉、黄金圈、黑沙滩、杰古沙龙冰河湖、极光、米湖</p></div></div>
+        </div>
+    </section>
+
+    <section class="section culture" id="culture">
+        <div class="sec-head sa"><h2>文明瑰宝</h2><p>文艺复兴摇篮，工业革命发源地，人类艺术的至高殿堂</p></div>
+        <div class="cult-grid">
+            <div class="cult-card sa"><div class="cult-icon">🏛️</div><h3>古希腊罗马</h3><p>雅典民主与罗马法治的遗产，从帕特农神庙到斗兽场，西方文明的双重源头</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🎨</div><h3>文艺复兴</h3><p>佛罗伦萨美第奇家族庇护下，达芬奇、米开朗琪罗、拉斐尔三杰重塑人类审美</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🎼</div><h3>古典音乐</h3><p>巴赫、莫扎特、贝多芬、肖邦，维也纳音乐之都孕育的三百年古典传统</p></div>
+            <div class="cult-card sa"><div class="cult-icon">⛪</div><h3>哥特与巴洛克</h3><p>从科隆大教堂的飞扶壁到圣彼得大教堂的穹顶，石筑的千年信仰史诗</p></div>
+            <div class="cult-card sa"><div class="cult-icon">📜</div><h3>启蒙理性</h3><p>伏尔泰卢梭康德的思想启蒙，法国大革命开启的现代民主制度先河</p></div>
+            <div class="cult-card sa"><div class="cult-icon">👗</div><h3>时尚之都</h3><p>巴黎米兰伦敦时装周，爱马仕LV普拉达，高级定制与奢侈品牌的全球中心</p></div>
+            <div class="cult-card sa"><div class="cult-icon">⚽</div><h3>足球文化</h3><p>英超西甲意甲德甲，欧冠世界杯，皇家马德里巴塞罗那，现代足球的心脏</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🚄</div><h3>申根自由行</h3><p>27国申根区无缝衔接，高铁Eurostar与廉价航空让周末跨国旅行像通勤一样简单</p></div>
+        </div>
+    </section>
+
+    <section class="section experiences" id="experiences">
+        <div class="sec-head sa"><h2>独特体验</h2><p>深度定制，欧洲的一百种打开方式</p></div>
+        <div class="exp-grid">
+            <div class="exp-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=venice%20gondola%20canal%20sunset%20romantic%20italy&image_size=square" alt="贡多拉"><div class="exp-content"><h3>威尼斯贡多拉黄昏游</h3><p>在威尼斯大运河乘坐手工雕刻的百年贡多拉，听船夫咏叹调，经过里亚托桥和叹息桥时在桥下接吻——传说会永恒相爱。</p><div class="exp-tags"><span class="tag">船夫吟唱</span><span class="tag">香槟套餐</span><span class="tag">日落时段</span></div></div></div>
+            <div class="exp-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=swiss%20glacier%20express%20train%20mountain%20scenic%20alps&image_size=square" alt="冰川快车"><div class="exp-content"><h3>瑞士冰川快车全景天窗</h3><p>采尔马特到圣莫里茨，290座桥梁91条隧道，全世界最慢的快车，270度全景玻璃车厢啜饮热巧克力看雪山。</p><div class="exp-tags"><span class="tag">头等舱</span><span class="tag">含餐食</span><span class="tag">中文音频</span></div></div></div>
+            <div class="exp-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=french%20wine%20tasting%20bordeaux%20vineyard%20chateau%20cellar&image_size=square" alt="波尔多"><div class="exp-content"><h3>波尔多酒庄私人品鉴</h3><p>参观1855列级庄地下酒窖，听酿酒师讲解风土Terroir，品鉴5款正牌酒（拉菲/拉图/玛歌等），配鹅肝和松露。</p><div class="exp-tags"><span class="tag">列级庄</span><span class="tag">酿酒师陪同</span><span class="tag">配餐品鉴</span></div></div></div>
+            <div class="exp-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tromso%20norway%20aurora%20hunting%20reindeer%20sami%20camp%20night&image_size=square" alt="极光"><div class="exp-content"><h3>特罗姆瑟萨米驯鹿极光</h3><p>跟着萨米原住民乘坐驯鹿雪橇穿越雪原，在拉普兰帐篷里烤篝火喝鱼汤，等待KP指数6以上的极光大爆发。</p><div class="exp-tags"><span class="tag">萨米向导</span><span class="tag">极光保看</span><span class="tag">鹿肉晚餐</span></div></div></div>
+        </div>
+    </section>
+
+    <section class="section food" id="food">
+        <div class="sec-head sa"><h2>欧洲美食图鉴</h2><p>法餐米其林、意国面食、西班牙Tapas、中东烤肉演变</p></div>
+        <div class="food-grid">
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=french%20coq%20au%20vin%20bouillabaisse%20steak%20frites%20haute%20cuisine&image_size=square"><div class="food-overlay"><span>🥩 法餐 · 法国</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=italian%20pasta%20pizza%20margherita%20tiramisu%20pesto&image_size=square"><div class="food-overlay"><span>🍝 意面披萨 · 意</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=spanish%20paella%20seafood%20rice%20saffron%20tapas%20jamon&image_size=square"><div class="food-overlay"><span>🥘 海鲜饭 · 西</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=german%20sausage%20bratwurst%20pretzel%20beer%20oktoberfest&image_size=square"><div class="food-overlay"><span>🌭 香肠啤酒 · 德</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=english%20afternoon%20tea%20scones%20clotted%20cream%20finger%20sandwiches&image_size=square"><div class="food-overlay"><span>☕ 下午茶 · 英</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=greek%20moussaka%20tzatziki%20souvlaki%20feta%20olive%20salad&image_size=square"><div class="food-overlay"><span>🥗 希腊沙拉 · 希</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=swiss%20fondue%20cheese%20raclette%20potatoes%20mountain&image_size=square"><div class="food-overlay"><span>🧀 芝士火锅 · 瑞</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=portuguese%20pastel%20de%20nata%20custard%20tarts%20lisbon%20bakery&image_size=square"><div class="food-overlay"><span>🥧 葡式蛋挞 · 葡</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=belgian%20waffle%20chocolate%20pralines%20brussels%20dessert&image_size=square"><div class="food-overlay"><span>🧇 华夫巧克力 · 比</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=icelandic%20lamb%20hot%20dog%20reykjavik%20street%20food&image_size=square"><div class="food-overlay"><span>🌭 冰岛热狗 · 冰</span></div></div>
+        </div>
+    </section>
+
+    <section class="section faq" id="faq">
+        <div class="sec-head sa"><h2>常见问题</h2><p>申根签证、交通、小费全解答</p></div>
+        <div class="faq-wrap">
+            <div class="faq-item sa"><div class="faq-q">申根签证怎么办？<span class="faq-ico">+</span></div><div class="faq-a">申根27国通用一签证，向停留最久的国家申请（主目的地原则）。一般需要：在职证明、银行流水3-6个月（余额3万+）、往返机票酒店订单、旅行保险（保额3万欧元以上）、行程单。审理期通常5-15工作日。</div></div>
+            <div class="faq-item sa"><div class="faq-q">欧洲内部交通怎么选？<span class="faq-ico">+</span></div><div class="faq-a">跨国：Ryanair/Wizz Air廉航最便宜（提前订10-30欧），Eurolines/Flixbus大巴次之；国内：TGV意大利Frecciarossa德国ICE等高铁（提前3个月订特价票最便宜）。多国长途推荐购买Eurail Global Pass通票。</div></div>
+            <div class="faq-item sa"><div class="faq-q">小费给多少？<span class="faq-ico">+</span></div><div class="faq-a">法德意：账单round up 5-10%（如果没有Service Charge已加）；西班牙：留几毛零钱即可；英国：餐厅10-15%；北欧：基本不需要，Round up即可；酒店行李员1-2欧/件，打扫1-2欧/晚。</div></div>
+            <div class="faq-item sa"><div class="faq-q">最佳出行季节？<span class="faq-ico">+</span></div><div class="faq-a">南欧（西意希）5-6月/9-10月最美，避开8月旺季酷暑和游客潮；北欧6-8月极昼最佳、9月-次年3月看极光；中欧5月和9月最舒适；英国全年多雨，7-8月最暖和。</div></div>
+            <div class="faq-item sa"><div class="faq-q">带什么货币和支付？<span class="faq-ico">+</span></div><div class="faq-a">欧元区20国通用EUR；英镑（英）、瑞士法郎（瑞）、挪威克朗（挪）、冰岛克朗（冰）、捷克克朗（捷）、匈牙利福林（匈）单独货币。Visa/Mastercard几乎100%覆盖，现金备小面额（200欧以上很多店不收）。</div></div>
+        </div>
+    </section>
+
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li><li><a href="australia.html">澳大利亚</a></li></ul></div>
+            <div class="foot-sec"><h5>服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="boats-rental.html">船只租赁</a></li><li><a href="car-rental.html">汽车租赁</a></li><li><a href="shipping.html">海上航行</a></li><li><a href="motorcycle-rental.html">摩托租赁</a></li></ul></div>
+            <div class="foot-sec"><h5>企业</h5><ul><li><a href="shenzhen-shipping.html">深圳航运集团</a></li><li><a href="chinatrans.html">华运国际物流</a></li><li><a href="longsailing.html">长帆国际物流</a></li></ul></div>
+            <div class="foot-sec"><h5>会员</h5><ul><li><a href="login.html">登录账号</a></li><li><a href="register.html">注册新账号</a></li><li><a href="membership.html">会员权益</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助</h5><ul><li><a href="#">联系客服</a></li><li><a href="#">签证咨询</a></li><li><a href="#">退款政策</a></li><li><a href="#">隐私条款</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe · 云栖原境 · 欧洲站 Europe</div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 60));
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('on');
+                    e.target.querySelectorAll('.stat-num').forEach(n => {
+                        if (n.dataset.counted) return;
+                        n.dataset.counted = '1';
+                        const target = parseFloat(n.dataset.c);
+                        const isFloat = target % 1 !== 0;
+                        const steps = 60; const step = target / steps;
+                        let i = 0;
+                        const run = () => {
+                            i++;
+                            const val = i * step;
+                            n.textContent = isFloat ? val.toFixed(1) : Math.round(val).toLocaleString();
+                            if (i < steps) requestAnimationFrame(run);
+                            else n.textContent = isFloat ? target.toFixed(1) : target.toLocaleString();
+                        };
+                        run();
+                    });
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+        document.querySelectorAll('.faq-item').forEach(it => {
+            it.querySelector('.faq-q').addEventListener('click', () => {
+                const was = it.classList.contains('on');
+                document.querySelectorAll('.faq-item').forEach(x => x.classList.remove('on'));
+                if (!was) it.classList.add('on');
+            });
+        });
+        document.querySelectorAll('.hbtn.p, .hbtn.s').forEach(b => b.addEventListener('click', () => alert('（演示页面）即将打开行程定制页面...')));
+    </script>
+</body>
+</html>

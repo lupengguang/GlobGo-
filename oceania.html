@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大洋洲 · Oceania | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #E74C3C; /* 珊瑚红 */
+            --c2: #1ABC9C; /* 绿松石 */
+            --c3: #F1C40F; /* 沙滩金 */
+            --c4: #ECF0F1; /* 贝壳白 */
+            --c5: #0B2230; /* 深海蓝 */
+            --c6: #16A085; /* 深海翠绿 */
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Georgia', 'Noto Serif SC', serif; background: var(--c5); color: var(--c4); overflow-x: hidden; }
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+            padding: 18px 48px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(11, 34, 48, 0.5); backdrop-filter: blur(14px); transition: all 0.4s ease;
+        }
+        .header.scrolled { background: rgba(11, 34, 48, 0.93); padding: 12px 48px; }
+        .logo { font-size: 1.35rem; font-weight: 800; background: linear-gradient(135deg, var(--c2), var(--c1)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 22px; }
+        .nav a {
+            color: rgba(236,240,241,0.85); text-decoration: none; font-size: 0.88rem;
+            padding: 8px 18px; background: rgba(236,240,241,0.05);
+            border: 1px solid rgba(26,188,156,0.15); border-radius: 22px;
+            backdrop-filter: blur(10px); transition: all 0.3s;
+        }
+        .nav a:hover { background: rgba(26,188,156,0.12); color: var(--c2); border-color: rgba(26,188,156,0.35); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, var(--c2), var(--c6)); color: var(--c4); border: 1px solid rgba(231,76,60,0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(26,188,156,0.45); }
+        .btn-secondary { background: transparent; color: var(--c4); border: 2px solid var(--c1); }
+        .btn-secondary:hover { background: var(--c1); color: var(--c4); }
+        .back {
+            position: fixed; top: 84px; left: 30px; z-index: 998;
+            padding: 10px 22px; background: rgba(11, 34, 48, 0.7); backdrop-filter: blur(14px);
+            border: 1px solid rgba(231,76,60,0.22); border-radius: 28px;
+            color: var(--c4); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: all 0.3s;
+        }
+        .back:hover { background: rgba(26,188,156,0.2); border-color: var(--c2); transform: translateX(-5px); }
+        .hero {
+            min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center;
+            background: linear-gradient(rgba(11,34,48,0.4), rgba(11,34,48,0.78)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=bora%20bora%20overwater%20bungalow%20french%20polynesia%20turquoise%20lagoon%20sunset&image_size=landscape_16_9');
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+        .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, transparent 0%, rgba(11,34,48,0.55) 100%); }
+        .hero-inner { position: relative; z-index: 2; max-width: 950px; padding: 0 28px; animation: fadeUp 1.1s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag { display: inline-block; padding: 8px 24px; margin-bottom: 22px; background: rgba(26,188,156,0.15); border: 1px solid rgba(26,188,156,0.35); border-radius: 28px; color: var(--c2); font-size: 0.88rem; letter-spacing: 4px; }
+        .hero h1 { font-size: 5rem; margin-bottom: 18px; font-weight: 700; line-height: 1.05; }
+        .hero h1 span { background: linear-gradient(135deg, var(--c2), var(--c1), var(--c3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero p { font-size: 1.25rem; margin-bottom: 32px; color: rgba(236,240,241,0.85); font-style: italic; }
+        .hero-btns { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+        .hbtn { padding: 15px 38px; font-size: 1rem; border-radius: 32px; font-weight: 600; border: none; cursor: pointer; transition: all 0.3s; }
+        .hbtn.p { background: linear-gradient(135deg, var(--c2), var(--c6)); color: var(--c4); border: 1px solid rgba(231,76,60,0.4); }
+        .hbtn.p:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(26,188,156,0.45); }
+        .hbtn.s { background: rgba(236,240,241,0.08); backdrop-filter: blur(12px); color: var(--c4); border: 1px solid rgba(236,240,241,0.2); }
+        .hbtn.s:hover { border-color: var(--c1); }
+        .scroll { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); color: var(--c2); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0);} 50%{transform: translateX(-50%) translateY(15px);} }
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 { font-size: 2.4rem; margin-bottom: 12px; background: linear-gradient(135deg, var(--c1), var(--c2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .sec-head p { color: rgba(236,240,241,0.7); font-size: 1rem; }
+        .stats { background: linear-gradient(180deg, var(--c5) 0%, #133245 100%); }
+        .stat-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+        .stat-card {
+            padding: 36px 24px; text-align: center; background: rgba(236,240,241,0.03);
+            border: 1px solid rgba(26,188,156,0.1); border-radius: 22px; transition: all 0.4s;
+        }
+        .stat-card:hover { transform: translateY(-6px); border-color: rgba(231,76,60,0.35); background: rgba(231,76,60,0.04); }
+        .stat-num { font-size: 2.8rem; font-weight: 800; color: var(--c1); margin-bottom: 8px; }
+        .stat-label { color: rgba(236,240,241,0.7); font-size: 0.9rem; }
+        .destinations { background: #133245; }
+        .dest-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; max-width: 1300px; margin: 0 auto; }
+        .dest-card { position: relative; border-radius: 24px; overflow: hidden; cursor: pointer; aspect-ratio: 4/5; transition: all 0.5s cubic-bezier(.2,.8,.2,1); }
+        .dest-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .dest-card:hover { transform: translateY(-10px) scale(1.02); }
+        .dest-card:hover img { transform: scale(1.08); }
+        .dest-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(11,34,48,0.95) 100%); padding: 28px; display: flex; flex-direction: column; justify-content: flex-end; }
+        .dest-overlay h3 { font-size: 1.7rem; color: var(--c1); margin-bottom: 6px; }
+        .dest-overlay h4 { font-size: 0.95rem; color: rgba(236,240,241,0.8); margin-bottom: 10px; font-weight: 400; }
+        .dest-overlay p { font-size: 0.82rem; color: rgba(236,240,241,0.65); line-height: 1.6; }
+        .culture { background: var(--c5); }
+        .cult-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1250px; margin: 0 auto; }
+        .cult-card {
+            padding: 32px 24px; background: rgba(236,240,241,0.03);
+            border: 1px solid rgba(26,188,156,0.15); border-radius: 20px;
+            transition: all 0.4s; text-align: center;
+        }
+        .cult-card:hover { transform: translateY(-6px); border-color: rgba(231,76,60,0.35); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+        .cult-icon { font-size: 2.8rem; margin-bottom: 16px; }
+        .cult-card h3 { font-size: 1.1rem; color: var(--c2); margin-bottom: 10px; }
+        .cult-card p { font-size: 0.82rem; color: rgba(236,240,241,0.65); line-height: 1.7; }
+        .experiences { background: #133245; }
+        .exp-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 30px; max-width: 1300px; margin: 0 auto; }
+        .exp-card { display: flex; gap: 24px; padding: 28px; background: rgba(236,240,241,0.04); border: 1px solid rgba(26,188,156,0.12); border-radius: 24px; transition: all 0.4s; }
+        .exp-card:hover { border-color: rgba(231,76,60,0.5); transform: translateX(8px); }
+        .exp-card img { width: 180px; height: 180px; object-fit: cover; border-radius: 18px; flex-shrink: 0; }
+        .exp-content h3 { font-size: 1.3rem; color: var(--c2); margin-bottom: 8px; }
+        .exp-content p { font-size: 0.88rem; color: rgba(236,240,241,0.7); line-height: 1.75; }
+        .exp-tags { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+        .tag { padding: 5px 12px; font-size: 0.75rem; background: rgba(26,188,156,0.15); border: 1px solid rgba(26,188,156,0.3); border-radius: 16px; color: var(--c2); }
+        .food { background: var(--c5); }
+        .food-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 18px; max-width: 1300px; margin: 0 auto; }
+        .food-item { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 1; cursor: pointer; transition: all 0.4s; }
+        .food-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .food-item:hover { transform: scale(1.05); }
+        .food-item:hover img { transform: scale(1.12); }
+        .food-overlay { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 18px; background: linear-gradient(180deg, transparent 50%, rgba(11,34,48,0.95) 100%); }
+        .food-overlay span { color: var(--c1); font-weight: 700; font-size: 0.95rem; }
+        .faq { background: #133245; padding-bottom: 120px; }
+        .faq-wrap { max-width: 850px; margin: 0 auto; }
+        .faq-item { background: rgba(236,240,241,0.03); border: 1px solid rgba(26,188,156,0.1); border-radius: 16px; margin-bottom: 12px; overflow: hidden; transition: all 0.3s; }
+        .faq-item:hover { border-color: rgba(26,188,156,0.3); }
+        .faq-item.on { border-color: var(--c1); }
+        .faq-q { padding: 20px 26px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 0.95rem; }
+        .faq-item.on .faq-q { color: var(--c1); }
+        .faq-ico { font-size: 1.2rem; transition: transform 0.4s; }
+        .faq-item.on .faq-ico { transform: rotate(45deg); color: var(--c1); }
+        .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.5s, padding 0.3s; padding: 0 26px; font-size: 0.88rem; color: rgba(236,240,241,0.65); line-height: 1.8; }
+        .faq-item.on .faq-a { max-height: 300px; padding: 0 26px 22px; }
+        .foot { padding: 60px 56px 40px; border-top: 1px solid rgba(26,188,156,0.1); background: var(--c5); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 32px; }
+        .foot-sec h5 { color: var(--c1); margin-bottom: 16px; font-size: 0.95rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 10px; }
+        .foot-sec a { color: rgba(236,240,241,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c2); }
+        .foot-bot { max-width: 1200px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid rgba(236,240,241,0.08); text-align: center; font-size: 0.8rem; color: rgba(236,240,241,0.4); }
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.9s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+        .switcher {
+            position: fixed; right: 28px; top: 50%; transform: translateY(-50%); z-index: 950;
+            display: flex; flex-direction: column; gap: 10px;
+            padding: 14px 10px; background: rgba(11, 34, 48, 0.75); backdrop-filter: blur(18px);
+            border: 1px solid rgba(26,188,156,0.15); border-radius: 30px;
+        }
+        .switcher a {
+            width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; text-decoration: none; color: rgba(236,240,241,0.6); transition: all 0.3s;
+        }
+        .switcher a:hover, .switcher a.on { background: rgba(231,76,60,0.2); color: var(--c1); transform: scale(1.1); }
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .stat-grid { grid-template-columns: repeat(2,1fr); }
+            .dest-grid { grid-template-columns: repeat(2,1fr); }
+            .cult-grid { grid-template-columns: repeat(2,1fr); }
+            .exp-grid { grid-template-columns: 1fr; }
+            .food-grid { grid-template-columns: repeat(3,1fr); }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .hero h1 { font-size: 3.2rem; }
+            .section { padding: 70px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe</div>
+        <nav><ul class="nav">
+            <li><a href="#destinations">目的地</a></li>
+            <li><a href="#culture">文化</a></li>
+            <li><a href="#experiences">体验</a></li>
+            <li><a href="#food">美食</a></li>
+            <li><a href="#faq">常见问题</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="index.html" class="back">← 返回首页</a>
+    <div class="switcher">
+        <a href="asia.html" title="亚洲">🏯</a>
+        <a href="europe.html" title="欧洲">🏛️</a>
+        <a href="americas.html" title="美洲">🗽</a>
+        <a href="oceania.html" class="on" title="大洋洲">🏝️</a>
+        <a href="africa.html" title="非洲">🦁</a>
+    </div>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <span class="hero-tag">ISLAND PARADISE · SOUTH PACIFIC</span>
+            <h1>大洋洲 <span>Oceania</span></h1>
+            <p>14国，万座岛屿。从波拉波拉水上屋到米尔福德峡湾，从大堡礁到复活节岛石像。</p>
+            <div class="hero-btns">
+                <button class="hbtn p">✈️ 开启海岛之旅</button>
+                <a href="australia.html" class="hbtn s" style="text-decoration:none;">🦘 澳大利亚专题</a>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <section class="section stats">
+        <div class="stat-grid">
+            <div class="stat-card sa"><div class="stat-num" data-c="14">0</div><div class="stat-label">主权国家</div></div>
+            <div class="stat-card sa"><div class="stat-num" data-c="4200">0</div><div class="stat-label">万总人口</div></div>
+            <div class="stat-card sa"><div class="stat-num" data-c="25000">0</div><div class="stat-label">座岛屿</div></div>
+            <div class="stat-card sa"><div class="stat-num" data-c="852">0</div><div class="stat-label">万km²陆地</div></div>
+        </div>
+    </section>
+
+    <section class="section destinations" id="destinations">
+        <div class="sec-head sa"><h2>八国必游</h2><p>澳新+南太平洋岛国+波利尼西亚三角</p></div>
+        <div class="dest-grid">
+            <div class="dest-card sa" onclick="window.location.href='australia.html'"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=sydney%20operahouse%20harbour%20australia%20sunset&image_size=portrait_4_3" alt="澳大利亚"><div class="dest-overlay"><h3>澳大利亚</h3><h4>Australia · 红土之境</h4><p>点击进入澳大利亚专题页面：悉尼、乌鲁鲁、大堡礁、黄金海岸、墨尔本、大洋路</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=milford%20sound%20new%20zealand%20fiordland%20mountains%20waterfall%20snow&image_size=portrait_4_3" alt="新西兰"><div class="dest-overlay"><h3>新西兰</h3><h4>New Zealand · 中土世界</h4><p>米尔福德峡湾、皇后镇、霍比屯、奥克兰、罗托鲁瓦温泉、南岛星空小镇</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=bora%20bora%20overwater%20bungalow%20french%20polynesia%20turquoise&image_size=portrait_4_3" alt="法属波利尼西亚"><div class="dest-overlay"><h3>大溪地</h3><h4>Tahiti · 海上天堂</h4><p>波拉波拉水上屋、莫雷阿岛、塔希提岛、伦吉拉环礁潜水、黑珍珠养殖</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=fiji%20beach%20palm%20trees%20coral%20reef%20tropical%20paradise&image_size=portrait_4_3" alt="斐济"><div class="dest-overlay"><h3>斐济</h3><h4>Fiji · 微笑之岛</h4><p>玛玛努卡群岛跳岛、丹娜努岛五星度假村、苏瓦印度教文化、贝卡岛火蹈仪式</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=rapa%20nui%20easter%20island%20moai%20statues%20ahu%20sunrise&image_size=portrait_4_3" alt="复活节岛"><div class="dest-overlay"><h3>复活节岛</h3><h4>Rapa Nui · 摩艾之谜</h4><p>887座摩艾石像、Ahu Tongariki日落、火山口采石场、鸟人祭祀仪式、塔帕布画</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=vanuatu%20tanna%20mount%20yasur%20volcano%20lava%20eruption%20night&image_size=portrait_4_3" alt="瓦努阿图"><div class="dest-overlay"><h3>瓦努阿图</h3><h4>Vanuatu · 活火山国</h4><p>伊苏尔火山近景岩浆、水下邮局寄信、部落Naghol藤跳（陆地蹦极起源）</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=samoa%20samoan%20fale%20open%20hut%20beach%20palm%20polynesia&image_size=portrait_4_3" alt="萨摩亚"><div class="dest-overlay"><h3>萨摩亚</h3><h4>Samoa · 波利尼西亚心</h4><p>拉瓦特拉瀑布、To Sua Ocean Trench天坑海池、法雷开放式茅屋住宿、火刀舞</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cook%20islands%20rarotonga%20beach%20lagoon%20tropical%20muri&image_size=portrait_4_3" alt="库克群岛"><div class="dest-overlay"><h3>库克群岛</h3><h4>Cook Islands · 免签秘境</h4><p>拉罗汤加环岛公路、艾图塔基巨心礁泻湖、波利尼西亚独木舟、Vaka游船晚宴</p></div></div>
+            <div class="dest-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=papua%20new%20guinea%20tribal%20colorful%20face%20paint%20sing%20sing%20festival&image_size=portrait_4_3" alt="巴布亚新几内亚"><div class="dest-overlay"><h3>巴布亚新几内亚</h3><h4>Papua New Guinea · 部落王国</h4><p>戈罗卡歌唱节千人彩绘部落、西巴布亚四王岛潜水、科科达步道徒步</p></div></div>
+        </div>
+    </section>
+
+    <section class="section culture" id="culture">
+        <div class="sec-head sa"><h2>海洋与文化</h2><p>波利尼西亚航海者、毛利战舞、原住民岩画</p></div>
+        <div class="cult-grid">
+            <div class="cult-card sa"><div class="cult-icon">🚣</div><h3>波利尼西亚航海</h3><p>无罗盘星辰导航，双壳独木舟跨越太平洋三角（夏威夷-复活节岛-新西兰）的先民智慧</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🕺</div><h3>毛利文化</h3><p>新西兰原住民哈卡战舞、碰鼻Hongi迎宾礼、木雕会堂Marae、Hangi地热坑烹饪</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🗿</div><h3>拉帕努伊文明</h3><p>复活节岛900摩艾石像之谜，鸟人Tangata Manu祭祀仪式，朗格朗格象形文字</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🐚</div><h3>巴布亚部落</h3><p>800+语言世界之最，戈罗卡歌唱节高地部落Huli泥人族、Asmat木刻艺术</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🐋</div><h3>大堡礁生态</h3><p>世界最大珊瑚礁系统（长度2300km），1500种鱼类、600种珊瑚、鲸鲨与座头鲸洄游</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🌸</div><h3>澳新多元文化</h3><p>澳洲原住民4万年岩画艺术Dreamtime、新西兰Weta工作室电影特效工业</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🌋</div><h3>太平洋火环</h3><p>环太平洋火山带东段，汤加Hunga Ha'apai海底喷发、瓦努阿图活火山群</p></div>
+            <div class="cult-card sa"><div class="cult-icon">🏄</div><h3>冲浪与海岛</h3><p>夏威夷冲浪文化南传至斐济、塔希提Teahupoo巨浪、黄金海岸世界冲浪赛</p></div>
+        </div>
+    </section>
+
+    <section class="section experiences" id="experiences">
+        <div class="sec-head sa"><h2>独特体验</h2><p>海岛、潜水、火山、原始部落</p></div>
+        <div class="exp-grid">
+            <div class="exp-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=great%20barrier%20reef%20scuba%20diving%20coral%20tropical%20fish%20underwater&image_size=square" alt="大堡礁"><div class="exp-content"><h3>大堡礁Heart Reef水飞+深潜</h3><p>从艾尔利海滩起飞坐水飞机俯瞰心形礁白沙滩，下水在外礁Wall Dive看礁鲨和海龟，晚餐船屋看日落。</p><div class="exp-tags"><span class="tag">水飞机</span><span class="tag">2次深潜</span><span class="tag">船屋晚餐</span></div></div></div>
+            <div class="exp-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=queenstown%20new%20zealand%20bungy%20jump%20nevis%20bungy%20aj%20hackett&image_size=square" alt="皇后镇蹦极"><div class="exp-content"><h3>皇后镇Nevis蹦极+Shotover喷气艇</h3><p>134米世界最高蹦极Neovis Bungy自由落体，再坐Shotover河极限喷气艇360°急旋，最后天空缆车山顶看雪山景。</p><div class="exp-tags"><span class="tag">134米蹦极</span><span class="tag">喷气快艇</span><span class="tag">缆车晚餐</span></div></div></div>
+            <div class="exp-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=bora%20bora%20sunset%20cruise%20outrigger%20canoe%20pacific%20ocean%20romantic&image_size=square" alt="波拉波拉"><div class="exp-content"><h3>波拉波拉独木舟早餐+魔鬼鱼浮潜</h3><p>早晨独木舟划到水上屋送热带水果早餐，下午跟团与魔鬼鱼Manta Ray和黑鳍鲨共游，日落游船香槟晚餐。</p><div class="exp-tags"><span class="tag">独木舟早餐</span><span class="tag">蝠鲼浮潜</span><span class="tag">日落游船</span></div></div></div>
+            <div class="exp-card sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=vanuatu%20yasur%20volcano%20lava%20glow%20night%20trek&image_size=square" alt="伊苏尔火山"><div class="exp-content"><h3>伊苏尔火山夜攀看岩浆喷发</h3><p>全球唯一可近距离观看岩浆喷发的活火山，傍晚越野到火山口边，看Stromboli式连续橙红色岩浆弹射出。</p><div class="exp-tags"><span class="tag">越野车接送</span><span class="tag">防火装备</span><span class="tag">护目镜面罩</span></div></div></div>
+        </div>
+    </section>
+
+    <section class="section food" id="food">
+        <div class="sec-head sa"><h2>大洋洲美食图鉴</h2><p>太平洋融合料理，海鲜天堂</p></div>
+        <div class="food-grid">
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=australian%20bbq%20barbecue%20shrimp%20prawn%20snag%20sausage&image_size=square"><div class="food-overlay"><span>🦐 澳式烧烤 · 澳</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=new%20zealand%20hangi%20maori%20earth%20oven%20lamb%20food&image_size=square"><div class="food-overlay"><span>🍖 毛利杭伊 · 新</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=hawaiian%20poke%20bowl%20tuna%20ahi%20raw%20fish%20seafood&image_size=square"><div class="food-overlay"><span>🐟 波利尼西亚Poke · 夏</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=fijian%20lovo%20earth%20oven%20kava%20ceremony%20food&image_size=square"><div class="food-overlay"><span>🥥 斐济Lovo · 斐</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=pavlova%20dessert%20cream%20fruit%20kiwi%20strawberry%20australia%20new%20zealand&image_size=square"><div class="food-overlay"><span>🍰 帕夫洛娃蛋糕 · 澳新</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tahitian%20poisson%20cru%20raw%20fish%20lime%20coconut%20milk&image_size=square"><div class="food-overlay"><span>🥥 大溪地椰柠生鱼 · 溪</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=meat%20pies%20australian%20beef%20pastry%20sausage%20roll&image_size=square"><div class="food-overlay"><span>🥟 澳洲牛肉派 · 澳</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=kiwi%20burger%20new%20zealand%20beetroot%20fried%20egg%20bryce%20meal&image_size=square"><div class="food-overlay"><span>🍔 Kiwi汉堡 · 新</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=kava%20ceremony%20south%20pacific%20island%20drink%20bowl&image_size=square"><div class="food-overlay"><span>🍶 卡瓦仪式 · 太平洋</span></div></div>
+            <div class="food-item sa"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=samoan%20palusami%20luau%20taro%20leaves%20coconut%20cream&image_size=square"><div class="food-overlay"><span>🥬 芋叶椰奶 · 萨</span></div></div>
+        </div>
+    </section>
+
+    <section class="section faq" id="faq">
+        <div class="sec-head sa"><h2>常见问题</h2><p>签证、航班、海岛贴士</p></div>
+        <div class="faq-wrap">
+            <div class="faq-item sa"><div class="faq-q">澳新签证怎么办？<span class="faq-ico">+</span></div><div class="faq-a">澳洲：Visitor Visa（600类）电子签证在线递，中国护照1-10工作日出，大多给1年多次往返；新西兰：Visitor Visa同样在线递，2024年起很多人给5年多次，注意要同时申请NZeTA电子旅行权。太平洋岛国都对中国护照免签/落地签。</div></div>
+            <div class="faq-item sa"><div class="faq-q">怎么飞去南太平洋岛国？<span class="faq-ico">+</span></div><div class="faq-a">第一枢纽：奥克兰（新西兰航空Air New Zealand飞库克/斐济/萨摩亚/汤加）；第二枢纽：悉尼（澳洲航空/捷星飞斐济）；大溪地可从东京转Air Tahiti Nui或奥克兰转。复活节岛需从智利圣地亚哥飞LATAM 5小时。</div></div>
+            <div class="faq-item sa"><div class="faq-q">海岛度假季节怎么选？<span class="faq-ico">+</span></div><div class="faq-a">斐济/库克/萨摩亚/大溪地：旺季5-10月（旱季），11-次年4月雨季但价格便宜一半；新西兰12-2月夏季最舒适（露营+徒步），6-8月滑雪季；澳洲9-11月春天蓝花楹和 whale watching 季节；复活节岛全年都可。</div></div>
+            <div class="faq-item sa"><div class="faq-q">潜水能见度最好的季节？<span class="faq-ico">+</span></div><div class="faq-a">大堡礁Outer Reef 6-9月冬季能见度最高（30米+）+鲸鲨相遇季；四王岛Raja Ampat 10-次年4月雨季；汤加瓦瓦乌7-10月和大翅鲸一起游泳；加拉帕戈斯6-11月冷季鲸鲨季。</div></div>
+            <div class="faq-item sa"><div class="faq-q">太平洋岛国行前准备？<span class="faq-ico">+</span></div><div class="faq-a">浮潜三宝/珊瑚礁友好防晒霜（普通防晒霜杀珊瑚！）、防疟疾和登革热药、超强防晒SPF50+、水下相机（GoPro+防水壳）、卫星导航离线地图。海岛现金为主（澳元/新西兰元/美元通行）。</div></div>
+        </div>
+    </section>
+
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li><li><a href="australia.html">澳大利亚专题</a></li></ul></div>
+            <div class="foot-sec"><h5>服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="boats-rental.html">船只租赁</a></li><li><a href="car-rental.html">汽车租赁</a></li><li><a href="shipping.html">海上航行</a></li><li><a href="motorcycle-rental.html">摩托租赁</a></li></ul></div>
+            <div class="foot-sec"><h5>企业</h5><ul><li><a href="shenzhen-shipping.html">深圳航运集团</a></li><li><a href="chinatrans.html">华运国际物流</a></li><li><a href="longsailing.html">长帆国际物流</a></li></ul></div>
+            <div class="foot-sec"><h5>会员</h5><ul><li><a href="login.html">登录账号</a></li><li><a href="register.html">注册新账号</a></li><li><a href="membership.html">会员权益</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助</h5><ul><li><a href="#">联系客服</a></li><li><a href="#">签证咨询</a></li><li><a href="#">退款政策</a></li><li><a href="#">隐私条款</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe · 云栖原境 · 大洋洲站 Oceania</div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 60));
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('on');
+                    e.target.querySelectorAll('.stat-num').forEach(n => {
+                        if (n.dataset.counted) return;
+                        n.dataset.counted = '1';
+                        const target = parseInt(n.dataset.c);
+                        const steps = 60; const step = target / steps;
+                        let i = 0;
+                        const run = () => {
+                            i++;
+                            n.textContent = Math.round(i * step).toLocaleString();
+                            if (i < steps) requestAnimationFrame(run);
+                            else n.textContent = target.toLocaleString();
+                        };
+                        run();
+                    });
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+        document.querySelectorAll('.faq-item').forEach(it => {
+            it.querySelector('.faq-q').addEventListener('click', () => {
+                const was = it.classList.contains('on');
+                document.querySelectorAll('.faq-item').forEach(x => x.classList.remove('on'));
+                if (!was) it.classList.add('on');
+            });
+        });
+        document.querySelectorAll('.hbtn.p').forEach(b => b.addEventListener('click', () => alert('（演示页面）即将打开行程定制页面...')));
+    </script>
+</body>
+</html>
