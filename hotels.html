@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>酒店住宿 - 四大酒店集团精选 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --hotel-gold: #C9A962;
+            --hotel-burgundy: #722F37;
+            --hotel-navy: #1C2B4A;
+            --hotel-cream: #F7F3EC;
+            --hotel-rose: #B76E79;
+            --hotel-emerald: #1A5C54;
+            --hotel-platinum: #8B9095;
+            --jet: #2c3e50;
+            --gray: #6c757d;
+            --light-gray: #f8f9fa;
+            --white: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            overflow-x: hidden;
+            background: var(--light-gray);
+            color: var(--jet);
+        }
+
+        .hero-header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 20px 40px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(28, 43, 74, 0.35); backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .hero-header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .hero-header.scrolled { background: rgba(28, 43, 74, 0.95); padding: 15px 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+        .logo {
+            font-size: 24px; font-weight: bold;
+            background: linear-gradient(135deg, var(--hotel-gold), #FFD700);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9); text-decoration: none; font-weight: 500;
+            position: relative; padding: 8px 16px;
+            background: rgba(201, 169, 98, 0.08); backdrop-filter: blur(10px);
+            border: 1px solid rgba(201, 169, 98, 0.3); border-radius: 20px;
+            transition: all 0.3s ease; font-size: 14px;
+        }
+        .nav-links a:hover {
+            background: rgba(201, 169, 98, 0.18); border-color: var(--hotel-gold);
+            color: var(--hotel-gold); box-shadow: 0 0 15px rgba(201, 169, 98, 0.2);
+        }
+        .dropdown { position: relative; }
+        .dropdown > a {
+            display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+            padding: 8px 16px; font-weight: 500; font-size: inherit; line-height: 1;
+            background: rgba(201, 169, 98, 0.08); backdrop-filter: blur(10px);
+            border: 1px solid rgba(201, 169, 98, 0.3); border-radius: 20px;
+            transition: all 0.3s ease; cursor: pointer; color: rgba(255, 255, 255, 0.9);
+        }
+        .dropdown > a:hover {
+            background: rgba(201, 169, 98, 0.18); border-color: var(--hotel-gold);
+            color: var(--hotel-gold);
+        }
+        .dropdown-content {
+            display: none; position: absolute; top: calc(100% + 15px); left: 0;
+            background: rgba(28, 43, 74, 0.75); backdrop-filter: blur(25px);
+            border: 1px solid rgba(201, 169, 98, 0.15); border-radius: 20px;
+            min-width: 180px; padding: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            z-index: 1001; animation: dropdownFadeIn 0.3s ease;
+        }
+        @keyframes dropdownFadeIn { from { opacity: 0; transform: translateY(-10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .dropdown.active .dropdown-content { display: block; }
+        .dropdown-content a {
+            display: flex; align-items: center; gap: 10px; padding: 12px 15px;
+            color: rgba(255, 255, 255, 0.85); text-decoration: none; border-radius: 12px;
+            transition: all 0.3s ease; font-size: 14px;
+        }
+        .dropdown-content a:hover { background: rgba(201, 169, 98, 0.15); color: var(--hotel-gold); transform: translateX(5px); }
+        .auth-buttons { display: flex; gap: 15px; }
+        .btn { padding: 10px 25px; border-radius: 25px; font-weight: 600; border: none; cursor: pointer; font-size: 14px; transition: all 0.3s ease; }
+        .btn-primary { background: linear-gradient(135deg, var(--hotel-gold), #FFD700); color: var(--hotel-navy); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(201, 169, 98, 0.4); }
+        .btn-secondary { background: transparent; color: white; border: 2px solid var(--hotel-gold); }
+        .btn-secondary:hover { background: var(--hotel-gold); color: var(--hotel-navy); }
+        .mobile-menu-btn { display: none; background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+        .mobile-menu { display: none; position: fixed; top: 80px; left: 20px; right: 20px; background: rgba(28, 43, 74, 0.95); backdrop-filter: blur(20px); border-radius: 20px; padding: 20px; z-index: 999; border: 1px solid rgba(201, 169, 98, 0.2); }
+        .mobile-menu.active { display: block; animation: dropdownFadeIn 0.3s ease; }
+        .mobile-menu a { display: block; padding: 12px 15px; color: white; text-decoration: none; border-radius: 10px; transition: all 0.3s ease; }
+        .mobile-menu a:hover { background: rgba(201, 169, 98, 0.15); color: var(--hotel-gold); }
+
+        .back-btn {
+            position: fixed; top: 90px; left: 30px; z-index: 999;
+            display: flex; align-items: center; gap: 8px;
+            padding: 12px 24px; background: rgba(28, 43, 74, 0.5); backdrop-filter: blur(15px);
+            border: 1px solid rgba(201, 169, 98, 0.3); border-radius: 30px;
+            color: white; text-decoration: none; font-size: 14px; font-weight: 500;
+            transition: all 0.3s ease; cursor: pointer;
+        }
+        .back-btn:hover {
+            background: var(--hotel-navy); transform: translateX(-5px);
+            box-shadow: 0 5px 20px rgba(28, 43, 74, 0.4);
+        }
+        .back-btn .arrow { font-size: 18px; transition: transform 0.3s ease; }
+        .back-btn:hover .arrow { transform: translateX(-3px); }
+
+        .hero {
+            position: relative; min-height: 80vh;
+            background: linear-gradient(135deg, rgba(28, 43, 74, 0.85), rgba(114, 47, 55, 0.7)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20hotel%20lobby%20grand%20entrance%20chandelier%20elegant%20marble%20interior%205-star&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.3) 100%);
+        }
+        .hero-content { max-width: 950px; padding: 140px 20px 60px; text-align: center; position: relative; z-index: 2; animation: fadeInUp 1.2s ease; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-badge {
+            display: inline-block; padding: 10px 28px; margin-bottom: 25px;
+            background: rgba(201, 169, 98, 0.2); border: 1px solid rgba(201, 169, 98, 0.5);
+            border-radius: 30px; color: var(--hotel-gold); font-size: 0.85rem; letter-spacing: 3px;
+            backdrop-filter: blur(10px); font-weight: 500;
+        }
+        .hero h1 {
+            font-size: 4.8rem; margin-bottom: 20px; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            font-weight: 700; line-height: 1.1; color: white;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--hotel-gold), #FFD700);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero p {
+            font-size: 1.35rem; margin-bottom: 35px; color: rgba(255, 255, 255, 0.95);
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+
+        .booking-box {
+            max-width: 1000px; margin: 0 auto;
+            background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px; padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .booking-row { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr auto; gap: 15px; }
+        .form-group { text-align: left; }
+        .form-group label { display: block; color: rgba(255,255,255,0.9); font-size: 0.85rem; margin-bottom: 6px; font-weight: 500; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 14px 16px;
+            border-radius: 14px; border: 1px solid rgba(201, 169, 98, 0.3);
+            background: rgba(255, 255, 255, 0.95);
+            font-size: 0.95rem; color: var(--jet);
+            transition: all 0.3s ease;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none; border-color: var(--hotel-gold);
+            box-shadow: 0 0 0 3px rgba(201, 169, 98, 0.15);
+        }
+        .booking-btn {
+            align-self: end; padding: 14px 35px;
+            background: linear-gradient(135deg, var(--hotel-gold), #FFD700);
+            color: var(--hotel-navy);
+            border: none; border-radius: 14px;
+            font-size: 1rem; font-weight: 600; cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .booking-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201, 169, 98, 0.4); }
+
+        .section { padding: 100px 20px; }
+        .scroll-animation { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .scroll-animation.visible { opacity: 1; transform: translateY(0); }
+
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title .subtitle {
+            color: var(--hotel-burgundy); font-size: 0.9rem; letter-spacing: 4px;
+            text-transform: uppercase; margin-bottom: 10px; font-weight: 600;
+        }
+        .section-title h2 { font-size: 2.8rem; color: var(--hotel-navy); margin-bottom: 15px; font-weight: 700; }
+        .section-title p { color: #52525b; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        /* Carousel */
+        .carousel-wrapper {
+            position: relative; max-width: 1300px; margin: 0 auto;
+            overflow: hidden; padding: 20px 0;
+        }
+        .carousel-track { display: flex; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .hotels-grid { display: flex; gap: 30px; }
+        .hotel-card {
+            flex: 0 0 calc(50% - 15px); margin-right: 30px;
+            background: white; border-radius: 25px; overflow: hidden;
+            border: 1px solid rgba(201, 169, 98, 0.15);
+            transition: all 0.5s ease; position: relative;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            text-decoration: none; color: inherit; display: block;
+        }
+        .hotel-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(28, 43, 74, 0.18);
+            border-color: var(--hotel-gold);
+        }
+        .hotel-image {
+            height: 230px; position: relative; overflow: hidden;
+        }
+        .hotel-image::before {
+            content: ''; position: absolute; inset: 0;
+            transition: transform 0.6s ease;
+        }
+        .hotel-card:hover .hotel-image::before { transform: scale(1.1); }
+        .hotel-badge-logo {
+            position: absolute; top: 20px; right: 20px;
+            width: 60px; height: 60px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; font-weight: 700; color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+            backdrop-filter: blur(5px);
+        }
+        .hotel-content { padding: 30px; }
+        .hotel-name { font-size: 1.5rem; color: var(--hotel-navy); margin-bottom: 6px; font-weight: 700; }
+        .hotel-name-en { color: var(--hotel-platinum); font-size: 0.9rem; margin-bottom: 15px; letter-spacing: 1px; }
+        .hotel-desc {
+            color: #52525b; line-height: 1.7; margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        .hotel-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+        .stat-box {
+            padding: 12px 8px;
+            background: var(--hotel-cream);
+            border-radius: 12px; text-align: center;
+            transition: all 0.3s ease;
+        }
+        .hotel-card:hover .stat-box { background: rgba(201, 169, 98, 0.15); }
+        .stat-num { font-size: 1.3rem; font-weight: 700; color: var(--hotel-burgundy); }
+        .stat-label { font-size: 0.75rem; color: var(--gray); margin-top: 2px; }
+        .hotel-tags { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+        .tag {
+            padding: 5px 14px;
+            background: rgba(28, 43, 74, 0.05);
+            border: 1px solid rgba(28, 43, 74, 0.1);
+            color: var(--hotel-navy);
+            border-radius: 20px; font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .hotel-actions { display: flex; gap: 12px; }
+        .action-btn {
+            flex: 1; padding: 13px 18px;
+            border-radius: 14px; text-decoration: none;
+            text-align: center; font-size: 0.9rem; font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer; border: none;
+        }
+        .action-btn.primary {
+            background: linear-gradient(135deg, var(--hotel-navy), #2a3f68);
+            color: white;
+        }
+        .action-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(28, 43, 74, 0.3);
+        }
+        .action-btn.outline {
+            background: transparent;
+            color: var(--hotel-navy);
+            border: 2px solid var(--hotel-gold);
+        }
+        .action-btn.outline:hover {
+            background: var(--hotel-gold);
+            color: var(--hotel-navy);
+        }
+
+        .carousel-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 52px; height: 52px; border-radius: 50%;
+            background: white; border: 1px solid rgba(201, 169, 98, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+            cursor: pointer; z-index: 10;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; color: var(--hotel-navy);
+            transition: all 0.3s ease;
+        }
+        .carousel-btn:hover { background: var(--hotel-gold); color: var(--hotel-navy); box-shadow: 0 6px 20px rgba(201, 169, 98, 0.35); transform: translateY(-50%) scale(1.08); }
+        .carousel-btn.prev { left: -25px; }
+        .carousel-btn.next { right: -25px; }
+        .carousel-dots { display: flex; justify-content: center; gap: 10px; margin-top: 30px; }
+        .carousel-dots .dot {
+            width: 12px; height: 12px; border-radius: 50%;
+            background: rgba(28, 43, 74, 0.2);
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        .carousel-dots .dot.active { background: var(--hotel-burgundy); width: 32px; border-radius: 6px; }
+
+        /* Features */
+        .features-section { background: white; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .feature-card {
+            background: var(--hotel-cream);
+            border-radius: 22px; padding: 35px 30px;
+            text-align: center; transition: all 0.4s ease;
+            border-bottom: 4px solid transparent;
+        }
+        .feature-card:hover { transform: translateY(-8px); border-bottom-color: var(--hotel-gold); box-shadow: 0 20px 45px rgba(28, 43, 74, 0.12); }
+        .feature-icon {
+            width: 72px; height: 72px; margin: 0 auto 22px;
+            background: linear-gradient(135deg, var(--hotel-burgundy), var(--hotel-navy));
+            border-radius: 20px; display: flex; align-items: center; justify-content: center;
+            font-size: 2rem;
+            transition: all 0.4s ease;
+        }
+        .feature-card:hover .feature-icon { transform: rotate(-5deg) scale(1.08); }
+        .feature-card h3 { color: var(--hotel-navy); font-size: 1.2rem; margin-bottom: 10px; }
+        .feature-card p { color: var(--gray); font-size: 0.92rem; line-height: 1.6; }
+
+        /* Stats */
+        .stats-section {
+            background: linear-gradient(135deg, var(--hotel-navy), var(--hotel-burgundy));
+            padding: 80px 20px;
+        }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; max-width: 1100px; margin: 0 auto; text-align: center; }
+        .stat-item { color: white; }
+        .stat-num { font-size: 3rem; font-weight: 700; background: linear-gradient(135deg, var(--hotel-gold), #FFD700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; }
+        .stat-label { opacity: 0.85; font-size: 1rem; }
+
+        /* CTA */
+        .cta-section {
+            position: relative; padding: 120px 20px; text-align: center;
+            background: linear-gradient(135deg, rgba(28, 43, 74, 0.9), rgba(114, 47, 55, 0.85)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20hotel%20infinity%20pool%20ocean%20view%20sunset%20palm%20trees&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+        }
+        .cta-content { max-width: 720px; margin: 0 auto; position: relative; z-index: 1; }
+        .cta-section h2 { font-size: 3rem; color: white; margin-bottom: 20px; }
+        .cta-section h2 span { color: var(--hotel-gold); }
+        .cta-section p { color: rgba(255, 255, 255, 0.9); font-size: 1.15rem; margin-bottom: 35px; line-height: 1.7; }
+        .cta-btn {
+            display: inline-block; padding: 18px 52px; font-size: 1.1rem; font-weight: 600;
+            background: linear-gradient(135deg, var(--hotel-gold), #FFD700); color: var(--hotel-navy);
+            border: none; border-radius: 35px; cursor: pointer; text-decoration: none;
+            transition: all 0.3s ease; box-shadow: 0 8px 30px rgba(201, 169, 98, 0.4);
+            position: relative;
+        }
+        .pulse-btn::after {
+            content: ''; position: absolute; inset: 0; border-radius: 35px;
+            border: 2px solid var(--hotel-gold); animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.15); opacity: 0; }
+        }
+        .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 45px rgba(201, 169, 98, 0.55); }
+
+        /* Footer */
+        .footer { background: var(--hotel-navy); padding: 60px 40px 30px; color: rgba(255, 255, 255, 0.7); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto 40px; }
+        .footer-col h4 { color: white; font-size: 1.1rem; margin-bottom: 20px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a { color: rgba(255, 255, 255, 0.65); text-decoration: none; transition: color 0.3s ease; font-size: 0.9rem; }
+        .footer-col a:hover { color: var(--hotel-gold); }
+        .social-links { display: flex; gap: 15px; }
+        .social-links a {
+            width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(201, 169, 98, 0.3);
+            border-radius: 50%; transition: all 0.3s ease;
+        }
+        .social-links a:hover { background: var(--hotel-gold); transform: translateY(-3px); color: var(--hotel-navy); }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.85rem; }
+
+        img { animation: fadeIn 0.8s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        @media (max-width: 768px) {
+            .hero-header { padding: 15px 20px; }
+            .nav-links, .auth-buttons { display: none; }
+            .mobile-menu-btn { display: block; }
+            .back-btn { top: 75px; left: 15px; padding: 10px 18px; font-size: 12px; }
+            .hero { min-height: 100vh; }
+            .hero h1 { font-size: 2.8rem; }
+            .hero p { font-size: 1.05rem; }
+            .booking-row { grid-template-columns: 1fr; }
+            .booking-btn { width: 100%; }
+            .hotel-card { flex: 0 0 100%; }
+            .section { padding: 60px 15px; }
+            .section-title h2 { font-size: 2rem; }
+            .carousel-btn.prev { left: 5px; }
+            .carousel-btn.next { right: 5px; }
+            .cta-section h2 { font-size: 2rem; }
+            .footer { padding: 40px 20px 20px; }
+            .hotel-stats { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-header" id="header">
+        <div class="logo">✦ GoGlobe</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li class="dropdown">
+                    <a href="#">目的地 ▾</a>
+                    <div class="dropdown-content" id="destinationDropdown">
+                        <a href="greece.html">🇬🇷 希腊</a>
+                        <a href="japan.html">🇯🇵 日本</a>
+                        <a href="france.html">🇫🇷 法国</a>
+                        <a href="usa.html">🇺🇸 美国</a>
+                        <a href="uae.html">🇦🇪 阿联酋</a>
+                        <a href="maldives.html">🇲🇻 马尔代夫</a>
+                        <a href="australia.html">🇦🇺 澳大利亚</a>
+                        <a href="bali.html">🏝️ 巴厘岛</a>
+                    </div>
+                </li>
+                <li><a href="flights.html">航班</a></li>
+                <li><a href="hotels.html">酒店</a></li>
+                <li class="dropdown">
+                    <a href="#">租赁 ▾</a>
+                    <div class="dropdown-content">
+                        <a href="car-rental.html">🚗 租车</a>
+                        <a href="motorcycle-rental.html">🏍️ 摩托</a>
+                        <a href="boats-rental.html">⛵ 游船</a>
+                    </div>
+                </li>
+                <li><a href="index.html#reviews">评论</a></li>
+                <li><a href="#footer">订阅</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <button class="btn btn-secondary">登录</button>
+            <button class="btn btn-primary">注册</button>
+        </div>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">🏠 首页</a>
+        <a href="flights.html">✈️ 航班预订</a>
+        <a href="hotels.html">🏨 酒店住宿</a>
+        <a href="rentals.html">🚗 租赁服务</a>
+        <a href="services.html">🎯 旅行服务</a>
+        <a href="index.html#reviews">💬 评论</a>
+    </div>
+
+    <a href="index.html" class="back-btn">
+        <span class="arrow">←</span>
+        <span>返回首页</span>
+    </a>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">酒店住宿 · HOTEL BOOKING</div>
+            <h1>奢华住宿 <span>非凡体验</span></h1>
+            <p>四大酒店集团精选，覆盖全球，尊享会员礼遇，低至3折起</p>
+            <div class="booking-box" style="margin-top: 40px;">
+                <div class="booking-row">
+                    <div class="form-group">
+                        <label>目的地/酒店</label>
+                        <input type="text" placeholder="如：上海、万豪酒店">
+                    </div>
+                    <div class="form-group">
+                        <label>入住日期</label>
+                        <input type="date" value="2025-08-15">
+                    </div>
+                    <div class="form-group">
+                        <label>退房日期</label>
+                        <input type="date" value="2025-08-17">
+                    </div>
+                    <div class="form-group">
+                        <label>房量/人数</label>
+                        <select>
+                            <option>1间 · 2人</option>
+                            <option>2间 · 4人</option>
+                            <option>1间 · 1人</option>
+                        </select>
+                    </div>
+                    <button class="booking-btn" type="button">🔍 搜索酒店</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 四大精选酒店集团 Carousel -->
+    <section class="section scroll-animation">
+        <div class="section-title">
+            <div class="subtitle">合作集团 · HOSPITALITY PARTNERS</div>
+            <h2>四大精选酒店集团</h2>
+            <p>万豪国际、锦江国际、华住集团、希尔顿集团，覆盖全球主要城市与目的地</p>
+        </div>
+
+        <div class="carousel-wrapper" id="hotelsCarousel">
+            <button class="carousel-btn prev" onclick="changeSlide(-1)" aria-label="上一张">‹</button>
+            <div class="carousel-track">
+                <div class="hotels-grid" id="hotelsTrack">
+
+                    <!-- 万豪国际 -->
+                    <a href="marriott.html" class="hotel-card">
+                        <div class="hotel-image" style="background: linear-gradient(135deg, #722F37, #4A1A1F);">
+                            <div style="position:absolute;inset:0;background:url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Marriott%20luxury%20hotel%20grand%20exterior%20entrance%20modern%20elegant%20lighting%205-star&image_size=landscape_16_9') center/cover;opacity:0.55;"></div>
+                            <div class="hotel-badge-logo" style="background: linear-gradient(135deg, #722F37, #B76E79);">M</div>
+                        </div>
+                        <div class="hotel-content">
+                            <div class="hotel-name">万豪国际</div>
+                            <div class="hotel-name-en">Marriott International · MARRIOTT</div>
+                            <div class="hotel-desc">全球规模最大的酒店管理集团，旗下30+品牌覆盖奢华至精选服务，万豪旅享家会员尊享全球礼遇。</div>
+                            <div class="hotel-stats">
+                                <div class="stat-box"><div class="stat-num">8000+</div><div class="stat-label">全球酒店</div></div>
+                                <div class="stat-box"><div class="stat-num">139</div><div class="stat-label">覆盖国家</div></div>
+                                <div class="stat-box"><div class="stat-num">1927</div><div class="stat-label">创立年份</div></div>
+                            </div>
+                            <div class="hotel-tags">
+                                <span class="tag">上海</span>
+                                <span class="tag">北京</span>
+                                <span class="tag">香港</span>
+                                <span class="tag">新加坡</span>
+                                <span class="tag">纽约</span>
+                            </div>
+                            <div class="hotel-actions">
+                                <div class="action-btn primary" onclick="event.stopPropagation();window.location.href='marriott.html'">预订酒店</div>
+                                <div class="action-btn outline" onclick="event.stopPropagation();window.location.href='marriott.html'">查看详情</div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 锦江国际 -->
+                    <a href="jinjiang.html" class="hotel-card">
+                        <div class="hotel-image" style="background: linear-gradient(135deg, #C8102E, #8B0A1E);">
+                            <div style="position:absolute;inset:0;background:url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Jin%20Jiang%20International%20Hotel%20Shanghai%20historic%20grand%20building%20night%20elegant&image_size=landscape_16_9') center/cover;opacity:0.55;"></div>
+                            <div class="hotel-badge-logo" style="background: linear-gradient(135deg, #C8102E, #FF6B6B);">锦</div>
+                        </div>
+                        <div class="hotel-content">
+                            <div class="hotel-name">锦江国际</div>
+                            <div class="hotel-name-en">Jin Jiang International · JINJIANG</div>
+                            <div class="hotel-desc">中国民族品牌领军者，亚洲最大酒店集团，旗下品牌从经典国宾饭店到现代经济型酒店全覆盖。</div>
+                            <div class="hotel-stats">
+                                <div class="stat-box"><div class="stat-num">12000+</div><div class="stat-label">全球酒店</div></div>
+                                <div class="stat-box"><div class="stat-num">70+</div><div class="stat-label">覆盖国家</div></div>
+                                <div class="stat-box"><div class="stat-num">1935</div><div class="stat-label">创立年份</div></div>
+                            </div>
+                            <div class="hotel-tags">
+                                <span class="tag">上海</span>
+                                <span class="tag">北京</span>
+                                <span class="tag">广州</span>
+                                <span class="tag">巴黎</span>
+                                <span class="tag">维也纳</span>
+                            </div>
+                            <div class="hotel-actions">
+                                <div class="action-btn primary" onclick="event.stopPropagation();window.location.href='jinjiang.html'">预订酒店</div>
+                                <div class="action-btn outline" onclick="event.stopPropagation();window.location.href='jinjiang.html'">查看详情</div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 华住集团 -->
+                    <a href="huazhu.html" class="hotel-card">
+                        <div class="hotel-image" style="background: linear-gradient(135deg, #1A5C54, #2E8B7F);">
+                            <div style="position:absolute;inset:0;background:url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Huazhu%20hotel%20modern%20chinese%20design%20interior%20warm%20lighting%20lobby%20reception&image_size=landscape_16_9') center/cover;opacity:0.55;"></div>
+                            <div class="hotel-badge-logo" style="background: linear-gradient(135deg, #1A5C54, #58B79A);">H</div>
+                        </div>
+                        <div class="hotel-content">
+                            <div class="hotel-name">华住集团</div>
+                            <div class="hotel-name-en">H World Group · HUAZHU</div>
+                            <div class="hotel-desc">中国领先的多品牌酒店集团，汉庭、全季、桔子、禧玥等品牌矩阵，华住会会员超2亿，科技驱动智慧住宿。</div>
+                            <div class="hotel-stats">
+                                <div class="stat-box"><div class="stat-num">10000+</div><div class="stat-label">全球酒店</div></div>
+                                <div class="stat-box"><div class="stat-num">2亿+</div><div class="stat-label">华住会员</div></div>
+                                <div class="stat-box"><div class="stat-num">2002</div><div class="stat-label">创立年份</div></div>
+                            </div>
+                            <div class="hotel-tags">
+                                <span class="tag">上海</span>
+                                <span class="tag">杭州</span>
+                                <span class="tag">成都</span>
+                                <span class="tag">深圳</span>
+                                <span class="tag">苏州</span>
+                            </div>
+                            <div class="hotel-actions">
+                                <div class="action-btn primary" onclick="event.stopPropagation();window.location.href='huazhu.html'">预订酒店</div>
+                                <div class="action-btn outline" onclick="event.stopPropagation();window.location.href='huazhu.html'">查看详情</div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 希尔顿集团 -->
+                    <a href="hilton.html" class="hotel-card">
+                        <div class="hotel-image" style="background: linear-gradient(135deg, #005EB8, #2E7FD4);">
+                            <div style="position:absolute;inset:0;background:url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Hilton%20luxury%20resort%20hotel%20beachfront%20tropical%20sunset%20infinity%20pool&image_size=landscape_16_9') center/cover;opacity:0.55;"></div>
+                            <div class="hotel-badge-logo" style="background: linear-gradient(135deg, #005EB8, #FFC439);">希</div>
+                        </div>
+                        <div class="hotel-content">
+                            <div class="hotel-name">希尔顿集团</div>
+                            <div class="hotel-name-en">Hilton Worldwide · HILTON</div>
+                            <div class="hotel-desc">全球百年酒店传奇，希尔顿荣誉客会会员全球畅行，18个品牌从奢华度假到精选服务，温暖待客之道享誉全球。</div>
+                            <div class="hotel-stats">
+                                <div class="stat-box"><div class="stat-num">7200+</div><div class="stat-label">全球酒店</div></div>
+                                <div class="stat-box"><div class="stat-num">123</div><div class="stat-label">覆盖国家</div></div>
+                                <div class="stat-box"><div class="stat-num">1919</div><div class="stat-label">创立年份</div></div>
+                            </div>
+                            <div class="hotel-tags">
+                                <span class="tag">三亚</span>
+                                <span class="tag">马尔代夫</span>
+                                <span class="tag">迪拜</span>
+                                <span class="tag">伦敦</span>
+                                <span class="tag">东京</span>
+                            </div>
+                            <div class="hotel-actions">
+                                <div class="action-btn primary" onclick="event.stopPropagation();window.location.href='hilton.html'">预订酒店</div>
+                                <div class="action-btn outline" onclick="event.stopPropagation();window.location.href='hilton.html'">查看详情</div>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+            <button class="carousel-btn next" onclick="changeSlide(1)" aria-label="下一张">›</button>
+            <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section features-section scroll-animation">
+        <div class="section-title">
+            <div class="subtitle">为什么选择我们 · WHY CHOOSE US</div>
+            <h2>尊享四大权益</h2>
+            <p>一次预订，全程无忧，酒店住宿专属尊享礼遇</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🏰</div>
+                <h3>海量房源</h3>
+                <p>全球超3万家合作酒店，覆盖经济、商务、奢华各类档次，总有一款适合您</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h3>会员价优</h3>
+                <p>直连四大集团会员体系，专享会员折扣价格，部分酒店最高可省50%</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>精准筛选</h3>
+                <p>按品牌、价格、评分、设施等多维度筛选，轻松找到最合适的入住选择</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔄</div>
+                <h3>灵活取消</h3>
+                <p>绝大多数酒店支持免费取消，行程无忧变更，保障您的出行计划</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-section scroll-animation">
+        <div class="stats-grid">
+            <div class="stat-item"><div class="stat-num">3.7万+</div><div class="stat-label">全球合作酒店</div></div>
+            <div class="stat-item"><div class="stat-num">5折起</div><div class="stat-label">会员专享折扣</div></div>
+            <div class="stat-item"><div class="stat-num">4.9</div><div class="stat-label">平均用户评分</div></div>
+            <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">推荐满意度</div></div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section scroll-animation">
+        <div class="cta-content">
+            <h2>开启旅程 <span>入住美好</span></h2>
+            <p>四大酒店集团，全球目的地覆盖，特价住宿低至3折，现在预订，开启难忘的住宿体验！</p>
+            <a href="#" class="cta-btn pulse-btn">立即搜索酒店</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>关于我们</h4>
+                <ul>
+                    <li><a href="#">公司介绍</a></li>
+                    <li><a href="#">合作伙伴</a></li>
+                    <li><a href="#">新闻动态</a></li>
+                    <li><a href="#">加入我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>热门服务</h4>
+                <ul>
+                    <li><a href="flights.html">航班预订</a></li>
+                    <li><a href="hotels.html">酒店预订</a></li>
+                    <li><a href="#">度假套餐</a></li>
+                    <li><a href="#">旅行保险</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>帮助中心</h4>
+                <ul>
+                    <li><a href="#">常见问题</a></li>
+                    <li><a href="#">联系客服</a></li>
+                    <li><a href="#">退改规则</a></li>
+                    <li><a href="#">会员权益</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>关注我们</h4>
+                <div class="social-links">
+                    <a href="#">💬</a>
+                    <a href="#">📱</a>
+                    <a href="#">📖</a>
+                    <a href="#">🎵</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2025 GoGlobe 旅行. 云栖原境 · 一站式旅行服务平台</div>
+    </footer>
+
+    <script>
+        // Header scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Dropdowns
+        document.querySelectorAll('.dropdown').forEach(d => {
+            const firstLink = d.querySelector('a');
+            if (firstLink) firstLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelectorAll('.dropdown').forEach(o => { if (o !== d) o.classList.remove('active'); });
+                d.classList.toggle('active');
+            });
+        });
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.dropdown')) {
+                document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active'));
+            }
+        });
+
+        // Mobile menu
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        }
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.scroll-animation').forEach(el => observer.observe(el));
+
+        // Carousel
+        const carouselWrapper = document.getElementById('hotelsCarousel');
+        const track = document.getElementById('hotelsTrack');
+        const dotsContainer = document.getElementById('carouselDots');
+        let currentPage = 0;
+        let cardsPerPage = window.innerWidth > 768 ? 2 : 1;
+        const totalCards = track.children.length;
+        let isDown = false;
+        let startX;
+        let hasMoved = false;
+
+        function getTotalPages() { return Math.ceil(totalCards / cardsPerPage); }
+
+        function updateCarousel() {
+            const cardWidth = track.children[0].offsetWidth + 30;
+            const offset = currentPage * cardsPerPage * cardWidth;
+            track.style.transform = `translateX(-${offset}px)`;
+            updateDots();
+        }
+
+        function changeSlide(direction) {
+            const totalPages = getTotalPages();
+            if (direction === -1) {
+                currentPage = currentPage > 0 ? currentPage - 1 : totalPages - 1;
+            } else {
+                currentPage = currentPage < totalPages - 1 ? currentPage + 1 : 0;
+            }
+            updateCarousel();
+        }
+
+        function goToSlide(index) { currentPage = index; updateCarousel(); }
+
+        function createDots() {
+            const totalPages = getTotalPages();
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < totalPages; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                if (i === currentPage) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function updateDots() {
+            document.querySelectorAll('.carousel-dots .dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentPage);
+            });
+        }
+
+        // Mouse drag
+        carouselWrapper.addEventListener('mousedown', (e) => {
+            isDown = true; hasMoved = false;
+            carouselWrapper.style.cursor = 'grabbing';
+            startX = e.pageX - track.offsetLeft;
+        });
+        carouselWrapper.addEventListener('mouseleave', () => { isDown = false; carouselWrapper.style.cursor = 'grab'; });
+        carouselWrapper.addEventListener('mouseup', () => { isDown = false; carouselWrapper.style.cursor = 'grab'; });
+        carouselWrapper.addEventListener('mousemove', (e) => {
+            if (!isDown) return; e.preventDefault(); hasMoved = true;
+            const x = e.pageX - track.offsetLeft;
+            const walk = (x - startX);
+            if (walk < -50) { changeSlide(1); isDown = false; }
+            else if (walk > 50) { changeSlide(-1); isDown = false; }
+        });
+
+        // Disable link clicks when dragging
+        track.addEventListener('click', (e) => { if (hasMoved) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+        // Touch
+        let touchStartX = 0; let touchEndX = 0; let touchHasMoved = false;
+        carouselWrapper.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX; touchHasMoved = false;
+        }, { passive: true });
+        carouselWrapper.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchEndX - touchStartX;
+            if (Math.abs(diff) > 50 && !touchHasMoved) {
+                diff < 0 ? changeSlide(1) : changeSlide(-1);
+                touchHasMoved = true;
+            }
+        }, { passive: true });
+        carouselWrapper.addEventListener('touchmove', (e) => {
+            if (Math.abs(e.changedTouches[0].screenX - touchStartX) > 10) touchHasMoved = true;
+        }, { passive: true });
+
+        // Keyboard
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        function initCarousel() {
+            cardsPerPage = window.innerWidth > 768 ? 2 : 1;
+            currentPage = 0;
+            createDots();
+            updateCarousel();
+        }
+        initCarousel();
+        window.addEventListener('resize', initCarousel);
+    </script>
+</body>
+</html>

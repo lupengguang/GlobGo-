@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>长帆国际物流 · LongSailing | AAAAA级综合物流服务商</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --ls-primary: #0d4e8c;
+            --ls-secondary: #1976c9;
+            --ls-accent: #00b3c4;
+            --ls-warm: #e8b74a;
+            --ls-deep: #052957;
+            --ls-light: #f4faff;
+            --ls-sand: #f5f0e4;
+            --ls-slate: #2c4369;
+            --ls-ink: #132549;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'PingFang SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: #fff;
+            color: var(--ls-ink);
+            overflow-x: hidden;
+        }
+
+        .topbar {
+            background: linear-gradient(90deg, var(--ls-deep), var(--ls-primary));
+            color: rgba(255,255,255,0.88);
+            padding: 10px 40px;
+            font-size: 0.82rem;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 10px;
+        }
+        .topbar span { display: inline-flex; align-items: center; gap: 6px; }
+        .topbar strong { color: #fff; }
+
+        .nav {
+            position: sticky; top: 0; z-index: 1000;
+            padding: 20px 40px; display: flex; justify-content: space-between; align-items: center;
+            background: #fff; box-shadow: 0 2px 14px rgba(5,41,87,0.06);
+            transition: all 0.3s ease;
+        }
+        .nav.shrink { padding: 13px 40px; box-shadow: 0 4px 20px rgba(5,41,87,0.1); }
+        .nav-brand { display: flex; align-items: center; gap: 14px; }
+        .nav-logo {
+            width: 52px; height: 52px; border-radius: 16px;
+            background: linear-gradient(135deg, var(--ls-primary), var(--ls-accent));
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 1.5rem; font-weight: 700;
+            box-shadow: 0 8px 22px rgba(13,78,140,0.3);
+            position: relative; overflow: hidden;
+        }
+        .nav-logo::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.55) 50%, transparent 70%);
+            transform: translateX(-100%); transition: transform 0.8s ease;
+        }
+        .nav-brand:hover .nav-logo::after { transform: translateX(100%); }
+        .nav-logo { animation: logoShine 6s ease-in-out infinite; }
+        @keyframes logoShine { 0%,70%,100% { box-shadow: 0 8px 22px rgba(13,78,140,0.3); } 85% { box-shadow: 0 8px 22px rgba(13,78,140,0.3), 0 0 18px rgba(0,179,196,0.55); } }
+        .nav-name { font-size: 1.2rem; font-weight: 800; color: var(--ls-deep); letter-spacing: 0.5px; }
+        .nav-name small { display: block; font-size: 0.72rem; color: var(--ls-accent); font-weight: 700; letter-spacing: 3.5px; text-transform: uppercase; margin-top: 2px; }
+        .nav-menu { display: flex; gap: 4px; list-style: none; }
+        .nav-menu a {
+            color: #2c4369; text-decoration: none; padding: 10px 20px; font-size: 0.92rem; font-weight: 600;
+            border-radius: 22px; transition: all 0.3s;
+        }
+        .nav-menu a:hover { background: #e8f2fc; color: var(--ls-primary); }
+        .nav-cta { display: flex; gap: 10px; align-items: center; }
+        .btn { padding: 10px 22px; border-radius: 26px; font-weight: 700; font-size: 0.88rem; border: none; cursor: pointer; transition: all 0.3s; }
+        .btn-ghost { background: #eef6fc; color: var(--ls-primary); }
+        .btn-ghost:hover { background: #dcecfb; }
+        .btn-solid { background: linear-gradient(135deg, var(--ls-primary), var(--ls-secondary)); color: #fff; box-shadow: 0 6px 18px rgba(13,78,140,0.28); }
+        .btn-solid:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(13,78,140,0.4); }
+
+        .back-btn {
+            position: fixed; top: 130px; left: 26px; z-index: 999;
+            padding: 11px 20px; background: #fff; border: 1px solid rgba(13,78,140,0.12);
+            border-radius: 28px; color: var(--ls-primary); text-decoration: none;
+            font-size: 0.88rem; font-weight: 700; display: flex; align-items: center; gap: 7px;
+            box-shadow: 0 8px 22px rgba(5,41,87,0.08);
+            transition: all 0.3s;
+        }
+        .back-btn:hover { background: var(--ls-primary); color: #fff; transform: translateX(-5px); border-color: transparent; }
+
+        .hero {
+            position: relative; height: 100vh; overflow: hidden;
+            background:
+                radial-gradient(ellipse at 90% 5%, rgba(0,179,196,0.25), transparent 55%),
+                radial-gradient(ellipse at 10% 90%, rgba(25,118,201,0.22), transparent 55%),
+                linear-gradient(135deg, rgba(5,41,87,0.7) 0%, rgba(13,78,140,0.4) 100%),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=container%20ship%20ocean&image_size=landscape_16_9');
+            background-size: cover; background-position: center; background-attachment: fixed; color: #fff;
+        }
+        .hero::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 200px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200'%3E%3Cpath d='M0,70 C200,130 400,20 600,80 C800,140 1000,30 1200,100 L1200,200 L0,200 Z' fill='%23ffffff'/%3E%3C/svg%3E") bottom/cover no-repeat;
+            z-index: 2;
+        }
+        .hero-body {
+            position: relative; z-index: 3; max-width: 1180px; margin: 0 auto;
+            padding: 0 40px; height: 100%; display: flex; flex-direction: column; justify-content: center;
+        }
+        .hero-badge {
+            display: inline-block; padding: 9px 26px; border-radius: 30px;
+            background: rgba(255,255,255,0.12); backdrop-filter: blur(10px);
+            border: 1px solid rgba(0,179,196,0.35); color: #9fefff;
+            font-size: 0.82rem; font-weight: 700; letter-spacing: 4px; margin-bottom: 20px;
+            width: fit-content;
+        }
+        .hero-title { font-size: 5.3rem; font-weight: 800; line-height: 1.08; margin-bottom: 14px; }
+        .hero-title span {
+            background: linear-gradient(135deg, #70e0ff 0%, #fff 45%, var(--ls-warm));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero-sub { font-size: 2rem; font-weight: 400; color: #e6f2ff; margin-bottom: 18px; letter-spacing: 1px; }
+        .hero-quote { font-size: 1.15rem; color: #d0e5ff; margin-bottom: 30px; font-style: italic; max-width: 650px; line-height: 1.8; }
+        .hero-quote strong { color: var(--ls-warm); font-style: normal; }
+        .hero-lead { font-size: 1.1rem; color: rgba(255,255,255,0.9); max-width: 700px; line-height: 1.9; margin-bottom: 34px; }
+        .hero-actions { display: flex; gap: 15px; flex-wrap: wrap; }
+        .hero-actions .btn { padding: 15px 36px; font-size: 1rem; }
+        .btn-warm { background: linear-gradient(135deg, var(--ls-warm), #ffc86b); color: var(--ls-deep); box-shadow: 0 8px 22px rgba(232,183,74,0.45); }
+        .btn-warm:hover { transform: translateY(-2px); }
+        .btn-ghost-light { background: rgba(255,255,255,0.1); color: #fff; border: 1.5px solid rgba(255,255,255,0.3); backdrop-filter: blur(6px); }
+        .btn-ghost-light:hover { background: rgba(255,255,255,0.2); border-color: #fff; }
+        .scroll-hint { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 3; color: #9fefff; font-size: 2rem; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        .section { padding: 100px 40px; position: relative; }
+        .wrap { max-width: 1200px; margin: 0 auto; }
+        .s-head { text-align: center; margin-bottom: 64px; }
+        .s-label { color: var(--ls-accent); font-size: 0.85rem; letter-spacing: 4.5px; font-weight: 800; text-transform: uppercase; margin-bottom: 10px; }
+        .s-title { font-size: 2.8rem; font-weight: 800; color: var(--ls-deep); margin-bottom: 14px; }
+        .s-sub { color: #576a87; font-size: 1.08rem; max-width: 680px; margin: 0 auto; line-height: 1.8; }
+
+        .facts { background: var(--ls-light); }
+        .facts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px; max-width: 1180px; margin: 0 auto; }
+        .fact {
+            background: #fff; border-radius: 22px; padding: 32px 22px; text-align: center;
+            border: 1px solid rgba(25,118,201,0.08);
+            box-shadow: 0 10px 28px rgba(5,41,87,0.05);
+            transition: all 0.45s cubic-bezier(.2,.8,.2,1); position: relative; overflow: hidden;
+        }
+        .fact::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--ls-primary), var(--ls-accent));
+            transform: scaleX(0); transform-origin: left; transition: transform 0.5s;
+        }
+        .fact:hover { transform: translateY(-10px); box-shadow: 0 20px 45px rgba(5,41,87,0.12); }
+        .fact:hover::before { transform: scaleX(1); }
+        .fact-num {
+            font-size: 3.1rem; font-weight: 800; margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--ls-primary), var(--ls-accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .fact-lbl { color: #4e6488; font-size: 0.95rem; font-weight: 600; }
+        .fact .flag {
+            display: inline-block; margin-top: 10px; padding: 4px 12px; font-size: 0.72rem; font-weight: 700;
+            background: linear-gradient(135deg, var(--ls-warm), #ffc86b);
+            color: #5a3d08; border-radius: 12px;
+        }
+
+        .vision { background: #fff; }
+        .vision-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .vision-art {
+            position: relative; height: 520px; border-radius: 30px; overflow: hidden;
+            box-shadow: 0 20px 55px rgba(5,41,87,0.18);
+        }
+        .vision-art img { width: 100%; height: 100%; object-fit: cover; }
+        .vision-art::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(145deg, rgba(5,41,87,0.15), transparent 55%);
+        }
+        .vision-tags {
+            position: absolute; right: 22px; bottom: 22px; z-index: 3; display: flex; flex-direction: column; gap: 10px;
+        }
+        .vt {
+            background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); color: var(--ls-deep);
+            padding: 12px 18px; border-radius: 16px; font-size: 0.85rem; font-weight: 700;
+            display: flex; align-items: center; gap: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+        .vision-text .s-label { text-align: left; }
+        .vision-text h2 { font-size: 2.5rem; color: var(--ls-deep); line-height: 1.2; margin-bottom: 18px; }
+        .vision-text h2 em { font-style: normal; color: var(--ls-accent); }
+        .vision-text .quote {
+            font-size: 1.1rem; color: var(--ls-warm); font-weight: 700; padding: 16px 20px;
+            background: linear-gradient(90deg, #fff8e7, #fff2d0); border-left: 4px solid var(--ls-warm);
+            border-radius: 10px; margin-bottom: 20px; line-height: 1.7;
+        }
+        .vision-text p { color: #4e6488; line-height: 1.95; font-size: 0.98rem; margin-bottom: 18px; }
+        .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 26px; }
+        .pillar {
+            padding: 18px 18px; border-radius: 16px;
+            background: linear-gradient(135deg, #f1f8ff, #e8f6ff); border: 1px solid rgba(25,118,201,0.12);
+        }
+        .pillar.gold { background: linear-gradient(135deg, #fff8e7, #fff2d0); border-color: rgba(232,183,74,0.28); }
+        .pillar strong { display: block; color: var(--ls-primary); font-size: 1rem; margin-bottom: 4px; }
+        .pillar.gold strong { color: #8a5d0c; }
+        .pillar span { font-size: 0.82rem; color: #5d7295; line-height: 1.6; }
+        .pillar.gold span { color: #7d5a16; }
+
+        .services { background: linear-gradient(180deg, #fff, var(--ls-light)); }
+        .svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; perspective: 1200px; }
+        .svc {
+            background: #fff; border-radius: 24px; padding: 34px 28px;
+            border: 1px solid rgba(25,118,201,0.08);
+            transition: transform 0.15s ease-out, box-shadow 0.5s ease, border-color 0.5s ease; cursor: pointer;
+            position: relative; overflow: hidden; transform-style: preserve-3d; will-change: transform;
+        }
+        .svc::after {
+            content: ''; position: absolute; top: -40px; right: -40px; width: 160px; height: 160px;
+            background: radial-gradient(circle, rgba(0,179,196,0.12) 0%, transparent 70%);
+            opacity: 0; transition: opacity 0.5s;
+        }
+        .svc:hover { transform: translateY(-12px); box-shadow: 0 25px 55px rgba(5,41,87,0.13); border-color: rgba(0,179,196,0.3); }
+        .svc:hover::after { opacity: 1; }
+        .svc-icon {
+            width: 64px; height: 64px; border-radius: 20px; margin-bottom: 22px;
+            display: flex; align-items: center; justify-content: center; font-size: 1.95rem;
+            background: linear-gradient(135deg, #e8f4ff, #d6eeff); color: var(--ls-primary);
+            transition: all 0.45s; position: relative; z-index: 2;
+        }
+        .svc:hover .svc-icon {
+            background: linear-gradient(135deg, var(--ls-primary), var(--ls-accent)); color: #fff;
+            transform: scale(1.06) rotate(-6deg);
+            box-shadow: 0 12px 28px rgba(13,78,140,0.32);
+        }
+        .svc h3 { font-size: 1.4rem; color: var(--ls-deep); font-weight: 800; margin-bottom: 12px; }
+        .svc p { color: #5d7295; line-height: 1.85; font-size: 0.95rem; margin-bottom: 18px; }
+        .svc ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 4px; }
+        .svc ul li {
+            color: #3f557c; font-size: 0.87rem; font-weight: 500;
+            display: flex; align-items: center; gap: 7px;
+        }
+        .svc ul li::before {
+            content: '✓'; width: 18px; height: 18px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--ls-accent), #70e0ff); color: #fff;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800;
+            flex-shrink: 0;
+        }
+        .svc-cta {
+            margin-top: 20px; display: inline-flex; align-items: center; gap: 6px;
+            color: var(--ls-primary); text-decoration: none; font-weight: 800; font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        .svc-cta:hover { gap: 12px; color: var(--ls-accent); }
+
+        .advantages { background: linear-gradient(135deg, var(--ls-deep), var(--ls-primary)); color: #fff; position: relative; overflow: hidden; }
+        .advantages::before {
+            content: ''; position: absolute; inset: 0;
+            background: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=port%20terminal%20cargo&image_size=landscape_16_9') center/cover;
+            opacity: 0.07;
+        }
+        .advantages .s-title { color: #fff; }
+        .advantages .s-sub { color: rgba(255,255,255,0.75); }
+        .advantages .s-label { color: #9fefff; }
+        .adv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; }
+        .adv {
+            background: rgba(255,255,255,0.06); backdrop-filter: blur(12px);
+            border: 1px solid rgba(112,224,255,0.2); border-radius: 22px;
+            padding: 30px 26px; transition: transform 0.4s, background 0.4s, border-color 0.4s, box-shadow 0.4s;
+            position: relative; overflow: hidden;
+        }
+        .adv::before {
+            content: ''; position: absolute; inset: 0; border-radius: 22px;
+            background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(0,179,196,0.4) 0%, transparent 55%);
+            opacity: 0; transition: opacity 0.5s; pointer-events: none; z-index: 0;
+        }
+        .adv > * { position: relative; z-index: 1; }
+        .adv:hover { transform: translateY(-6px); background: rgba(255,255,255,0.1); border-color: rgba(112,224,255,0.8); box-shadow: 0 0 30px rgba(0,179,196,0.35), 0 18px 45px rgba(0,0,0,0.25); }
+        .adv:hover::before { opacity: 1; animation: advGlowPulse 1.8s ease-in-out infinite; }
+        @keyframes advGlowPulse { 0%,100% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(1.08); opacity: 1; } }
+        .adv-top { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+        .adv-num {
+            width: 48px; height: 48px; border-radius: 14px;
+            background: linear-gradient(135deg, var(--ls-warm), #ffc86b);
+            color: #3d2a06; font-weight: 800; font-size: 1.2rem;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .adv h4 { font-size: 1.15rem; font-weight: 800; }
+        .adv p { color: rgba(255,255,255,0.75); line-height: 1.85; font-size: 0.92rem; }
+        .adv ul { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+        .adv ul li { color: rgba(255,255,255,0.85); font-size: 0.86rem; padding-left: 16px; position: relative; }
+        .adv ul li::before {
+            content: '▸'; position: absolute; left: 0; color: var(--ls-warm); font-weight: 700;
+        }
+
+        .process { background: #fff; }
+        .proc-wrap {
+            background: linear-gradient(135deg, #f1f8ff, #e8f6ff);
+            border-radius: 30px; padding: 60px 50px; border: 1px solid rgba(25,118,201,0.1);
+        }
+        .proc-flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 30px; }
+        .pcard {
+            background: #fff; border-radius: 18px; padding: 26px 18px; text-align: center;
+            box-shadow: 0 8px 22px rgba(5,41,87,0.06);
+            transition: opacity 0.5s, filter 0.5s, transform 0.4s, box-shadow 0.4s; position: relative;
+            opacity: 0.45; filter: grayscale(0.4);
+        }
+        .pcard.lit { opacity: 1; filter: grayscale(0); box-shadow: 0 16px 38px rgba(0,179,196,0.18); }
+        .pcard.lit .pnum { box-shadow: 0 0 24px rgba(0,179,196,0.6), 0 8px 18px rgba(13,78,140,0.3); transform: scale(1.08); }
+        .pcard:hover { transform: translateY(-6px); box-shadow: 0 16px 38px rgba(5,41,87,0.12); }
+        .pnum {
+            width: 44px; height: 44px; border-radius: 50%; margin: 0 auto 14px;
+            background: linear-gradient(135deg, var(--ls-primary), var(--ls-accent)); color: #fff;
+            font-weight: 800; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 18px rgba(13,78,140,0.3);
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+        .pcard h5 { color: var(--ls-deep); font-size: 1.02rem; margin-bottom: 6px; font-weight: 800; }
+        .pcard p { color: #5d7295; font-size: 0.8rem; line-height: 1.7; }
+        .parrow { display: none; }
+
+        .history { background: var(--ls-sand); }
+        .tl { max-width: 980px; margin: 0 auto; position: relative; padding: 20px 0; }
+        .tl::before {
+            content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px;
+            background: linear-gradient(to bottom, transparent, var(--ls-primary), var(--ls-accent), var(--ls-warm), transparent);
+            transform: translateX(-50%); border-radius: 2px;
+        }
+        .tl-item { display: flex; margin-bottom: 44px; position: relative; }
+        .tl-item:nth-child(even) { flex-direction: row-reverse; }
+        .tl-card {
+            width: 45%; padding: 24px 26px; background: #fff;
+            border-radius: 18px; box-shadow: 0 10px 28px rgba(5,41,87,0.08);
+            border: 1px solid rgba(25,118,201,0.08);
+        }
+        .tl-year { font-size: 1.5rem; font-weight: 800; color: var(--ls-warm); margin-bottom: 8px; }
+        .tl-card h4 { color: var(--ls-deep); font-size: 1.08rem; margin-bottom: 8px; }
+        .tl-card p { color: #5d7295; font-size: 0.9rem; line-height: 1.8; }
+        .tl-dot {
+            position: absolute; left: 50%; top: 28px; width: 20px; height: 20px;
+            background: linear-gradient(135deg, var(--ls-primary), var(--ls-accent));
+            border-radius: 50%; transform: translateX(-50%);
+            box-shadow: 0 0 0 6px rgba(13,78,140,0.1), 0 0 20px rgba(0,179,196,0.5);
+        }
+
+        .contact { background: #fff; padding-bottom: 100px; }
+        .cbox {
+            background: linear-gradient(135deg, var(--ls-deep), var(--ls-primary));
+            border-radius: 32px; padding: 60px; overflow: hidden; position: relative;
+            display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; align-items: center;
+            color: #fff;
+        }
+        .cbox::before, .cbox::after {
+            content: ''; position: absolute; border-radius: 50%; background: rgba(232,183,74,0.15);
+        }
+        .cbox::before { width: 320px; height: 320px; right: -90px; top: -90px; }
+        .cbox::after { width: 200px; height: 200px; left: -50px; bottom: -50px; background: rgba(0,179,196,0.12); }
+        .cinfo { position: relative; z-index: 2; }
+        .cinfo .s-label { text-align: left; color: #9fefff; }
+        .cinfo h2 { font-size: 2.4rem; margin-bottom: 16px; font-weight: 800; }
+        .cinfo p { color: rgba(255,255,255,0.8); font-size: 1.05rem; line-height: 1.9; margin-bottom: 26px; }
+        .clist { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+        .clist li { display: flex; align-items: center; gap: 14px; font-size: 0.98rem; }
+        .cicon {
+            width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+            background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center;
+        }
+        .ctagroup {
+            display: flex; gap: 14px; margin-top: 28px; flex-wrap: wrap;
+        }
+        .cbtn { padding: 14px 28px; border-radius: 28px; border: none; font-weight: 800; font-size: 0.98rem; cursor: pointer; transition: all 0.3s; }
+        .cbtn.light { background: linear-gradient(135deg, var(--ls-warm), #ffc86b); color: #3d2a06; box-shadow: 0 10px 25px rgba(232,183,74,0.4); }
+        .cbtn.light:hover { transform: translateY(-2px); }
+        .cbtn.line { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.4); }
+        .cbtn.line:hover { background: rgba(255,255,255,0.15); border-color: #fff; }
+        .cqr {
+            background: rgba(255,255,255,0.08); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15); border-radius: 24px; padding: 30px;
+            text-align: center; position: relative; z-index: 2;
+        }
+        .qr {
+            width: 170px; height: 170px; background: #fff; border-radius: 16px; margin: 0 auto 16px;
+            display: flex; align-items: center; justify-content: center; color: var(--ls-deep);
+            font-size: 3.5rem;
+        }
+        .cqr strong { color: var(--ls-warm); font-size: 1rem; display: block; margin-bottom: 6px; }
+        .cqr span { color: rgba(255,255,255,0.7); font-size: 0.88rem; line-height: 1.7; }
+
+        footer { background: #041738; color: #fff; padding: 60px 40px 28px; }
+        .ft-top { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr 1fr; gap: 36px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+        .ft-brand p { color: rgba(255,255,255,0.55); font-size: 0.9rem; line-height: 1.9; margin-top: 14px; max-width: 400px; }
+        .ft-col h5 { font-size: 1rem; margin-bottom: 20px; font-weight: 800; }
+        .ft-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .ft-col ul a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.88rem; transition: all 0.3s; }
+        .ft-col ul a:hover { color: var(--ls-warm); }
+        .ft-bottom { max-width: 1200px; margin: 0 auto; padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: rgba(255,255,255,0.45); font-size: 0.85rem; }
+
+        /* 时间线卡片从两侧滑入 */
+        .tl-item.scroll-anim { opacity: 1; transform: none; }
+        .tl-item.scroll-anim .tl-card { opacity: 0; transition: opacity 0.8s, transform 0.9s cubic-bezier(.2,.8,.2,1); }
+        .tl-item.scroll-anim:nth-child(odd) .tl-card { transform: translateX(-80px); }
+        .tl-item.scroll-anim:nth-child(even) .tl-card { transform: translateX(80px); }
+        .tl-item.scroll-anim.visible .tl-card { opacity: 1; transform: translateX(0); }
+
+        .scroll-anim { opacity: 0; transform: translateY(40px); transition: all 0.9s cubic-bezier(.2,.8,.2,1); }
+        .scroll-anim.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 960px) {
+            .topbar { padding: 10px 20px; }
+            .nav { padding: 15px 20px; }
+            .nav-menu { display: none; }
+            .hero-title { font-size: 3rem; }
+            .hero-sub { font-size: 1.4rem; }
+            .hero { background-attachment: scroll; }
+            .vision-wrap, .cbox { grid-template-columns: 1fr; }
+            .vision-art { height: 360px; }
+            .proc-wrap { padding: 40px 20px; }
+            .proc-flow { grid-template-columns: 1fr 1fr; }
+            .ft-top { grid-template-columns: 1fr 1fr; }
+            .tl-item:nth-child(odd), .tl-item:nth-child(even) { flex-direction: column; padding-left: 50px; }
+            .tl-card { width: 100%; }
+            .tl-item.scroll-anim:nth-child(odd) .tl-card,
+            .tl-item.scroll-anim:nth-child(even) .tl-card { transform: translateY(40px); }
+            .tl::before { left: 20px; }
+            .tl-dot { left: 20px; }
+            .cbox { padding: 40px 30px; }
+            .back-btn { top: 145px; left: 16px; }
+            .pillars { grid-template-columns: 1fr; }
+        }
+
+        /* ========== 全球分支网络 branches ========== */
+        .branches {
+            background:
+                radial-gradient(ellipse at 85% 8%, rgba(0,179,196,0.10), transparent 55%),
+                radial-gradient(ellipse at 8% 92%, rgba(232,183,74,0.10), transparent 55%),
+                linear-gradient(180deg, var(--ls-sand), #fff);
+            position: relative; overflow: hidden;
+        }
+        .branches::before {
+            content: ''; position: absolute; inset: 0; pointer-events: none;
+            background: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=world%20map%20network&image_size=landscape_16_9') center/cover;
+            opacity: 0.05;
+        }
+        .branches > .wrap { position: relative; z-index: 2; }
+        .br-map { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .br-col {
+            background: #fff; border-radius: 24px; padding: 34px 30px;
+            border: 1px solid rgba(25,118,201,0.10);
+            box-shadow: 0 12px 30px rgba(5,41,87,0.06);
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+        .br-col:hover { transform: translateY(-4px); box-shadow: 0 18px 44px rgba(5,41,87,0.12); }
+        .br-col h3 {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            font-size: 1.3rem; color: var(--ls-deep); font-weight: 800; margin-bottom: 8px;
+            padding-bottom: 16px; border-bottom: 2px dashed rgba(25,118,201,0.15);
+        }
+        .br-col h3 .br-head-l { display: flex; align-items: center; gap: 10px; }
+        .br-flag { font-size: 1.5rem; }
+        .br-count {
+            font-size: 0.78rem; color: #fff; font-weight: 700; padding: 5px 13px; border-radius: 20px;
+            background: linear-gradient(135deg, var(--ls-primary), var(--ls-accent)); white-space: nowrap;
+        }
+        .br-col.overseas .br-count { background: linear-gradient(135deg, var(--ls-warm), #d49a1f); }
+        .br-note { color: #5d7295; font-size: 0.85rem; margin-bottom: 18px; line-height: 1.7; }
+        .br-nodes { display: flex; flex-wrap: wrap; gap: 10px; }
+        .br-node {
+            position: relative; padding: 8px 14px; background: #f4faff;
+            border: 1px solid rgba(25,118,201,0.15); border-radius: 16px;
+            font-size: 0.88rem; font-weight: 700; color: var(--ls-slate); cursor: pointer;
+            display: inline-flex; align-items: center; gap: 7px;
+            transition: transform 0.3s cubic-bezier(.2,.8,.2,1), background 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+        .br-node .br-yr {
+            font-size: 0.68rem; color: var(--ls-accent); font-weight: 800;
+            background: rgba(0,179,196,0.12); padding: 2px 7px; border-radius: 10px;
+            transition: background 0.3s, color 0.3s;
+        }
+        .br-node:hover {
+            transform: translateY(-3px) scale(1.04);
+            background: linear-gradient(135deg, var(--ls-primary), var(--ls-accent));
+            color: #fff; border-color: transparent;
+            box-shadow: 0 10px 22px rgba(13,78,140,0.32); z-index: 20;
+        }
+        .br-node:hover .br-yr { background: rgba(255,255,255,0.25); color: #fff; }
+        .br-tip {
+            position: absolute; bottom: calc(100% + 8px); left: 50%;
+            transform: translateX(-50%) translateY(6px);
+            background: var(--ls-deep); color: #fff; font-size: 0.74rem; font-weight: 500; line-height: 1.5;
+            padding: 8px 12px; border-radius: 10px; width: max-content; max-width: 240px; text-align: center;
+            opacity: 0; visibility: hidden; transition: opacity 0.3s, transform 0.3s, visibility 0.3s; pointer-events: none; z-index: 40;
+            box-shadow: 0 12px 28px rgba(5,41,87,0.3);
+        }
+        .br-tip::after {
+            content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+            border: 6px solid transparent; border-top-color: var(--ls-deep);
+        }
+        .br-node:hover .br-tip { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+
+        .br-milestones { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 34px; }
+        .br-ms {
+            background: linear-gradient(135deg, var(--ls-deep), var(--ls-primary)); color: #fff;
+            border-radius: 20px; padding: 26px 28px; position: relative; overflow: hidden;
+        }
+        .br-ms::after {
+            content: ''; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,179,196,0.35), transparent 70%);
+        }
+        .br-ms.gold { background: linear-gradient(135deg, #6b4a06, var(--ls-warm)); }
+        .br-ms.gold::after { background: radial-gradient(circle, rgba(255,255,255,0.3), transparent 70%); }
+        .br-ms .ms-year { font-size: 1.8rem; font-weight: 800; color: var(--ls-warm); margin-bottom: 10px; position: relative; z-index: 2; }
+        .br-ms.gold .ms-year { color: #fff; }
+        .br-ms ul { list-style: none; display: flex; flex-direction: column; gap: 7px; position: relative; z-index: 2; }
+        .br-ms ul li { font-size: 0.92rem; color: rgba(255,255,255,0.92); display: flex; gap: 8px; align-items: flex-start; }
+        .br-ms ul li::before { content: '◆'; color: var(--ls-accent); font-size: 0.7rem; flex-shrink: 0; margin-top: 5px; }
+        .br-ms.gold ul li::before { color: #fff; }
+
+        .br-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-top: 34px; }
+        .br-card {
+            background: #fff; border-radius: 22px; padding: 28px 24px;
+            border: 1px solid rgba(25,118,201,0.10);
+            box-shadow: 0 12px 30px rgba(5,41,87,0.06);
+            transition: transform 0.4s, box-shadow 0.4s, border-color 0.4s;
+            position: relative; overflow: hidden;
+        }
+        .br-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--ls-primary), var(--ls-accent));
+            transform: scaleX(0); transform-origin: left; transition: transform 0.5s;
+        }
+        .br-card:hover { transform: translateY(-8px); box-shadow: 0 22px 48px rgba(5,41,87,0.13); border-color: rgba(0,179,196,0.35); }
+        .br-card:hover::before { transform: scaleX(1); }
+        .bc-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+        .bc-flag { font-size: 2rem; }
+        .bc-name { font-size: 1.05rem; font-weight: 800; color: var(--ls-deep); line-height: 1.3; }
+        .bc-year { font-size: 0.74rem; color: var(--ls-warm); font-weight: 800; }
+        .bc-desc { color: #5d7295; font-size: 0.86rem; line-height: 1.75; margin-bottom: 14px; }
+        .bc-svc { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+        .bc-svc li {
+            font-size: 0.74rem; color: var(--ls-primary); font-weight: 600;
+            background: rgba(0,179,196,0.08); padding: 4px 10px; border-radius: 12px;
+        }
+
+        /* ========== 合作船公司与航线 partners ========== */
+        .partners { background: linear-gradient(180deg, #fff, var(--ls-light)); position: relative; overflow: hidden; }
+        .partners::before {
+            content: ''; position: absolute; inset: 0; pointer-events: none;
+            background: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cargo%20ships%20fleet&image_size=landscape_16_9') center/cover;
+            opacity: 0.04;
+        }
+        .partners > .wrap { position: relative; z-index: 2; }
+        .pt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px; }
+        .pt-card {
+            background: #fff; border-radius: 18px; padding: 26px 18px; text-align: center;
+            border: 2px solid rgba(25,118,201,0.10);
+            box-shadow: 0 8px 22px rgba(5,41,87,0.05);
+            transition: transform 0.4s cubic-bezier(.2,.8,.2,1), box-shadow 0.4s, border-color 0.4s;
+            cursor: pointer;
+        }
+        .pt-card:hover {
+            transform: translateY(-8px) rotate(-2deg);
+            border-color: var(--ls-accent);
+            box-shadow: 0 18px 38px rgba(0,179,196,0.22);
+        }
+        .pt-logo {
+            width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 16px;
+            background: linear-gradient(135deg, #e8f4ff, #d6eeff);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem; font-weight: 800; color: var(--ls-primary);
+            transition: background 0.4s, color 0.4s, transform 0.4s;
+        }
+        .pt-card:hover .pt-logo {
+            background: linear-gradient(135deg, var(--ls-primary), var(--ls-accent)); color: #fff;
+            transform: scale(1.08);
+        }
+        .pt-card h5 { font-size: 1.05rem; font-weight: 800; color: var(--ls-deep); margin-bottom: 4px; }
+        .pt-en { font-size: 0.74rem; color: var(--ls-accent); font-weight: 700; letter-spacing: 1px; }
+
+        .pt-routes { margin-top: 44px; }
+        .pt-routes h4 { text-align: center; font-size: 1.15rem; color: var(--ls-deep); font-weight: 800; margin-bottom: 22px; }
+        .pt-routes h4 span { color: var(--ls-accent); }
+        .rt-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 880px; margin: 0 auto; }
+        .rt-tag {
+            padding: 10px 20px; background: #fff; border: 1px solid rgba(25,118,201,0.15);
+            border-radius: 26px; font-size: 0.9rem; font-weight: 700; color: var(--ls-slate);
+            transition: transform 0.35s, background 0.35s, color 0.35s, border-color 0.35s, box-shadow 0.35s;
+            cursor: default;
+        }
+        .rt-tag:hover {
+            background: linear-gradient(135deg, var(--ls-primary), var(--ls-accent)); color: #fff;
+            transform: translateY(-3px); border-color: transparent;
+            box-shadow: 0 10px 22px rgba(13,78,140,0.28);
+        }
+
+        /* ========== 常见问题 FAQ ========== */
+        .faq { background: var(--ls-light); }
+        .faq-list { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+        .faq-item {
+            background: #fff; border-radius: 18px; border: 1px solid rgba(25,118,201,0.10);
+            box-shadow: 0 6px 18px rgba(5,41,87,0.04);
+            overflow: hidden; transition: box-shadow 0.4s, border-color 0.4s;
+        }
+        .faq-item[open] { border-color: rgba(0,179,196,0.35); box-shadow: 0 14px 34px rgba(5,41,87,0.1); }
+        .faq-item summary {
+            list-style: none; cursor: pointer; padding: 22px 26px;
+            display: flex; align-items: center; gap: 16px;
+            font-size: 1.02rem; font-weight: 700; color: var(--ls-deep);
+            transition: color 0.3s, background 0.3s;
+        }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::marker { display: none; content: ''; }
+        .faq-item summary:hover { color: var(--ls-accent); background: #f6fbff; }
+        .faq-q-ico {
+            width: 36px; height: 36px; border-radius: 12px; flex-shrink: 0;
+            background: linear-gradient(135deg, #e8f4ff, #d6eeff); color: var(--ls-primary);
+            display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem;
+            transition: background 0.4s, color 0.4s;
+        }
+        .faq-item[open] .faq-q-ico { background: linear-gradient(135deg, var(--ls-primary), var(--ls-accent)); color: #fff; }
+        .faq-q-text { flex: 1; }
+        .faq-arrow {
+            margin-left: auto; width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center; color: var(--ls-accent);
+            font-size: 0.85rem; font-weight: 800;
+            transition: transform 0.4s cubic-bezier(.2,.8,.2,1), background 0.3s;
+        }
+        .faq-item[open] .faq-arrow { transform: rotate(180deg); background: rgba(0,179,196,0.12); }
+        .faq-a-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s cubic-bezier(.2,.8,.2,1); }
+        .faq-item[open] .faq-a-wrap { grid-template-rows: 1fr; }
+        .faq-a-inner { overflow: hidden; min-height: 0; }
+        .faq-a {
+            padding: 18px 26px 24px 78px; color: #5d7295; font-size: 0.95rem; line-height: 1.85;
+            border-top: 1px dashed rgba(25,118,201,0.14);
+        }
+        .faq-a strong { color: var(--ls-primary); }
+
+        /* 新增板块响应式补充 */
+        @media (max-width: 960px) {
+            .br-map { grid-template-columns: 1fr; }
+            .br-milestones { grid-template-columns: 1fr; }
+            .faq-a { padding-left: 26px; }
+            .faq-item summary { padding: 18px 20px; gap: 12px; font-size: 0.95rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .pt-card:hover { transform: translateY(-4px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div style="display:flex;gap:22px;flex-wrap:wrap;">
+            <span>📞 <strong>全国热线：</strong> 0755-2510 7956</span>
+            <span>📍 <strong>总部地址：</strong> 深圳市罗湖区梅园路75号润弘大厦T2 6层</span>
+        </div>
+        <div style="display:flex;gap:22px;flex-wrap:wrap;">
+            <span>🌐 <a href="https://www.longsailing.net" style="color:rgba(255,255,255,0.88);text-decoration:none;">www.longsailing.net</a></span>
+            <span>🏆 <strong>AAAAA</strong> 级综合物流服务企业</span>
+        </div>
+    </div>
+
+    <nav class="nav" id="nav">
+        <div class="nav-brand">
+            <div class="nav-logo">⚓</div>
+            <div class="nav-name">长帆国际物流<small>LONGSAILING LOGISTICS · EST. 1997</small></div>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#vision">关于长帆</a></li>
+            <li><a href="#services">核心服务</a></li>
+            <li><a href="#advantages">四大优势</a></li>
+            <li><a href="#process">合作流程</a></li>
+            <li><a href="#history">发展历程</a></li>
+            <li><a href="#branches">全球分支</a></li>
+            <li><a href="#partners">合作船司</a></li>
+            <li><a href="#faq">常见问题</a></li>
+            <li><a href="#contact">联系我们</a></li>
+        </ul>
+        <div class="nav-cta">
+            <button class="btn btn-ghost">💬 在线客服</button>
+            <button class="btn btn-solid">📋 立即报价</button>
+        </div>
+    </nav>
+
+    <a href="shipping.html" class="back-btn">← 返回航线中心</a>
+
+    <section class="hero">
+        <div class="hero-body scroll-anim">
+            <span class="hero-badge">SINCE 1997 · 5A级物流企业 · WCA/CGLN成员</span>
+            <h1 class="hero-title">长风破浪<br><span>直挂云帆济沧海</span></h1>
+            <div class="hero-sub">让跨境贸易更简单</div>
+            <div class="hero-quote">—— 出自李白《行路难》，<strong>长帆 LONGSAILING</strong> 品牌名来源</div>
+            <p class="hero-lead">
+                深圳市长帆国际物流股份有限公司，1997年创立于深圳。专业第三方综合物流服务商，以全球化供应链管理为战略目标。
+                海运/空运/多式联运/保税区物流/供应链方案/报关报检/跨境电商全链条服务。
+                全球24家分子公司、200+海外合作伙伴、1000+专业人才、60万TEU年运输量。
+            </p>
+            <div class="hero-actions">
+                <button class="btn btn-warm">🚢 海运整柜/拼箱报价</button>
+                <button class="btn btn-ghost-light">✈️ 空运/多式联运咨询</button>
+            </div>
+        </div>
+        <div class="scroll-hint">⌄</div>
+    </section>
+
+    <section class="facts section">
+        <div class="facts-grid">
+            <div class="fact scroll-anim">
+                <div class="fact-num">1997</div>
+                <div class="fact-lbl">公司创立年份</div>
+                <div class="flag">近30年深耕</div>
+            </div>
+            <div class="fact scroll-anim">
+                <div class="fact-num">24</div>
+                <div class="fact-lbl">全球分子公司</div>
+                <div class="flag">海内外布局</div>
+            </div>
+            <div class="fact scroll-anim">
+                <div class="fact-num">60万</div>
+                <div class="fact-lbl">年度运输TEU</div>
+                <div class="flag">2025年实绩</div>
+            </div>
+            <div class="fact scroll-anim">
+                <div class="fact-num">1000+</div>
+                <div class="fact-lbl">专业服务团队</div>
+                <div class="flag">一对一VIP</div>
+            </div>
+            <div class="fact scroll-anim">
+                <div class="fact-num">200+</div>
+                <div class="fact-lbl">海外合作伙伴</div>
+                <div class="flag">WCA/CGLN会员</div>
+            </div>
+            <div class="fact scroll-anim">
+                <div class="fact-num">AAAAA</div>
+                <div class="fact-lbl">物流企业认证</div>
+                <div class="flag">中物联最高级</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section vision" id="vision">
+        <div class="wrap vision-wrap">
+            <div class="vision-art scroll-anim">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=container%20ship%20aerial&image_size=portrait_4_3" alt="长帆国际物流 - 全球化供应链管理">
+                <div class="vision-tags">
+                    <div class="vt">🛡️ <span>无船承运 NVOCC</span></div>
+                    <div class="vt">🤝 <span>深圳市货代协会 副会长单位</span></div>
+                    <div class="vt">💻 <span>SOWOLL 硕沃IT平台</span></div>
+                </div>
+            </div>
+            <div class="vision-text scroll-anim">
+                <div class="s-label">ABOUT LONGSAILING</div>
+                <h2>以成为<em>全球化供应链管理公司</em>为战略目标</h2>
+                <div class="quote">"让跨境贸易更简单" — 长帆使命。 以最优的解决方案让物流更简单，以最新的IT技术让物流更透明。</div>
+                <p>深圳市长帆国际物流股份有限公司（LongSailing）是专业从事第三方综合物流服务的运营商，以成为"全球化供应链管理公司"为战略目标，多年来一直致力于推动中国物流服务业的快速全面发展。在先进的物流IT系统（硕沃SOWOLL平台）支持下，充分整合集团和社会物流资源，为客户提供全方位物流及增值服务。</p>
+                <p>所服务的客户涵盖新能源、通讯设备、汽车汽配、智能家居、工程机械、化工、EPC等各大行业，为多家世界500强企业、海内外上市公司及知名企业提供端到端物流管理服务。</p>
+                <div class="pillars">
+                    <div class="pillar"><strong>🎯 长帆使命</strong><span>让跨境贸易更简单，最优方案，透明物流</span></div>
+                    <div class="pillar gold"><strong>🌍 长帆愿景</strong><span>全球每座城市都有长帆网点，最受信赖的伙伴</span></div>
+                    <div class="pillar"><strong>🤝 WCA / CGLN 会员</strong><span>世界货运联盟、中国全球物流网成员</span></div>
+                    <div class="pillar gold"><strong>🏅 NVOCC 一级货代</strong><span>首批无船承运人、一级国际货运代理</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section services" id="services">
+        <div class="wrap">
+            <div class="s-head scroll-anim">
+                <div class="s-label">OUR SERVICES</div>
+                <h2 class="s-title">六大核心物流服务</h2>
+                <p class="s-sub">以海运为核心，空运、多式联运、保税区物流、供应链金融、跨境电商为辅助的全链条综合服务体系。</p>
+            </div>
+            <div class="svc-grid">
+                <div class="svc scroll-anim">
+                    <div class="svc-icon">🚢</div>
+                    <h3>海运整柜 FCL</h3>
+                    <p>无船承运人全球运营商，以承运人身份签发提单及运单，与多家直接船东长期稳定合作。覆盖中东、红海、印巴、欧洲、地中海、非洲、南美东/西、北美、澳洲、东南亚主要航线。</p>
+                    <ul>
+                        <li>无船承运 NVOCC</li>
+                        <li>全球进出口运输</li>
+                        <li>整柜 DDU / DDP</li>
+                        <li>全程运输追踪</li>
+                        <li>量身订制方案</li>
+                        <li>专业销售团队</li>
+                    </ul>
+                    <a href="#" class="svc-cta">获取整柜报价 →</a>
+                </div>
+                <div class="svc scroll-anim">
+                    <div class="svc-icon">📦</div>
+                    <h3>海运拼箱 LCL</h3>
+                    <p>欧洲地中海、非洲、南美航线上拥有较多直拼点，"航线全、船期稳"，专业拼箱操作团队，服务20余年。</p>
+                    <ul>
+                        <li>欧洲地中海 直拼</li>
+                        <li>南美东/西 直拼</li>
+                        <li>非洲 基本港 直拼</li>
+                        <li>东南亚/中东 拼箱</li>
+                        <li>北美 拼箱专线</li>
+                        <li>澳新 拼箱直达</li>
+                    </ul>
+                    <a href="#" class="svc-cta">拼箱价格查询 →</a>
+                </div>
+                <div class="svc scroll-anim">
+                    <div class="svc-icon">✈️</div>
+                    <h3>国际空运服务</h3>
+                    <p>深圳广州香港机场起步，包板/包舱/散货，到全球200+机场，带电/敏感品/超大件均有成熟方案。</p>
+                    <ul>
+                        <li>香港 SZX-CAN-HKG</li>
+                        <li>欧洲空运 包板</li>
+                        <li>美加 空运专线</li>
+                        <li>东南亚 空运直飞</li>
+                        <li>中东/印巴 空运</li>
+                        <li>带电货/液体 处理</li>
+                    </ul>
+                    <a href="#" class="svc-cta">空运渠道详情 →</a>
+                </div>
+                <div class="svc scroll-anim">
+                    <div class="svc-icon">🔗</div>
+                    <h3>多式联运</h3>
+                    <p>海运+空运+铁路+陆运的灵活组合，根据客户货物品类与时效需求，定制性价比最优的联运方案。</p>
+                    <ul>
+                        <li>海派（海运+派送）</li>
+                        <li>空派（空运+派送）</li>
+                        <li>铁派（班列+派送）</li>
+                        <li>卡派（欧洲卡车）</li>
+                        <li>海铁联运（国内）</li>
+                        <li>陆运 中越/中老泰</li>
+                    </ul>
+                    <a href="#" class="svc-cta">定制联运方案 →</a>
+                </div>
+                <div class="svc scroll-anim">
+                    <div class="svc-icon">🏭</div>
+                    <h3>保税区/仓储物流</h3>
+                    <p>全球110个国家、近280个口岸合作仓库，900人专业仓储团队，20多年国际航运经验+10年以上跨境仓储运营，全程物流总成本降低30%-70%，配套供应链金融/运输/结汇/检验等增值服务。</p>
+                    <ul>
+                        <li>集装箱堆场</li>
+                        <li>特殊仓储服务</li>
+                        <li>装箱/拆箱/包装</li>
+                        <li>分拣/拼箱/换包</li>
+                        <li>GPS定位/贴唛</li>
+                        <li>订单/条码管理</li>
+                    </ul>
+                    <a href="#" class="svc-cta">仓储方案定制 →</a>
+                </div>
+                <div class="svc scroll-anim">
+                    <div class="svc-icon">🛒</div>
+                    <h3>跨境电商/供应链</h3>
+                    <p>亚马逊、Temu、美客多、TikTok Shop、SHEIN、独立站等平台头程物流+海外仓一件代发全链路方案。</p>
+                    <ul>
+                        <li>美国FBA 头程</li>
+                        <li>欧洲/英国 海外仓</li>
+                        <li>墨/越/泰 海外仓</li>
+                        <li>供应链金融服务</li>
+                        <li>报关报检 AEO</li>
+                        <li>信用证/结汇配套</li>
+                    </ul>
+                    <a href="#" class="svc-cta">电商物流定制 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section advantages" id="advantages">
+        <div class="wrap">
+            <div class="s-head scroll-anim">
+                <div class="s-label">WHY CHOOSE LONGSAILING</div>
+                <h2 class="s-title">长帆四大核心服务优势</h2>
+                <p class="s-sub">时效 · 安全 · 价格 · 专业 — 四维服务优势，打造20余年值得信赖的长帆品牌口碑。</p>
+            </div>
+            <div class="adv-grid">
+                <div class="adv scroll-anim">
+                    <div class="adv-top"><div class="adv-num">1</div><h4>⚡ 时效优势</h4></div>
+                    <p>运输及时，问题处理快速响应，效率高：</p>
+                    <ul>
+                        <li>业务、拖车随时待命，第一时间响应</li>
+                        <li>大部分舱纸不超过1小时即可放出</li>
+                        <li>遇到问题直达处理者，无需层层上报</li>
+                        <li>电放速度快！与船公司直接签协议</li>
+                    </ul>
+                </div>
+                <div class="adv scroll-anim">
+                    <div class="adv-top"><div class="adv-num">2</div><h4>🛡️ 安全优势</h4></div>
+                    <p>货物运输即时追踪，全程安全有保障：</p>
+                    <ul>
+                        <li>每一台拖车装GPS，陆上全程掌控</li>
+                        <li>熟悉海外法规，高水平通关安全快捷</li>
+                        <li>与船公司直接订舱，源头控船期</li>
+                        <li>太平洋/平安保险任选，再加一道保险</li>
+                    </ul>
+                </div>
+                <div class="adv scroll-anim">
+                    <div class="adv-top"><div class="adv-num">3</div><h4>💰 价格优势</h4></div>
+                    <p>尊重每一分付出，在实干中创造运输价值：</p>
+                    <ul>
+                        <li>拖车、报关、海运一条龙，节省综合成本</li>
+                        <li>拖车准时、通关无忧，避免改船仓租</li>
+                        <li>保证船期航班，减少意外费用支出</li>
+                        <li>船公司定期合约运价，长期锁定成本</li>
+                    </ul>
+                </div>
+                <div class="adv scroll-anim">
+                    <div class="adv-top"><div class="adv-num">4</div><h4>🎓 专业优势</h4></div>
+                    <p>20+年专注国际物流，专家级团队全程VIP服务：</p>
+                    <ul>
+                        <li>1000多名员工一对一VIP服务配备</li>
+                        <li>资深业务+操作人员全程排忧解难</li>
+                        <li>主观失误零容忍，持续素质提升培训</li>
+                        <li>对码头与海关透彻了解，快速处理状况</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section process" id="process">
+        <div class="wrap">
+            <div class="s-head scroll-anim">
+                <div class="s-label">COOPERATION PROCESS</div>
+                <h2 class="s-title">海运出口合作 · 标准化6步流程</h2>
+                <p class="s-sub">从报价到提货，每一步都由长帆专职人员跟进，全程透明可查，让您省心更放心。</p>
+            </div>
+            <div class="proc-wrap scroll-anim">
+                <div class="proc-flow">
+                    <div class="pcard"><div class="pnum">1</div><h5>报价</h5><p>柜型、散货方数、HS编码、FBA地址，15分钟内出最优方案与报价</p></div>
+                    <div class="pcard"><div class="pnum">2</div><h5>订舱</h5><p>受理委托后第一时间确认船期，向船司锁舱，及时反馈SO信息</p></div>
+                    <div class="pcard"><div class="pnum">3</div><h5>装柜</h5><p>安排拖车到码头提柜，到指定地点装柜，贴封条后还柜至码头</p></div>
+                    <div class="pcard"><div class="pnum">4</div><h5>报关</h5><p>资深报关团队一般贸易报关，全程跟进进展，及时沟通协调</p></div>
+                    <div class="pcard"><div class="pnum">5</div><h5>结算</h5><p>开船后出具账单发票，通知预计到港时间，开船后即可电放</p></div>
+                    <div class="pcard"><div class="pnum">6</div><h5>提货</h5><p>到港第一时间清关与提货通知，或派送至指定仓库/FBA仓</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section history" id="history">
+        <div class="wrap">
+            <div class="s-head scroll-anim">
+                <div class="s-label">OUR HISTORY</div>
+                <h2 class="s-title">长风破浪 · 28年发展历程</h2>
+                <p class="s-sub">从深圳出发，走向世界。长帆与中国外贸行业一起成长，见证跨境物流20余年高速发展。</p>
+            </div>
+            <div class="tl">
+                <div class="tl-item scroll-anim">
+                    <div class="tl-card"><div class="tl-year">1997</div><h4>长帆品牌创立</h4><p>"长风破浪会有时，直挂云帆济沧海"，长帆在深圳诞生，成为深圳首批专注国际海运的专业货代。</p></div>
+                    <div class="tl-dot"></div>
+                </div>
+                <div class="tl-item scroll-anim">
+                    <div class="tl-card"><div class="tl-year">2000s</div><h4>资质升级与网络扩张</h4><p>获得国家一级货运代理、首批无船承运人NVOCC（No.03810）资质；广州、佛山、上海、宁波等分公司成立。</p></div>
+                    <div class="tl-dot"></div>
+                </div>
+                <div class="tl-item scroll-anim">
+                    <div class="tl-card"><div class="tl-year">2009</div><h4>全国物流50强</h4><p>获评"全国物流50强企业"，加入WCA、CGLN、CGLN等世界货运联盟，海外代理网络超百家。</p></div>
+                    <div class="tl-dot"></div>
+                </div>
+                <div class="tl-item scroll-anim">
+                    <div class="tl-card"><div class="tl-year">2016</div><h4>美国分公司成立</h4><p>Longsail USA Corporation 于2016年7月26日成立，长帆第一间美国分公司。清关速度快（最多一天），南加州派送准时（误差不超过15分钟）。</p></div>
+                    <div class="tl-dot"></div>
+                </div>
+                <div class="tl-item scroll-anim">
+                    <div class="tl-card"><div class="tl-year">2021</div><h4>武汉分公司成立</h4><p>2021年3月成立武汉分公司，拓展长江流域内河物流及中欧班列跨境运输服务，完善多式联运网络。</p></div>
+                    <div class="tl-dot"></div>
+                </div>
+                <div class="tl-item scroll-anim">
+                    <div class="tl-card"><div class="tl-year">2022</div><h4>硕沃 IT 平台上线</h4><p>自建"硕沃"SOWOLL物流IT平台，全链条数字化管理；海外分子公司陆续登陆美国、英国、德国、墨西哥、越南、泰国、沙特。</p></div>
+                    <div class="tl-dot"></div>
+                </div>
+                <div class="tl-item scroll-anim">
+                    <div class="tl-card"><div class="tl-year">2023</div><h4>AAAAA 级物流企业认证</h4><p>荣获中国物流与采购联合会颁发的最高级别AAAAA级物流企业认证；"大禹"系统实现全球应用。</p></div>
+                    <div class="tl-dot"></div>
+                </div>
+                <div class="tl-item scroll-anim">
+                    <div class="tl-card"><div class="tl-year">2024-2025</div><h4>全球海运50强</h4><p>荣登全球海运50强；SOWOLL平台年度查价突破300万次；北京、马来西亚、沙特分公司成立；2025年运输箱量60万TEU。</p></div>
+                    <div class="tl-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section branches" id="branches">
+        <div class="wrap">
+            <div class="s-head scroll-anim">
+                <div class="s-label">GLOBAL BRANCH NETWORK</div>
+                <h2 class="s-title">全球分支网络</h2>
+                <p class="s-sub">24家分子公司遍布全球，200+海外合作伙伴，构建全球化供应链服务网络</p>
+            </div>
+            <div class="br-map scroll-anim">
+                <div class="br-col domestic">
+                    <h3>
+                        <span class="br-head-l"><span class="br-flag">🇨🇳</span> 国内分公司</span>
+                        <span class="br-count">16+ 分公司</span>
+                    </h3>
+                    <p class="br-note">扎根中国主要港口与内陆枢纽，覆盖长三角、珠三角、环渤海及长江经济带。</p>
+                    <div class="br-nodes">
+                        <span class="br-node">广州<span class="br-yr">2002</span><span class="br-tip">2002年成立 · 广交会展览馆旁 · 90+人团队</span></span>
+                        <span class="br-node">佛山<span class="br-tip">珠三角核心节点</span></span>
+                        <span class="br-node">上海<span class="br-tip">长三角枢纽</span></span>
+                        <span class="br-node">宁波<span class="br-tip">东方大港</span></span>
+                        <span class="br-node">南京<span class="br-tip">长江流域</span></span>
+                        <span class="br-node">天津<span class="br-tip">环渤海枢纽</span></span>
+                        <span class="br-node">青岛<span class="br-tip">北方大港</span></span>
+                        <span class="br-node">成都<span class="br-tip">西部枢纽</span></span>
+                        <span class="br-node">武汉<span class="br-yr">2021</span><span class="br-tip">2021年3月成立 · 长江流域内河物流 + 中欧班列</span></span>
+                        <span class="br-node">长沙<span class="br-tip">中部枢纽</span></span>
+                        <span class="br-node">东莞<span class="br-yr">2012</span><span class="br-tip">2012年成立 · 制造业基地</span></span>
+                        <span class="br-node">北京<span class="br-tip">首都门户</span></span>
+                        <span class="br-node">厦门<span class="br-tip">东南沿海</span></span>
+                        <span class="br-node">汕头<span class="br-tip">粤东枢纽</span></span>
+                        <span class="br-node">珠海<span class="br-tip">粤港澳大湾区</span></span>
+                        <span class="br-node">江门<span class="br-tip">珠江西岸</span></span>
+                        <span class="br-node">惠州<span class="br-tip">珠三角东岸</span></span>
+                        <span class="br-node">鼎帆供应链<span class="br-tip">供应链金融</span></span>
+                        <span class="br-node">硕沃成都<span class="br-tip">SOWOLL 平台运营</span></span>
+                    </div>
+                </div>
+                <div class="br-col overseas">
+                    <h3>
+                        <span class="br-head-l"><span class="br-flag">🌏</span> 海外分公司</span>
+                        <span class="br-count">8+ 分公司</span>
+                    </h3>
+                    <p class="br-note">布局北美、欧洲、东南亚、中东核心市场，海外代理网络覆盖全球。</p>
+                    <div class="br-nodes">
+                        <span class="br-node">美国<span class="br-yr">2016</span><span class="br-tip">2016年7月26日 · 长帆第一间美国分公司</span></span>
+                        <span class="br-node">英国<span class="br-yr">2022</span><span class="br-tip">2022年成立 · 欧洲枢纽</span></span>
+                        <span class="br-node">德国<span class="br-tip">欧洲中心</span></span>
+                        <span class="br-node">墨西哥<span class="br-yr">2020</span><span class="br-tip">2020年成立 · 拉美市场</span></span>
+                        <span class="br-node">越南<span class="br-tip">东南亚制造基地</span></span>
+                        <span class="br-node">泰国<span class="br-yr">2022</span><span class="br-tip">2022年成立 · 东南亚枢纽</span></span>
+                        <span class="br-node">沙特<span class="br-yr">2024</span><span class="br-tip">2024年成立 · 中东市场</span></span>
+                        <span class="br-node">马来西亚<span class="br-tip">东盟枢纽</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="br-milestones scroll-anim">
+                <div class="br-ms">
+                    <div class="ms-year">2020</div>
+                    <ul>
+                        <li>25家全球分公司布局完成</li>
+                        <li>年运输 36万 TEU</li>
+                        <li>年营业额 33亿 RMB</li>
+                    </ul>
+                </div>
+                <div class="br-ms gold">
+                    <div class="ms-year">2024</div>
+                    <ul>
+                        <li>荣登全球海运 50 强</li>
+                        <li>SOWOLL 平台查价近 100万次</li>
+                        <li>持续扩展海外分支网络</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="br-cards scroll-anim">
+                <div class="br-card">
+                    <div class="bc-head">
+                        <div class="bc-flag">🇺🇸</div>
+                        <div>
+                            <div class="bc-name">Longsail USA Corporation</div>
+                            <div class="bc-year">成立于 2016 · 美国分公司</div>
+                        </div>
+                    </div>
+                    <p class="bc-desc">2016年7月26日成立，长帆第一间美国分公司。清关速度快（最多一天），南加州派送准时（误差不超过15分钟）。</p>
+                    <ul class="bc-svc"><li>海空运进出口</li><li>全美清关</li><li>派送到门</li><li>仓储 FBA</li><li>电商一件代发</li></ul>
+                </div>
+                <div class="br-card">
+                    <div class="bc-head">
+                        <div class="bc-flag">🇨🇳</div>
+                        <div>
+                            <div class="bc-name">广州分公司</div>
+                            <div class="bc-year">成立于 2002 · 90+人团队</div>
+                        </div>
+                    </div>
+                    <p class="bc-desc">座落于广交会展览馆旁。"海运+"一站式外贸供应链：垫付货款、仓储、拖车、通关、结汇、退税、信用证。</p>
+                    <ul class="bc-svc"><li>垫付货款</li><li>仓储拖车</li><li>通关结汇</li><li>退税信用证</li><li>HPL/CMA 线上订舱</li></ul>
+                </div>
+                <div class="br-card">
+                    <div class="bc-head">
+                        <div class="bc-flag">🇨🇳</div>
+                        <div>
+                            <div class="bc-name">武汉分公司</div>
+                            <div class="bc-year">成立于 2021 · 长江流域</div>
+                        </div>
+                    </div>
+                    <p class="bc-desc">2021年3月成立，拓展长江流域内河物流及中欧班列跨境运输服务，完善多式联运网络。</p>
+                    <ul class="bc-svc"><li>长江内河物流</li><li>中欧班列</li><li>多式联运</li><li>跨境运输</li></ul>
+                </div>
+                <div class="br-card">
+                    <div class="bc-head">
+                        <div class="bc-flag">🇲🇽</div>
+                        <div>
+                            <div class="bc-name">墨西哥分公司</div>
+                            <div class="bc-year">成立于 2020 · 拉美市场</div>
+                        </div>
+                    </div>
+                    <p class="bc-desc">2020年成立，至此长帆拥有 25 家全球分公司，进一步覆盖北美及拉美市场供应链服务。</p>
+                    <ul class="bc-svc"><li>北美拉美覆盖</li><li>25家全球分公司</li><li>跨境供应链</li></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section partners" id="partners">
+        <div class="wrap">
+            <div class="s-head scroll-anim">
+                <div class="s-label">SHIPPING PARTNERS</div>
+                <h2 class="s-title">合作船公司与航线网络</h2>
+                <p class="s-sub">与全球一线船公司建立长期战略合作，常年合约价 + 一手舱位资源</p>
+            </div>
+            <div class="pt-grid scroll-anim">
+                <div class="pt-card"><div class="pt-logo">HMM</div><h5>现代商船</h5><div class="pt-en">HYUNDAI MERCHANT MARINE</div></div>
+                <div class="pt-card"><div class="pt-logo">HPL</div><h5>赫伯罗特</h5><div class="pt-en">HAPAG-LLOYD</div></div>
+                <div class="pt-card"><div class="pt-logo">ONE</div><h5>海洋网联</h5><div class="pt-en">OCEAN NETWORK EXPRESS</div></div>
+                <div class="pt-card"><div class="pt-logo">EMC</div><h5>长荣海运</h5><div class="pt-en">EVERGREEN MARINE</div></div>
+                <div class="pt-card"><div class="pt-logo">CMA</div><h5>达飞轮船</h5><div class="pt-en">CMA CGM GROUP</div></div>
+                <div class="pt-card"><div class="pt-logo">SML</div><h5>阳明海运</h5><div class="pt-en">YANG MING MARINE</div></div>
+                <div class="pt-card"><div class="pt-logo">ZIM</div><h5>以星航运</h5><div class="pt-en">ZIM INTEGRATED SHIPPING</div></div>
+                <div class="pt-card"><div class="pt-logo">YML</div><h5>阳明海运</h5><div class="pt-en">YANG MING LINE</div></div>
+                <div class="pt-card"><div class="pt-logo">MAT</div><h5>美森轮船</h5><div class="pt-en">MATSON NAVIGATION</div></div>
+                <div class="pt-card"><div class="pt-logo">COS</div><h5>中远海运</h5><div class="pt-en">COSCO SHIPPING</div></div>
+                <div class="pt-card"><div class="pt-logo">OOC</div><h5>东方海外</h5><div class="pt-en">OOCL</div></div>
+                <div class="pt-card"><div class="pt-logo">WHL</div><h5>万海航运</h5><div class="pt-en">WAN HAI LINES</div></div>
+            </div>
+            <div class="pt-routes scroll-anim">
+                <h4>主要航线覆盖区域 · <span>11 大航线网络</span></h4>
+                <div class="rt-tags">
+                    <span class="rt-tag">中东</span>
+                    <span class="rt-tag">红海</span>
+                    <span class="rt-tag">印巴</span>
+                    <span class="rt-tag">欧洲</span>
+                    <span class="rt-tag">地中海</span>
+                    <span class="rt-tag">非洲</span>
+                    <span class="rt-tag">南美东</span>
+                    <span class="rt-tag">南美西</span>
+                    <span class="rt-tag">北美</span>
+                    <span class="rt-tag">澳洲</span>
+                    <span class="rt-tag">东南亚</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section faq" id="faq">
+        <div class="wrap">
+            <div class="s-head scroll-anim">
+                <div class="s-label">FAQ</div>
+                <h2 class="s-title">常见问题</h2>
+                <p class="s-sub">长帆国际物流为您解答海运出口常见疑问</p>
+            </div>
+            <div class="faq-list scroll-anim">
+                <details class="faq-item">
+                    <summary>
+                        <span class="faq-q-ico">Q1</span>
+                        <span class="faq-q-text">信用证真的安全吗？</span>
+                        <span class="faq-arrow">▾</span>
+                    </summary>
+                    <div class="faq-a-wrap"><div class="faq-a-inner">
+                        <p class="faq-a">作为国际贸易中最常用的结算方式之一，信用证支付一直被许多企业视作安全系数较高的结算方式，但随着国际贸易的发展，建议结合多种风控手段使用。</p>
+                    </div></div>
+                </details>
+                <details class="faq-item">
+                    <summary>
+                        <span class="faq-q-ico">Q2</span>
+                        <span class="faq-q-text">常见的产地证有哪几种？</span>
+                        <span class="faq-arrow">▾</span>
+                    </summary>
+                    <div class="faq-a-wrap"><div class="faq-a-inner">
+                        <p class="faq-a">产地证有 <strong>FORM A</strong>（普惠制）、<strong>FORM E</strong>（中国-东盟自贸区）、<strong>C/O</strong>（一般原产地证）等多种类型，根据目的国关税优惠需求选择。</p>
+                    </div></div>
+                </details>
+                <details class="faq-item">
+                    <summary>
+                        <span class="faq-q-ico">Q3</span>
+                        <span class="faq-q-text">深圳哪些海关是一线海关、哪些是二线海关？</span>
+                        <span class="faq-arrow">▾</span>
+                    </summary>
+                    <div class="faq-a-wrap"><div class="faq-a-inner">
+                        <p class="faq-a"><strong>一线海关</strong>指申报之后直接可以出境的海关；<strong>二线海关</strong>指申报之后必须再通过一线海关才能出境的海关。</p>
+                    </div></div>
+                </details>
+                <details class="faq-item">
+                    <summary>
+                        <span class="faq-q-ico">Q4</span>
+                        <span class="faq-q-text">美国航线的运价一般包含什么？</span>
+                        <span class="faq-arrow">▾</span>
+                    </summary>
+                    <div class="faq-a-wrap"><div class="faq-a-inner">
+                        <p class="faq-a">主要有海运价 (OCEAN Freight) + DDC (目的港提货费) + BAF + SPS + AMS (美国反恐单证费)。去美东全水陆另加 PTF 费用，小陆桥去美东则无 PTF。</p>
+                    </div></div>
+                </details>
+                <details class="faq-item">
+                    <summary>
+                        <span class="faq-q-ico">Q5</span>
+                        <span class="faq-q-text">什么叫全水陆？什么叫 MLB？</span>
+                        <span class="faq-arrow">▾</span>
+                    </summary>
+                    <div class="faq-a-wrap"><div class="faq-a-inner">
+                        <p class="faq-a"><strong>全水陆</strong>指美东航线基本港运输全部通过海运完成；<strong>MLB</strong> (小陆桥 MINI LAND BRIDGE) 指船公司将集装箱运到美国西岸基本港，再用拖卡拖至美国内陆点。</p>
+                    </div></div>
+                </details>
+                <details class="faq-item">
+                    <summary>
+                        <span class="faq-q-ico">Q6</span>
+                        <span class="faq-q-text">长帆的投诉建议渠道是什么？</span>
+                        <span class="faq-arrow">▾</span>
+                    </summary>
+                    <div class="faq-a-wrap"><div class="faq-a-inner">
+                        <p class="faq-a">投诉建议邮箱 <strong>fwjfglb@longsailing.net</strong>，投诉建议电话 <strong>0755-25791826</strong>。长帆承诺主观失误零容忍，持续提升服务质量。</p>
+                    </div></div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section contact" id="contact">
+        <div class="wrap">
+            <div class="cbox scroll-anim">
+                <div class="cinfo">
+                    <div class="s-label">CONTACT LONGSAILING</div>
+                    <h2>让跨境贸易更简单 · 立即联系长帆</h2>
+                    <p>全球24家分子公司、1000+专业团队随时待命。无论您在深圳、广州、上海、宁波、青岛，还是美国、英国、德国、墨西哥、越南、泰国、沙特，长帆都能为您提供一对一的VIP物流服务。</p>
+                    <ul class="clist">
+                        <li><span class="cicon">📞</span> 全国服务热线：0755-2510 7956（工作时间 08:30 - 22:00）</li>
+                        <li><span class="cicon">📧</span> 商务邮箱：sammy.cao@longsailing.net</li>
+                        <li><span class="cicon">📝</span> 投诉建议：fwjfglb@longsailing.net · 0755-25791826</li>
+                        <li><span class="cicon">📍</span> 深圳总部：深圳市罗湖区笋岗街道梅园路75号润弘大厦T2 6层 01B</li>
+                        <li><span class="cicon">🌐</span> 官方网站：www.longsailing.net</li>
+                        <li><span class="cicon">💼</span> 国内分支：穗/佛/顺/沪/甬/合/青/京/津/厦/汕/珠/江/莞/惠/汉等</li>
+                        <li><span class="cicon">🌏</span> 海外分支：美/英/德/墨/越/泰/沙特/马来西亚等</li>
+                    </ul>
+                    <div class="ctagroup">
+                        <button class="cbtn light">📋 15分钟获取报价</button>
+                        <button class="cbtn line">🌏 查看全球分支网络</button>
+                    </div>
+                </div>
+                <div class="cqr">
+                    <div class="qr">📱</div>
+                    <strong>关注长帆官方微信</strong>
+                    <span>在线查价 · 订单追踪<br>最新航线 · 行业资讯<br>一对一VIP顾问服务</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="ft-top">
+            <div class="ft-brand">
+                <div class="nav-brand" style="margin-bottom: 12px;">
+                    <div class="nav-logo">⚓</div>
+                    <div class="nav-name" style="color:#fff;">长帆国际物流<small style="color:var(--ls-warm);">LONGSAILING LOGISTICS</small></div>
+                </div>
+                <p>深圳市长帆国际物流股份有限公司（Longsailing International） — 让跨境贸易更简单。AAAAA级综合物流服务企业，NVOCC无船承运人，深圳市货代协会副会长单位，WCA/CGLN成员。海运整柜拼箱、空运、多式联运、保税仓储、跨境电商，全球24家分子公司，1000+专业人才。</p>
+            </div>
+            <div class="ft-col"><h5>海运服务</h5><ul>
+                <li><a href="#">整柜 FCL 服务</a></li>
+                <li><a href="#">拼箱 LCL 服务</a></li>
+                <li><a href="#">特种柜 / 危险品</a></li>
+                <li><a href="#">美森 / 以星 快船</a></li>
+                <li><a href="#">FBA 海运头程</a></li>
+                <li><a href="#">双清包税 DDP</a></li>
+            </ul></div>
+            <div class="ft-col"><h5>空运 / 多式</h5><ul>
+                <li><a href="#">国际空运</a></li>
+                <li><a href="#">国际快递代理</a></li>
+                <li><a href="#">空派 / 铁派专线</a></li>
+                <li><a href="#">欧洲卡航</a></li>
+                <li><a href="#">中越 / 中老 陆运</a></li>
+                <li><a href="#">海铁 / 海空联运</a></li>
+            </ul></div>
+            <div class="ft-col"><h5>仓储 / 电商</h5><ul>
+                <li><a href="#">深圳保税区仓储</a></li>
+                <li><a href="#">海外仓一件代发</a></li>
+                <li><a href="#">跨境电商物流</a></li>
+                <li><a href="#">供应链金融</a></li>
+                <li><a href="#">报关 / 报检</a></li>
+                <li><a href="#">信用证 / 结汇</a></li>
+            </ul></div>
+            <div class="ft-col"><h5>关于长帆</h5><ul>
+                <li><a href="#">公司介绍</a></li>
+                <li><a href="#">发展历程</a></li>
+                <li><a href="#">全球分子公司</a></li>
+                <li><a href="#">企业资质与荣誉</a></li>
+                <li><a href="#">加入长帆</a></li>
+                <li><a href="#">新闻中心</a></li>
+            </ul></div>
+        </div>
+        <div class="ft-bottom">
+            <span>© 1997-2026 深圳市长帆国际物流股份有限公司 LONGSAILING INTERNATIONAL LOGISTICS CO., LTD.</span>
+            <span>粤ICP备05073678号 · NVOCC NO.03810 · 中物联AAAAA级物流 · WCA/CGLN会员单位</span>
+        </div>
+    </footer>
+
+    <script>
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('shrink', window.scrollY > 40);
+        });
+
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.scroll-anim').forEach(el => obs.observe(el));
+
+        const numObs = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting && e.target.classList.contains('fact')) {
+                    const el = e.target.querySelector('.fact-num');
+                    const orig = el.textContent;
+                    if (orig.includes('AAAAA') || orig.includes('1997')) { numObs.unobserve(e.target); return; }
+                    const m = orig.match(/^([\d.]+)(.*)$/);
+                    if (!m) return;
+                    let cur = 0, target = parseFloat(m[1]), suf = m[2];
+                    const step = Math.max(0.1, target / 55);
+                    const t = setInterval(() => {
+                        cur += step;
+                        if (cur >= target) { cur = target; clearInterval(t); }
+                        const isInt = Number.isInteger(target);
+                        el.textContent = (isInt ? Math.floor(cur) : cur.toFixed(0)) + suf;
+                    }, 24);
+                    numObs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.fact').forEach(s => numObs.observe(s));
+
+        // 服务卡片 3D 倾斜悬停
+        document.querySelectorAll('.svc').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const r = card.getBoundingClientRect();
+                const rotateY = ((e.clientX - r.left - r.width / 2) / (r.width / 2)) * 8;
+                const rotateX = -((e.clientY - r.top - r.height / 2) / (r.height / 2)) * 8;
+                card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-12px)`;
+            });
+            card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+        });
+
+        // 优势卡片光晕跟随鼠标
+        document.querySelectorAll('.adv').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const r = card.getBoundingClientRect();
+                card.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+                card.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+            });
+        });
+
+        // 流程卡片依次亮起（滚动到视口时间隔200ms高亮）
+        const procFlow = document.querySelector('.proc-flow');
+        const pcards = document.querySelectorAll('.pcard');
+        const procObs = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    pcards.forEach((p, i) => setTimeout(() => p.classList.add('lit'), i * 200));
+                    procObs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.3 });
+        if (procFlow) procObs.observe(procFlow);
+
+        document.querySelectorAll('.btn, .cbtn, .svc-cta, .nav-menu a').forEach(b => {
+            const t = (b.textContent || '').trim();
+            if (t.includes('报价') || t.includes('查价') || t.includes('客服') || t.includes('空运') || t.includes('海运') || t.includes('拼箱') || t.includes('仓储') || t.includes('定制') || t.includes('渠道') || t.includes('详情') || t.includes('联系') || t.includes('网络') || t.includes('分支')) {
+                b.addEventListener('click', e => {
+                    e.preventDefault();
+                    alert('长帆国际物流 · 一对一VIP顾问为您服务！\n\n📞 0755-2510 7956\n📧 sammy.cao@longsailing.net\n📍 深圳市罗湖区梅园路75号润弘大厦T2 6层\n🌐 www.longsailing.net');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

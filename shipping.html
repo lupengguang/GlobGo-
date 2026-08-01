@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海上航行 · 航线中心 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --ship-deep: #0a1628;
+            --ship-ocean: #0d2847;
+            --ship-blue: #1e90ff;
+            --ship-cyan: #00bfff;
+            --ship-gold: #d4a853;
+            --ship-cream: #f0f4f8;
+            --ship-sand: #c2a87a;
+            --ship-dark: #06101f;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', sans-serif;
+            overflow-x: hidden;
+            background: var(--ship-dark);
+            color: var(--ship-cream);
+        }
+
+        .hero-header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 20px 40px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(10, 22, 40, 0.4); backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .hero-header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .hero-header.scrolled { background: rgba(10, 22, 40, 0.92); padding: 15px 40px; }
+        .logo {
+            font-size: 24px; font-weight: bold;
+            background: linear-gradient(135deg, var(--ship-blue), var(--ship-cyan));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9); text-decoration: none; font-weight: 500;
+            position: relative; padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px);
+            border: 1px solid rgba(30, 144, 255, 0.15); border-radius: 20px;
+            transition: all 0.3s ease; font-size: 14px;
+        }
+        .nav-links a:hover {
+            background: rgba(30, 144, 255, 0.12); border-color: rgba(30, 144, 255, 0.4);
+            color: var(--ship-cyan); box-shadow: 0 0 15px rgba(30, 144, 255, 0.15);
+        }
+        .dropdown { position: relative; }
+        .dropdown > a {
+            display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+            padding: 8px 16px; font-weight: 500; font-size: inherit; line-height: 1;
+            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px);
+            border: 1px solid rgba(30, 144, 255, 0.15); border-radius: 20px;
+            transition: all 0.3s ease; cursor: pointer; color: rgba(255, 255, 255, 0.9);
+        }
+        .dropdown > a:hover {
+            background: rgba(30, 144, 255, 0.12); border-color: rgba(30, 144, 255, 0.4);
+            color: var(--ship-cyan);
+        }
+        .dropdown-content {
+            display: none; position: absolute; top: calc(100% + 15px); left: 0;
+            background: rgba(10, 22, 40, 0.7); backdrop-filter: blur(25px);
+            border: 1px solid rgba(30, 144, 255, 0.1); border-radius: 20px;
+            min-width: 180px; padding: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            z-index: 1001; animation: dropdownFadeIn 0.3s ease;
+        }
+        @keyframes dropdownFadeIn { from { opacity: 0; transform: translateY(-10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .dropdown.active .dropdown-content { display: block; }
+        .dropdown-content a {
+            display: flex; align-items: center; gap: 10px; padding: 12px 15px;
+            color: rgba(255, 255, 255, 0.85); text-decoration: none; border-radius: 12px;
+            transition: all 0.3s ease; font-size: 14px;
+        }
+        .dropdown-content a:hover { background: rgba(30, 144, 255, 0.15); color: var(--ship-cyan); transform: translateX(5px); }
+        .auth-buttons { display: flex; gap: 15px; }
+        .btn { padding: 10px 25px; border-radius: 25px; font-weight: 600; border: none; cursor: pointer; font-size: 14px; transition: all 0.3s ease; }
+        .btn-primary { background: linear-gradient(135deg, var(--ship-blue), var(--ship-cyan)); color: #fff; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(30, 144, 255, 0.4); }
+        .btn-secondary { background: transparent; color: #fff; border: 2px solid var(--ship-cyan); }
+        .btn-secondary:hover { background: var(--ship-cyan); color: var(--ship-dark); }
+        .mobile-menu-btn { display: none; background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
+
+        .back-btn {
+            position: fixed; top: 90px; left: 30px; z-index: 999;
+            display: flex; align-items: center; gap: 8px;
+            padding: 12px 24px; background: rgba(10, 22, 40, 0.6); backdrop-filter: blur(15px);
+            border: 1px solid rgba(30, 144, 255, 0.2); border-radius: 30px;
+            color: var(--ship-cream); text-decoration: none; font-size: 14px; font-weight: 500;
+            transition: all 0.3s ease; cursor: pointer;
+        }
+        .back-btn:hover {
+            background: rgba(30, 144, 255, 0.15); border-color: var(--ship-cyan);
+            transform: translateX(-5px); box-shadow: 0 5px 20px rgba(30, 144, 255, 0.2);
+        }
+        .back-btn .arrow { font-size: 18px; transition: transform 0.3s ease; }
+        .back-btn:hover .arrow { transform: translateX(-3px); }
+
+        .hero {
+            position: relative; height: 100vh;
+            background: linear-gradient(rgba(10, 22, 40, 0.3), rgba(10, 22, 40, 0.7)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20cruise%20ship%20sailing%20on%20blue%20ocean%20sea%20voyage&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 30% 50%, transparent 0%, rgba(10, 22, 40, 0.4) 100%);
+        }
+        .hero-waves {
+            position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C200,100 400,20 600,60 C800,100 1000,20 1200,60 L1200,120 L0,120 Z' fill='%230a1628'/%3E%3C/svg%3E") bottom/cover no-repeat;
+            animation: waveMove 8s ease-in-out infinite;
+        }
+        @keyframes waveMove {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-30px); }
+        }
+        .hero-content { max-width: 1000px; padding: 0 20px; animation: fadeInUp 1.2s ease; position: relative; z-index: 2; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 24px; margin-bottom: 25px;
+            background: rgba(30, 144, 255, 0.15); border: 1px solid rgba(30, 144, 255, 0.3);
+            border-radius: 30px; color: var(--ship-cyan); font-size: 0.9rem; letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        .hero h1 {
+            font-size: 5.5rem; margin-bottom: 20px; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            font-weight: 700; line-height: 1.1;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--ship-blue), var(--ship-cyan), var(--ship-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero p {
+            font-size: 1.4rem; margin-bottom: 35px; color: rgba(255, 255, 255, 0.85);
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5); font-style: italic;
+        }
+        .hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .hero-btn {
+            padding: 16px 40px; font-size: 1.05rem; border: none; border-radius: 35px;
+            cursor: pointer; font-weight: 600; transition: all 0.3s ease;
+        }
+        .hero-btn.primary { background: linear-gradient(135deg, var(--ship-blue), var(--ship-cyan)); color: #fff; }
+        .hero-btn.primary:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(30, 144, 255, 0.4); }
+        .hero-btn.secondary { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); }
+        .hero-btn.secondary:hover { background: rgba(255, 255, 255, 0.15); border-color: var(--ship-cyan); }
+
+        .scroll-indicator {
+            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+            color: var(--ship-cyan); font-size: 2rem; animation: bounce 2s infinite; z-index: 2;
+        }
+        @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        .section { padding: 100px 20px; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title .subtitle {
+            color: var(--ship-cyan); font-size: 0.9rem; letter-spacing: 4px;
+            text-transform: uppercase; margin-bottom: 10px; font-weight: 600;
+        }
+        .section-title h2 { font-size: 2.8rem; color: var(--ship-cream); margin-bottom: 15px; font-weight: 700; }
+        .section-title p { color: rgba(255, 255, 255, 0.6); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        .companies-section { background: linear-gradient(180deg, var(--ship-dark), var(--ship-ocean)); }
+        .companies-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; max-width: 1300px; margin: 0 auto; }
+        .company-card {
+            background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(30, 144, 255, 0.1);
+            border-radius: 25px; overflow: hidden; transition: all 0.5s ease;
+            position: relative;
+        }
+        .company-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--ship-blue), var(--ship-cyan));
+            transform: scaleX(0); transform-origin: left; transition: transform 0.5s ease;
+        }
+        .company-card:hover { transform: translateY(-10px); border-color: rgba(30, 144, 255, 0.35); box-shadow: 0 25px 50px rgba(0,0,0,0.4); }
+        .company-card:hover::before { transform: scaleX(1); }
+        .company-header { padding: 40px 30px 30px; text-align: center; }
+        .company-logo {
+            width: 80px; height: 80px; margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--ship-blue), var(--ship-cyan));
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; box-shadow: 0 10px 30px rgba(30, 144, 255, 0.3);
+            transition: transform 0.5s ease;
+        }
+        .company-card:hover .company-logo { transform: rotate(15deg) scale(1.1); }
+        .company-tag {
+            display: inline-block; padding: 4px 14px; margin-bottom: 12px;
+            background: rgba(30, 144, 255, 0.15); border: 1px solid rgba(30, 144, 255, 0.25);
+            border-radius: 15px; color: var(--ship-cyan); font-size: 0.75rem; font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .company-name { font-size: 1.5rem; color: var(--ship-cream); margin-bottom: 6px; font-weight: 700; }
+        .company-en { color: rgba(255, 255, 255, 0.5); font-size: 0.85rem; letter-spacing: 1px; }
+        .company-body { padding: 0 30px 30px; }
+        .company-desc { color: rgba(255, 255, 255, 0.7); line-height: 1.8; font-size: 0.95rem; margin-bottom: 20px; }
+        .company-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+        .company-stat {
+            background: rgba(30, 144, 255, 0.08); border: 1px solid rgba(30, 144, 255, 0.12);
+            border-radius: 15px; padding: 15px; text-align: center;
+        }
+        .company-stat .val { font-size: 1.5rem; color: var(--ship-cyan); font-weight: 700; }
+        .company-stat .lbl { font-size: 0.75rem; color: rgba(255, 255, 255, 0.5); margin-top: 4px; }
+        .company-features { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; }
+        .company-features span {
+            padding: 5px 12px; background: rgba(30, 144, 255, 0.1); border: 1px solid rgba(30, 144, 255, 0.2);
+            border-radius: 12px; color: var(--ship-cyan); font-size: 0.8rem;
+        }
+        .company-cta {
+            display: block; text-align: center; padding: 14px;
+            background: linear-gradient(135deg, rgba(30, 144, 255, 0.15), rgba(0, 191, 255, 0.1));
+            border: 1px solid rgba(30, 144, 255, 0.3); border-radius: 15px;
+            color: var(--ship-cyan); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        .company-cta:hover { background: linear-gradient(135deg, var(--ship-blue), var(--ship-cyan)); color: #fff; }
+
+        .routes-section { background: var(--ship-ocean); }
+        .routes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; max-width: 1300px; margin: 0 auto; }
+        .route-card {
+            background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(30, 144, 255, 0.1);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s ease; cursor: pointer;
+        }
+        .route-card:hover { transform: translateY(-8px); border-color: rgba(30, 144, 255, 0.35); box-shadow: 0 20px 45px rgba(0,0,0,0.4); }
+        .route-image { height: 200px; overflow: hidden; position: relative; }
+        .route-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .route-card:hover .route-image img { transform: scale(1.1); }
+        .route-badge {
+            position: absolute; top: 12px; left: 12px;
+            background: rgba(10, 22, 40, 0.85); backdrop-filter: blur(10px);
+            padding: 6px 14px; border-radius: 15px; font-size: 0.75rem; font-weight: 700;
+            color: var(--ship-cyan); letter-spacing: 1px;
+        }
+        .route-info { padding: 22px; }
+        .route-title { font-size: 1.3rem; color: var(--ship-cream); margin-bottom: 6px; font-weight: 700; }
+        .route-desc { color: rgba(255, 255, 255, 0.6); font-size: 0.9rem; margin-bottom: 12px; line-height: 1.6; }
+        .route-meta { display: flex; justify-content: space-between; align-items: center; }
+        .route-duration { color: var(--ship-cyan); font-size: 0.85rem; font-weight: 600; }
+        .route-price { color: var(--ship-gold); font-size: 1.2rem; font-weight: 700; }
+
+        .stats-section {
+            background: linear-gradient(135deg, var(--ship-ocean), var(--ship-dark));
+            padding: 80px 20px; position: relative; overflow: hidden;
+        }
+        .stats-section::before {
+            content: ''; position: absolute; inset: 0;
+            background: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ship&image_size=landscape_16_9') center/cover;
+            opacity: 0.08;
+        }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; max-width: 1100px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+        .stat-item { padding: 20px; }
+        .stat-item .value { font-size: 3.5rem; color: var(--ship-cyan); font-weight: 700; margin-bottom: 8px; }
+        .stat-item .label { font-size: 1rem; color: rgba(255, 255, 255, 0.7); }
+
+        .featured-section { background: var(--ship-dark); }
+        .featured-container { max-width: 1200px; margin: 0 auto; }
+        .featured-tabs { display: flex; justify-content: center; gap: 15px; margin-bottom: 40px; flex-wrap: wrap; }
+        .tab-btn {
+            padding: 12px 28px; background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(30, 144, 255, 0.15); border-radius: 25px;
+            color: rgba(255, 255, 255, 0.7); cursor: pointer; font-weight: 600; font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background: linear-gradient(135deg, var(--ship-blue), var(--ship-cyan));
+            color: #fff; border-color: transparent; box-shadow: 0 5px 20px rgba(30, 144, 255, 0.3);
+        }
+        .featured-content { display: none; }
+        .featured-content.active { display: block; animation: fadeInUp 0.6s ease; }
+        .featured-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
+
+        .cta-section {
+            position: relative; padding: 120px 20px; text-align: center;
+            background: linear-gradient(rgba(10, 22, 40, 0.75), rgba(10, 22, 40, 0.85)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20cruise%20ship&image_size=landscape_16_9');
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+        .cta-content { max-width: 700px; margin: 0 auto; }
+        .cta-content h2 { font-size: 3rem; color: var(--ship-cream); margin-bottom: 20px; font-weight: 700; }
+        .cta-content h2 span { color: var(--ship-cyan); }
+        .cta-content p { color: rgba(255, 255, 255, 0.8); font-size: 1.2rem; margin-bottom: 35px; }
+        .cta-btn {
+            padding: 18px 50px; font-size: 1.1rem; border: none; border-radius: 35px;
+            background: linear-gradient(135deg, var(--ship-blue), var(--ship-cyan)); color: #fff;
+            cursor: pointer; font-weight: 700; transition: all 0.3s ease;
+        }
+        .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(30, 144, 255, 0.4); }
+
+        footer { background: #06101f; padding: 60px 20px 20px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-section h4 { color: var(--ship-cream); margin-bottom: 20px; font-size: 1rem; }
+        .footer-section a { display: block; color: rgba(255, 255, 255, 0.5); text-decoration: none; margin-bottom: 10px; transition: color 0.3s; }
+        .footer-section a:hover { color: var(--ship-cyan); }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(30, 144, 255, 0.1); color: rgba(255, 255, 255, 0.4); }
+
+        .mobile-menu { display: none; position: fixed; top: 70px; left: 0; right: 0; background: rgba(10, 22, 40, 0.98); backdrop-filter: blur(10px); padding: 20px; z-index: 999; }
+        .mobile-menu.active { display: block; }
+        .mobile-menu ul { list-style: none; }
+        .mobile-menu ul li { margin-bottom: 15px; }
+        .mobile-menu ul li a { color: var(--ship-cream); text-decoration: none; display: block; padding: 10px 0; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; } .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 3rem; }
+            .back-btn { top: 80px; left: 15px; }
+        }
+
+        .scroll-animation { opacity: 0; transform: translateY(40px); transition: all 0.9s ease; }
+        .scroll-animation.visible { opacity: 1; transform: translateY(0); }
+
+        .deco-blob {
+            position: absolute; border-radius: 50%; filter: blur(80px);
+            opacity: 0.15; pointer-events: none; z-index: 0;
+        }
+        .deco-blob.blue { background: var(--ship-blue); width: 300px; height: 300px; top: 20%; left: -10%; }
+        .deco-blob.cyan { background: var(--ship-cyan); width: 250px; height: 250px; bottom: 10%; right: -5%; }
+    </style>
+</head>
+<body>
+    <header class="hero-header" id="heroHeader">
+        <div class="logo">GoGlobe</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html#search-section">搜索</a></li>
+                <li><a href="index.html#destinations">目的地</a></li>
+                <li><a href="services.html">服务</a></li>
+                <li class="dropdown">
+                    <a href="rentals.html">租赁 ▼</a>
+                    <div class="dropdown-content">
+                        <a href="car-rental.html">🚗 汽车租赁</a>
+                        <a href="boats-rental.html">⛵ 船只租赁</a>
+                        <a href="motorcycle-rental.html">🏍️ 摩托车租赁</a>
+                    </div>
+                </li>
+                <li><a href="index.html#reviews">评论</a></li>
+                <li><a href="index.html#subscribe">订阅</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <button class="btn btn-secondary">登录</button>
+            <button class="btn btn-primary">注册</button>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    </header>
+
+    <a href="index.html#services" class="back-btn">
+        <span class="arrow">←</span>
+        <span>返回首页</span>
+    </a>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="index.html#search-section">搜索</a></li>
+            <li><a href="index.html#destinations">目的地</a></li>
+            <li><a href="services.html">服务</a></li>
+            <li><a href="car-rental.html">汽车租赁</a></li>
+            <li><a href="boats-rental.html">船只租赁</a></li>
+            <li><a href="motorcycle-rental.html">摩托车租赁</a></li>
+            <li><a href="index.html#reviews">评论</a></li>
+            <li><a href="index.html#subscribe">订阅</a></li>
+        </ul>
+    </div>
+
+    <section class="hero">
+        <div class="deco-blob blue"></div>
+        <div class="deco-blob cyan"></div>
+        <div class="hero-content">
+            <span class="hero-tag">海上航行 · Sea Voyage</span>
+            <h1>航线中心 <span>Shipping Routes</span></h1>
+            <p>跨越山海，连通世界 — 三大航运集团，为您开启全球海上旅程</p>
+            <div class="hero-btns">
+                <button class="hero-btn primary">查看航线</button>
+                <button class="hero-btn secondary">预订船票</button>
+            </div>
+        </div>
+        <div class="hero-waves"></div>
+        <div class="scroll-indicator">⌄</div>
+    </section>
+
+    <section class="section companies-section">
+        <div class="section-title scroll-animation">
+            <div class="subtitle">Shipping Partners</div>
+            <h2>三大航运集团</h2>
+            <p>深耕海洋数十载，连通粤港澳大湾区与全球主要港口</p>
+        </div>
+        <div class="companies-grid">
+            <div class="company-card scroll-animation" onclick="window.location.href='shenzhen-shipping.html'" style="cursor: pointer;">
+                <div class="company-header">
+                    <div class="company-logo">🚢</div>
+                    <span class="company-tag">SINCE 1982</span>
+                    <h3 class="company-name">深圳航运集团</h3>
+                    <div class="company-en">Shenzhen Shipping Group</div>
+                </div>
+                <div class="company-body">
+                    <p class="company-desc">深圳经济特区成立后的综合性港航企业，深耕海洋40年，业务涵盖海上高速客运、远近洋物流运输、滨海旅游等多元领域。</p>
+                    <div class="company-stats">
+                        <div class="company-stat"><div class="val">20</div><div class="lbl">艘高速客船</div></div>
+                        <div class="company-stat"><div class="val">14</div><div class="lbl">条固定航线</div></div>
+                        <div class="company-stat"><div class="val">340万</div><div class="lbl">人次/年</div></div>
+                        <div class="company-stat"><div class="val">500万</div><div class="lbl">吨承运/年</div></div>
+                    </div>
+                    <div class="company-features">
+                        <span>🌊 高速客运</span>
+                        <span>📦 远洋货运</span>
+                        <span>🏝️ 滨海旅游</span>
+                        <span>⚓ 港口装卸</span>
+                    </div>
+                    <a href="shenzhen-shipping.html" class="company-cta" onclick="event.stopPropagation();">查看详情 →</a>
+                </div>
+            </div>
+
+            <div class="company-card scroll-animation" onclick="window.location.href='chinatrans.html'" style="cursor: pointer;">
+                <div class="company-header">
+                    <div class="company-logo">🌐</div>
+                    <span class="company-tag">SINCE 2001</span>
+                    <h3 class="company-name">华运国际物流</h3>
+                    <div class="company-en">Chinatrans International</div>
+                </div>
+                <div class="company-body">
+                    <p class="company-desc">国家级高新技术企业，综合物流服务供应商。业务涵盖无船承运、国际海运、空运快递、跨境电商、中欧班列等，服务网络覆盖全球120余国。</p>
+                    <div class="company-stats">
+                        <div class="company-stat"><div class="val">120+</div><div class="lbl">服务国家</div></div>
+                        <div class="company-stat"><div class="val">300+</div><div class="lbl">全球港口</div></div>
+                        <div class="company-stat"><div class="val">20+</div><div class="lbl">国内分支</div></div>
+                        <div class="company-stat"><div class="val">61.58亿</div><div class="lbl">营收/年</div></div>
+                    </div>
+                    <div class="company-features">
+                        <span>🚢 无船承运</span>
+                        <span>✈️ 空运快递</span>
+                        <span>🛤️ 中欧班列</span>
+                        <span>🛒 跨境电商</span>
+                    </div>
+                    <a href="chinatrans.html" class="company-cta" onclick="event.stopPropagation();">查看详情 →</a>
+                </div>
+            </div>
+
+            <div class="company-card scroll-animation" onclick="window.location.href='longsailing.html'" style="cursor: pointer;">
+                <div class="company-header">
+                    <div class="company-logo">⚓</div>
+                    <span class="company-tag">SINCE 1997</span>
+                    <h3 class="company-name">长帆国际物流</h3>
+                    <div class="company-en">Longsailing International</div>
+                </div>
+                <div class="company-body">
+                    <p class="company-desc">出自李白"长风破浪会有时"的诗意，AAAAA级物流企业。以海运为核心，在全球设立24家分子公司，2025年运输箱量达60万TEU。</p>
+                    <div class="company-stats">
+                        <div class="company-stat"><div class="val">24</div><div class="lbl">全球分支</div></div>
+                        <div class="company-stat"><div class="val">60万</div><div class="lbl">TEU/年</div></div>
+                        <div class="company-stat"><div class="val">1000+</div><div class="lbl">专业员工</div></div>
+                        <div class="company-stat"><div class="val">5A</div><div class="lbl">物流认证</div></div>
+                    </div>
+                    <div class="company-features">
+                        <span>🌊 海运整柜</span>
+                        <span>📦 海运拼箱</span>
+                        <span>✈️ 国际空运</span>
+                        <span>🔗 多式联运</span>
+                    </div>
+                    <a href="longsailing.html" class="company-cta" onclick="event.stopPropagation();">查看详情 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section routes-section">
+        <div class="section-title scroll-animation">
+            <div class="subtitle">Featured Routes</div>
+            <h2>热门航线推荐</h2>
+            <p>粤港澳大湾区海上客运航线 · 全球海运物流网络 · 一站式预订</p>
+        </div>
+        <div class="routes-grid">
+            <div class="route-card scroll-animation">
+                <div class="route-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sydney%20Harbour%20Bridge&image_size=landscape_4_3" alt="蛇口-珠海">
+                    <span class="route-badge">🚢 高速客船</span>
+                </div>
+                <div class="route-info">
+                    <h3 class="route-title">蛇口 → 九洲港</h3>
+                    <p class="route-desc">深圳至珠海核心客运航线，每日110+班次，航程70分钟，港珠澳大桥观光体验。</p>
+                    <div class="route-meta">
+                        <span class="route-duration">⏱ 70分钟</span>
+                        <span class="route-price">¥ 120起</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="route-card scroll-animation">
+                <div class="route-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tropical%20beach&image_size=landscape_4_3" alt="蛇口-香港">
+                    <span class="route-badge">🚢 高速客船</span>
+                </div>
+                <div class="route-info">
+                    <h3 class="route-title">蛇口 → 香港中港城</h3>
+                    <p class="route-desc">深港水上直通车，航程60分钟，直达香港尖沙咀核心商业区与海港。</p>
+                    <div class="route-meta">
+                        <span class="route-duration">⏱ 60分钟</span>
+                        <span class="route-price">¥ 150起</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="route-card scroll-animation">
+                <div class="route-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Great%20Barrier%20Reef&image_size=landscape_4_3" alt="海运-东南亚">
+                    <span class="route-badge">📦 海运整柜</span>
+                </div>
+                <div class="route-info">
+                    <h3 class="route-title">深圳 → 东南亚</h3>
+                    <p class="route-desc">盐田港出发，覆盖新加坡、林查班、巴生港等东南亚核心港口，海运整柜/拼箱服务。</p>
+                    <div class="route-meta">
+                        <span class="route-duration">⏱ 3-5天</span>
+                        <span class="route-price">询洽</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="route-card scroll-animation">
+                <div class="route-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ship&image_size=landscape_4_3" alt="海运-北美">
+                    <span class="route-badge">📦 海运整柜</span>
+                </div>
+                <div class="route-info">
+                    <h3 class="route-title">深圳 → 美西</h3>
+                    <p class="route-desc">跨太平洋航线，直达洛杉矶、长滩、奥克兰港，提供FBA头程与海外仓一件代发。</p>
+                    <div class="route-meta">
+                        <span class="route-duration">⏱ 18-22天</span>
+                        <span class="route-price">询洽</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="route-card scroll-animation">
+                <div class="route-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sydney%20Opera%20House&image_size=landscape_4_3" alt="海运-欧洲">
+                    <span class="route-badge">📦 海运直达</span>
+                </div>
+                <div class="route-info">
+                    <h3 class="route-title">深圳 → 欧洲</h3>
+                    <p class="route-desc">经苏伊士运河直达汉堡、鹿特丹、安特卫普等欧洲基本港，拼箱直拼时效快。</p>
+                    <div class="route-meta">
+                        <span class="route-duration">⏱ 30-35天</span>
+                        <span class="route-price">询洽</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="route-card scroll-animation">
+                <div class="route-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=crocodile&image_size=landscape_4_3" alt="海运-南美">
+                    <span class="route-badge">📦 海运拼箱</span>
+                </div>
+                <div class="route-info">
+                    <h3 class="route-title">深圳 → 南美</h3>
+                    <p class="route-desc">直达圣保罗、布宜诺斯艾利斯、圣地亚哥等南美主要港口，支持双清包税服务。</p>
+                    <div class="route-meta">
+                        <span class="route-duration">⏱ 35-45天</span>
+                        <span class="route-price">询洽</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item scroll-animation">
+                <div class="value">20+</div>
+                <div class="label">高速客船船队</div>
+            </div>
+            <div class="stat-item scroll-animation">
+                <div class="value">110+</div>
+                <div class="label">每日客运班次</div>
+            </div>
+            <div class="stat-item scroll-animation">
+                <div class="value">120+</div>
+                <div class="label">服务国家</div>
+            </div>
+            <div class="stat-item scroll-animation">
+                <div class="value">300+</div>
+                <div class="label">全球港口网络</div>
+            </div>
+            <div class="stat-item scroll-animation">
+                <div class="value">60万</div>
+                <div class="label">TEU年运输量</div>
+            </div>
+            <div class="stat-item scroll-animation">
+                <div class="value">5A</div>
+                <div class="label">最高物流认证</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section featured-section">
+        <div class="section-title scroll-animation">
+            <div class="subtitle">Service Categories</div>
+            <h2>服务分类</h2>
+            <p>选择您需要的物流服务类型</p>
+        </div>
+        <div class="featured-container">
+            <div class="featured-tabs scroll-animation">
+                <button class="tab-btn active" data-tab="passenger">🚢 客运航线</button>
+                <button class="tab-btn" data-tab="ocean">🌊 海运物流</button>
+                <button class="tab-btn" data-tab="air">✈️ 空运快递</button>
+                <button class="tab-btn" data-tab="rail">🛤️ 中欧班列</button>
+            </div>
+
+            <div class="featured-content active" data-content="passenger">
+                <div class="featured-grid">
+                    <div class="route-card">
+                        <div class="route-image">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sydney%20Opera%20House&image_size=landscape_4_3" alt="深港专线">
+                            <span class="route-badge">每日110+班</span>
+                        </div>
+                        <div class="route-info">
+                            <h3 class="route-title">深港水上快线</h3>
+                            <p class="route-desc">深圳蛇口往返香港中港城，60分钟直达尖沙咀</p>
+                            <div class="route-meta">
+                                <span class="route-duration">⏱ 60min</span>
+                                <span class="route-price">¥150起</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="route-card">
+                        <div class="route-image">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tropical%20beach&image_size=landscape_4_3" alt="深珠专线">
+                            <span class="route-badge">每日80+班</span>
+                        </div>
+                        <div class="route-info">
+                            <h3 class="route-title">深珠海上快线</h3>
+                            <p class="route-desc">深圳蛇口往返珠海九洲港，70分钟抵达珠海</p>
+                            <div class="route-meta">
+                                <span class="route-duration">⏱ 70min</span>
+                                <span class="route-price">¥120起</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="route-card">
+                        <div class="route-image">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ship&image_size=landscape_4_3" alt="湾区环游">
+                            <span class="route-badge">观光航线</span>
+                        </div>
+                        <div class="route-info">
+                            <h3 class="route-title">大湾区海上环游</h3>
+                            <p class="route-desc">港珠澳大桥观光游，海上看世界最长跨海大桥</p>
+                            <div class="route-meta">
+                                <span class="route-duration">⏱ 3小时</span>
+                                <span class="route-price">¥280起</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="featured-content" data-content="ocean">
+                <div class="featured-grid">
+                    <div class="route-card">
+                        <div class="route-image">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Great%20Barrier%20Reef&image_size=landscape_4_3" alt="海运整柜">
+                            <span class="route-badge">FCL</span>
+                        </div>
+                        <div class="route-info">
+                            <h3 class="route-title">海运整柜</h3>
+                            <p class="route-desc">深圳/广州/上海出发，全球200+港口直达服务</p>
+                            <div class="route-meta">
+                                <span class="route-duration">⏱ 3-45天</span>
+                                <span class="route-price">询洽</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="route-card">
+                        <div class="route-image">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=crocodile&image_size=landscape_4_3" alt="海运拼箱">
+                            <span class="route-badge">LCL</span>
+                        </div>
+                        <div class="route-info">
+                            <h3 class="route-title">海运拼箱</h3>
+                            <p class="route-desc">欧洲地中海、非洲、南美直拼，时效快价格优</p>
+                            <div class="route-meta">
+                                <span class="route-duration">⏱ 25-40天</span>
+                                <span class="route-price">询洽</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="route-card">
+                        <div class="route-image">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sydney%20Harbour%20Bridge&image_size=landscape_4_3" alt="FBA头程">
+                            <span class="route-badge">FBA</span>
+                        </div>
+                        <div class="route-info">
+                            <h3 class="route-title">FBA头程</h3>
+                            <p class="route-desc">美森/以星快船，美西FBA仓库9天签收</p>
+                            <div class="route-meta">
+                                <span class="route-duration">⏱ 9-12天</span>
+                                <span class="route-price">询洽</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="featured-content" data-content="air">
+                <div class="featured-grid">
+                    <div class="route-card">
+                        <div class="route-image">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sydney%20Opera%20House&image_size=landscape_4_3" alt="空运直达">
+                            <span class="route-badge">2-5天</span>
+                        </div>
+                        <div class="route-info">
+                            <h3 class="route-title">国际空运</h3>
+                            <p class="route-desc">深圳/广州/香港出发，全球200+机场直达</p>
+                            <div class="route-meta">
+                                <span class="route-duration">⏱ 2-5天</span>
+                                <span class="route-price">询洽</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="route-card">
+                        <div class="route-image">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tropical%20beach&image_size=landscape_4_3" alt="国际快递">
+                            <span class="route-badge">DHL/UPS</span>
+                        </div>
+                        <div class="route-info">
+                            <h3 class="route-title">国际快递</h3>
+                            <p class="route-desc">DHL/UPS/FedEx代理价，3-5天全球送达</p>
+                            <div class="route-meta">
+                                <span class="route-duration">⏱ 3-5天</span>
+                                <span class="route-price">询洽</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="route-card">
+                        <div class="route-image">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ship&image_size=landscape_4_3" alt="海外仓">
+                            <span class="route-badge">海外仓</span>
+                        </div>
+                        <div class="route-info">
+                            <h3 class="route-title">海外仓配送</h3>
+                            <p class="route-desc">美/英/德/墨/越/泰海外仓，一件代发</p>
+                            <div class="route-meta">
+                                <span class="route-duration">⏱ 1-3天</span>
+                                <span class="route-price">询洽</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="featured-content" data-content="rail">
+                <div class="featured-grid">
+                    <div class="route-card">
+                        <div class="route-image">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Great%20Barrier%20Reef&image_size=landscape_4_3" alt="中欧班列">
+                            <span class="route-badge">12-18天</span>
+                        </div>
+                        <div class="route-info">
+                            <h3 class="route-title">中欧班列</h3>
+                            <p class="route-desc">深圳/重庆出发，经阿拉山口直达莫斯科、鹿特丹</p>
+                            <div class="route-meta">
+                                <span class="route-duration">⏱ 12-18天</span>
+                                <span class="route-price">询洽</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="route-card">
+                        <div class="route-image">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sydney%20Harbour%20Bridge&image_size=landscape_4_3" alt="中吉乌班列">
+                            <span class="route-badge">陆海新通道</span>
+                        </div>
+                        <div class="route-info">
+                            <h3 class="route-title">中吉乌班列</h3>
+                            <p class="route-desc">大湾区-中吉乌国际班列，辐射中亚、西亚</p>
+                            <div class="route-meta">
+                                <span class="route-duration">⏱ 10-15天</span>
+                                <span class="route-price">询洽</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="route-card">
+                        <div class="route-image">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=crocodile&image_size=landscape_4_3" alt="海铁联运">
+                            <span class="route-badge">多式联运</span>
+                        </div>
+                        <div class="route-info">
+                            <h3 class="route-title">海铁联运</h3>
+                            <p class="route-desc">大湾区组合港+海铁联运，一站式门到门服务</p>
+                            <div class="route-meta">
+                                <span class="route-duration">⏱ 7-12天</span>
+                                <span class="route-price">询洽</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-content scroll-animation">
+            <h2>开启您的<span>海上旅程</span></h2>
+            <p>三大航运集团，全球300+港口网络，一站式物流解决方案</p>
+            <button class="cta-btn">立即预订航线</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>关于海上航行</h4>
+                <a href="#">集团介绍</a>
+                <a href="#">客运服务</a>
+                <a href="#">物流方案</a>
+                <a href="#">港口网络</a>
+            </div>
+            <div class="footer-section">
+                <h4>合作航司</h4>
+                <a href="#">深圳航运</a>
+                <a href="#">华运国际</a>
+                <a href="#">长帆物流</a>
+                <a href="#">全球船公司</a>
+            </div>
+            <div class="footer-section">
+                <h4>帮助中心</h4>
+                <a href="#">航线查询</a>
+                <a href="#">价格咨询</a>
+                <a href="#">报关指南</a>
+                <a href="#">保险服务</a>
+            </div>
+            <div class="footer-section">
+                <h4>关注我们</h4>
+                <a href="#">微信公众号</a>
+                <a href="#">微博</a>
+                <a href="#">搜航网</a>
+                <a href="#">抖音</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2024 GoGlobe 旅行 · 海上航行 · Shipping Routes | 深圳 · 航运集团联盟
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('active'); });
+
+        const dropdowns = document.querySelectorAll('.dropdown');
+        dropdowns.forEach(dropdown => {
+            const dropdownBtn = dropdown.querySelector('a');
+            dropdownBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                dropdowns.forEach(d => { if (d !== dropdown) d.classList.remove('active'); });
+                dropdown.classList.toggle('active');
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.mobile-menu') && !e.target.closest('.mobile-menu-btn')) {
+                mobileMenu.classList.remove('active');
+            }
+            if (!e.target.closest('.dropdown')) {
+                dropdowns.forEach(dropdown => { dropdown.classList.remove('active'); });
+            }
+        });
+
+        const heroHeader = document.getElementById('heroHeader');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) { heroHeader.classList.add('scrolled'); }
+            else { heroHeader.classList.remove('scrolled'); }
+        });
+
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('visible'); }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.scroll-animation').forEach(animation => { observer.observe(animation); });
+
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const contents = document.querySelectorAll('.featured-content');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.dataset.tab;
+                tabBtns.forEach(b => b.classList.remove('active'));
+                contents.forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelector(`.featured-content[data-content="${target}"]`).classList.add('active');
+            });
+        });
+
+        const statValues = document.querySelectorAll('.stat-item .value');
+        const statObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const text = el.textContent;
+                    const num = parseInt(text.replace(/[^0-9]/g, ''));
+                    const suffix = text.replace(/[0-9,]/g, '');
+                    if (!isNaN(num)) {
+                        let current = 0;
+                        const step = num / 50;
+                        const timer = setInterval(() => {
+                            current += step;
+                            if (current >= num) { current = num; clearInterval(timer); }
+                            el.textContent = Math.floor(current).toLocaleString() + suffix;
+                        }, 30);
+                    }
+                    statObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        statValues.forEach(v => statObserver.observe(v));
+
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if (this.classList.contains('cta-btn') || this.classList.contains('primary') || this.classList.contains('hero-btn')) {
+                    e.preventDefault();
+                    alert('航线预订功能即将上线，敬请期待！');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

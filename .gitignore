@@ -1,0 +1,13 @@
+# 临时测试脚本
+test-*.ps1
+verify-*.ps1
+check-imgs.ps1
+
+# 系统文件
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

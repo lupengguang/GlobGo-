@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>深圳航运集团 · Oceanus Group | 湾区1小时生活圈</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --sz-deep: #071e3d;
+            --sz-navy: #0a2850;
+            --sz-blue: #1a66ff;
+            --sz-sky: #4da8ff;
+            --sz-gold: #d4a853;
+            --sz-warm: #f0dca8;
+            --sz-cream: #f5f9ff;
+            --sz-steel: #1f3a65;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'PingFang SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: var(--sz-deep);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 18px 40px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(7, 30, 61, 0.55); backdrop-filter: blur(14px);
+            transition: all 0.3s ease;
+        }
+        .nav.scrolled { background: rgba(7, 30, 61, 0.72); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); padding: 12px 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06); border-bottom: 1px solid rgba(77,168,255,0.18); }
+        .nav-brand { display: flex; align-items: center; gap: 12px; }
+        .nav-logo {
+            width: 44px; height: 44px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--sz-blue), var(--sz-sky));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; box-shadow: 0 6px 20px rgba(26,102,255,0.35);
+        }
+        .nav-title { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.5px; }
+        .nav-title small { display: block; font-size: 0.7rem; color: var(--sz-sky); font-weight: 500; letter-spacing: 2px; }
+        .nav-links { display: flex; gap: 6px; list-style: none; }
+        .nav-links a {
+            color: rgba(255,255,255,0.85); text-decoration: none; padding: 9px 20px;
+            font-size: 0.88rem; border-radius: 22px; transition: all 0.3s ease;
+        }
+        .nav-links a:hover { background: rgba(26,102,255,0.2); color: var(--sz-sky); }
+        .nav-cta { display: flex; gap: 12px; }
+        .btn { padding: 10px 24px; border-radius: 26px; font-weight: 600; font-size: 0.88rem; border: none; cursor: pointer; transition: all 0.3s ease; }
+        .btn-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.25); }
+        .btn-outline:hover { border-color: var(--sz-sky); color: var(--sz-sky); background: rgba(77,168,255,0.1); }
+        .btn-primary { background: linear-gradient(135deg, var(--sz-blue), var(--sz-sky)); color: #fff; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(26,102,255,0.45); }
+
+        .back-btn {
+            position: fixed; top: 88px; left: 30px; z-index: 999;
+            display: flex; align-items: center; gap: 8px;
+            padding: 12px 22px; background: rgba(7, 30, 61, 0.65); backdrop-filter: blur(15px);
+            border: 1px solid rgba(26,102,255,0.25); border-radius: 30px;
+            color: #fff; text-decoration: none; font-size: 0.88rem; font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover { background: rgba(26,102,255,0.18); border-color: var(--sz-sky); transform: translateX(-5px); }
+
+        .hero {
+            position: relative; height: 100vh; overflow: hidden;
+            background: linear-gradient(rgba(7,30,61,0.45), rgba(7,30,61,0.85)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ferry%20ship%20ocean&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+            background-attachment: fixed;
+        }
+        .hero::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 220px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 220' preserveAspectRatio='none'%3E%3Cpath d='M0,90 C200,140 400,30 600,90 C800,150 1000,40 1200,100 L1200,220 L0,220 Z' fill='%23071e3d'/%3E%3C/svg%3E") bottom/cover;
+            z-index: 2;
+        }
+        .hero-inner {
+            position: relative; z-index: 3; max-width: 1100px; margin: 0 auto; padding: 0 40px;
+            height: 100%; display: flex; flex-direction: column; justify-content: center;
+            transition: transform 0.15s ease-out, opacity 0.15s ease-out; will-change: transform, opacity;
+        }
+        .hero-tag {
+            display: inline-block; padding: 9px 26px; margin-bottom: 22px;
+            background: rgba(26,102,255,0.18); border: 1px solid rgba(77,168,255,0.35);
+            border-radius: 30px; color: var(--sz-sky); font-size: 0.82rem;
+            letter-spacing: 4px; text-transform: uppercase; font-weight: 600;
+            width: fit-content;
+        }
+        .hero h1 { font-size: 5.4rem; font-weight: 700; line-height: 1.05; margin-bottom: 16px; }
+        .hero h1 span { background: linear-gradient(135deg, var(--sz-sky), var(--sz-gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero h2 { font-size: 2.1rem; color: var(--sz-warm); font-weight: 400; letter-spacing: 1px; margin-bottom: 18px; }
+        .hero-desc { font-size: 1.15rem; color: rgba(255,255,255,0.85); max-width: 620px; line-height: 1.8; margin-bottom: 36px; }
+        .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn-hero { padding: 16px 40px; font-size: 1rem; border-radius: 30px; font-weight: 700; }
+
+        .section { padding: 110px 40px; position: relative; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-head { text-align: center; margin-bottom: 70px; }
+        .section-tag { color: var(--sz-sky); font-size: 0.85rem; letter-spacing: 4px; font-weight: 600; text-transform: uppercase; margin-bottom: 12px; }
+        .section-title { font-size: 2.8rem; font-weight: 700; margin-bottom: 14px; color: #fff; }
+        .section-subtitle { color: rgba(255,255,255,0.6); font-size: 1.1rem; max-width: 620px; margin: 0 auto; line-height: 1.7; }
+
+        .stats { background: var(--sz-navy); padding: 70px 40px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .stat {
+            text-align: center; padding: 30px 20px;
+            background: rgba(26,102,255,0.06); border: 1px solid rgba(77,168,255,0.12);
+            border-radius: 20px; transition: all 0.4s ease; position: relative; overflow: hidden;
+        }
+        .stat::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--sz-sky), transparent);
+            transition: left 0.6s ease;
+        }
+        .stat:hover::before { left: 100%; }
+        .stat:hover { transform: translateY(-6px); border-color: rgba(77,168,255,0.3); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+        .stat-num { font-size: 3.2rem; font-weight: 700; color: var(--sz-sky); margin-bottom: 6px; }
+        .stat-label { color: rgba(255,255,255,0.75); font-size: 0.95rem; }
+
+        .business { background: var(--sz-deep); }
+        .biz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; perspective: 1200px; }
+        .biz-card {
+            background: linear-gradient(135deg, rgba(26,102,255,0.06), rgba(77,168,255,0.02));
+            border: 1px solid rgba(77,168,255,0.12); border-radius: 26px; overflow: hidden;
+            transition: transform 0.2s ease-out, box-shadow 0.5s ease, border-color 0.5s ease;
+            transform-style: preserve-3d; will-change: transform;
+        }
+        .biz-card:hover { box-shadow: 0 25px 60px rgba(0,0,0,0.45); border-color: rgba(77,168,255,0.3); }
+        .biz-img { height: 230px; overflow: hidden; position: relative; }
+        .biz-img::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to bottom, transparent 40%, var(--sz-deep) 100%);
+        }
+        .biz-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+        .biz-card:hover .biz-img img { transform: scale(1.12); }
+        .biz-body { padding: 30px; }
+        .biz-icon {
+            width: 56px; height: 56px; border-radius: 16px;
+            background: linear-gradient(135deg, rgba(26,102,255,0.25), rgba(77,168,255,0.12));
+            display: flex; align-items: center; justify-content: center; font-size: 1.7rem;
+            margin-bottom: 18px; border: 1px solid rgba(77,168,255,0.2);
+        }
+        .biz-card h3 { font-size: 1.45rem; margin-bottom: 12px; font-weight: 700; }
+        .biz-card p { color: rgba(255,255,255,0.65); line-height: 1.8; margin-bottom: 18px; font-size: 0.95rem; }
+        .biz-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .biz-list li { color: rgba(255,255,255,0.8); font-size: 0.88rem; display: flex; align-items: center; gap: 7px; }
+        .biz-list li::before { content: '✓'; color: var(--sz-sky); font-weight: 700; }
+
+        .routes-sec { background: var(--sz-navy); }
+        .routes-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
+        .route-card {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(77,168,255,0.12);
+            border-radius: 22px; padding: 28px; transition: all 0.4s ease; cursor: pointer;
+            display: flex; flex-direction: column; gap: 14px;
+            position: relative; overflow: hidden;
+        }
+        .route-card::before {
+            content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+            background: linear-gradient(to bottom, var(--sz-sky), var(--sz-gold));
+            transform: scaleY(0); transform-origin: top; transition: transform 0.45s cubic-bezier(.2,.8,.2,1);
+        }
+        .route-card:hover { transform: translateY(-6px); background: rgba(26,102,255,0.08); border-color: rgba(77,168,255,0.35); }
+        .route-card:hover::before { transform: scaleY(1); }
+        .route-top { display: flex; justify-content: space-between; align-items: center; }
+        .route-badge {
+            padding: 5px 14px; border-radius: 14px; font-size: 0.75rem; font-weight: 700;
+            background: rgba(26,102,255,0.2); color: var(--sz-sky); border: 1px solid rgba(77,168,255,0.25);
+        }
+        .route-price { font-size: 1.55rem; color: var(--sz-gold); font-weight: 700; }
+        .route-fromto { display: flex; align-items: center; gap: 12px; font-size: 1.15rem; font-weight: 600; }
+        .route-line { flex: 1; height: 2px; background: linear-gradient(90deg, var(--sz-sky), transparent); position: relative; }
+        .route-line::after {
+            content: '→'; position: absolute; right: 0; top: 50%; transform: translateY(-55%);
+            color: var(--sz-sky); font-size: 1.3rem;
+        }
+        .route-details { display: flex; justify-content: space-between; color: rgba(255,255,255,0.55); font-size: 0.88rem; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.1); }
+        .route-details span { display: flex; align-items: center; gap: 6px; }
+
+        .about { background: var(--sz-deep); }
+        .about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-img {
+            position: relative; height: 520px; border-radius: 30px; overflow: hidden;
+            background: linear-gradient(135deg, var(--sz-blue), var(--sz-sky));
+        }
+        .about-img img { width: 100%; height: 100%; object-fit: cover; }
+        .about-img::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(7,30,61,0.3), transparent 60%);
+        }
+        .about-content h2 { font-size: 2.4rem; margin-bottom: 20px; }
+        .about-content h2 span { color: var(--sz-sky); }
+        .about-content p { color: rgba(255,255,255,0.7); line-height: 1.9; margin-bottom: 20px; font-size: 1rem; }
+        .about-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 30px; }
+        .about-tags span {
+            padding: 8px 18px; border-radius: 20px; font-size: 0.85rem;
+            background: rgba(77,168,255,0.08); border: 1px solid rgba(77,168,255,0.2);
+            color: var(--sz-sky);
+        }
+        .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .about-feat {
+            padding: 14px 18px; border-radius: 14px;
+            background: rgba(26,102,255,0.06); border: 1px solid rgba(77,168,255,0.1);
+        }
+        .about-feat strong { color: var(--sz-sky); font-size: 1.05rem; display: block; margin-bottom: 4px; }
+        .about-feat span { color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+
+        .timeline { background: var(--sz-navy); }
+        .timeline-wrap { max-width: 900px; margin: 0 auto; position: relative; padding: 20px 0; }
+        .timeline-wrap::before {
+            content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--sz-sky), var(--sz-gold), transparent);
+            transform: translateX(-50%);
+        }
+        .tl-item { display: flex; margin-bottom: 50px; position: relative; }
+        .tl-item:nth-child(odd) { flex-direction: row; }
+        .tl-item:nth-child(even) { flex-direction: row-reverse; }
+        .tl-content { width: 45%; padding: 26px; background: rgba(255,255,255,0.04); border: 1px solid rgba(77,168,255,0.15); border-radius: 18px; }
+        .tl-year { font-size: 1.4rem; font-weight: 700; color: var(--sz-gold); margin-bottom: 8px; }
+        .tl-content h4 { font-size: 1.1rem; margin-bottom: 8px; }
+        .tl-content p { color: rgba(255,255,255,0.65); font-size: 0.92rem; line-height: 1.7; }
+        .tl-dot {
+            position: absolute; left: 50%; top: 30px; width: 18px; height: 18px;
+            background: var(--sz-sky); border-radius: 50%; transform: translateX(-50%);
+            box-shadow: 0 0 0 6px rgba(77,168,255,0.2), 0 0 20px rgba(77,168,255,0.6);
+        }
+
+        .contact-sec { background: var(--sz-deep); padding-bottom: 100px; }
+        .contact-box {
+            background: linear-gradient(135deg, rgba(26,102,255,0.15), rgba(77,168,255,0.05));
+            border: 1px solid rgba(77,168,255,0.25); border-radius: 30px; padding: 60px;
+            display: grid; grid-template-columns: 1.3fr 1fr; gap: 50px; align-items: center;
+        }
+        .contact-info h2 { font-size: 2.3rem; margin-bottom: 14px; }
+        .contact-info p { color: rgba(255,255,255,0.7); margin-bottom: 28px; line-height: 1.8; }
+        .contact-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+        .contact-list li { display: flex; align-items: center; gap: 14px; color: rgba(255,255,255,0.85); font-size: 0.98rem; }
+        .contact-list .icon {
+            width: 40px; height: 40px; border-radius: 12px;
+            background: rgba(77,168,255,0.15); display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+        }
+        .contact-qr {
+            background: rgba(255,255,255,0.03); border-radius: 22px; padding: 30px; text-align: center;
+            border: 1px solid rgba(77,168,255,0.15);
+        }
+        .qr-box {
+            width: 170px; height: 170px; margin: 0 auto 18px;
+            background: #fff; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--sz-deep); font-size: 3.5rem;
+        }
+        .contact-qr p { font-size: 0.88rem; color: rgba(255,255,255,0.65); }
+        .contact-qr strong { display: block; color: var(--sz-sky); font-size: 1rem; margin-bottom: 6px; }
+
+        footer { background: #04122b; padding: 50px 40px 30px; border-top: 1px solid rgba(77,168,255,0.1); }
+        .foot-wrap { max-width: 1200px; margin: 0 auto; }
+        .foot-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .foot-brand p { color: rgba(255,255,255,0.5); font-size: 0.9rem; line-height: 1.8; margin-top: 14px; max-width: 350px; }
+        .foot-col h5 { font-size: 0.95rem; margin-bottom: 18px; color: #fff; }
+        .foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .foot-col ul a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.88rem; transition: color 0.3s; }
+        .foot-col ul a:hover { color: var(--sz-sky); }
+        .foot-bottom { padding-top: 24px; text-align: center; color: rgba(255,255,255,0.4); font-size: 0.85rem; }
+
+        .scroll-anim { opacity: 0; transform: translateY(40px); transition: all 0.9s cubic-bezier(.2,.8,.2,1); }
+        .scroll-anim.visible { opacity: 1; transform: translateY(0); }
+        .biz-card.scroll-anim { transition: transform 0.2s ease-out, opacity 0.9s cubic-bezier(.2,.8,.2,1), box-shadow 0.5s ease, border-color 0.5s ease; }
+
+        .scroll-ind { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); z-index: 3; color: var(--sz-sky); font-size: 2rem; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 3.2rem; }
+            .about-wrap, .contact-box { grid-template-columns: 1fr; }
+            .foot-top { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: none; }
+            .tl-item:nth-child(odd), .tl-item:nth-child(even) { flex-direction: column; padding-left: 50px; }
+            .tl-content { width: 100%; }
+            .timeline-wrap::before { left: 20px; }
+            .tl-dot { left: 20px; }
+            .about-img { height: 350px; }
+            .contact-box { padding: 40px 25px; }
+        }
+
+        /* ===== Honors & Safety Certifications ===== */
+        .honors-sec { background: var(--sz-deep); }
+        .honors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+        .honor-card {
+            padding: 34px 28px;
+            background: rgba(26,102,255,0.06);
+            border: 1px solid rgba(77,168,255,0.12);
+            border-radius: 22px;
+            transition: transform 0.45s cubic-bezier(.2,.8,.2,1), border-color 0.45s ease, box-shadow 0.45s ease, background 0.45s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .honor-card::after {
+            content: ''; position: absolute; top: 0; right: 0;
+            width: 140px; height: 140px;
+            background: radial-gradient(circle at top right, rgba(212,168,83,0.14), transparent 70%);
+            opacity: 0; transition: opacity 0.45s ease; pointer-events: none;
+        }
+        .honor-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--sz-gold);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 0 1px rgba(212,168,83,0.35);
+            background: rgba(212,168,83,0.05);
+        }
+        .honor-card:hover::after { opacity: 1; }
+        .honor-icon {
+            width: 64px; height: 64px; border-radius: 18px;
+            background: linear-gradient(135deg, rgba(26,102,255,0.22), rgba(212,168,83,0.14));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; margin-bottom: 20px;
+            border: 1px solid rgba(77,168,255,0.2);
+            transition: transform 0.55s cubic-bezier(.2,.8,.2,1);
+        }
+        .honor-card:hover .honor-icon {
+            transform: scale(1.2) rotate(8deg);
+        }
+        .honor-badge {
+            display: inline-block; padding: 4px 12px; border-radius: 12px;
+            font-size: 0.7rem; font-weight: 700; letter-spacing: 1.5px;
+            background: rgba(212,168,83,0.14); color: var(--sz-gold);
+            border: 1px solid rgba(212,168,83,0.25);
+            margin-bottom: 14px;
+        }
+        .honor-card h3 {
+            font-size: 1.12rem; font-weight: 700; margin-bottom: 10px; color: #fff;
+            transition: color 0.3s ease;
+        }
+        .honor-card:hover h3 { color: var(--sz-gold); }
+        .honor-card p { color: rgba(255,255,255,0.62); font-size: 0.88rem; line-height: 1.75; }
+
+        /* ===== Fleet & Subsidiaries ===== */
+        .fleet-sec { background: var(--sz-navy); }
+        .fleet-grid { display: grid; gap: 28px; }
+        .fleet-card {
+            display: grid; grid-template-columns: 300px 1fr; gap: 0;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(77,168,255,0.12);
+            border-radius: 24px; overflow: hidden;
+            transition: transform 0.45s cubic-bezier(.2,.8,.2,1), background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+            position: relative;
+        }
+        .fleet-card::before {
+            content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+            background: linear-gradient(to bottom, var(--sz-sky), var(--sz-gold));
+            transform: scaleY(0); transform-origin: top;
+            transition: transform 0.5s cubic-bezier(.2,.8,.2,1);
+            z-index: 3;
+        }
+        .fleet-card:hover {
+            background: rgba(26,102,255,0.07);
+            border-color: rgba(77,168,255,0.32);
+            transform: translateX(6px);
+            box-shadow: 0 18px 45px rgba(0,0,0,0.35);
+        }
+        .fleet-card:hover::before { transform: scaleY(1); }
+        .fleet-img { min-height: 260px; overflow: hidden; position: relative; }
+        .fleet-img::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to right, transparent 55%, rgba(10,40,80,0.55) 100%);
+        }
+        .fleet-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+        .fleet-card:hover .fleet-img img { transform: scale(1.08); }
+        .fleet-body { padding: 32px 36px; }
+        .fleet-body-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+        .fleet-emoji {
+            width: 52px; height: 52px; border-radius: 14px;
+            background: linear-gradient(135deg, rgba(26,102,255,0.22), rgba(77,168,255,0.1));
+            display: flex; align-items: center; justify-content: center; font-size: 1.55rem;
+            border: 1px solid rgba(77,168,255,0.2); flex-shrink: 0;
+        }
+        .fleet-body h3 { font-size: 1.32rem; font-weight: 700; color: #fff; }
+        .fleet-body p { color: rgba(255,255,255,0.65); line-height: 1.8; font-size: 0.92rem; margin-bottom: 14px; }
+        .fleet-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+        .fleet-list li { color: rgba(255,255,255,0.8); font-size: 0.85rem; display: flex; align-items: center; gap: 7px; }
+        .fleet-list li::before { content: '✓'; color: var(--sz-sky); font-weight: 700; }
+
+        /* ===== News & Updates ===== */
+        .news-sec { background: var(--sz-deep); }
+        .news-list { display: flex; flex-direction: column; gap: 18px; max-width: 1000px; margin: 0 auto; }
+        .news-card {
+            display: flex; align-items: flex-start; gap: 26px;
+            padding: 26px 32px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(77,168,255,0.12);
+            border-radius: 20px;
+            transition: transform 0.4s cubic-bezier(.2,.8,.2,1), background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+            cursor: pointer;
+        }
+        .news-card:hover {
+            transform: translateX(14px);
+            background: rgba(26,102,255,0.08);
+            border-color: rgba(77,168,255,0.32);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+        }
+        .news-date {
+            flex-shrink: 0; min-width: 96px;
+            padding: 12px 16px; border-radius: 14px;
+            background: rgba(26,102,255,0.18); color: var(--sz-sky);
+            border: 1px solid rgba(77,168,255,0.25);
+            text-align: center;
+            transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+        }
+        .news-date span { display: block; font-size: 1.5rem; font-weight: 800; line-height: 1; margin-bottom: 4px; }
+        .news-date small { font-size: 0.78rem; font-weight: 600; letter-spacing: 1px; }
+        .news-card:hover .news-date {
+            background: linear-gradient(135deg, var(--sz-blue), var(--sz-sky));
+            color: #fff; border-color: transparent;
+        }
+        .news-content { flex: 1; }
+        .news-content h3 {
+            font-size: 1.12rem; font-weight: 700; margin-bottom: 8px; color: #fff;
+            transition: color 0.3s ease;
+        }
+        .news-card:hover .news-content h3 { color: var(--sz-sky); }
+        .news-content p { color: rgba(255,255,255,0.6); font-size: 0.92rem; line-height: 1.7; }
+        .news-tag {
+            display: inline-block; padding: 3px 10px; border-radius: 10px;
+            font-size: 0.72rem; font-weight: 600; letter-spacing: 0.5px;
+            background: rgba(212,168,83,0.12); color: var(--sz-gold);
+            border: 1px solid rgba(212,168,83,0.22);
+            margin-top: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .honors-grid { grid-template-columns: 1fr; }
+            .fleet-card { grid-template-columns: 1fr; }
+            .fleet-img { min-height: 200px; }
+            .fleet-list { grid-template-columns: 1fr; }
+            .news-card { flex-direction: column; gap: 14px; }
+            .news-date { min-width: auto; align-self: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav" id="nav">
+        <div class="nav-brand">
+            <div class="nav-logo">🚢</div>
+            <div class="nav-title">深圳航运集团<small>OCEANUS GROUP · SINCE 1982</small></div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">集团介绍</a></li>
+            <li><a href="#business">主营业务</a></li>
+            <li><a href="#routes">客运航线</a></li>
+            <li><a href="#history">发展历程</a></li>
+            <li><a href="#contact">联系我们</a></li>
+        </ul>
+        <div class="nav-cta">
+            <button class="btn btn-outline">在线客服</button>
+            <button class="btn btn-primary">预订船票</button>
+        </div>
+    </nav>
+
+    <a href="shipping.html" class="back-btn">← 返回航线中心</a>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <span class="hero-tag">Since 1982 · 深圳首家航运企业</span>
+            <h1>连通湾区<br><span>跨越山海</span></h1>
+            <h2>粤港澳大湾区海上高速客运领航者</h2>
+            <p class="hero-desc">
+                从1983年开通蛇口至珠海九洲港首条航线开始，历经40年深耕，
+                现已拥有深圳最大、全国第二的高速客船船队，每日110+航班往返粤港澳，
+                构建湾区1小时通勤生活圈。
+            </p>
+            <div class="hero-cta">
+                <button class="btn btn-primary btn-hero">🌊 查看航线时刻</button>
+                <button class="btn btn-outline btn-hero">🛥️ 定制豪华游</button>
+            </div>
+        </div>
+        <div class="scroll-ind">⌄</div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat scroll-anim"><div class="stat-num">40+</div><div class="stat-label">年航运历史</div></div>
+            <div class="stat scroll-anim"><div class="stat-num">18艘</div><div class="stat-label">高速客船船队</div></div>
+            <div class="stat scroll-anim"><div class="stat-num">15条</div><div class="stat-label">固定客运航线</div></div>
+            <div class="stat scroll-anim"><div class="stat-num">110+</div><div class="stat-label">每日航班班次</div></div>
+            <div class="stat scroll-anim"><div class="stat-num">9万吨</div><div class="stat-label">货运船队运力</div></div>
+            <div class="stat scroll-anim"><div class="stat-num">50%+</div><div class="stat-label">占深圳水路客运量</div></div>
+        </div>
+    </section>
+
+    <section class="section about" id="about">
+        <div class="container about-wrap">
+            <div class="about-img scroll-anim">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=passenger%20ferry%20boat&image_size=portrait_4_3" alt="深圳航运集团">
+            </div>
+            <div class="about-content scroll-anim">
+                <div class="section-tag" style="text-align:left;">ABOUT US</div>
+                <h2>深圳特区 <span>第一家</span><br>综合性港航企业</h2>
+                <p>深圳市航运集团成立于1982年3月，是深圳经济特区成立后的第一家综合性港航企业，业务涵盖粤港澳大湾区海上高速客运、远近洋货运物流、滨海文旅、地产投资开发等领域，拥有从船舶到码头、从航运到旅游的完整产业链资源。</p>
+                <p>企业曾受国家交通部委托，组织编写了多部在全国推行的国家高速客船管理范本手册，并通过了国际安全管理体系审核认证，取得DOC证书。连续多年被评为广东省交通运输行业优秀企业，连续三年入选深圳行业领袖企业100强。</p>
+                <div class="about-tags">
+                    <span>🏅 深圳行业领袖100强</span>
+                    <span>✅ ISM国际安全认证</span>
+                    <span>🛡️ 交通部范本编写单位</span>
+                    <span>🌊 湾区核心航运企业</span>
+                </div>
+                <div class="about-features">
+                    <div class="about-feat"><strong>国企背景</strong><span>陕投集团旗下成员企业</span></div>
+                    <div class="about-feat"><strong>全产业链</strong><span>船舶—码头—航运—旅游</span></div>
+                    <div class="about-feat"><strong>全国第二</strong><span>客位量高速客船船队</span></div>
+                    <div class="about-feat"><strong>湾区核心</strong><span>1小时通勤生活圈</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section business" id="business">
+        <div class="container">
+            <div class="section-head scroll-anim">
+                <div class="section-tag">BUSINESS AREAS</div>
+                <h2 class="section-title">四大核心业务板块</h2>
+                <p class="section-subtitle">从海上客运到远洋物流，从滨海文旅到产业投资，构建多元协同的航运生态</p>
+            </div>
+            <div class="biz-grid">
+                <div class="biz-card scroll-anim">
+                    <div class="biz-img">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=high%20speed%20ferry&image_size=landscape_4_3" alt="海上高速客运">
+                    </div>
+                    <div class="biz-body">
+                        <div class="biz-icon">🚢</div>
+                        <h3>海上高速客运</h3>
+                        <p>旗下鹏星船务拥有深圳最大、全国第二的高速客船船队规模，船队规模达18艘。15条固定客运、旅游航线通达粤港澳。</p>
+                        <ul class="biz-list">
+                            <li>蛇口—珠海九洲港</li>
+                            <li>蛇口—澳门氹仔</li>
+                            <li>蛇口—香港国际机场</li>
+                            <li>蛇口—海岛（东澳岛）</li>
+                            <li>机场码头—澳门氹仔</li>
+                            <li>机场码头—中山口岸</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="biz-card scroll-anim">
+                    <div class="biz-img">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cargo%20freighter%20ship&image_size=landscape_4_3" alt="近远洋货运">
+                    </div>
+                    <div class="biz-body">
+                        <div class="biz-icon">📦</div>
+                        <h3>近远洋货运物流</h3>
+                        <p>30年水上货物运输经验，形成以远洋木材运输为核心，以煤炭、水泥、化肥、钢材、设备等为主要业务的战略格局。</p>
+                        <ul class="biz-list">
+                            <li>木材特种运输</li>
+                            <li>万吨级货轮船队</li>
+                            <li>国内沿海航线</li>
+                            <li>巴布亚新几内亚</li>
+                            <li>所罗门群岛航线</li>
+                            <li>日韩东南亚货运</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="biz-card scroll-anim">
+                    <div class="biz-img">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=coastal%20tourism%20cruise&image_size=landscape_4_3" alt="滨海文旅">
+                    </div>
+                    <div class="biz-body">
+                        <div class="biz-icon">🏝️</div>
+                        <h3>滨海文旅度假</h3>
+                        <p>重金打造"蓝骑士1号"豪华观光客轮，兼具海上交通与旅游功能，整合大鹏半岛餐饮、酒店、娱乐资源策划精品线路。</p>
+                        <ul class="biz-list">
+                            <li>蓝骑士1号客轮</li>
+                            <li>东部海上观光</li>
+                            <li>盐田南澳旅游航线</li>
+                            <li>高端定制游</li>
+                            <li>大鹏湾风光游</li>
+                            <li>海岛度假项目</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="biz-card scroll-anim">
+                    <div class="biz-img">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=passenger%20port%20terminal&image_size=landscape_4_3" alt="互联网+生态">
+                    </div>
+                    <div class="biz-body">
+                        <div class="biz-icon">📱</div>
+                        <h3>互联网+生活圈</h3>
+                        <p>创建"鹏星会"微信公众号会员体系，整合旅游票务、商品电商、体育文化等资源，构建珠港澳地缘生活休闲圈。</p>
+                        <ul class="biz-list">
+                            <li>鹏星会会员系统</li>
+                            <li>船载商业服务</li>
+                            <li>旅游产品平台</li>
+                            <li>境外电商体验</li>
+                            <li>体育文化IP</li>
+                            <li>生活休闲社群</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section routes-sec" id="routes">
+        <div class="container">
+            <div class="section-head scroll-anim">
+                <div class="section-tag">PASSENGER ROUTES</div>
+                <h2 class="section-title">粤港澳大湾区客运航线</h2>
+                <p class="section-subtitle">蛇口邮轮中心、深圳机场码头双枢纽出发，每日110+航班通达珠海、澳门、香港、海岛及中山，构建湾区1小时生活圈</p>
+            </div>
+            <div class="routes-list">
+                <div class="route-card scroll-anim">
+                    <div class="route-top">
+                        <span class="route-badge">🚢 热门航线</span>
+                        <span class="route-price">¥99-140</span>
+                    </div>
+                    <div class="route-fromto">
+                        <span>蛇口</span>
+                        <div class="route-line"></div>
+                        <span>珠海九洲港</span>
+                    </div>
+                    <div class="route-details">
+                        <span>⏱ 约60分钟</span>
+                        <span>🚢 每日36班</span>
+                        <span>🎫 8:00-21:00</span>
+                    </div>
+                </div>
+
+                <div class="route-card scroll-anim">
+                    <div class="route-top">
+                        <span class="route-badge">🎰 澳门专线</span>
+                        <span class="route-price">¥220</span>
+                    </div>
+                    <div class="route-fromto">
+                        <span>蛇口</span>
+                        <div class="route-line"></div>
+                        <span>澳门氹仔</span>
+                    </div>
+                    <div class="route-details">
+                        <span>⏱ 约60分钟</span>
+                        <span>🚢 每日44班</span>
+                        <span>🎫 22往返/日</span>
+                    </div>
+                </div>
+
+                <div class="route-card scroll-anim">
+                    <div class="route-top">
+                        <span class="route-badge">✈️ 机场直达</span>
+                        <span class="route-price">¥320</span>
+                    </div>
+                    <div class="route-fromto">
+                        <span>蛇口</span>
+                        <div class="route-line"></div>
+                        <span>香港国际机场</span>
+                    </div>
+                    <div class="route-details">
+                        <span>⏱ 约30分钟</span>
+                        <span>🚢 每日30班</span>
+                        <span>🎫 退120港币税</span>
+                    </div>
+                </div>
+
+                <div class="route-card scroll-anim">
+                    <div class="route-top">
+                        <span class="route-badge">🏝️ 海岛观光</span>
+                        <span class="route-price">¥160</span>
+                    </div>
+                    <div class="route-fromto">
+                        <span>蛇口</span>
+                        <div class="route-line"></div>
+                        <span>东澳岛等</span>
+                    </div>
+                    <div class="route-details">
+                        <span>⏱ 50-70分钟</span>
+                        <span>🚢 每日18班</span>
+                        <span>🎫 滨海度假</span>
+                    </div>
+                </div>
+
+                <div class="route-card scroll-anim">
+                    <div class="route-top">
+                        <span class="route-badge">🎰 机场码头</span>
+                        <span class="route-price">¥280</span>
+                    </div>
+                    <div class="route-fromto">
+                        <span>机场码头</span>
+                        <div class="route-line"></div>
+                        <span>澳门氹仔</span>
+                    </div>
+                    <div class="route-details">
+                        <span>⏱ 约80分钟</span>
+                        <span>🚢 深圳机场</span>
+                        <span>🎫 空海联运</span>
+                    </div>
+                </div>
+
+                <div class="route-card scroll-anim">
+                    <div class="route-top">
+                        <span class="route-badge">✈️ 空海联运</span>
+                        <span class="route-price">¥360</span>
+                    </div>
+                    <div class="route-fromto">
+                        <span>机场码头</span>
+                        <div class="route-line"></div>
+                        <span>香港机场</span>
+                    </div>
+                    <div class="route-details">
+                        <span>⏱ 约50分钟</span>
+                        <span>🚢 深圳机场</span>
+                        <span>🎫 无缝衔接</span>
+                    </div>
+                </div>
+
+                <div class="route-card scroll-anim">
+                    <div class="route-top">
+                        <span class="route-badge">🚢 横琴专线</span>
+                        <span class="route-price">¥260</span>
+                    </div>
+                    <div class="route-fromto">
+                        <span>机场码头</span>
+                        <div class="route-line"></div>
+                        <span>横琴</span>
+                    </div>
+                    <div class="route-details">
+                        <span>⏱ 约80分钟</span>
+                        <span>🚢 深圳机场</span>
+                        <span>🎫 对接横琴口岸</span>
+                    </div>
+                </div>
+
+                <div class="route-card scroll-anim">
+                    <div class="route-top">
+                        <span class="route-badge">🚢 中山专线</span>
+                        <span class="route-price">¥130</span>
+                    </div>
+                    <div class="route-fromto">
+                        <span>机场码头</span>
+                        <div class="route-line"></div>
+                        <span>中山客运口岸</span>
+                    </div>
+                    <div class="route-details">
+                        <span>⏱ 约35分钟</span>
+                        <span>🚢 深圳机场</span>
+                        <span>🎫 最快直达</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section timeline" id="history">
+        <div class="container">
+            <div class="section-head scroll-anim">
+                <div class="section-tag">HISTORY</div>
+                <h2 class="section-title">发展历程 · 40年深耕</h2>
+                <p class="section-subtitle">与深圳特区共同成长，见证并推动粤港澳大湾区航运事业发展</p>
+            </div>
+            <div class="timeline-wrap">
+                <div class="tl-item scroll-anim">
+                    <div class="tl-content">
+                        <div class="tl-year">1982</div>
+                        <h4>集团成立</h4>
+                        <p>深圳市航运集团成立，成为深圳经济特区第一家综合性港航企业，承载建设蛇口往来珠港澳城市交通网使命。</p>
+                    </div>
+                    <div class="tl-dot"></div>
+                </div>
+                <div class="tl-item scroll-anim">
+                    <div class="tl-content">
+                        <div class="tl-year">1983</div>
+                        <h4>首条客运航线开通</h4>
+                        <p>率先开通深圳蛇口至珠海九洲港客运航线，拉开深圳海上高速客运事业序幕，构建珠港澳水上交通首条通道。</p>
+                    </div>
+                    <div class="tl-dot"></div>
+                </div>
+                <div class="tl-item scroll-anim">
+                    <div class="tl-content">
+                        <div class="tl-year">2000</div>
+                        <h4>船队规模扩张</h4>
+                        <p>高速客船船队规模持续扩大，航线网络拓展至香港、澳门、广州南沙、中山等地，每日航班突破82班。</p>
+                    </div>
+                    <div class="tl-dot"></div>
+                </div>
+                <div class="tl-item scroll-anim">
+                    <div class="tl-content">
+                        <div class="tl-year">2016</div>
+                        <h4>蓝骑士1号启航</h4>
+                        <p>重金打造豪华观光客轮"蓝骑士1号"，开辟东部旅游观光线；两艘万吨级货轮宇祥轮、宇丰轮入列。</p>
+                    </div>
+                    <div class="tl-dot"></div>
+                </div>
+                <div class="tl-item scroll-anim">
+                    <div class="tl-content">
+                        <div class="tl-year">2018</div>
+                        <h4>东部航线复航</h4>
+                        <p>盐田金色海岸码头至南澳双拥码头海上高速客运（旅游）航线复航，为深圳东部首条定期客运+观光航线。</p>
+                    </div>
+                    <div class="tl-dot"></div>
+                </div>
+                <div class="tl-item scroll-anim">
+                    <div class="tl-content">
+                        <div class="tl-year">2024+</div>
+                        <h4>湾区航运领航</h4>
+                        <p>连续三年入选深圳行业领袖企业100强，拥有18艘高速客船、15条固定航线、每日110+航班，构建湾区1小时通勤生活圈。</p>
+                    </div>
+                    <div class="tl-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section honors-sec" id="honors">
+        <div class="container">
+            <div class="section-head scroll-anim">
+                <div class="section-tag">HONORS &amp; SAFETY</div>
+                <h2 class="section-title">企业荣誉与安全资质</h2>
+                <p class="section-subtitle">连续14年获评全国安全诚信公司，国家海事局权威认证，覆盖公司、船舶、船长三级荣誉体系</p>
+            </div>
+            <div class="honors-grid">
+                <div class="honor-card scroll-anim">
+                    <div class="honor-icon">🏆</div>
+                    <span class="honor-badge">MARITIME BUREAU</span>
+                    <h3>连续14年全国安全诚信公司</h3>
+                    <p>鹏星船务2025年再获殊荣，由中华人民共和国海事局评选，连续14年蝉联全国安全诚信公司称号。</p>
+                </div>
+                <div class="honor-card scroll-anim">
+                    <div class="honor-icon">🚢</div>
+                    <span class="honor-badge">8 VESSELS</span>
+                    <h3>8艘全国安全诚信船舶</h3>
+                    <p>鹏星1号、鹏星11、鹏星12、鹏星16、鹏星18、鹏星19、鹏星21、蓝骑士1号同步获评全国安全诚信船舶。</p>
+                </div>
+                <div class="honor-card scroll-anim">
+                    <div class="honor-icon">👨‍✈️</div>
+                    <span class="honor-badge">4 CAPTAINS</span>
+                    <h3>4位全国安全诚信船长</h3>
+                    <p>李恩胜、李韶祥、林东龙、余远明四位船长获评全国安全诚信船长，实现公司、船舶、船长荣誉"全覆盖"。</p>
+                </div>
+                <div class="honor-card scroll-anim">
+                    <div class="honor-icon">✅</div>
+                    <span class="honor-badge">ISM CERTIFIED</span>
+                    <h3>ISM国际安全管理体系认证</h3>
+                    <p>通过国际安全管理体系(ISM)严格审核，取得DOC证书，安全管理水平达到国际海事组织标准。</p>
+                </div>
+                <div class="honor-card scroll-anim">
+                    <div class="honor-icon">📖</div>
+                    <span class="honor-badge">NATIONAL STANDARD</span>
+                    <h3>交通部范本编写单位</h3>
+                    <p>受国家交通部委托，组织编写多部在全国推行的国家高速客船管理范本手册，引领行业规范化发展。</p>
+                </div>
+                <div class="honor-card scroll-anim">
+                    <div class="honor-icon">🏅</div>
+                    <span class="honor-badge">TOP 100 LEADER</span>
+                    <h3>深圳行业领袖100强</h3>
+                    <p>连续三年入选深圳行业领袖企业100强，获评广东省交通运输行业优秀企业，行业地位获权威认可。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section fleet-sec" id="fleet">
+        <div class="container">
+            <div class="section-head scroll-anim">
+                <div class="section-tag">SUBSIDIARIES &amp; FLEET</div>
+                <h2 class="section-title">下属企业与船队</h2>
+                <p class="section-subtitle">从客运到货运，从航运到旅游，完整产业链布局</p>
+            </div>
+            <div class="fleet-grid">
+                <div class="fleet-card scroll-anim">
+                    <div class="fleet-img">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=passenger%20ferry%20fleet&image_size=landscape_4_3" alt="鹏星船务">
+                    </div>
+                    <div class="fleet-body">
+                        <div class="fleet-body-header">
+                            <div class="fleet-emoji">🚢</div>
+                            <h3>鹏星船务（深圳）有限公司</h3>
+                        </div>
+                        <p>深圳最大、全国第二的高速客船船队，粤港澳大湾区海上高速客运核心运营主体。</p>
+                        <ul class="fleet-list">
+                            <li>18艘高速客船规模</li>
+                            <li>15条固定客运航线</li>
+                            <li>鹏星1/11/12/16/18/19/21</li>
+                            <li>蓝骑士1号/恒星/瑞星</li>
+                            <li>占深圳水路客运量50%+</li>
+                            <li>连续14年全国安全诚信公司</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="fleet-card scroll-anim">
+                    <div class="fleet-img">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ocean%20cargo%20freighter&image_size=landscape_4_3" alt="鹏海船务">
+                    </div>
+                    <div class="fleet-body">
+                        <div class="fleet-body-header">
+                            <div class="fleet-emoji">🚢</div>
+                            <h3>深圳市鹏海船务有限公司</h3>
+                        </div>
+                        <p>集团近远洋货运物流板块，30年水上货物运输经验，以远洋木材运输为核心业务。</p>
+                        <ul class="fleet-list">
+                            <li>30年货运经验</li>
+                            <li>运力近9万吨</li>
+                            <li>宇联轮/宇祥轮/宇丰轮</li>
+                            <li>万吨级货轮船队</li>
+                            <li>巴新/所罗门群岛航线</li>
+                            <li>日韩东南亚货运</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="fleet-card scroll-anim">
+                    <div class="fleet-img">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tropical%20island%20resort&image_size=landscape_4_3" alt="可域度假村">
+                    </div>
+                    <div class="fleet-body">
+                        <div class="fleet-body-header">
+                            <div class="fleet-emoji">🏝️</div>
+                            <h3>可域度假村 / 鹏星会</h3>
+                        </div>
+                        <p>整合旅游票务、商品电商、体育文化资源的会员生态平台，打造珠港澳地缘生活休闲圈。</p>
+                        <ul class="fleet-list">
+                            <li>珠海东澳岛可域度假村</li>
+                            <li>鹏星会会员体系</li>
+                            <li>年300万客次量平台</li>
+                            <li>旅游票务整合</li>
+                            <li>商品电商资源</li>
+                            <li>体育文化IP运营</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section news-sec" id="news">
+        <div class="container">
+            <div class="section-head scroll-anim">
+                <div class="section-tag">LATEST NEWS</div>
+                <h2 class="section-title">集团动态</h2>
+                <p class="section-subtitle">关注深圳航运集团最新资讯</p>
+            </div>
+            <div class="news-list">
+                <div class="news-card scroll-anim">
+                    <div class="news-date">
+                        <span>2025</span>
+                        <small>06-27</small>
+                    </div>
+                    <div class="news-content">
+                        <h3>鹏星船务连续十四年获评全国安全诚信公司</h3>
+                        <p>8艘客船+4位船长同步获评，实现公司、船舶、船长荣誉"全覆盖"，再创行业安全运营标杆。</p>
+                        <span class="news-tag">🏆 行业荣誉</span>
+                    </div>
+                </div>
+                <div class="news-card scroll-anim">
+                    <div class="news-date">
+                        <span>2025</span>
+                        <small>06</small>
+                    </div>
+                    <div class="news-content">
+                        <h3>深圳机场码头至海岛航线正式开通</h3>
+                        <p>蛇口至东澳岛等海岛航线开通，50-70分钟直达滨海度假，进一步完善湾区海岛旅游交通网络。</p>
+                        <span class="news-tag">🚢 航线开通</span>
+                    </div>
+                </div>
+                <div class="news-card scroll-anim">
+                    <div class="news-date">
+                        <span>2025</span>
+                        <small>NEW</small>
+                    </div>
+                    <div class="news-content">
+                        <h3>全国首部海上杂技情景剧《深圳的荔枝》上演</h3>
+                        <p>全国首部海上杂技情景剧在"海上彩虹号"上演，创新海上文旅体验，打造湾区文化新名片。</p>
+                        <span class="news-tag">🎭 文旅创新</span>
+                    </div>
+                </div>
+                <div class="news-card scroll-anim">
+                    <div class="news-date">
+                        <span>2024</span>
+                        <small>11</small>
+                    </div>
+                    <div class="news-content">
+                        <h3>"瑞星"轮获批继续经营港澳航线</h3>
+                        <p>广东省交通运输厅批复，"瑞星"轮航行有效期至2034年11月20日，持续服务粤港澳水上客运。</p>
+                        <span class="news-tag">📋 政策批复</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section contact-sec" id="contact">
+        <div class="container">
+            <div class="contact-box scroll-anim">
+                <div class="contact-info">
+                    <div class="section-tag" style="text-align:left;">CONTACT US</div>
+                    <h2 style="font-size:2rem;">联系我们 · 开启湾区海上之旅</h2>
+                    <p>深圳市航运集团竭诚为您服务，客运票务、旅游包船、物流合作、商务洽谈等，欢迎随时联系。</p>
+                    <ul class="contact-list">
+                        <li><span class="icon">📞</span> 客服热线：400-1020-860（工作时间 08:00 - 22:00）</li>
+                        <li><span class="icon">📧</span> 商务邮箱：liuqinhy@ck.citic.com</li>
+                        <li><span class="icon">📍</span> 集团总部：深圳市福田区深南中路2001号信云大厦37层</li>
+                        <li><span class="icon">🚢</span> 客运码头：蛇口邮轮中心 / 深圳机场福永码头 / 盐田金色海岸码头</li>
+                        <li><span class="icon">🌐</span> 官方网站：www.oceanusgroup.cn</li>
+                        <li><span class="icon">📱</span> 鹏星会小程序：航班动态查询 · 在线预订船票（公众号同步服务）</li>
+                    </ul>
+                </div>
+                <div class="contact-qr">
+                    <div class="qr-box">📱</div>
+                    <strong>扫码使用「鹏星会」小程序</strong>
+                    <p>提前查询航班动态 · 在线预订船票<br>会员专属优惠 · 湾区生活资讯</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="foot-wrap">
+            <div class="foot-top">
+                <div class="foot-brand">
+                    <div class="nav-brand" style="margin-bottom:10px;">
+                        <div class="nav-logo">🚢</div>
+                        <div class="nav-title" style="font-size:1.05rem;">深圳航运集团<small style="color:var(--sz-sky);">OCEANUS GROUP</small></div>
+                    </div>
+                    <p>深圳特区第一家综合性港航企业，深耕航运40年。粤港澳大湾区海上高速客运领航者，构建湾区1小时通勤生活圈。</p>
+                </div>
+                <div class="foot-col">
+                    <h5>主营业务</h5>
+                    <ul>
+                        <li><a href="#">海上高速客运</a></li>
+                        <li><a href="#">近远洋货运</a></li>
+                        <li><a href="#">滨海文旅度假</a></li>
+                        <li><a href="#">港口码头运营</a></li>
+                        <li><a href="#">地产投资开发</a></li>
+                    </ul>
+                </div>
+                <div class="foot-col">
+                    <h5>快速通道</h5>
+                    <ul>
+                        <li><a href="#">船票预订</a></li>
+                        <li><a href="#">航班时刻</a></li>
+                        <li><a href="#">包船服务</a></li>
+                        <li><a href="#">物流报价</a></li>
+                        <li><a href="#">旅游定制</a></li>
+                    </ul>
+                </div>
+                <div class="foot-col">
+                    <h5>关于集团</h5>
+                    <ul>
+                        <li><a href="#">集团介绍</a></li>
+                        <li><a href="#">发展历程</a></li>
+                        <li><a href="#">企业荣誉</a></li>
+                        <li><a href="#">新闻中心</a></li>
+                        <li><a href="#">加入我们</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="foot-bottom">
+                © 1982 - 2026 深圳市航运集团有限公司 OCEANUS GROUP · 粤ICP备官方认证 · 陕投集团成员企业
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.scroll-anim').forEach(el => obs.observe(el));
+
+        const statObs = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting && e.target.classList.contains('stat')) {
+                    const numEl = e.target.querySelector('.stat-num');
+                    const txt = numEl.textContent;
+                    const match = txt.match(/([\d.]+)(.*)/);
+                    if (!match) return;
+                    const num = parseFloat(match[1]);
+                    const suf = match[2];
+                    let cur = 0;
+                    const step = Math.max(0.1, num / 50);
+                    const timer = setInterval(() => {
+                        cur += step;
+                        if (cur >= num) { cur = num; clearInterval(timer); }
+                        numEl.textContent = (Number.isInteger(num) ? Math.floor(cur) : cur.toFixed(1)) + suf;
+                    }, 28);
+                    statObs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.stat').forEach(s => statObs.observe(s));
+
+        document.querySelectorAll('.nav-links a, .btn-primary, .btn-outline').forEach(b => {
+            if (b.textContent.includes('船票') || b.textContent.includes('航线时刻') || b.textContent.includes('豪华游')) {
+                b.addEventListener('click', () => alert('船票预订系统即将上线，敬请关注「鹏星会」公众号！'));
+            }
+        });
+
+        // biz-card 3D 倾斜悬停效果
+        document.querySelectorAll('.biz-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const cx = rect.width / 2;
+                const cy = rect.height / 2;
+                const rotateY = ((x - cx) / cx) * 8;
+                const rotateX = -((y - cy) / cy) * 8;
+                card.style.transform = `translateY(-10px) perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        // Hero 视差滚动：背景固定 + 内容随滚动缓慢上移淡出
+        const heroInner = document.querySelector('.hero-inner');
+        if (heroInner) {
+            window.addEventListener('scroll', () => {
+                const scrolled = window.scrollY;
+                if (scrolled < window.innerHeight) {
+                    heroInner.style.transform = `translateY(${scrolled * 0.35}px)`;
+                    heroInner.style.opacity = Math.max(0, 1 - scrolled / window.innerHeight * 0.9);
+                }
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>

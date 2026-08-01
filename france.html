@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>法国 - 浪漫之都与艺术盛宴 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --france-blue: #002654;
+            --france-red: #CE1126;
+            --france-white: #f8f4ef;
+            --france-gold: #c9a961;
+            --france-cream: #fdfaf5;
+            --france-dark: #1a1a2e;
+            --france-rose: #d4a5a5;
+            --france-navy: #1e3a5f;
+        }
+        body {
+            font-family: 'Georgia', 'Songti SC', 'Didot', serif;
+            overflow-x: hidden;
+            background: var(--france-cream);
+            color: var(--france-dark);
+        }
+
+        /* 顶部导航 */
+        .hero-header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 20px 40px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(0, 38, 84, 0.35); backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .hero-header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .hero-header.scrolled { background: rgba(0, 38, 84, 0.95); padding: 15px 40px; }
+        .logo {
+            font-size: 24px; font-weight: bold;
+            background: linear-gradient(135deg, #f0f0f0, #CE1126);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a {
+            color: rgba(248, 244, 239, 0.9); text-decoration: none; font-weight: 500;
+            position: relative; padding: 8px 16px;
+            background: rgba(248, 244, 239, 0.05); backdrop-filter: blur(10px);
+            border: 1px solid rgba(206, 17, 38, 0.2); border-radius: 20px;
+            transition: all 0.3s ease; font-size: 14px;
+        }
+        .nav-links a:hover {
+            background: rgba(206, 17, 38, 0.15); border-color: rgba(206, 17, 38, 0.5);
+            color: #f8d1d1; box-shadow: 0 0 15px rgba(206, 17, 38, 0.2);
+        }
+        .dropdown { position: relative; }
+        .dropdown > a {
+            display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+            padding: 8px 16px; font-weight: 500; font-size: inherit; line-height: 1;
+            background: rgba(248, 244, 239, 0.05); backdrop-filter: blur(10px);
+            border: 1px solid rgba(206, 17, 38, 0.2); border-radius: 20px;
+            transition: all 0.3s ease; cursor: pointer; color: rgba(248, 244, 239, 0.9);
+        }
+        .dropdown > a:hover {
+            background: rgba(206, 17, 38, 0.15); border-color: rgba(206, 17, 38, 0.5);
+            color: #f8d1d1;
+        }
+        .dropdown-content {
+            display: none; position: absolute; top: calc(100% + 15px); left: 0;
+            background: rgba(0, 38, 84, 0.75); backdrop-filter: blur(25px);
+            border: 1px solid rgba(206, 17, 38, 0.15); border-radius: 20px;
+            min-width: 180px; padding: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            z-index: 1001; animation: dropdownFadeIn 0.3s ease;
+        }
+        @keyframes dropdownFadeIn { from { opacity: 0; transform: translateY(-10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .dropdown.active .dropdown-content { display: block; }
+        .dropdown-content a {
+            display: flex; align-items: center; gap: 10px; padding: 12px 15px;
+            color: rgba(248, 244, 239, 0.85); text-decoration: none; border-radius: 12px;
+            transition: all 0.3s ease; font-size: 14px;
+        }
+        .dropdown-content a:hover { background: rgba(206, 17, 38, 0.15); color: #f8d1d1; transform: translateX(5px); }
+        .auth-buttons { display: flex; gap: 15px; }
+        .btn { padding: 10px 25px; border-radius: 25px; font-weight: 600; border: none; cursor: pointer; font-size: 14px; transition: all 0.3s ease; }
+        .btn-primary { background: linear-gradient(135deg, #CE1126, #f0f0f0); color: var(--france-blue); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(206, 17, 38, 0.4); }
+        .btn-secondary { background: transparent; color: var(--france-white); border: 2px solid var(--france-gold); }
+        .btn-secondary:hover { background: var(--france-gold); color: var(--france-dark); }
+        .mobile-menu-btn { display: none; background: none; border: none; color: var(--france-white); font-size: 24px; cursor: pointer; }
+        .mobile-menu { display: none; position: fixed; top: 80px; left: 20px; right: 20px; background: rgba(0, 38, 84, 0.95); backdrop-filter: blur(20px); border-radius: 20px; padding: 20px; z-index: 999; border: 1px solid rgba(206, 17, 38, 0.2); }
+        .mobile-menu.active { display: block; animation: dropdownFadeIn 0.3s ease; }
+        .mobile-menu a { display: block; padding: 12px 15px; color: var(--france-white); text-decoration: none; border-radius: 10px; transition: all 0.3s ease; }
+        .mobile-menu a:hover { background: rgba(206, 17, 38, 0.15); color: #f8d1d1; }
+
+        /* 返回按钮 */
+        .back-btn {
+            position: fixed; top: 90px; left: 30px; z-index: 999;
+            display: flex; align-items: center; gap: 8px;
+            padding: 12px 24px; background: rgba(0, 38, 84, 0.6); backdrop-filter: blur(15px);
+            border: 1px solid rgba(206, 17, 38, 0.25); border-radius: 30px;
+            color: var(--france-white); text-decoration: none; font-size: 14px; font-weight: 500;
+            transition: all 0.3s ease; cursor: pointer;
+        }
+        .back-btn:hover {
+            background: rgba(206, 17, 38, 0.15); border-color: #CE1126;
+            transform: translateX(-5px); box-shadow: 0 5px 20px rgba(206, 17, 38, 0.2);
+        }
+        .back-btn .arrow { font-size: 18px; transition: transform 0.3s ease; }
+        .back-btn:hover .arrow { transform: translateX(-3px); }
+
+        /* Hero区域 */
+        .hero {
+            position: relative; height: 100vh;
+            background: linear-gradient(rgba(0, 38, 84, 0.35), rgba(0, 38, 84, 0.65)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Paris%20Eiffel%20Tower%20sunset%20Champs%20Elysees%20warm%20golden%20light%20romantic%20Parisian%20skyline&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            background-attachment: fixed;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 38, 84, 0.3) 100%);
+        }
+        .hero-content { max-width: 900px; padding: 0 20px; animation: fadeInUp 1.2s ease; position: relative; z-index: 2; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 24px; margin-bottom: 25px;
+            background: rgba(206, 17, 38, 0.15); border: 1px solid rgba(206, 17, 38, 0.4);
+            border-radius: 30px; color: #f8d1d1; font-size: 0.9rem; letter-spacing: 3px;
+            text-transform: uppercase; backdrop-filter: blur(10px);
+        }
+        .hero h1 {
+            font-size: 5rem; margin-bottom: 20px; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            font-weight: 700; line-height: 1.1; color: var(--france-white);
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, #f0f0f0, #CE1126, #fdfaf5);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero p {
+            font-size: 1.4rem; margin-bottom: 35px; color: rgba(248, 244, 239, 0.9);
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5); font-style: italic;
+        }
+        .hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .hero-btn {
+            padding: 16px 40px; font-size: 1.05rem; border: none; border-radius: 35px;
+            cursor: pointer; font-weight: 600; transition: all 0.3s ease;
+        }
+        .hero-btn.primary { background: linear-gradient(135deg, #CE1126, #f0f0f0); color: var(--france-blue); position: relative; }
+        .hero-btn.primary:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(206, 17, 38, 0.4); }
+        .hero-btn.primary::after {
+            content: ''; position: absolute; inset: -2px; border-radius: 35px;
+            border: 2px solid #CE1126; opacity: 0;
+            animation: pulseRing 2s ease-out infinite;
+        }
+        @keyframes pulseRing { 0% { opacity: 0.6; transform: scale(1); } 100% { opacity: 0; transform: scale(1.1); } }
+        .hero-btn.secondary { background: rgba(248, 244, 239, 0.1); backdrop-filter: blur(10px); color: var(--france-white); border: 1px solid rgba(248, 244, 239, 0.25); }
+        .hero-btn.secondary:hover { background: rgba(248, 244, 239, 0.15); border-color: #CE1126; }
+
+        .scroll-indicator {
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+            color: #f8d1d1; font-size: 2rem; animation: bounce 2s infinite; z-index: 2;
+        }
+        @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        /* 通用Section */
+        .section { padding: 100px 20px; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title .subtitle {
+            color: var(--france-red); font-size: 0.9rem; letter-spacing: 4px;
+            text-transform: uppercase; margin-bottom: 10px; font-weight: 600;
+        }
+        .section-title h2 { font-size: 2.8rem; color: var(--france-dark); margin-bottom: 15px; font-weight: 700; }
+        .section-title p { color: #52525b; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        /* 滚动动画 */
+        .scroll-animation { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .scroll-animation.visible { opacity: 1; transform: translateY(0); }
+
+        /* 文化体验 */
+        .culture-section { background: linear-gradient(180deg, var(--france-cream), var(--france-white)); }
+        .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .culture-card {
+            background: white; border: 1px solid rgba(0, 38, 84, 0.08);
+            border-radius: 25px; overflow: hidden; transition: all 0.5s ease; position: relative;
+            box-shadow: 0 4px 20px rgba(0, 38, 84, 0.06);
+        }
+        .culture-card:hover { transform: translateY(-12px); border-color: rgba(206, 17, 38, 0.2); box-shadow: 0 25px 60px rgba(206, 17, 38, 0.12); }
+        .culture-image { height: 260px; overflow: hidden; position: relative; }
+        .culture-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .culture-card:hover .culture-image img { transform: scale(1.1); }
+        .culture-badge {
+            position: absolute; top: 15px; right: 15px;
+            background: rgba(206, 17, 38, 0.9); color: white;
+            padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700;
+        }
+        .culture-info { padding: 28px; }
+        .culture-category { color: var(--france-red); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; font-weight: 600; }
+        .culture-name { font-size: 1.6rem; color: var(--france-dark); margin-bottom: 12px; }
+        .culture-desc { color: #52525b; line-height: 1.7; font-size: 0.95rem; }
+        .culture-link {
+            display: inline-flex; align-items: center; gap: 8px; margin-top: 18px;
+            color: var(--france-red); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+            transition: gap 0.3s ease;
+        }
+        .culture-link:hover { gap: 15px; }
+
+        /* 精选景点 */
+        .attractions-section { background: white; }
+        .attractions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+        .attraction-card {
+            position: relative; height: 380px; border-radius: 25px; overflow: hidden; cursor: pointer;
+            transition: all 0.5s ease; border: 1px solid rgba(0, 38, 84, 0.08);
+        }
+        .attraction-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0,0,0,0.15); border-color: rgba(206, 17, 38, 0.15); }
+        .attraction-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .attraction-card:hover img { transform: scale(1.1); }
+        .attraction-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0; padding: 30px;
+            background: linear-gradient(transparent, rgba(0, 38, 84, 0.95));
+            transition: padding 0.4s ease;
+        }
+        .attraction-card:hover .attraction-overlay { padding-bottom: 40px; }
+        .attraction-overlay .tag {
+            display: inline-block; padding: 4px 12px; margin-bottom: 10px;
+            background: rgba(206, 17, 38, 0.25); border: 1px solid rgba(206, 17, 38, 0.4);
+            border-radius: 15px; color: #f8d1d1; font-size: 0.75rem;
+        }
+        .attraction-overlay h3 { color: white; font-size: 1.5rem; margin-bottom: 8px; }
+        .attraction-overlay p { color: rgba(248, 244, 239, 0.8); font-size: 0.9rem; }
+
+        /* 数据统计 */
+        .stats-section {
+            background: linear-gradient(135deg, var(--france-blue), var(--france-navy));
+            padding: 70px 20px; position: relative; overflow: hidden;
+        }
+        .stats-section::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=French%20Louvre%20museum%20pyramid%20night%20Paris%20architecture%20art&image_size=landscape_16_9') center/cover;
+            opacity: 0.08;
+        }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+        .stat-item { padding: 20px; }
+        .stat-item .value { font-size: 3.2rem; color: #f8d1d1; font-weight: 700; margin-bottom: 8px; text-shadow: 0 2px 10px rgba(248, 209, 209, 0.3); }
+        .stat-item .label { font-size: 1rem; color: rgba(248, 244, 239, 0.85); }
+
+        /* 行程推荐 */
+        .itinerary-section { background: var(--france-white); }
+        .itinerary-container { max-width: 900px; margin: 0 auto; }
+        .itinerary-day {
+            display: flex; gap: 30px; margin-bottom: 30px; align-items: flex-start;
+            background: white; border: 1px solid rgba(0, 38, 84, 0.08);
+            border-radius: 25px; padding: 30px; transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(0, 38, 84, 0.04);
+        }
+        .itinerary-day:hover { border-color: rgba(206, 17, 38, 0.2); transform: translateX(10px); box-shadow: 0 15px 40px rgba(206, 17, 38, 0.08); }
+        .day-number {
+            flex-shrink: 0; width: 70px; height: 70px;
+            background: linear-gradient(135deg, #CE1126, #f0f0f0);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; font-weight: 700; color: white;
+            box-shadow: 0 8px 25px rgba(206, 17, 38, 0.3);
+        }
+        .day-content h3 { color: var(--france-dark); font-size: 1.4rem; margin-bottom: 10px; }
+        .day-content .day-tag { color: var(--france-red); font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
+        .day-content p { color: #52525b; line-height: 1.7; }
+        .day-activities { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+        .day-activities span {
+            padding: 4px 12px; background: rgba(206, 17, 38, 0.08); border: 1px solid rgba(206, 17, 38, 0.15);
+            border-radius: 15px; color: var(--france-red); font-size: 0.8rem;
+        }
+
+        /* 美食推荐 */
+        .food-section { background: white; }
+        .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; max-width: 1100px; margin: 0 auto; }
+        .food-card {
+            background: var(--france-white); border: 1px solid rgba(0, 38, 84, 0.06);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s ease;
+        }
+        .food-card:hover { transform: translateY(-8px); border-color: rgba(206, 17, 38, 0.15); box-shadow: 0 20px 45px rgba(206, 17, 38, 0.1); }
+        .food-image { height: 200px; overflow: hidden; }
+        .food-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .food-card:hover .food-image img { transform: scale(1.1); }
+        .food-info { padding: 22px; }
+        .food-name { font-size: 1.3rem; color: var(--france-dark); margin-bottom: 6px; }
+        .food-type { color: var(--france-red); font-size: 0.85rem; margin-bottom: 10px; font-weight: 600; }
+        .food-desc { color: #52525b; font-size: 0.9rem; line-height: 1.6; }
+        .food-price { color: var(--france-gold); font-size: 1.1rem; font-weight: 700; margin-top: 12px; }
+
+        /* 住宿推荐 */
+        .stay-section { background: var(--france-white); }
+        .stay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .stay-card {
+            background: white; border: 1px solid rgba(0, 38, 84, 0.08);
+            border-radius: 25px; overflow: hidden; transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(0, 38, 84, 0.05);
+        }
+        .stay-card:hover { transform: translateY(-10px); border-color: rgba(206, 17, 38, 0.2); box-shadow: 0 25px 55px rgba(206, 17, 38, 0.12); }
+        .stay-image { height: 220px; overflow: hidden; position: relative; }
+        .stay-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .stay-card:hover .stay-image img { transform: scale(1.08); }
+        .stay-rating {
+            position: absolute; top: 15px; left: 15px;
+            background: rgba(206, 17, 38, 0.9); color: white;
+            padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700;
+        }
+        .stay-info { padding: 25px; }
+        .stay-name { font-size: 1.5rem; color: var(--france-dark); margin-bottom: 8px; }
+        .stay-loc { color: var(--france-red); font-size: 0.9rem; margin-bottom: 12px; }
+        .stay-features { display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 15px; }
+        .stay-features span { color: #52525b; font-size: 0.85rem; }
+        .stay-price { color: var(--france-gold); font-size: 1.4rem; font-weight: 700; }
+        .stay-price span { font-size: 0.85rem; color: #a1a1aa; font-weight: normal; }
+
+        /* 实用信息 */
+        .info-section { background: white; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; max-width: 1000px; margin: 0 auto; }
+        .info-card {
+            background: var(--france-white); border: 1px solid rgba(0, 38, 84, 0.06);
+            border-radius: 20px; padding: 30px; text-align: center; transition: all 0.4s ease;
+        }
+        .info-card:hover { transform: translateY(-5px); border-color: rgba(206, 17, 38, 0.15); box-shadow: 0 15px 35px rgba(206, 17, 38, 0.08); }
+        .info-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .info-card h3 { color: var(--france-dark); font-size: 1.2rem; margin-bottom: 10px; }
+        .info-card p { color: #52525b; font-size: 0.9rem; line-height: 1.6; }
+
+        /* CTA 区域 */
+        .cta-section {
+            position: relative; padding: 120px 20px; text-align: center;
+            background: linear-gradient(rgba(0, 38, 84, 0.75), rgba(0, 38, 84, 0.85)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Paris%20Seine%20river%20night%20Eiffel%20Tower%20reflection%20romantic%20cruise%20illuminated&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+            background-attachment: fixed;
+        }
+        .cta-content { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
+        .cta-section h2 { font-size: 2.8rem; color: var(--france-white); margin-bottom: 20px; }
+        .cta-section h2 span { background: linear-gradient(135deg, #f8d1d1, #CE1126); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .cta-section p { color: rgba(248, 244, 239, 0.85); font-size: 1.1rem; margin-bottom: 35px; line-height: 1.7; }
+        .cta-btn {
+            display: inline-block; padding: 18px 50px; font-size: 1.1rem; font-weight: 600;
+            background: linear-gradient(135deg, #CE1126, #f0f0f0); color: var(--france-blue);
+            border: none; border-radius: 35px; cursor: pointer; text-decoration: none;
+            transition: all 0.3s ease; box-shadow: 0 8px 30px rgba(206, 17, 38, 0.3);
+        }
+        .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 45px rgba(206, 17, 38, 0.5); }
+
+        /* 页脚 */
+        .footer { background: var(--france-dark); padding: 60px 40px 30px; color: rgba(248, 244, 239, 0.7); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto 40px; }
+        .footer-col h4 { color: var(--france-white); font-size: 1.1rem; margin-bottom: 20px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a { color: rgba(248, 244, 239, 0.65); text-decoration: none; transition: color 0.3s ease; font-size: 0.9rem; }
+        .footer-col a:hover { color: #f8d1d1; }
+        .social-links { display: flex; gap: 15px; }
+        .social-links a {
+            width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
+            background: rgba(248, 244, 239, 0.05); border: 1px solid rgba(206, 17, 38, 0.15);
+            border-radius: 50%; transition: all 0.3s ease;
+        }
+        .social-links a:hover { background: rgba(206, 17, 38, 0.15); border-color: #CE1126; transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(248, 244, 239, 0.1); font-size: 0.85rem; }
+
+        /* 图片加载动画 */
+        img { animation: fadeIn 0.8s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* 移动端 */
+        @media (max-width: 768px) {
+            .hero-header { padding: 15px 20px; }
+            .hero-header nav, .auth-buttons { display: none; }
+            .mobile-menu-btn { display: block; }
+            .back-btn { top: 75px; left: 15px; padding: 10px 18px; font-size: 12px; }
+            .hero h1 { font-size: 3rem; }
+            .hero p { font-size: 1.1rem; }
+            .section-title h2 { font-size: 2rem; }
+            .itinerary-day { flex-direction: column; gap: 15px; }
+            .section { padding: 60px 15px; }
+            .footer { padding: 40px 20px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="hero-header" id="heroHeader">
+        <div class="logo">✈ GoGlobe</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">搜索</a></li>
+                <li><a href="index.html#destinations">目的地</a></li>
+                <li><a href="index.html#services">服务</a></li>
+                <li class="dropdown">
+                    <a>租赁 ▼</a>
+                    <div class="dropdown-content">
+                        <a href="#">🚗 租车</a>
+                        <a href="#">🏨 公寓</a>
+                        <a href="#">🚲 骑行</a>
+                        <a href="#">🎿 装备</a>
+                    </div>
+                </li>
+                <li><a href="#">评论</a></li>
+                <li><a href="#newsletter">订阅</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <button class="btn btn-secondary">登录</button>
+            <button class="btn btn-primary">注册</button>
+        </div>
+        <button class="mobile-menu-btn" onclick="document.getElementById('mobileMenu').classList.toggle('active')">☰</button>
+    </header>
+
+    <!-- 移动端菜单 -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">首页</a>
+        <a href="index.html#destinations">目的地</a>
+        <a href="index.html#services">服务</a>
+        <a href="#">评论</a>
+        <a href="#newsletter">订阅</a>
+        <a href="#">登录</a>
+        <a href="#">注册</a>
+    </div>
+
+    <!-- 返回首页按钮 -->
+    <a href="index.html" class="back-btn">
+        <span class="arrow">←</span> 返回首页
+    </a>
+
+    <!-- Hero区域 -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">法国 · France · République Française</span>
+            <h1>法国 <span>France</span></h1>
+            <p>在浪漫之都与艺术殿堂之间，感受优雅、美食与时尚的完美邂逅</p>
+            <div class="hero-btns">
+                <button class="hero-btn primary">开启旅程</button>
+                <button class="hero-btn secondary">探索攻略</button>
+            </div>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <!-- 文化体验 -->
+    <section class="section culture-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">文化遗产 · Patrimoine Mondial</span>
+            <h2>艺术之都的千年瑰宝</h2>
+            <p>从卢浮宫到凡尔赛宫，从塞纳河畔到葡萄园，探索法国深厚的文化底蕴</p>
+        </div>
+        <div class="culture-grid">
+            <div class="culture-card">
+                <div class="culture-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Paris%20Louvre%20Museum%20pyramid%20glass%20art%20gallery%20renaissance%20masterpiece&image_size=landscape_4_3" alt="卢浮宫">
+                    <span class="culture-badge">世界遗产</span>
+                </div>
+                <div class="culture-info">
+                    <div class="culture-category">博物馆 · Art</div>
+                    <h3 class="culture-name">卢浮宫 Musée du Louvre</h3>
+                    <p class="culture-desc">世界最大的艺术博物馆，收藏着蒙娜丽莎、米洛的维纳斯等38万件珍品，穿越800年艺术史。</p>
+                    <a href="#" class="culture-link">了解更多 →</a>
+                </div>
+            </div>
+            <div class="culture-card">
+                <div class="culture-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Versailles%20Palace%20grand%20hall%20mirrors%20garden%20France%20royal%20baroque&image_size=landscape_4_3" alt="凡尔赛宫">
+                    <span class="culture-badge">世界遗产</span>
+                </div>
+                <div class="culture-info">
+                    <div class="culture-category">宫殿 · Château</div>
+                    <h3 class="culture-name">凡尔赛宫 Château de Versailles</h3>
+                    <p class="culture-desc">路易十四的太阳王宫殿，镜厅辉煌、花园壮丽，是欧洲专制君主制的巅峰象征。</p>
+                    <a href="#" class="culture-link">了解更多 →</a>
+                </div>
+            </div>
+            <div class="culture-card">
+                <div class="culture-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mont%20Saint-Michel%20abbey%20tidal%20island%20Normandy%20France%20Gothic%20architecture&image_size=landscape_4_3" alt="圣米歇尔山">
+                    <span class="culture-badge">世界遗产</span>
+                </div>
+                <div class="culture-info">
+                    <div class="culture-category">修道院 · Abbaye</div>
+                    <h3 class="culture-name">圣米歇尔山 Mont-Saint-Michel</h3>
+                    <p class="culture-desc">矗立在潮汐岛上的中世纪修道院，是基督教世界最著名的朝圣地之一，潮汐奇观令人震撼。</p>
+                    <a href="#" class="culture-link">了解更多 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 精选景点 -->
+    <section class="section attractions-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">精选景点 · Top Attractions</span>
+            <h2>必游之地，一生难忘</h2>
+            <p>从巴黎的浪漫到普罗旺斯的阳光，体验法国的多元魅力</p>
+        </div>
+        <div class="attractions-grid">
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Paris%20Eiffel%20Tower%20Champs%20Elysees%20sunset%20golden%20hour%20romantic%20view&image_size=landscape_4_3" alt="巴黎">
+                <div class="attraction-overlay">
+                    <span class="tag">都市</span>
+                    <h3>巴黎 Paris</h3>
+                    <p>埃菲尔铁塔、塞纳河、蒙马特高地……永恒的光之城，艺术与浪漫的代名词</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Nice%20French%20Riviera%20Promenade%20des%20Anglais%20Mediterranean%20sea%20view&image_size=landscape_4_3" alt="尼斯">
+                <div class="attraction-overlay">
+                    <span class="tag">海岸</span>
+                    <h3>尼斯 Nice</h3>
+                    <p>英国人大道、城堡山丘、地中海阳光，蔚蓝海岸的度假天堂</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Provence%20lavender%20fields%20valensole%20summer%20purple%20rows%20sunset&image_size=landscape_4_3" alt="普罗旺斯">
+                <div class="attraction-overlay">
+                    <span class="tag">乡村</span>
+                    <h3>普罗旺斯 Provence</h3>
+                    <p>薰衣草田、向日葵、古罗马遗迹，阳光下的浪漫乡村</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mont%20Blanc%20Alps%20Chamonix%20snow%20mountain%20peaks%20winter%20ski&image_size=landscape_4_3" alt="霞慕尼">
+                <div class="attraction-overlay">
+                    <span class="tag">雪山</span>
+                    <h3>霞慕尼 Chamonix</h3>
+                    <p>勃朗峰脚下的滑雪胜地，欧洲最高山脉的壮丽风光</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Bordeaux%20vineyard%20wine%20region%20chateau%20rows%20grapes%20sunset&image_size=landscape_4_3" alt="波尔多">
+                <div class="attraction-overlay">
+                    <span class="tag">酒乡</span>
+                    <h3>波尔多 Bordeaux</h3>
+                    <p>世界葡萄酒之都，品赤霞珠、梅洛，领略法国酿酒艺术</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Normandy%20D-Day%20beaches%20Omaha%20cemetery%20memorial%20history%20France&image_size=landscape_4_3" alt="诺曼底">
+                <div class="attraction-overlay">
+                    <span class="tag">历史</span>
+                    <h3>诺曼底 Normandie</h3>
+                    <p>D-Day登陆海滩、二战纪念馆，历史与自然的震撼交织</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 数据统计 -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="value">49</div>
+                <div class="label">世界文化遗产</div>
+            </div>
+            <div class="stat-item">
+                <div class="value">89M+</div>
+                <div class="label">年国际游客</div>
+            </div>
+            <div class="stat-item">
+                <div class="value">130,000</div>
+                <div class="label">公里海岸线</div>
+            </div>
+            <div class="stat-item">
+                <div class="value">22</div>
+                <div class="label">大区省份</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 行程推荐 -->
+    <section class="section itinerary-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">7日经典行程 · Classic Itinerary</span>
+            <h2>巴黎与普罗旺斯的完美之旅</h2>
+            <p>浪漫、艺术、美食、阳光，一网打尽法国精华</p>
+        </div>
+        <div class="itinerary-container">
+            <div class="itinerary-day">
+                <div class="day-number">1</div>
+                <div class="day-content">
+                    <div class="day-tag">巴黎 · Paris</div>
+                    <h3>经典巴黎初体验</h3>
+                    <p>上午参观埃菲尔铁塔，下午漫步香榭丽舍大街至凯旋门，傍晚塞纳河游船，欣赏巴黎夜景。</p>
+                    <div class="day-activities">
+                        <span>埃菲尔铁塔</span>
+                        <span>香榭丽舍</span>
+                        <span>塞纳河游船</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">2</div>
+                <div class="day-content">
+                    <div class="day-tag">巴黎 · Paris</div>
+                    <h3>艺术与文化之旅</h3>
+                    <p>上午卢浮宫看蒙娜丽莎，下午奥赛博物馆印象派作品，傍晚蒙马特高地俯瞰巴黎全景。</p>
+                    <div class="day-activities">
+                        <span>卢浮宫</span>
+                        <span>奥赛博物馆</span>
+                        <span>蒙马特高地</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">3</div>
+                <div class="day-content">
+                    <div class="day-tag">凡尔赛 · Versailles</div>
+                    <h3>太阳王宫殿探秘</h3>
+                    <p>全天前往凡尔赛宫，参观镜厅、战争厅、花园，下午乘小火车游花园，感受皇家奢华。</p>
+                    <div class="day-activities">
+                        <span>凡尔赛宫</span>
+                        <span>镜厅</span>
+                        <span>皇家花园</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">4</div>
+                <div class="day-content">
+                    <div class="day-tag">巴黎 → 里昂 → 尼斯</div>
+                    <h3>飞往蔚蓝海岸</h3>
+                    <p>上午TGV高速列车前往里昂，下午转飞尼斯，入住英国人大道酒店，傍晚漫步尼斯老城。</p>
+                    <div class="day-activities">
+                        <span>TGV高速列车</span>
+                        <span>里昂转飞</span>
+                        <span>尼斯老城</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">5</div>
+                <div class="day-content">
+                    <div class="day-tag">蔚蓝海岸 · Côte d'Azur</div>
+                    <h3>摩纳哥与芒通</h3>
+                    <p>上午前往摩纳哥公国，参观蒙特卡洛赌场和亲王宫，下午前往芒通老城，俯瞰地中海全景。</p>
+                    <div class="day-activities">
+                        <span>摩纳哥蒙特卡洛</span>
+                        <span>芒通老城</span>
+                        <span>地中海</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">6</div>
+                <div class="day-content">
+                    <div class="day-tag">普罗旺斯 · Provence</div>
+                    <h3>薰衣草与罗马遗迹</h3>
+                    <p>上午前往瓦朗索勒薰衣草田，下午参观阿尔勒古罗马竞技场和梵高故居，感受光影与色彩。</p>
+                    <div class="day-activities">
+                        <span>薰衣草田</span>
+                        <span>阿尔勒</span>
+                        <span>梵高故居</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">7</div>
+                <div class="day-content">
+                    <div class="day-tag">返程 · Départ</div>
+                    <h3>满载而归</h3>
+                    <p>上午最后购物，马赛肥皂、葡萄酒、奶酪、伴手礼齐入手。从巴黎戴高乐机场乘航班回家。</p>
+                    <div class="day-activities">
+                        <span>最后购物</span>
+                        <span>戴高乐机场</span>
+                        <span>满载而归</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 美食推荐 -->
+    <section class="section food-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">地道美食 · Gastronomie Française</span>
+            <h2>米其林级别的味蕾盛宴</h2>
+            <p>从鹅肝到马卡龙，法国是全球美食的标杆</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=French%20gastronomy%20foie%20gras%20terrine%20fine%20dining%20plate%20artistic&image_size=landscape_4_3" alt="鹅肝">
+                </div>
+                <div class="food-info">
+                    <h3 class="food-name">鹅肝 Foie Gras</h3>
+                    <div class="food-type">经典前菜 · 奢华</div>
+                    <p class="food-desc">法式料理的代表，配无花果酱或吐司，入口即化的奢华体验。</p>
+                    <div class="food-price">€ 35 - 120</div>
+                </div>
+            </div>
+            <div class="food-card">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=French%20macarons%20colorful%20laduree%20Pierre%20Herme%20pastry%20dessert&image_size=landscape_4_3" alt="马卡龙">
+                </div>
+                <div class="food-info">
+                    <h3 class="food-name">马卡龙 Macaron</h3>
+                    <div class="food-type">甜点之王 · 精致</div>
+                    <p class="food-desc">色彩斑斓的杏仁小圆饼，口感层次丰富，拉杜丽和皮埃尔·艾尔梅的招牌。</p>
+                    <div class="food-price">€ 1.8 - 4/颗</div>
+                </div>
+            </div>
+            <div class="food-card">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=French%20onion%20soup%20gratinated%20with%20cheese%20crusty%20bread%20traditional&image_size=landscape_4_3" alt="法式洋葱汤">
+                </div>
+                <div class="food-info">
+                    <h3 class="food-name">法式洋葱汤 Soupe à l'Oignon</h3>
+                    <div class="food-type">传统菜品 · 经典</div>
+                    <p class="food-desc">慢炖6小时的洋葱牛肉汤底，配焗烤奶酪面包，暖胃暖心的国民美食。</p>
+                    <div class="food-price">€ 12 - 25</div>
+                </div>
+            </div>
+            <div class="food-card">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=French%20cassoulet%20slow%20cooked%20white%20beans%20duck%20confit%20castelnaudary&image_size=landscape_4_3" alt="卡斯鲁">
+                </div>
+                <div class="food-info">
+                    <h3 class="food-name">卡斯鲁 Cassoulet</h3>
+                    <div class="food-type">南方特产 · 家常</div>
+                    <p class="food-desc">白扁豆、鸭腿、香肠慢炖而成，朗格多克地区的经典家常菜。</p>
+                    <div class="food-price">€ 18 - 35</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 住宿推荐 -->
+    <section class="section stay-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">精选住宿 · Où Loger</span>
+            <h2>从五星酒店到浪漫民宿</h2>
+            <p>在巴黎的艺术氛围与乡村的宁静之间，体验法式优雅</p>
+        </div>
+        <div class="stay-grid">
+            <div class="stay-card">
+                <div class="stay-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Paris%20luxury%20hotel%20Le%20Bristol%20champs%20elysees%20suite%20classical%20decor&image_size=landscape_4_3" alt="巴黎布里斯托尔酒店">
+                    <span class="stay-rating">★ 5.0 · 传奇</span>
+                </div>
+                <div class="stay-info">
+                    <h3 class="stay-name">巴黎布里斯托尔酒店</h3>
+                    <div class="stay-loc">📍 巴黎 · 圣奥诺雷街</div>
+                    <div class="stay-features">
+                        <span>🏛 历史建筑</span>
+                        <span>🍽 米其林餐厅</span>
+                        <span>🌸 私家花园</span>
+                    </div>
+                    <div class="stay-price">€ 1,200 <span>/ 晚起</span></div>
+                </div>
+            </div>
+            <div class="stay-card">
+                <div class="stay-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Nice%20hotel%20negresco%20promenade%20des%20anglais%20sea%20view%20art%20deco&image_size=landscape_4_3" alt="内格雷斯科酒店">
+                    <span class="stay-rating">★ 4.9 · 海景</span>
+                </div>
+                <div class="stay-info">
+                    <h3 class="stay-name">尼斯内格雷斯科酒店</h3>
+                    <div class="stay-loc">📍 尼斯 · 英国人大道</div>
+                    <div class="stay-features">
+                        <span>🌊 海景房</span>
+                        <span>🏊 无边泳池</span>
+                        <span>🎭 历史地标</span>
+                    </div>
+                    <div class="stay-price">€ 380 <span>/ 晚起</span></div>
+                </div>
+            </div>
+            <div class="stay-card">
+                <div class="stay-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Provence%20lavender%20villa%20bnb%20countryside%20stone%20house%20garden%20pool&image_size=landscape_4_3" alt="普罗旺斯别墅">
+                    <span class="stay-rating">★ 4.8 · 田园</span>
+                </div>
+                <div class="stay-info">
+                    <h3 class="stay-name">普罗旺斯石屋别墅</h3>
+                    <div class="stay-loc">📍 吕贝隆 · 普罗旺斯</div>
+                    <div class="stay-features">
+                        <span>🏡 独栋别墅</span>
+                        <span>🏊 私人泳池</span>
+                        <span>🌿 薰衣草田</span>
+                    </div>
+                    <div class="stay-price">€ 250 <span>/ 晚起</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 实用信息 -->
+    <section class="section info-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">实用信息 · Conseils Pratiques</span>
+            <h2>让您的法国之旅更顺畅</h2>
+            <p>签证、交通、礼仪，出行前的必读指南</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-icon">🌸</div>
+                <h3>最佳季节</h3>
+                <p>4-6月春天花海、7-8月夏日阳光、9-10月秋天葡萄丰收</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">💶</div>
+                <h3>货币消费</h3>
+                <p>欧元(EUR)，人均约€100-300/天，信用卡广泛接受</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🗣</div>
+                <h3>语言沟通</h3>
+                <p>法语为官方语言，旅游区英语可用，热情友好</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🔌</div>
+                <h3>电压插座</h3>
+                <p>230V，欧标双圆孔(E型)，需转换插头</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🚅</div>
+                <h3>交通出行</h3>
+                <p>TGV高速列车、地铁网络发达，租车自驾方便</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🥐</div>
+                <h3>餐饮礼仪</h3>
+                <p>双手用餐、双手持叉、面包用手掰、结账说l'addition</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA 区域 -->
+    <section class="cta-section" id="newsletter">
+        <div class="cta-content">
+            <h2>法国在召唤您 <span>启程</span></h2>
+            <p>从巴黎的埃菲尔铁塔到蔚蓝海岸的地中海，从卢浮宫的艺术珍藏到普罗旺斯的薰衣草田，这个国家将让您流连忘返。</p>
+            <button class="cta-btn">立即预订行程</button>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>关于法国</h4>
+                <ul>
+                    <li><a href="#">国家概况</a></li>
+                    <li><a href="#">历史文化</a></li>
+                    <li><a href="#">节庆活动</a></li>
+                    <li><a href="#">旅游指南</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>旅行服务</h4>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="#">服务</a></li>
+                    <li><a href="#">租赁</a></li>
+                    <li><a href="#">行程定制</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>帮助中心</h4>
+                <ul>
+                    <li><a href="#">常见问题</a></li>
+                    <li><a href="#">联系客服</a></li>
+                    <li><a href="#">签证信息</a></li>
+                    <li><a href="#">保险服务</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>关注我们</h4>
+                <div class="social-links">
+                    <a href="#" title="微信">💬</a>
+                    <a href="#" title="微博">📱</a>
+                    <a href="#" title="小红书">📖</a>
+                    <a href="#" title="抖音">🎵</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2024 GoGlobe. 保留所有权利。
+        </div>
+    </footer>
+
+    <script>
+        // 导航栏滚动效果
+        const header = document.getElementById('heroHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        // 下拉菜单
+        document.querySelectorAll('.dropdown > a').forEach(toggle => {
+            toggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                toggle.parentElement.classList.toggle('active');
+            });
+        });
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown.active').forEach(d => d.classList.remove('active'));
+        });
+
+        // 滚动动画
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.scroll-animation').forEach(el => observer.observe(el));
+
+        // 移动端菜单点击外部关闭
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('mobileMenu');
+            if (!e.target.closest('.mobile-menu') && !e.target.closest('.mobile-menu-btn')) {
+                menu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华住集团 - 科技驱动的全球酒店管理集团 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --hz-jade: #1A5C54;
+            --hz-jade-dark: #0F3D38;
+            --hz-jade-light: #2A7A70;
+            --hz-mint: #58B79A;
+            --hz-mint-light: #7FCDB3;
+            --hz-mint-soft: #E8F5F0;
+            --hz-cream: #F6FAF8;
+            --hz-white: #FFFFFF;
+            --hz-ink: #0A1F1C;
+            --hz-ink-light: #3D5652;
+            --hz-gray: #6B7C79;
+            --hz-line: rgba(26, 92, 84, 0.1);
+            --hz-gold: #C9A961;
+        }
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            overflow-x: hidden;
+            background: var(--hz-cream);
+            color: var(--hz-ink);
+        }
+
+        .hz-header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 20px 40px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(26, 92, 84, 0.35); backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hz-header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .hz-header.scrolled {
+            background: rgba(15, 61, 56, 0.97);
+            padding: 15px 40px;
+            box-shadow: 0 4px 25px rgba(10, 31, 28, 0.2);
+        }
+        .hz-logo {
+            font-size: 24px; font-weight: bold;
+            display: flex; align-items: center; gap: 10px;
+            color: white;
+        }
+        .hz-logo-icon {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, var(--hz-mint), var(--hz-jade-light));
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 4px 15px rgba(88, 183, 154, 0.3);
+        }
+        .hz-nav-links { display: flex; list-style: none; gap: 25px; }
+        .hz-nav-links a {
+            color: rgba(255, 255, 255, 0.92); text-decoration: none; font-weight: 500;
+            padding: 8px 18px; position: relative;
+            background: rgba(88, 183, 154, 0.08); backdrop-filter: blur(10px);
+            border: 1px solid rgba(88, 183, 154, 0.25); border-radius: 22px;
+            transition: all 0.3s ease; font-size: 14px;
+        }
+        .hz-nav-links a:hover {
+            background: rgba(88, 183, 154, 0.2); border-color: var(--hz-mint);
+            color: var(--hz-mint-light);
+            box-shadow: 0 0 20px rgba(88, 183, 154, 0.2);
+        }
+        .hz-dropdown { position: relative; }
+        .hz-dropdown > a {
+            display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+            padding: 8px 18px; font-weight: 500; font-size: inherit; line-height: 1;
+            background: rgba(88, 183, 154, 0.08); backdrop-filter: blur(10px);
+            border: 1px solid rgba(88, 183, 154, 0.25); border-radius: 22px;
+            transition: all 0.3s ease; cursor: pointer; color: rgba(255, 255, 255, 0.92);
+        }
+        .hz-dropdown > a:hover {
+            background: rgba(88, 183, 154, 0.2); border-color: var(--hz-mint);
+            color: var(--hz-mint-light);
+        }
+        .hz-dropdown-content {
+            display: none; position: absolute; top: calc(100% + 15px); left: 0;
+            background: rgba(15, 61, 56, 0.92); backdrop-filter: blur(25px);
+            border: 1px solid rgba(88, 183, 154, 0.2); border-radius: 20px;
+            min-width: 190px; padding: 10px; box-shadow: 0 10px 40px rgba(10, 31, 28, 0.35);
+            z-index: 1001; animation: hzDropdownFade 0.3s ease;
+        }
+        @keyframes hzDropdownFade { from { opacity: 0; transform: translateY(-10px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .hz-dropdown.active .hz-dropdown-content { display: block; }
+        .hz-dropdown-content a {
+            display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+            color: rgba(255, 255, 255, 0.88); text-decoration: none; border-radius: 12px;
+            transition: all 0.3s ease; font-size: 14px; border: none; background: transparent;
+        }
+        .hz-dropdown-content a:hover { background: rgba(88, 183, 154, 0.18); color: var(--hz-mint-light); transform: translateX(5px); }
+        .hz-auth-buttons { display: flex; gap: 12px; }
+        .hz-btn { padding: 10px 25px; border-radius: 25px; font-weight: 600; border: none; cursor: pointer; font-size: 14px; transition: all 0.3s ease; }
+        .hz-btn-primary { background: linear-gradient(135deg, var(--hz-mint), var(--hz-jade-light)); color: white; }
+        .hz-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(88, 183, 154, 0.4); }
+        .hz-btn-secondary { background: transparent; color: white; border: 2px solid var(--hz-mint); }
+        .hz-btn-secondary:hover { background: var(--hz-mint); color: var(--hz-jade-dark); }
+        .hz-mobile-menu-btn { display: none; background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+        .hz-mobile-menu { display: none; position: fixed; top: 80px; left: 20px; right: 20px; background: rgba(15, 61, 56, 0.97); backdrop-filter: blur(20px); border-radius: 20px; padding: 20px; z-index: 999; border: 1px solid rgba(88, 183, 154, 0.25); }
+        .hz-mobile-menu.active { display: block; animation: hzDropdownFade 0.3s ease; }
+        .hz-mobile-menu a { display: block; padding: 12px 16px; color: rgba(255, 255, 255, 0.9); text-decoration: none; border-radius: 10px; transition: all 0.3s ease; }
+        .hz-mobile-menu a:hover { background: rgba(88, 183, 154, 0.18); color: var(--hz-mint-light); }
+
+        .hz-back-btn {
+            position: fixed; top: 90px; left: 30px; z-index: 999;
+            display: flex; align-items: center; gap: 8px;
+            padding: 12px 24px; background: rgba(15, 61, 56, 0.65); backdrop-filter: blur(15px);
+            border: 1px solid rgba(88, 183, 154, 0.35); border-radius: 30px;
+            color: white; text-decoration: none; font-size: 14px; font-weight: 500;
+            transition: all 0.3s ease; cursor: pointer;
+        }
+        .hz-back-btn:hover {
+            background: rgba(88, 183, 154, 0.2); border-color: var(--hz-mint);
+            transform: translateX(-5px); box-shadow: 0 5px 20px rgba(88, 183, 154, 0.25);
+        }
+        .hz-back-btn .hz-arrow { font-size: 18px; transition: transform 0.3s ease; }
+        .hz-back-btn:hover .hz-arrow { transform: translateX(-3px); }
+
+        .hz-hero {
+            position: relative; height: 100vh; min-height: 680px;
+            background: linear-gradient(135deg, rgba(26, 92, 84, 0.85) 0%, rgba(88, 183, 154, 0.6) 60%, rgba(127, 205, 179, 0.5) 100%),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20chinese%20luxury%20hotel%20lobby%20jade%20green%20glass%20skyscraper%20tech%20smart%20lighting%20minimalist%20architecture&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            overflow: hidden;
+        }
+        .hz-hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 30% 20%, rgba(88, 183, 154, 0.3) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, rgba(26, 92, 84, 0.4) 0%, transparent 50%);
+        }
+        .hz-hero-tech-grid {
+            position: absolute; inset: 0; pointer-events: none;
+            background-image:
+                linear-gradient(rgba(88, 183, 154, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(88, 183, 154, 0.08) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: hzGridMove 20s linear infinite;
+        }
+        @keyframes hzGridMove { 0% { transform: translate(0, 0); } 100% { transform: translate(50px, 50px); } }
+        .hz-hero-content { max-width: 920px; padding: 0 20px; animation: hzFadeUp 1.2s ease; position: relative; z-index: 2; }
+        @keyframes hzFadeUp { from { opacity: 0; transform: translateY(45px); } to { opacity: 1; transform: translateY(0); } }
+        .hz-hero-tag {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 9px 26px; margin-bottom: 28px;
+            background: rgba(88, 183, 154, 0.18); border: 1px solid rgba(88, 183, 154, 0.5);
+            border-radius: 30px; color: var(--hz-mint-light); font-size: 0.88rem; letter-spacing: 4px;
+            text-transform: uppercase; backdrop-filter: blur(12px);
+        }
+        .hz-hero-tag .hz-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--hz-mint);
+            box-shadow: 0 0 12px var(--hz-mint);
+            animation: hzPulse 2s ease-in-out infinite;
+        }
+        @keyframes hzPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.3); } }
+        .hz-hero h1 {
+            font-size: 4.8rem; margin-bottom: 22px; text-shadow: 0 4px 20px rgba(0,0,0,0.25);
+            font-weight: 700; line-height: 1.08; color: white; letter-spacing: -1px;
+        }
+        .hz-hero h1 span {
+            background: linear-gradient(135deg, var(--hz-mint-light), #FFFFFF 60%, var(--hz-mint));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hz-hero p {
+            font-size: 1.3rem; margin-bottom: 40px; color: rgba(255, 255, 255, 0.92);
+            line-height: 1.7; text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            max-width: 700px; margin-left: auto; margin-right: auto;
+        }
+        .hz-hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .hz-hero-btn {
+            padding: 17px 42px; font-size: 1.05rem; border: none; border-radius: 35px;
+            cursor: pointer; font-weight: 600; transition: all 0.3s ease;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+        }
+        .hz-hero-btn.hz-primary {
+            background: linear-gradient(135deg, var(--hz-mint), var(--hz-jade-light));
+            color: white; position: relative;
+            box-shadow: 0 8px 30px rgba(88, 183, 154, 0.4);
+        }
+        .hz-hero-btn.hz-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 42px rgba(88, 183, 154, 0.55); }
+        .hz-hero-btn.hz-primary::after {
+            content: ''; position: absolute; inset: -3px; border-radius: 35px;
+            border: 2px solid var(--hz-mint); opacity: 0;
+            animation: hzPulseRing 2.5s ease-out infinite;
+        }
+        @keyframes hzPulseRing { 0% { opacity: 0.7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.12); } }
+        .hz-hero-btn.hz-secondary {
+            background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(12px);
+            color: white; border: 1.5px solid rgba(255, 255, 255, 0.35);
+        }
+        .hz-hero-btn.hz-secondary:hover { background: rgba(255, 255, 255, 0.2); border-color: var(--hz-mint-light); }
+
+        .hz-scroll-indicator {
+            position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+            color: var(--hz-mint-light); font-size: 2rem; animation: hzBounce 2s infinite; z-index: 2;
+        }
+        @keyframes hzBounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(16px); } }
+
+        .hz-section { padding: 110px 20px; }
+        .hz-section-title { text-align: center; margin-bottom: 65px; }
+        .hz-section-title .hz-subtitle {
+            color: var(--hz-jade); font-size: 0.88rem; letter-spacing: 4px;
+            text-transform: uppercase; margin-bottom: 12px; font-weight: 700;
+            display: inline-flex; align-items: center; gap: 10px;
+        }
+        .hz-section-title .hz-subtitle::before,
+        .hz-section-title .hz-subtitle::after {
+            content: ''; width: 30px; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--hz-mint), transparent);
+        }
+        .hz-section-title h2 { font-size: 2.9rem; color: var(--hz-ink); margin-bottom: 16px; font-weight: 700; letter-spacing: -0.5px; }
+        .hz-section-title p { color: var(--hz-gray); font-size: 1.1rem; max-width: 640px; margin: 0 auto; line-height: 1.7; }
+
+        .hz-scroll-animation { opacity: 0; transform: translateY(45px); transition: all 0.85s cubic-bezier(0.4, 0, 0.2, 1); }
+        .hz-scroll-animation.hz-visible { opacity: 1; transform: translateY(0); }
+        .hz-delay-1 { transition-delay: 0.1s; }
+        .hz-delay-2 { transition-delay: 0.2s; }
+        .hz-delay-3 { transition-delay: 0.3s; }
+        .hz-delay-4 { transition-delay: 0.4s; }
+
+        .hz-about-section { background: linear-gradient(180deg, var(--hz-cream), white); }
+        .hz-about-wrap { max-width: 1200px; margin: 0 auto; }
+        .hz-about-grid {
+            display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px;
+            align-items: center; margin-bottom: 80px;
+        }
+        .hz-about-text h3 {
+            font-size: 2.1rem; color: var(--hz-ink); margin-bottom: 24px; font-weight: 700;
+            line-height: 1.35;
+        }
+        .hz-about-text h3 span { color: var(--hz-jade); }
+        .hz-about-text p {
+            color: var(--hz-ink-light); line-height: 1.85; font-size: 1.02rem;
+            margin-bottom: 18px;
+        }
+        .hz-about-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+        .hz-about-tags span {
+            padding: 8px 18px; background: var(--hz-mint-soft);
+            border: 1px solid rgba(88, 183, 154, 0.3); border-radius: 20px;
+            color: var(--hz-jade); font-size: 0.88rem; font-weight: 500;
+        }
+        .hz-about-image {
+            position: relative; border-radius: 28px; overflow: hidden;
+            aspect-ratio: 4/3;
+            box-shadow: 0 25px 70px rgba(26, 92, 84, 0.2);
+        }
+        .hz-about-image img { width: 100%; height: 100%; object-fit: cover; }
+        .hz-about-image::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(26, 92, 84, 0.1), transparent 50%);
+            pointer-events: none;
+        }
+        .hz-about-badge {
+            position: absolute; bottom: 25px; left: 25px;
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+            padding: 18px 24px; border-radius: 18px;
+            border: 1px solid var(--hz-mint-soft);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+        }
+        .hz-about-badge .hz-num {
+            font-size: 2.2rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--hz-jade), var(--hz-mint));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            line-height: 1;
+        }
+        .hz-about-badge .hz-label { font-size: 0.85rem; color: var(--hz-gray); margin-top: 4px; }
+
+        .hz-stats-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+            background: linear-gradient(135deg, var(--hz-jade), var(--hz-jade-dark));
+            border-radius: 28px; padding: 50px 40px;
+            position: relative; overflow: hidden;
+            box-shadow: 0 20px 60px rgba(26, 92, 84, 0.3);
+        }
+        .hz-stats-grid::before {
+            content: ''; position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(88, 183, 154, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(88, 183, 154, 0.06) 1px, transparent 1px);
+            background-size: 35px 35px;
+        }
+        .hz-stat-item { text-align: center; position: relative; z-index: 1; padding: 10px; }
+        .hz-stat-item .hz-stat-icon {
+            width: 60px; height: 60px; margin: 0 auto 18px;
+            background: rgba(88, 183, 154, 0.18);
+            border: 1px solid rgba(88, 183, 154, 0.35);
+            border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 26px;
+        }
+        .hz-stat-item .hz-stat-value {
+            font-size: 3.1rem; font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF, var(--hz-mint-light));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            line-height: 1; margin-bottom: 10px;
+        }
+        .hz-stat-item .hz-stat-label { color: rgba(255, 255, 255, 0.88); font-size: 1rem; font-weight: 500; }
+
+        .hz-brands-section { background: white; }
+        .hz-brands-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+            max-width: 1200px; margin: 0 auto;
+        }
+        .hz-brand-card {
+            position: relative; background: white;
+            border: 1px solid var(--hz-line);
+            border-radius: 24px; overflow: hidden; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        .hz-brand-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: rgba(88, 183, 154, 0.5);
+            box-shadow: 0 30px 70px rgba(26, 92, 84, 0.22);
+        }
+        .hz-brand-image { height: 200px; overflow: hidden; position: relative; }
+        .hz-brand-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+        .hz-brand-card:hover .hz-brand-image img { transform: scale(1.12); }
+        .hz-brand-image::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(15, 61, 56, 0.6) 100%);
+            pointer-events: none;
+        }
+        .hz-brand-tier {
+            position: absolute; top: 15px; left: 15px;
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+            padding: 6px 14px; border-radius: 15px;
+            font-size: 0.78rem; font-weight: 700; color: var(--hz-jade);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .hz-brand-info { padding: 24px 22px 26px; }
+        .hz-brand-name { font-size: 1.4rem; color: var(--hz-ink); margin-bottom: 8px; font-weight: 700; }
+        .hz-brand-en { color: var(--hz-mint); font-size: 0.82rem; letter-spacing: 1px; margin-bottom: 12px; font-weight: 600; }
+        .hz-brand-desc { color: var(--hz-gray); font-size: 0.92rem; line-height: 1.65; }
+        .hz-brand-link {
+            display: inline-flex; align-items: center; gap: 6px; margin-top: 16px;
+            color: var(--hz-jade); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        .hz-brand-link:hover { gap: 12px; color: var(--hz-mint); }
+
+        .hz-services-section { background: var(--hz-mint-soft); }
+        .hz-services-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px;
+            max-width: 1150px; margin: 0 auto;
+        }
+        .hz-service-card {
+            background: white; border-radius: 24px; padding: 34px 28px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; overflow: hidden;
+        }
+        .hz-service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--hz-jade), var(--hz-mint));
+            transform: scaleX(0); transform-origin: left;
+            transition: transform 0.45s ease;
+        }
+        .hz-service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(26, 92, 84, 0.15);
+        }
+        .hz-service-card:hover::before { transform: scaleX(1); }
+        .hz-service-icon {
+            width: 68px; height: 68px; margin-bottom: 22px;
+            background: linear-gradient(135deg, var(--hz-mint-soft), rgba(88, 183, 154, 0.2));
+            border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px;
+            transition: all 0.4s ease;
+        }
+        .hz-service-card:hover .hz-service-icon {
+            transform: scale(1.1) rotate(-5deg);
+            background: linear-gradient(135deg, var(--hz-mint), var(--hz-jade-light));
+        }
+        .hz-service-card h4 { font-size: 1.3rem; color: var(--hz-ink); margin-bottom: 10px; font-weight: 700; }
+        .hz-service-card p { color: var(--hz-gray); line-height: 1.7; font-size: 0.95rem; }
+        .hz-service-num {
+            display: inline-block; margin-top: 16px;
+            font-size: 1.8rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--hz-jade), var(--hz-mint));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+
+        .hz-hotels-section { background: white; }
+        .hz-hotels-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+            max-width: 1200px; margin: 0 auto;
+        }
+        .hz-hotel-card {
+            background: white; border-radius: 26px; overflow: hidden;
+            border: 1px solid var(--hz-line);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none; color: inherit; display: block;
+        }
+        .hz-hotel-card:hover {
+            transform: translateY(-10px) scale(1.015);
+            box-shadow: 0 30px 65px rgba(26, 92, 84, 0.18);
+            border-color: rgba(88, 183, 154, 0.45);
+        }
+        .hz-hotel-image { height: 230px; overflow: hidden; position: relative; }
+        .hz-hotel-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+        .hz-hotel-card:hover .hz-hotel-image img { transform: scale(1.09); }
+        .hz-hotel-badge {
+            position: absolute; top: 16px; left: 16px;
+            background: linear-gradient(135deg, var(--hz-jade), var(--hz-mint));
+            color: white; padding: 6px 14px; border-radius: 16px;
+            font-size: 0.78rem; font-weight: 700;
+            box-shadow: 0 4px 15px rgba(26, 92, 84, 0.3);
+        }
+        .hz-hotel-rating {
+            position: absolute; top: 16px; right: 16px;
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px);
+            padding: 5px 12px; border-radius: 14px;
+            font-size: 0.82rem; font-weight: 700; color: var(--hz-jade);
+            display: flex; align-items: center; gap: 4px;
+        }
+        .hz-hotel-info { padding: 26px 24px 28px; }
+        .hz-hotel-brand { color: var(--hz-mint); font-size: 0.82rem; letter-spacing: 1px; margin-bottom: 6px; font-weight: 600; }
+        .hz-hotel-name { font-size: 1.3rem; color: var(--hz-ink); margin-bottom: 8px; font-weight: 700; }
+        .hz-hotel-loc {
+            color: var(--hz-gray); font-size: 0.9rem; margin-bottom: 16px;
+            display: flex; align-items: center; gap: 5px;
+        }
+        .hz-hotel-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+        .hz-hotel-tags span {
+            padding: 5px 12px; background: var(--hz-mint-soft);
+            border-radius: 12px; font-size: 0.8rem; color: var(--hz-jade); font-weight: 500;
+        }
+        .hz-hotel-bottom {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-top: 18px; border-top: 1px solid var(--hz-line);
+        }
+        .hz-hotel-price {
+            font-size: 1.6rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--hz-jade), var(--hz-mint));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hz-hotel-price span { font-size: 0.82rem; color: var(--hz-gray); font-weight: 500; -webkit-text-fill-color: var(--hz-gray); }
+        .hz-hotel-book {
+            padding: 9px 20px;
+            background: linear-gradient(135deg, var(--hz-mint), var(--hz-jade-light));
+            color: white; border-radius: 22px; font-size: 0.88rem; font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .hz-hotel-card:hover .hz-hotel-book {
+            transform: translateX(3px);
+            box-shadow: 0 6px 18px rgba(88, 183, 154, 0.4);
+        }
+
+        .hz-booking-section { background: linear-gradient(180deg, var(--hz-cream), white); }
+        .hz-booking-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+            max-width: 1100px; margin: 0 auto;
+        }
+        .hz-booking-card {
+            background: white; border-radius: 26px; padding: 42px 34px;
+            text-align: center; border: 1px solid var(--hz-line);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none; color: inherit; display: block;
+            position: relative; overflow: hidden;
+        }
+        .hz-booking-card::after {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(88, 183, 154, 0.1), transparent 60%);
+            opacity: 0; transition: opacity 0.4s ease;
+        }
+        .hz-booking-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(88, 183, 154, 0.4);
+            box-shadow: 0 25px 60px rgba(26, 92, 84, 0.18);
+        }
+        .hz-booking-card:hover::after { opacity: 1; }
+        .hz-booking-icon {
+            width: 82px; height: 82px; margin: 0 auto 24px;
+            background: linear-gradient(135deg, var(--hz-jade), var(--hz-mint));
+            border-radius: 24px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 36px; color: white;
+            box-shadow: 0 10px 30px rgba(88, 183, 154, 0.35);
+            transition: all 0.4s ease;
+            position: relative; z-index: 1;
+        }
+        .hz-booking-card:hover .hz-booking-icon {
+            transform: scale(1.08) rotate(5deg);
+        }
+        .hz-booking-card h4 { font-size: 1.5rem; color: var(--hz-ink); margin-bottom: 10px; font-weight: 700; position: relative; z-index: 1; }
+        .hz-booking-card .hz-main-text {
+            font-size: 1.15rem; font-weight: 700;
+            background: linear-gradient(135deg, var(--hz-jade), var(--hz-mint));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin-bottom: 14px;
+            position: relative; z-index: 1;
+        }
+        .hz-booking-card p { color: var(--hz-gray); line-height: 1.7; font-size: 0.95rem; margin-bottom: 22px; position: relative; z-index: 1; }
+        .hz-booking-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 11px 28px; background: var(--hz-mint-soft);
+            border: 1px solid rgba(88, 183, 154, 0.35); border-radius: 25px;
+            color: var(--hz-jade); font-weight: 600; font-size: 0.92rem;
+            transition: all 0.3s ease;
+            position: relative; z-index: 1;
+        }
+        .hz-booking-card:hover .hz-booking-btn {
+            background: linear-gradient(135deg, var(--hz-mint), var(--hz-jade-light));
+            color: white; border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(88, 183, 154, 0.35);
+        }
+
+        .hz-cta-section {
+            position: relative; padding: 130px 20px; text-align: center;
+            background: linear-gradient(135deg, var(--hz-jade-dark) 0%, var(--hz-jade) 50%, var(--hz-jade-light) 100%);
+            overflow: hidden;
+        }
+        .hz-cta-section::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 20% 30%, rgba(88, 183, 154, 0.3) 0%, transparent 45%),
+                        radial-gradient(circle at 80% 70%, rgba(127, 205, 179, 0.25) 0%, transparent 45%);
+        }
+        .hz-cta-grid {
+            position: absolute; inset: 0; pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 45px 45px;
+        }
+        .hz-cta-content { max-width: 750px; margin: 0 auto; position: relative; z-index: 1; }
+        .hz-cta-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 22px; margin-bottom: 28px;
+            background: rgba(88, 183, 154, 0.2); border: 1px solid rgba(88, 183, 154, 0.45);
+            border-radius: 25px; color: var(--hz-mint-light); font-size: 0.88rem; font-weight: 600;
+            letter-spacing: 2px;
+        }
+        .hz-cta-section h2 { font-size: 3rem; color: white; margin-bottom: 20px; font-weight: 800; line-height: 1.2; }
+        .hz-cta-section h2 span {
+            background: linear-gradient(135deg, var(--hz-mint-light), #FFFFFF 55%, var(--hz-mint-light));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hz-cta-section p { color: rgba(255, 255, 255, 0.88); font-size: 1.12rem; margin-bottom: 42px; line-height: 1.75; max-width: 620px; margin-left: auto; margin-right: auto; }
+        .hz-cta-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 20px 54px; font-size: 1.1rem; font-weight: 700;
+            background: linear-gradient(135deg, var(--hz-mint-light), var(--hz-mint));
+            color: var(--hz-jade-dark);
+            border: none; border-radius: 38px; cursor: pointer; text-decoration: none;
+            transition: all 0.4s ease;
+            box-shadow: 0 12px 40px rgba(88, 183, 154, 0.5);
+            position: relative;
+        }
+        .hz-cta-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 55px rgba(88, 183, 154, 0.65);
+        }
+        .hz-cta-btn::before {
+            content: ''; position: absolute; inset: -4px; border-radius: 38px;
+            border: 2px solid var(--hz-mint-light); opacity: 0;
+            animation: hzCtaPulse 2.8s ease-out infinite;
+        }
+        @keyframes hzCtaPulse {
+            0% { opacity: 0.8; transform: scale(1); }
+            60% { opacity: 0; transform: scale(1.15); }
+            100% { opacity: 0; transform: scale(1.15); }
+        }
+        .hz-cta-note {
+            margin-top: 28px; color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem; display: flex; justify-content: center; align-items: center; gap: 10px;
+        }
+
+        .hz-footer {
+            background: linear-gradient(180deg, var(--hz-jade-dark), #091F1B);
+            padding: 70px 40px 35px; color: rgba(255, 255, 255, 0.72);
+        }
+        .hz-footer-grid {
+            display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 50px;
+            max-width: 1200px; margin: 0 auto 50px;
+        }
+        .hz-footer-col h4 {
+            color: white; font-size: 1.08rem; margin-bottom: 24px; font-weight: 700;
+            position: relative; padding-bottom: 12px;
+        }
+        .hz-footer-col h4::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 36px; height: 2.5px;
+            background: linear-gradient(90deg, var(--hz-mint), transparent);
+            border-radius: 2px;
+        }
+        .hz-footer-brand p {
+            line-height: 1.8; margin-bottom: 22px; font-size: 0.93rem;
+        }
+        .hz-footer-logo {
+            display: flex; align-items: center; gap: 10px;
+            color: white; font-size: 1.5rem; font-weight: 800;
+            margin-bottom: 18px;
+        }
+        .hz-social-links { display: flex; gap: 12px; }
+        .hz-social-links a {
+            width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+            background: rgba(88, 183, 154, 0.1);
+            border: 1px solid rgba(88, 183, 154, 0.25);
+            border-radius: 14px;
+            transition: all 0.35s ease; font-size: 18px;
+            text-decoration: none;
+        }
+        .hz-social-links a:hover {
+            background: linear-gradient(135deg, var(--hz-mint), var(--hz-jade-light));
+            border-color: transparent;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(88, 183, 154, 0.35);
+        }
+        .hz-footer-col ul { list-style: none; }
+        .hz-footer-col li { margin-bottom: 13px; }
+        .hz-footer-col li a {
+            color: rgba(255, 255, 255, 0.68); text-decoration: none;
+            transition: all 0.3s ease; font-size: 0.93rem;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .hz-footer-col li a:hover {
+            color: var(--hz-mint-light); transform: translateX(4px);
+        }
+        .hz-contact-item {
+            display: flex; align-items: flex-start; gap: 10px;
+            margin-bottom: 16px; font-size: 0.93rem; line-height: 1.65;
+        }
+        .hz-contact-item .hz-ico { flex-shrink: 0; color: var(--hz-mint-light); font-size: 1rem; }
+        .hz-footer-bottom {
+            text-align: center; padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.88rem; color: rgba(255, 255, 255, 0.55);
+            max-width: 1200px; margin: 0 auto;
+        }
+
+        img { animation: hzFadeIn 0.85s ease; }
+        @keyframes hzFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        @media (max-width: 1024px) {
+            .hz-about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .hz-brands-grid { grid-template-columns: repeat(2, 1fr); }
+            .hz-stats-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; padding: 40px 30px; }
+            .hz-services-grid { grid-template-columns: repeat(2, 1fr); }
+            .hz-hotels-grid { grid-template-columns: repeat(2, 1fr); }
+            .hz-footer-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+        }
+        @media (max-width: 768px) {
+            .hz-header { padding: 15px 20px; }
+            .hz-header nav, .hz-auth-buttons { display: none; }
+            .hz-mobile-menu-btn { display: block; }
+            .hz-back-btn { top: 75px; left: 15px; padding: 10px 18px; font-size: 12px; }
+            .hz-hero h1 { font-size: 2.8rem; }
+            .hz-hero p { font-size: 1.05rem; }
+            .hz-section { padding: 70px 15px; }
+            .hz-section-title h2 { font-size: 2rem; }
+            .hz-brands-grid { grid-template-columns: 1fr; }
+            .hz-stats-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; padding: 32px 22px; }
+            .hz-stat-item .hz-stat-value { font-size: 2.2rem; }
+            .hz-services-grid { grid-template-columns: 1fr; }
+            .hz-hotels-grid { grid-template-columns: 1fr; }
+            .hz-booking-grid { grid-template-columns: 1fr; }
+            .hz-footer-grid { grid-template-columns: 1fr; gap: 35px; }
+            .hz-footer { padding: 50px 20px 25px; }
+            .hz-cta-section { padding: 85px 18px; }
+            .hz-cta-section h2 { font-size: 2rem; }
+            .hz-about-text h3 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hz-header" id="hzHeader">
+        <div class="hz-logo">
+            <div class="hz-logo-icon">🏨</div>
+            <span>GoGlobe</span>
+        </div>
+        <nav>
+            <ul class="hz-nav-links">
+                <li><a href="index.html">搜索</a></li>
+                <li><a href="index.html#destinations">目的地</a></li>
+                <li><a href="hotels.html">酒店</a></li>
+                <li class="hz-dropdown">
+                    <a>服务 ▼</a>
+                    <div class="hz-dropdown-content">
+                        <a href="#">🚗 租车服务</a>
+                        <a href="#">🏨 酒店预订</a>
+                        <a href="#">🎫 门票预订</a>
+                        <a href="#">🗺 行程定制</a>
+                    </div>
+                </li>
+                <li><a href="#">评论</a></li>
+                <li><a href="#hzContact">联系</a></li>
+            </ul>
+        </nav>
+        <div class="hz-auth-buttons">
+            <button class="hz-btn hz-btn-secondary">登录</button>
+            <button class="hz-btn hz-btn-primary">注册</button>
+        </div>
+        <button class="hz-mobile-menu-btn" onclick="document.getElementById('hzMobileMenu').classList.toggle('active')">☰</button>
+    </header>
+
+    <div class="hz-mobile-menu" id="hzMobileMenu">
+        <a href="index.html">首页</a>
+        <a href="index.html#destinations">目的地</a>
+        <a href="hotels.html">酒店</a>
+        <a href="#">评论</a>
+        <a href="#hzContact">联系我们</a>
+        <a href="#">登录</a>
+        <a href="#">注册</a>
+    </div>
+
+    <a href="hotels.html" class="hz-back-btn">
+        <span class="hz-arrow">←</span> 返回酒店列表
+    </a>
+
+    <section class="hz-hero">
+        <div class="hz-hero-tech-grid"></div>
+        <div class="hz-hero-content">
+            <span class="hz-hero-tag"><span class="hz-dot"></span>HUAZHU GROUP · 华住集团</span>
+            <h1>科技成就 <span>美好生活</span></h1>
+            <p>中国领先的多品牌酒店集团，旗下30+品牌覆盖高端到经济型市场，2亿+会员的信赖之选，用科技重新定义住宿体验</p>
+            <div class="hz-hero-btns">
+                <a href="#hzHotels" class="hz-hero-btn hz-primary">🔍 立即预订</a>
+                <a href="#hzBrands" class="hz-hero-btn hz-secondary">探索品牌矩阵 →</a>
+            </div>
+        </div>
+        <div class="hz-scroll-indicator">↓</div>
+    </section>
+
+    <section class="hz-section hz-about-section">
+        <div class="hz-about-wrap">
+            <div class="hz-section-title hz-scroll-animation">
+                <span class="hz-subtitle">关于华住 · About HUAZHU</span>
+                <h2>亚洲领先的酒店管理集团</h2>
+                <p>从2002年创立至今，华住始终以科技驱动创新，打造覆盖全场景的住宿生态</p>
+            </div>
+
+            <div class="hz-about-grid">
+                <div class="hz-about-text hz-scroll-animation hz-delay-1">
+                    <h3>用<span>科技智慧</span>，打造有温度的住宿体验</h3>
+                    <p>华住集团（NASDAQ: HTHT；HKEX: 1179）创立于2002年，是全球领先的酒店管理公司之一。集团秉承"科技成就美好生活"的使命，通过数字化创新与精细化运营，为全球旅行者提供高品质、多元化的住宿选择。</p>
+                    <p>从国民酒店汉庭到奢华品牌禧玥，从商务出行到度假休闲，华住以覆盖全档位的30+品牌矩阵，满足不同人群的多层次住宿需求。</p>
+                    <p>通过自研的华住会App、智能入住系统、0秒退房等科技创新，华住正在重新定义现代酒店的服务标准，让每一次入住都成为美好回忆。</p>
+                    <div class="hz-about-tags">
+                        <span>🏆 中国500强</span>
+                        <span>🌏 全球酒店集团TOP10</span>
+                        <span>💡 科技创新</span>
+                        <span>🌱 绿色环保</span>
+                        <span>❤️ 2亿会员信赖</span>
+                    </div>
+                </div>
+                <div class="hz-about-image hz-scroll-animation hz-delay-2">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=hua%20zhu%20modern%20hotel%20headquarters%20building%20jade%20green%20facade%20glass%20curtain%20wall%20chinese%20architecture%20tech%20campus&image_size=landscape_4_3" alt="华住集团">
+                    <div class="hz-about-badge">
+                        <div class="hz-num">22+</div>
+                        <div class="hz-label">年行业深耕</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hz-stats-grid hz-scroll-animation">
+                <div class="hz-stat-item hz-delay-1">
+                    <div class="hz-stat-icon">🏨</div>
+                    <div class="hz-stat-value">10,000+</div>
+                    <div class="hz-stat-label">全球在营酒店</div>
+                </div>
+                <div class="hz-stat-item hz-delay-2">
+                    <div class="hz-stat-icon">👥</div>
+                    <div class="hz-stat-value">2亿+</div>
+                    <div class="hz-stat-label">华住会会员</div>
+                </div>
+                <div class="hz-stat-item hz-delay-3">
+                    <div class="hz-stat-icon">📅</div>
+                    <div class="hz-stat-value">2002</div>
+                    <div class="hz-stat-label">集团创立年份</div>
+                </div>
+                <div class="hz-stat-item hz-delay-4">
+                    <div class="hz-stat-icon">🚀</div>
+                    <div class="hz-stat-value">科技</div>
+                    <div class="hz-stat-label">创新驱动发展</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="hz-section hz-brands-section" id="hzBrands">
+        <div class="hz-section-title hz-scroll-animation">
+            <span class="hz-subtitle">品牌矩阵 · Brand Portfolio</span>
+            <h2>30+品牌，覆盖每一次出行需求</h2>
+            <p>从经济型到奢华级，从商务出行到度假休闲，总有一款适合您</p>
+        </div>
+        <div class="hz-brands-grid">
+            <a href="#" class="hz-brand-card hz-scroll-animation hz-delay-1">
+                <div class="hz-brand-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=hanting%20hotel%20exterior%20modern%20budget%20chinese%20economy%20orange%20brand%20clean%20comfortable&image_size=landscape_4_3" alt="汉庭酒店">
+                    <span class="hz-brand-tier">经济型</span>
+                </div>
+                <div class="hz-brand-info">
+                    <h3 class="hz-brand-name">汉庭酒店</h3>
+                    <div class="hz-brand-en">HANTING HOTEL</div>
+                    <p class="hz-brand-desc">国民酒店标杆，干净舒适、高性价比，让大众出行更安心便捷，覆盖全国近5000家门店。</p>
+                    <span class="hz-brand-link">探索汉庭 →</span>
+                </div>
+            </a>
+            <a href="#" class="hz-brand-card hz-scroll-animation hz-delay-2">
+                <div class="hz-brand-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ji%20hotel%20all%20seasons%20interior%20modern%20natural%20wood%20zen%20minimalist%20chinese%20lifestyle%20hotel&image_size=landscape_4_3" alt="全季酒店">
+                    <span class="hz-brand-tier">中高端</span>
+                </div>
+                <div class="hz-brand-info">
+                    <h3 class="hz-brand-name">全季酒店</h3>
+                    <div class="hz-brand-en">JI HOTEL</div>
+                    <p class="hz-brand-desc">东方人文美学与现代生活的融合，自然原木、五感体验，在城市中打造宁静诗意的栖居。</p>
+                    <span class="hz-brand-link">探索全季 →</span>
+                </div>
+            </a>
+            <a href="#" class="hz-brand-card hz-scroll-animation hz-delay-3">
+                <div class="hz-brand-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=crystal%20orange%20hotel%20design%20boutique%20artistic%20colorful%20modern%20creative%20fashion%20lobby&image_size=landscape_4_3" alt="桔子水晶">
+                    <span class="hz-brand-tier">设计师</span>
+                </div>
+                <div class="hz-brand-info">
+                    <h3 class="hz-brand-name">桔子水晶</h3>
+                    <div class="hz-brand-en">CRYSTAL ORANGE</div>
+                    <p class="hz-brand-desc">高端设计师酒店，每一家都独一无二。潮流设计、艺术氛围，为品味不凡的旅客而生。</p>
+                    <span class="hz-brand-link">探索桔子水晶 →</span>
+                </div>
+            </a>
+            <a href="#" class="hz-brand-card hz-scroll-animation hz-delay-4">
+                <div class="hz-brand-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=joya%20luxury%20boutique%20hotel%20chinese%20heritage%20jade%20green%20elegant%20suite%20premium%20high%20end&image_size=landscape_4_3" alt="禧玥酒店">
+                    <span class="hz-brand-tier">奢华级</span>
+                </div>
+                <div class="hz-brand-info">
+                    <h3 class="hz-brand-name">禧玥酒店</h3>
+                    <div class="hz-brand-en">JOYA HOTEL</div>
+                    <p class="hz-brand-desc">华住高端奢华品牌，融入东方雅致美学与顶级服务，为商旅精英打造尊贵不凡的入住体验。</p>
+                    <span class="hz-brand-link">探索禧玥 →</span>
+                </div>
+            </a>
+            <a href="#" class="hz-brand-card hz-scroll-animation hz-delay-1">
+                <div class="hz-brand-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=blossom%20hill%20resort%20chinese%20garden%20courtyard%20traditional%20ancient%20town%20water%20town%20zen%20retreat&image_size=landscape_4_3" alt="花间堂">
+                    <span class="hz-brand-tier">度假</span>
+                </div>
+                <div class="hz-brand-info">
+                    <h3 class="hz-brand-name">花间堂</h3>
+                    <div class="hz-brand-en">BLOSSOM HILL</div>
+                    <p class="hz-brand-desc">文化度假酒店，藏身于历史古城与自然山水之间，在地文化体验与精致度假生活完美结合。</p>
+                    <span class="hz-brand-link">探索花间堂 →</span>
+                </div>
+            </a>
+            <a href="#" class="hz-brand-card hz-scroll-animation hz-delay-2">
+                <div class="hz-brand-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=manxin%20hotel%20chinese%20traditional%20culture%20modern%20boutique%20garden%20courtyard%20artistic%20retreat&image_size=landscape_4_3" alt="漫心酒店">
+                    <span class="hz-brand-tier">中高端</span>
+                </div>
+                <div class="hz-brand-info">
+                    <h3 class="hz-brand-name">漫心酒店</h3>
+                    <div class="hz-brand-en">MANXIN HOTELS</div>
+                    <p class="hz-brand-desc">以城市文化为灵魂的中高端酒店，深入城市独特记忆，让每次旅行都有当地故事相伴。</p>
+                    <span class="hz-brand-link">探索漫心 →</span>
+                </div>
+            </a>
+            <a href="#" class="hz-brand-card hz-scroll-animation hz-delay-3">
+                <div class="hz-brand-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=mercure%20hotel%20french%20style%20international%20modern%20elegant%20restaurant%20comfort%20acor%20brand&image_size=landscape_4_3" alt="美居酒店">
+                    <span class="hz-brand-tier">国际中高端</span>
+                </div>
+                <div class="hz-brand-info">
+                    <h3 class="hz-brand-name">美居酒店</h3>
+                    <div class="hz-brand-en">MERCURE</div>
+                    <p class="hz-brand-desc">源自法国雅高集团的国际中高端品牌，法式优雅与本地风情相融，营造有格调的旅行体验。</p>
+                    <span class="hz-brand-link">探索美居 →</span>
+                </div>
+            </a>
+            <a href="#" class="hz-brand-card hz-scroll-animation hz-delay-4">
+                <div class="hz-brand-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ibis%20hotel%20international%20budget%20modern%20blue%20red%20brand%20clean%20efficient%20economy&image_size=landscape_4_3" alt="宜必思酒店">
+                    <span class="hz-brand-tier">国际经济</span>
+                </div>
+                <div class="hz-brand-info">
+                    <h3 class="hz-brand-name">宜必思酒店</h3>
+                    <div class="hz-brand-en">IBIS</div>
+                    <p class="hz-brand-desc">来自雅高集团的全球经济型酒店领导品牌，24小时服务、国际品质标准，全球80+国家畅住无忧。</p>
+                    <span class="hz-brand-link">探索宜必思 →</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="hz-section hz-services-section">
+        <div class="hz-section-title hz-scroll-animation">
+            <span class="hz-subtitle">特色服务 · Signature Services</span>
+            <h2>智慧服务，让入住更轻松</h2>
+            <p>以科技赋能服务，打造更高效、更贴心、更安心的全流程住宿体验</p>
+        </div>
+        <div class="hz-services-grid">
+            <div class="hz-service-card hz-scroll-animation hz-delay-1">
+                <div class="hz-service-icon">👑</div>
+                <h4>华住会 2亿+</h4>
+                <p>全球2亿+会员的共同选择，统一积分体系，跨品牌尊享，等级越高权益越丰厚，专享会员价与专属礼遇。</p>
+                <span class="hz-service-num">200,000,000+</span>
+            </div>
+            <div class="hz-service-card hz-scroll-animation hz-delay-2">
+                <div class="hz-service-icon">⚡</div>
+                <h4>0秒退房</h4>
+                <p>无需等待前台结账，手机一键离店，房费自动结算，发票电子开具，退房就是这么简单潇洒。</p>
+                <span class="hz-service-num">0秒</span>
+            </div>
+            <div class="hz-service-card hz-scroll-animation hz-delay-3">
+                <div class="hz-service-icon">🤖</div>
+                <h4>智能入住</h4>
+                <p>刷脸秒开、自助选房、手机开门、机器人送物，从check-in到客房服务，全程智慧无接触。</p>
+                <span class="hz-service-num">30秒</span>
+            </div>
+            <div class="hz-service-card hz-scroll-animation hz-delay-1">
+                <div class="hz-service-icon">🎁</div>
+                <h4>积分兑换</h4>
+                <p>每一次入住都累积积分，积分可兑换免费房晚、商城好礼、航空里程、合作伙伴权益，花得更值。</p>
+                <span class="hz-service-num">1积分=1分</span>
+            </div>
+            <div class="hz-service-card hz-scroll-animation hz-delay-2">
+                <div class="hz-service-icon">🛡️</div>
+                <h4>安心住</h4>
+                <p>行业首创的清洁标准，全方位消毒、洁净封条、布草溯源、水质监测，用看得见的安心守护每一次入住。</p>
+                <span class="hz-service-num">360°</span>
+            </div>
+            <div class="hz-service-card hz-scroll-animation hz-delay-3">
+                <div class="hz-service-icon">🌱</div>
+                <h4>绿色环保</h4>
+                <p>倡导可持续旅行，节能减排、无纸化入住、减少一次性用品，与您一同守护地球家园的绿水青山。</p>
+                <span class="hz-service-num">碳减排</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="hz-section hz-hotels-section" id="hzHotels">
+        <div class="hz-section-title hz-scroll-animation">
+            <span class="hz-subtitle">推荐酒店 · Featured Hotels</span>
+            <h2>精选热门华住系酒店</h2>
+            <p>精选全国热门城市的华住旗下优质酒店，每一家都值得体验</p>
+        </div>
+        <div class="hz-hotels-grid">
+            <a href="#" class="hz-hotel-card hz-scroll-animation hz-delay-1">
+                <div class="hz-hotel-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=joya%20shanghai%20luxury%20hotel%20the%20bund%20view%20jade%20green%20elegant%20suite%20skyline%20premium&image_size=landscape_4_3" alt="上海禧玥">
+                    <span class="hz-hotel-badge">禧玥 JOYA</span>
+                    <span class="hz-hotel-rating">⭐ 4.9</span>
+                </div>
+                <div class="hz-hotel-info">
+                    <div class="hz-hotel-brand">奢华级 · 东方雅韵</div>
+                    <h4 class="hz-hotel-name">上海外滩禧玥酒店</h4>
+                    <div class="hz-hotel-loc">📍 上海市黄浦区 · 外滩景观</div>
+                    <div class="hz-hotel-tags">
+                        <span>外滩江景</span>
+                        <span>行政酒廊</span>
+                        <span>SPA</span>
+                    </div>
+                    <div class="hz-hotel-bottom">
+                        <div class="hz-hotel-price">¥1,888 <span>/ 晚起</span></div>
+                        <span class="hz-hotel-book">立即预订</span>
+                    </div>
+                </div>
+            </a>
+            <a href="#" class="hz-hotel-card hz-scroll-animation hz-delay-2">
+                <div class="hz-hotel-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=blossom%20hill%20hangzhou%20west%20lake%20chinese%20garden%20traditional%20courtyard%20water%20view%20zen%20resort&image_size=landscape_4_3" alt="杭州花间堂">
+                    <span class="hz-hotel-badge">花间堂 BLOSSOM</span>
+                    <span class="hz-hotel-rating">⭐ 4.8</span>
+                </div>
+                <div class="hz-hotel-info">
+                    <div class="hz-hotel-brand">文化度假 · 西湖畔</div>
+                    <h4 class="hz-hotel-name">杭州西湖花间堂</h4>
+                    <div class="hz-hotel-loc">📍 杭州市西湖区 · 灵隐寺旁</div>
+                    <div class="hz-hotel-tags">
+                        <span>江南园林</span>
+                        <span>茶文化体验</span>
+                        <span>私家院落</span>
+                    </div>
+                    <div class="hz-hotel-bottom">
+                        <div class="hz-hotel-price">¥1,288 <span>/ 晚起</span></div>
+                        <span class="hz-hotel-book">立即预订</span>
+                    </div>
+                </div>
+            </a>
+            <a href="#" class="hz-hotel-card hz-scroll-animation hz-delay-3">
+                <div class="hz-hotel-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ji%20hotel%20chengdu%20chunxi%20road%20modern%20zen%20natural%20wood%20lobby%20business%20center%20panda%20city&image_size=landscape_4_3" alt="成都全季">
+                    <span class="hz-hotel-badge">全季 JI</span>
+                    <span class="hz-hotel-rating">⭐ 4.8</span>
+                </div>
+                <div class="hz-hotel-info">
+                    <div class="hz-hotel-brand">中高端 · 东方人文</div>
+                    <h4 class="hz-hotel-name">成都春熙路全季酒店</h4>
+                    <div class="hz-hotel-loc">📍 成都市锦江区 · 春熙商圈</div>
+                    <div class="hz-hotel-tags">
+                        <span>地铁直达</span>
+                        <span>早餐丰盛</span>
+                        <span>禅意空间</span>
+                    </div>
+                    <div class="hz-hotel-bottom">
+                        <div class="hz-hotel-price">¥488 <span>/ 晚起</span></div>
+                        <span class="hz-hotel-book">立即预订</span>
+                    </div>
+                </div>
+            </a>
+            <a href="#" class="hz-hotel-card hz-scroll-animation hz-delay-1">
+                <div class="hz-hotel-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=hanting%20hotel%203.5%20beijing%20wangfujing%20new%20renovation%20modern%20clean%20orange%20brighter%20room&image_size=landscape_4_3" alt="北京汉庭3.5">
+                    <span class="hz-hotel-badge">汉庭 3.5</span>
+                    <span class="hz-hotel-rating">⭐ 4.7</span>
+                </div>
+                <div class="hz-hotel-info">
+                    <div class="hz-hotel-brand">经济旗舰 · 全新3.5代</div>
+                    <h4 class="hz-hotel-name">北京王府井汉庭酒店3.5</h4>
+                    <div class="hz-hotel-loc">📍 北京市东城区 · 王府井步行街</div>
+                    <div class="hz-hotel-tags">
+                        <span>全新装修</span>
+                        <span>核心地段</span>
+                        <span>干净安心</span>
+                    </div>
+                    <div class="hz-hotel-bottom">
+                        <div class="hz-hotel-price">¥358 <span>/ 晚起</span></div>
+                        <span class="hz-hotel-book">立即预订</span>
+                    </div>
+                </div>
+            </a>
+            <a href="#" class="hz-hotel-card hz-scroll-animation hz-delay-2">
+                <div class="hz-hotel-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=crystal%20orange%20shenzhen%20designer%20hotel%20futian%20CBD%20fashion%20modern%20artistic%20colorful%20skyline&image_size=landscape_4_3" alt="深圳桔子水晶">
+                    <span class="hz-hotel-badge">水晶 CRYSTAL</span>
+                    <span class="hz-hotel-rating">⭐ 4.8</span>
+                </div>
+                <div class="hz-hotel-info">
+                    <div class="hz-hotel-brand">设计师酒店 · 潮流艺术</div>
+                    <h4 class="hz-hotel-name">深圳福田桔子水晶酒店</h4>
+                    <div class="hz-hotel-loc">📍 深圳市福田区 · CBD核心区</div>
+                    <div class="hz-hotel-tags">
+                        <span>设计感强</span>
+                        <span>音响配置</span>
+                        <span>潮流之选</span>
+                    </div>
+                    <div class="hz-hotel-bottom">
+                        <div class="hz-hotel-price">¥728 <span>/ 晚起</span></div>
+                        <span class="hz-hotel-book">立即预订</span>
+                    </div>
+                </div>
+            </a>
+            <a href="#" class="hz-hotel-card hz-scroll-animation hz-delay-3">
+                <div class="hz-hotel-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=manxin%20suzhou%20hotel%20chinese%20traditional%20garden%20water%20town%20classical%20courtyard%20cultural%20boutique&image_size=landscape_4_3" alt="苏州漫心">
+                    <span class="hz-hotel-badge">漫心 MANXIN</span>
+                    <span class="hz-hotel-rating">⭐ 4.8</span>
+                </div>
+                <div class="hz-hotel-info">
+                    <div class="hz-hotel-brand">文化酒店 · 姑苏风情</div>
+                    <h4 class="hz-hotel-name">苏州平江路漫心酒店</h4>
+                    <div class="hz-hotel-loc">📍 苏州市姑苏区 · 平江历史街区</div>
+                    <div class="hz-hotel-tags">
+                        <span>姑苏园林</span>
+                        <span>评弹体验</span>
+                        <span>古城漫步</span>
+                    </div>
+                    <div class="hz-hotel-bottom">
+                        <div class="hz-hotel-price">¥658 <span>/ 晚起</span></div>
+                        <span class="hz-hotel-book">立即预订</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="hz-section hz-booking-section" id="hzContact">
+        <div class="hz-section-title hz-scroll-animation">
+            <span class="hz-subtitle">预订方式 · How to Book</span>
+            <h2>多种渠道，轻松预订</h2>
+            <p>选择您最方便的方式，开启美好的华住之旅</p>
+        </div>
+        <div class="hz-booking-grid">
+            <a href="#" class="hz-booking-card hz-scroll-animation hz-delay-1">
+                <div class="hz-booking-icon">🌐</div>
+                <h4>官方网站</h4>
+                <div class="hz-main-text">www.huazhu.com</div>
+                <p>最全产品矩阵、最详尽的酒店信息、限时官网特惠。会员登录后享受专属会员价与积分累积。</p>
+                <span class="hz-booking-btn">访问官网 →</span>
+            </a>
+            <a href="#" class="hz-booking-card hz-scroll-animation hz-delay-2">
+                <div class="hz-booking-icon">📱</div>
+                <h4>华住会 APP</h4>
+                <div class="hz-main-text">App Store / 应用宝</div>
+                <p>下载华住会App，随时随地预订管理。支持提前选房、0秒退房、智能开门、手机发票等便捷功能。</p>
+                <span class="hz-booking-btn">下载APP →</span>
+            </a>
+            <a href="tel:4008-121-121" class="hz-booking-card hz-scroll-animation hz-delay-3">
+                <div class="hz-booking-icon">📞</div>
+                <h4>客服热线</h4>
+                <div class="hz-main-text">4008-121-121</div>
+                <p>24小时专业客服在线，为您提供酒店预订、订单修改、会员服务、问题咨询等一站式贴心服务。</p>
+                <span class="hz-booking-btn">立即拨打 →</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="hz-cta-section">
+        <div class="hz-cta-grid"></div>
+        <div class="hz-cta-content">
+            <span class="hz-cta-badge">🎁 新会员专享礼遇</span>
+            <h2>加入 <span>华住会</span><br>尊享2亿会员的共同选择</h2>
+            <p>立即注册华住会，享受会员专属房价、入住积分累积、免费早餐、房型升级等超值权益，开启每一次美好的出行体验。</p>
+            <a href="#" class="hz-cta-btn">
+                ✨ 免费加入华住会
+            </a>
+            <div class="hz-cta-note">
+                💚 首住95折 · 生日特权 · 等级加速
+            </div>
+        </div>
+    </section>
+
+    <footer class="hz-footer">
+        <div class="hz-footer-grid">
+            <div class="hz-footer-col hz-footer-brand">
+                <div class="hz-footer-logo">
+                    <div class="hz-logo-icon">🏨</div>
+                    GoGlobe 旅行
+                </div>
+                <p>GoGlobe旅行 × 华住集团战略合作，为您提供全国10000+家华住系酒店的优质预订服务，科技成就美好旅行。</p>
+                <div class="hz-social-links">
+                    <a href="#" title="微信">💬</a>
+                    <a href="#" title="微博">📱</a>
+                    <a href="#" title="小红书">📖</a>
+                    <a href="#" title="抖音">🎵</a>
+                </div>
+            </div>
+            <div class="hz-footer-col">
+                <h4>华住品牌</h4>
+                <ul>
+                    <li><a href="#">禧玥酒店 JOYA</a></li>
+                    <li><a href="#">花间堂 BLOSSOM</a></li>
+                    <li><a href="#">漫心酒店 MANXIN</a></li>
+                    <li><a href="#">桔子水晶 CRYSTAL</a></li>
+                    <li><a href="#">全季酒店 JI</a></li>
+                    <li><a href="#">汉庭酒店 HANTING</a></li>
+                </ul>
+            </div>
+            <div class="hz-footer-col">
+                <h4>服务支持</h4>
+                <ul>
+                    <li><a href="index.html">首页搜索</a></li>
+                    <li><a href="hotels.html">酒店列表</a></li>
+                    <li><a href="#">订单管理</a></li>
+                    <li><a href="#">华住会会员</a></li>
+                    <li><a href="#">积分商城</a></li>
+                    <li><a href="#">发票中心</a></li>
+                </ul>
+            </div>
+            <div class="hz-footer-col">
+                <h4>联系我们</h4>
+                <div class="hz-contact-item">
+                    <span class="hz-ico">📞</span>
+                    <span>客服热线：4008-121-121<br>24小时全天候服务</span>
+                </div>
+                <div class="hz-contact-item">
+                    <span class="hz-ico">📧</span>
+                    <span>商务合作：business@huazhu.com<br>媒体邮箱：press@huazhu.com</span>
+                </div>
+                <div class="hz-contact-item">
+                    <span class="hz-ico">📍</span>
+                    <span>集团总部：上海市长宁区<br>临虹路7号华住集团大厦</span>
+                </div>
+            </div>
+        </div>
+        <div class="hz-footer-bottom">
+            © 2024 GoGlobe 旅行 × 华住集团 HUAZHU GROUP. 保留所有权利。 · 沪ICP备XXXXXXXX号
+        </div>
+    </footer>
+
+    <script>
+        const hzHeader = document.getElementById('hzHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) hzHeader.classList.add('scrolled');
+            else hzHeader.classList.remove('scrolled');
+        });
+
+        document.querySelectorAll('.hz-dropdown > a').forEach(toggle => {
+            toggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                toggle.parentElement.classList.toggle('active');
+            });
+        });
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.hz-dropdown.active').forEach(d => d.classList.remove('active'));
+        });
+
+        const hzObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('hz-visible');
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.hz-scroll-animation').forEach(el => hzObserver.observe(el));
+
+        document.addEventListener('click', (e) => {
+            const hzMenu = document.getElementById('hzMobileMenu');
+            if (!e.target.closest('.hz-mobile-menu') && !e.target.closest('.hz-mobile-menu-btn')) {
+                hzMenu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

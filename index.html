@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yunqi Original Realm - 云栖原境</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=beautiful%20mountain%20lake%20landscape%20wooden%20canoe%20boat%20view%20from%20boat%20clear%20turquoise%20water%20green%20forests%20mountains%20nature%20landscape%20travel&image_size=landscape_16_9');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            animation: heroFadeIn 1.5s ease-out;
+        }
+
+        @keyframes heroFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .hero-header nav {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .hero-header.scrolled {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 40px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(0, 217, 255, 0.3);
+            color: #00d9ff;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.1);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 16px;
+            width: calc(100% - 32px);
+            height: 2px;
+            background: linear-gradient(90deg, #00d9ff, #00ff88);
+            transition: width 0.3s ease;
+            width: 0;
+        }
+
+        .nav-links a:hover::after {
+            width: calc(100% - 32px);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown > a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 8px 16px;
+            font-weight: 500;
+            font-size: inherit;
+            line-height: 1;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .dropdown > a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(0, 217, 255, 0.3);
+            color: #00d9ff;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.1);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: calc(100% + 15px);
+            left: 0;
+            background: rgba(10, 10, 15, 0.6);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            min-width: 180px;
+            padding: 10px;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            z-index: 1001;
+            animation: dropdownFadeIn 0.3s ease;
+        }
+
+        @keyframes dropdownFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .dropdown-content::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 25px;
+            width: 12px;
+            height: 12px;
+            background: rgba(20, 20, 25, 0.85);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+        }
+
+        .dropdown.active .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(0, 217, 255, 0.15);
+            color: #00d9ff;
+            transform: translateX(5px);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            color: black;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: black;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 20px;
+            z-index: 999;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .mobile-menu ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px;
+            display: block;
+            transition: background 0.3s ease;
+        }
+
+        .mobile-menu ul li a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            margin-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .hero-content h1 span {
+            font-weight: 700;
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 1000px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.8s ease-out 0.5s both;
+            margin: 0 auto;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .search-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 10px 30px;
+            border-radius: 25px;
+            border: none;
+            background: #f1f5f9;
+            cursor: pointer;
+            font-weight: 600;
+            color: #64748b;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            color: black;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            align-items: center;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: white;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #00d9ff;
+            box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.1);
+        }
+
+        .search-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            height: fit-content;
+            font-size: 14px;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.4);
+        }
+
+        .main-content {
+            padding: 80px 40px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+
+        .section-title p {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .destination-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .destination-info {
+            padding: 15px;
+        }
+
+        .destination-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+
+        .destination-info p {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .destination-tags {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .tag {
+            padding: 3px 10px;
+            background: #f1f5f9;
+            border-radius: 15px;
+            font-size: 10px;
+            color: #64748b;
+        }
+
+        .services-section {
+            position: relative;
+            margin-bottom: 60px;
+        }
+
+        .services-carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+
+        .services-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-card {
+            position: relative;
+            min-width: 100%;
+            height: 400px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .service-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.2) 60%, transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 40px;
+            color: white;
+        }
+
+        .service-overlay h3 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .service-overlay p {
+            font-size: 16px;
+            opacity: 0.95;
+            margin-bottom: 25px;
+            max-width: 500px;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            color: #1e293b;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .carousel-btn:hover {
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            color: black;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-btn.prev {
+            left: 20px;
+        }
+
+        .carousel-btn.next {
+            right: 20px;
+        }
+
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        .reviews-section {
+            margin-bottom: 60px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 15px;
+        }
+
+        .star {
+            color: #fbbf24;
+            font-size: 14px;
+        }
+
+        .review-text {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .author-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .author-info p {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .review-image {
+            width: 100%;
+            height: 150px;
+            border-radius: 10px;
+            margin-top: 15px;
+            object-fit: cover;
+        }
+
+        .subscribe-section {
+            background: linear-gradient(135deg, #06b6d4, #10b981);
+            border-radius: 30px;
+            padding: 60px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 60px;
+        }
+
+        .subscribe-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            filter: blur(50px);
+        }
+
+        .subscribe-decoration {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+        }
+
+        .subscribe-decoration .shape-1 {
+            position: absolute;
+            bottom: 20px;
+            right: 40px;
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            transform: rotate(15deg);
+        }
+
+        .subscribe-decoration .shape-2 {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            transform: rotate(-10deg);
+        }
+
+        .subscribe-section h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subscribe-section p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subscribe-form {
+            display: flex;
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subscribe-form input {
+            flex: 1;
+            padding: 15px 25px;
+            border-radius: 30px;
+            border: none;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .subscribe-form input:focus {
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+
+        .subscribe-btn {
+            padding: 15px 35px;
+            background: black;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .subscribe-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer {
+            background: #1e293b;
+            color: white;
+            padding: 60px 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .footer-section h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #00d9ff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #334155;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 1024px) {
+            .destinations-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .search-form {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .auth-buttons {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .destinations-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .subscribe-form {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-header {
+                padding: 15px 20px;
+            }
+
+            .hero-content h1 {
+                font-size: 28px;
+            }
+
+            .main-content {
+                padding: 40px 20px;
+            }
+
+            .destinations-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .scroll-animation {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-animation.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .card-enter {
+            animation: cardEnter 0.5s ease-out forwards;
+        }
+
+        @keyframes cardEnter {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <header class="hero-header" id="heroHeader">
+            <div class="logo">Yunqi Original Realm</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#search-section">搜索</a></li>
+                    <li><a href="#destinations">目的地</a></li>
+                    <li><a href="services.html">服务</a></li>
+                    <li class="dropdown">
+                        <a href="rentals.html">租赁 ▼</a>
+                        <div class="dropdown-content">
+                            <a href="car-rental.html">🚗 汽车租赁</a>
+                            <a href="boats-rental.html">⛵ 船只租赁</a>
+                            <a href="motorcycle-rental.html">🏍️ 摩托车租赁</a>
+                        </div>
+                    </li>
+                    <li><a href="#reviews">评论</a></li>
+                    <li><a href="#subscribe">订阅</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-secondary" style="text-decoration:none;">登录</a>
+                <a href="register.html" class="btn btn-primary" style="text-decoration:none;">注册</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </header>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <ul>
+                <li><a href="#search-section">搜索</a></li>
+                <li><a href="#destinations">目的地</a></li>
+                <li><a href="services.html">服务</a></li>
+                <li><a href="rentals.html">租赁</a></li>
+                <li><a href="#reviews">评论</a></li>
+                <li><a href="#subscribe">订阅</a></li>
+                <li><a href="login.html">登录</a></li>
+                <li><a href="register.html">注册</a></li>
+            </ul>
+        </div>
+
+        <div class="hero-content">
+            <h1>云栖原境<br><span>生活与旅行</span></h1>
+            <p>探索世界，您的最佳旅游助手</p>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <section id="search-section" class="scroll-animation">
+            <div class="search-container">
+                <div class="search-tabs">
+                    <button class="tab active" onclick="switchTab('flights')">✈️ 航班</button>
+                    <button class="tab" onclick="switchTab('hotels')">🏨 酒店</button>
+                </div>
+                <form class="search-form" id="searchForm">
+                    <div class="form-group flights-only">
+                        <label>出发地</label>
+                        <input type="text" placeholder="如：北京">
+                    </div>
+                    <div class="form-group flights-only">
+                        <label>目的地</label>
+                        <input type="text" placeholder="如：巴厘岛">
+                    </div>
+                    <div class="form-group flights-only">
+                        <label>出发日期</label>
+                        <input type="date">
+                    </div>
+                    <div class="form-group flights-only">
+                        <label>乘客</label>
+                        <select>
+                            <option>1 乘客</option>
+                            <option>2 乘客</option>
+                            <option>3 乘客</option>
+                            <option>4+ 乘客</option>
+                        </select>
+                    </div>
+                    <div class="form-group hotels-only" style="display: none;">
+                        <label>目的地</label>
+                        <input type="text" placeholder="如：巴厘岛">
+                    </div>
+                    <div class="form-group hotels-only" style="display: none;">
+                        <label>入住日期</label>
+                        <input type="date">
+                    </div>
+                    <div class="form-group hotels-only" style="display: none;">
+                        <label>退房日期</label>
+                        <input type="date">
+                    </div>
+                    <div class="form-group hotels-only" style="display: none;">
+                        <label>房间数</label>
+                        <select>
+                            <option>1 间房</option>
+                            <option>2 间房</option>
+                            <option>3 间房</option>
+                            <option>4+ 间房</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="search-btn float-animation">搜索</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="destinations" class="scroll-animation">
+            <div class="section-title">
+                <h2>规划完美旅程</h2>
+                <p>探索热门目的地，开启难忘之旅</p>
+            </div>
+            <div class="destinations-grid">
+                <div class="destination-card" onclick="window.location.href='bali.html'" style="cursor: pointer;">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=beautiful%20Bali%20beach%20resort%20tropical%20paradise%20palm%20trees%20clear%20water&image_size=landscape_4_3" alt="巴厘岛">
+                    <div class="destination-info">
+                        <h3>巴厘岛, 印度尼西亚</h3>
+                        <p>航班 + 酒店</p>
+                        <div class="destination-tags">
+                            <span class="tag">海滩</span>
+                            <span class="tag">度假</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card" onclick="window.location.href='australia.html'" style="cursor: pointer;">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sydney%20Australia%20opera%20house%20harbour%20bridge%20city%20skyline&image_size=landscape_4_3" alt="悉尼">
+                    <div class="destination-info">
+                        <h3>悉尼, 澳大利亚</h3>
+                        <p>航班 + 酒店</p>
+                        <div class="destination-tags">
+                            <span class="tag">城市</span>
+                            <span class="tag">文化</span>
+                        </div>
+                    </div>
+                </div>
+                <a class="destination-card" href="greece.html">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Santorini%20Greece%20white%20buildings%20blue%20dome%20sunset%20sea%20view&image_size=landscape_4_3" alt="圣托里尼">
+                    <div class="destination-info">
+                        <h3>圣托里尼, 希腊</h3>
+                        <p>航班 + 酒店</p>
+                        <div class="destination-tags">
+                            <span class="tag">浪漫</span>
+                            <span class="tag">海岛</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="destination-card" href="japan.html">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Tokyo%20Japan%20city%20skyline%20Tokyo%20tower%20night%20lights&image_size=landscape_4_3" alt="东京">
+                    <div class="destination-info">
+                        <h3>东京, 日本</h3>
+                        <p>航班 + 酒店</p>
+                        <div class="destination-tags">
+                            <span class="tag">城市</span>
+                            <span class="tag">美食</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="destination-card" href="france.html">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Paris%20France%20Eiffel%20Tower%20romantic%20city%20sunset&image_size=landscape_4_3" alt="巴黎">
+                    <div class="destination-info">
+                        <h3>巴黎, 法国</h3>
+                        <p>航班 + 酒店</p>
+                        <div class="destination-tags">
+                            <span class="tag">浪漫</span>
+                            <span class="tag">艺术</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="destination-card" href="maldives.html">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20islands%20overwater%20bungalows%20crystal%20clear%20ocean&image_size=landscape_4_3" alt="马尔代夫">
+                    <div class="destination-info">
+                        <h3>马尔代夫</h3>
+                        <p>航班 + 酒店</p>
+                        <div class="destination-tags">
+                            <span class="tag">奢华</span>
+                            <span class="tag">海滩</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="destination-card" href="usa.html">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=New%20York%20City%20skyline%20Manhattan%20night%20lights%20iconic&image_size=landscape_4_3" alt="纽约">
+                    <div class="destination-info">
+                        <h3>纽约, 美国</h3>
+                        <p>航班 + 酒店</p>
+                        <div class="destination-tags">
+                            <span class="tag">城市</span>
+                            <span class="tag">购物</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="destination-card" href="uae.html">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Dubai%20city%20skyline%20Burj%20Khalifa%20modern%20architecture%20desert&image_size=landscape_4_3" alt="迪拜">
+                    <div class="destination-info">
+                        <h3>迪拜, 阿联酋</h3>
+                        <p>航班 + 酒店</p>
+                        <div class="destination-tags">
+                            <span class="tag">奢华</span>
+                            <span class="tag">沙漠</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section id="services" class="scroll-animation">
+            <div class="section-title">
+                <h2>精选服务</h2>
+                <p>航班 · 酒店 · 海上航行，一站式旅行服务</p>
+            </div>
+            <div class="services-section">
+                <div class="services-carousel">
+                    <button class="carousel-btn prev" id="prevBtn">‹</button>
+                    <button class="carousel-btn next" id="nextBtn">›</button>
+                    <div class="services-track" id="servicesTrack">
+                        <div class="service-card">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20airplane%20flying%20above%20clouds%20sunset%20sky%20aviation%20travel&image_size=landscape_16_9" alt="航班">
+                            <div class="service-overlay">
+                                <h3>航班预订</h3>
+                                <p>搜索并比较全球航空公司的最佳机票价格，轻松预订国内外航班</p>
+                                <a href="flights.html" class="btn btn-primary">查看航班</a>
+                            </div>
+                        </div>
+                        <div class="service-card">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20hotel%20room%20modern%20design%20beautiful%20ocean%20view%20balcony%20resort&image_size=landscape_16_9" alt="酒店">
+                            <div class="service-overlay">
+                                <h3>酒店住宿</h3>
+                                <p>发现全球顶级酒店和度假村，享受完美住宿体验与贴心服务</p>
+                                <a href="hotels.html" class="btn btn-primary">查看酒店</a>
+                            </div>
+                        </div>
+                        <div class="service-card">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20cruise%20ship%20sailing%20on%20blue%20ocean%20sea%20voyage%20travel%20destination&image_size=landscape_16_9" alt="海上航行">
+                            <div class="service-overlay">
+                                <h3>海上航行</h3>
+                                <p>搭乘豪华邮轮畅游碧海蓝天，体验独特的海上度假与岸上观光之旅</p>
+                                <a href="shipping.html" class="btn btn-primary">查看航线</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-indicators" id="carouselIndicators">
+                    <button class="indicator active" data-index="0"></button>
+                    <button class="indicator" data-index="1"></button>
+                    <button class="indicator" data-index="2"></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="reviews" class="scroll-animation">
+            <div class="section-title">
+                <h2>用户评价</h2>
+                <p>来自真实旅行者的评价和反馈</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text">"真正感受到社区的温暖与关怀！"</p>
+                    <div class="review-author">
+                        <div class="author-avatar">J</div>
+                        <div class="author-info">
+                            <h4>约翰·史密斯</h4>
+                            <p>巴厘岛旅行</p>
+                        </div>
+                    </div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Bali%20tropical%20beach%20sunset%20palm%20trees%20beautiful&image_size=landscape_4_3" alt="巴厘岛" class="review-image">
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text">"设施超级棒。干净、时尚、明亮！"</p>
+                    <div class="review-author">
+                        <div class="author-avatar">S</div>
+                        <div class="author-info">
+                            <h4>莎拉·约翰逊</h4>
+                            <p>冰岛旅行</p>
+                        </div>
+                    </div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Iceland%20northern%20lights%20aurora%20borealis%20beautiful%20landscape&image_size=landscape_4_3" alt="冰岛" class="review-image">
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text">"真正感受到社区的温暖与关怀！"</p>
+                    <div class="review-author">
+                        <div class="author-avatar">M</div>
+                        <div class="author-info">
+                            <h4>迈克·布朗</h4>
+                            <p>马尔代夫旅行</p>
+                        </div>
+                    </div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20underwater%20sea%20life%20coral%20reef%20scuba%20diving&image_size=landscape_4_3" alt="马尔代夫" class="review-image">
+                </div>
+            </div>
+        </section>
+
+        <section id="subscribe" class="scroll-animation">
+            <div class="subscribe-section">
+                <div class="subscribe-decoration">
+                    <div class="shape-1"></div>
+                    <div class="shape-2"></div>
+                </div>
+                <h2>订阅新闻通讯</h2>
+                <p>订阅我们的新闻通讯，获取最新优惠和旅行灵感</p>
+                <form class="subscribe-form" id="subscribeForm">
+                    <input type="email" placeholder="输入您的邮箱地址" required>
+                    <button type="submit" class="subscribe-btn">订阅</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">GoGlobe</div>
+            </div>
+            <div class="footer-section">
+                <h4>目的地</h4>
+                <ul>
+                    <li><a href="#">亚洲</a></li>
+                    <li><a href="#">欧洲</a></li>
+                    <li><a href="#">美洲</a></li>
+                    <li><a href="#">大洋洲</a></li>
+                    <li><a href="#">非洲</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>我们的服务</h4>
+                <ul>
+                    <li><a href="flights.html">航班预订</a></li>
+                    <li><a href="hotels.html">酒店预订</a></li>
+                    <li><a href="#">度假套餐</a></li>
+                    <li><a href="#">旅行保险</a></li>
+                    <li><a href="#">签证服务</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>帮助中心</h4>
+                <ul>
+                    <li><a href="#">常见问题</a></li>
+                    <li><a href="#">联系我们</a></li>
+                    <li><a href="#">隐私政策</a></li>
+                    <li><a href="#">服务条款</a></li>
+                    <li><a href="#">退款政策</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>关于我们</h4>
+                <ul>
+                    <li><a href="#">公司介绍</a></li>
+                    <li><a href="#">加入我们</a></li>
+                    <li><a href="#">合作伙伴</a></li>
+                    <li><a href="#">新闻动态</a></li>
+                    <li><a href="#">博客</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>联系我们</h4>
+                <ul>
+                    <li><a href="#">客服热线</a></li>
+                    <li><a href="#">邮件咨询</a></li>
+                    <li><a href="#">在线聊天</a></li>
+                    <li><a href="#">社交媒体</a></li>
+                    <li><a href="#">办公室地址</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 GoGlobe. 保留所有权利。</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook">📘</a>
+                <a href="#" aria-label="Twitter">🐦</a>
+                <a href="#" aria-label="Instagram">📷</a>
+                <a href="#" aria-label="LinkedIn">💼</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            if (event) event.target.classList.add('active');
+
+            const flightsFields = document.querySelectorAll('.flights-only');
+            const hotelsFields = document.querySelectorAll('.hotels-only');
+
+            if (tab === 'flights') {
+                flightsFields.forEach(f => {
+                    f.style.display = 'flex';
+                    setTimeout(() => f.classList.add('fade-in'), 10);
+                });
+                hotelsFields.forEach(f => {
+                    f.classList.remove('fade-in');
+                    f.style.display = 'none';
+                });
+            } else {
+                hotelsFields.forEach(f => {
+                    f.style.display = 'flex';
+                    setTimeout(() => f.classList.add('fade-in'), 10);
+                });
+                flightsFields.forEach(f => {
+                    f.classList.remove('fade-in');
+                    f.style.display = 'none';
+                });
+            }
+        }
+
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('搜索功能即将推出！');
+        });
+
+        document.getElementById('subscribeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input').value;
+            alert(`感谢订阅！我们会发送最新消息到 ${email}`);
+            this.reset();
+        });
+
+        const navLinks = document.querySelectorAll('.nav-links a, .mobile-menu ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId.startsWith('#')) {
+                    e.preventDefault();
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+                document.getElementById('mobileMenu').classList.remove('active');
+            });
+        });
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('active');
+        });
+
+        const dropdowns = document.querySelectorAll('.dropdown');
+        dropdowns.forEach(dropdown => {
+            const dropdownBtn = dropdown.querySelector('a');
+            dropdownBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                dropdowns.forEach(d => {
+                    if (d !== dropdown) d.classList.remove('active');
+                });
+                dropdown.classList.toggle('active');
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown')) {
+                dropdowns.forEach(dropdown => {
+                    dropdown.classList.remove('active');
+                });
+            }
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        const scrollAnimations = document.querySelectorAll('.scroll-animation');
+        scrollAnimations.forEach(animation => {
+            observer.observe(animation);
+        });
+
+        setTimeout(() => {
+            scrollAnimations.forEach(animation => {
+                const rect = animation.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    animation.classList.add('visible');
+                }
+            });
+        }, 100);
+
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('heroHeader');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        const destinationCards = document.querySelectorAll('.destination-card');
+        destinationCards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        const reviewCards = document.querySelectorAll('.review-card');
+        reviewCards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.15}s`;
+        });
+
+        const serviceCards = document.querySelectorAll('.service-card');
+        serviceCards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.2}s`;
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.mobile-menu') && !e.target.closest('.mobile-menu-btn')) {
+                mobileMenu.classList.remove('active');
+            }
+        });
+
+        const searchBtn = document.querySelector('.search-btn');
+        searchBtn.addEventListener('mouseenter', function() {
+            this.style.animation = 'none';
+        });
+        searchBtn.addEventListener('mouseleave', function() {
+            this.style.animation = 'float 3s ease-in-out infinite';
+        });
+
+        // 服务板块轮播
+        const servicesTrack = document.getElementById('servicesTrack');
+        const indicators = document.querySelectorAll('.indicator');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentIndex = 0;
+        const totalSlides = 3;
+
+        function updateCarousel() {
+            servicesTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
+            indicators.forEach((ind, i) => {
+                ind.classList.toggle('active', i === currentIndex);
+            });
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        indicators.forEach(ind => {
+            ind.addEventListener('click', function() {
+                currentIndex = parseInt(this.getAttribute('data-index'));
+                updateCarousel();
+            });
+        });
+
+        // 自动轮播
+        let autoSlide = setInterval(nextSlide, 5000);
+
+        // 鼠标悬停暂停
+        const servicesCarousel = document.querySelector('.services-carousel');
+        servicesCarousel.addEventListener('mouseenter', () => clearInterval(autoSlide));
+        servicesCarousel.addEventListener('mouseleave', () => {
+            autoSlide = setInterval(nextSlide, 5000);
+        });
+
+        // 触摸滑动支持
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        servicesCarousel.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        servicesCarousel.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 50) {
+                nextSlide();
+            } else if (touchEndX - touchStartX > 50) {
+                prevSlide();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阿联酋 - 奢华沙漠与未来都市 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --uae-gold: #D4AF37;
+            --uae-dark-gold: #A67C00;
+            --uae-sand: #F5E6D3;
+            --uae-desert: #C2B280;
+            --uae-night: #0A1128;
+            --uae-cream: #FAF8F4;
+            --uae-arabic: #8B4513;
+            --uae-accent: #E8C547;
+            --uae-teal: #008080;
+        }
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            overflow-x: hidden;
+            background: var(--uae-cream);
+            color: var(--uae-night);
+        }
+
+        .hero-header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 20px 40px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(10, 17, 40, 0.35); backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .hero-header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .hero-header.scrolled { background: rgba(10, 17, 40, 0.95); padding: 15px 40px; }
+        .logo {
+            font-size: 24px; font-weight: bold;
+            background: linear-gradient(135deg, var(--uae-gold), var(--uae-dark-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9); text-decoration: none; font-weight: 500;
+            position: relative; padding: 8px 16px;
+            background: rgba(212, 175, 55, 0.05); backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 20px;
+            transition: all 0.3s ease; font-size: 14px;
+        }
+        .nav-links a:hover {
+            background: rgba(212, 175, 55, 0.15); border-color: var(--uae-gold);
+            color: var(--uae-gold); box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+        .dropdown { position: relative; }
+        .dropdown > a {
+            display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+            padding: 8px 16px; font-weight: 500; font-size: inherit; line-height: 1;
+            background: rgba(212, 175, 55, 0.05); backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 20px;
+            transition: all 0.3s ease; cursor: pointer; color: rgba(255, 255, 255, 0.9);
+        }
+        .dropdown > a:hover {
+            background: rgba(212, 175, 55, 0.15); border-color: var(--uae-gold);
+            color: var(--uae-gold);
+        }
+        .dropdown-content {
+            display: none; position: absolute; top: calc(100% + 15px); left: 0;
+            background: rgba(10, 17, 40, 0.75); backdrop-filter: blur(25px);
+            border: 1px solid rgba(212, 175, 55, 0.15); border-radius: 20px;
+            min-width: 180px; padding: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            z-index: 1001; animation: dropdownFadeIn 0.3s ease;
+        }
+        @keyframes dropdownFadeIn { from { opacity: 0; transform: translateY(-10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .dropdown.active .dropdown-content { display: block; }
+        .dropdown-content a {
+            display: flex; align-items: center; gap: 10px; padding: 12px 15px;
+            color: rgba(255, 255, 255, 0.85); text-decoration: none; border-radius: 12px;
+            transition: all 0.3s ease; font-size: 14px;
+        }
+        .dropdown-content a:hover { background: rgba(212, 175, 55, 0.15); color: var(--uae-gold); transform: translateX(5px); }
+        .auth-buttons { display: flex; gap: 15px; }
+        .btn { padding: 10px 25px; border-radius: 25px; font-weight: 600; border: none; cursor: pointer; font-size: 14px; transition: all 0.3s ease; }
+        .btn-primary { background: linear-gradient(135deg, var(--uae-gold), var(--uae-dark-gold)); color: var(--uae-night); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4); }
+        .btn-secondary { background: transparent; color: white; border: 2px solid var(--uae-gold); }
+        .btn-secondary:hover { background: var(--uae-gold); color: var(--uae-night); }
+        .mobile-menu-btn { display: none; background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+        .mobile-menu { display: none; position: fixed; top: 80px; left: 20px; right: 20px; background: rgba(10, 17, 40, 0.95); backdrop-filter: blur(20px); border-radius: 20px; padding: 20px; z-index: 999; border: 1px solid rgba(212, 175, 55, 0.2); }
+        .mobile-menu.active { display: block; animation: dropdownFadeIn 0.3s ease; }
+        .mobile-menu a { display: block; padding: 12px 15px; color: white; text-decoration: none; border-radius: 10px; transition: all 0.3s ease; }
+        .mobile-menu a:hover { background: rgba(212, 175, 55, 0.15); color: var(--uae-gold); }
+
+        .back-btn {
+            position: fixed; top: 90px; left: 30px; z-index: 999;
+            display: flex; align-items: center; gap: 8px;
+            padding: 12px 24px; background: rgba(10, 17, 40, 0.6); backdrop-filter: blur(15px);
+            border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 30px;
+            color: white; text-decoration: none; font-size: 14px; font-weight: 500;
+            transition: all 0.3s ease; cursor: pointer;
+        }
+        .back-btn:hover {
+            background: rgba(212, 175, 55, 0.15); border-color: var(--uae-gold);
+            transform: translateX(-5px); box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2);
+        }
+        .back-btn .arrow { font-size: 18px; transition: transform 0.3s ease; }
+        .back-btn:hover .arrow { transform: translateX(-3px); }
+
+        .hero {
+            position: relative; height: 100vh;
+            background: linear-gradient(rgba(10, 17, 40, 0.35), rgba(10, 17, 40, 0.65)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Dubai%20skyline%20Burj%20Khalifa%20desert%20sunset%20luxury%20Arab%20emirates&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            background-attachment: fixed;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(10, 17, 40, 0.3) 100%);
+        }
+        .hero-content { max-width: 900px; padding: 0 20px; animation: fadeInUp 1.2s ease; position: relative; z-index: 2; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 24px; margin-bottom: 25px;
+            background: rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 30px; color: var(--uae-gold); font-size: 0.9rem; letter-spacing: 3px;
+            text-transform: uppercase; backdrop-filter: blur(10px);
+        }
+        .hero h1 {
+            font-size: 5rem; margin-bottom: 20px; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            font-weight: 700; line-height: 1.1; color: white;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--uae-gold), var(--uae-dark-gold), var(--uae-accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero p {
+            font-size: 1.4rem; margin-bottom: 35px; color: rgba(255, 255, 255, 0.9);
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+        .hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .hero-btn {
+            padding: 16px 40px; font-size: 1.05rem; border: none; border-radius: 35px;
+            cursor: pointer; font-weight: 600; transition: all 0.3s ease;
+        }
+        .hero-btn.primary { background: linear-gradient(135deg, var(--uae-gold), var(--uae-dark-gold)); color: var(--uae-night); position: relative; }
+        .hero-btn.primary:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(212, 175, 55, 0.4); }
+        .hero-btn.primary::after {
+            content: ''; position: absolute; inset: -2px; border-radius: 35px;
+            border: 2px solid var(--uae-gold); opacity: 0;
+            animation: pulseRing 2s ease-out infinite;
+        }
+        @keyframes pulseRing { 0% { opacity: 0.6; transform: scale(1); } 100% { opacity: 0; transform: scale(1.1); } }
+        .hero-btn.secondary { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); color: white; border: 1px solid rgba(255, 255, 255, 0.25); }
+        .hero-btn.secondary:hover { background: rgba(255, 255, 255, 0.15); border-color: var(--uae-gold); }
+
+        .scroll-indicator {
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+            color: var(--uae-gold); font-size: 2rem; animation: bounce 2s infinite; z-index: 2;
+        }
+        @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        .section { padding: 100px 20px; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title .subtitle {
+            color: var(--uae-gold); font-size: 0.9rem; letter-spacing: 4px;
+            text-transform: uppercase; margin-bottom: 10px; font-weight: 600;
+        }
+        .section-title h2 { font-size: 2.8rem; color: var(--uae-night); margin-bottom: 15px; font-weight: 700; }
+        .section-title p { color: #52525b; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        .scroll-animation { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .scroll-animation.visible { opacity: 1; transform: translateY(0); }
+
+        .culture-section { background: linear-gradient(180deg, var(--uae-cream), white); }
+        .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .culture-card {
+            background: white; border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 25px; overflow: hidden; transition: all 0.5s ease; position: relative;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.08);
+        }
+        .culture-card:hover { transform: translateY(-12px); border-color: rgba(212, 175, 55, 0.4); box-shadow: 0 25px 60px rgba(212, 175, 55, 0.15); }
+        .culture-image { height: 260px; overflow: hidden; position: relative; }
+        .culture-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .culture-card:hover .culture-image img { transform: scale(1.1); }
+        .culture-badge {
+            position: absolute; top: 15px; right: 15px;
+            background: linear-gradient(135deg, var(--uae-gold), var(--uae-dark-gold)); color: white;
+            padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700;
+        }
+        .culture-info { padding: 28px; }
+        .culture-category { color: var(--uae-gold); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; font-weight: 600; }
+        .culture-name { font-size: 1.6rem; color: var(--uae-night); margin-bottom: 12px; }
+        .culture-desc { color: #52525b; line-height: 1.7; font-size: 0.95rem; }
+        .culture-link {
+            display: inline-flex; align-items: center; gap: 8px; margin-top: 18px;
+            color: var(--uae-gold); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+            transition: gap 0.3s ease;
+        }
+        .culture-link:hover { gap: 15px; }
+
+        .attractions-section { background: white; }
+        .attractions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+        .attraction-card {
+            position: relative; height: 380px; border-radius: 25px; overflow: hidden; cursor: pointer;
+            transition: all 0.5s ease; border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        .attraction-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0,0,0,0.15); border-color: rgba(212, 175, 55, 0.3); }
+        .attraction-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .attraction-card:hover img { transform: scale(1.1); }
+        .attraction-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0; padding: 30px;
+            background: linear-gradient(transparent, rgba(10, 17, 40, 0.95));
+            transition: padding 0.4s ease;
+        }
+        .attraction-card:hover .attraction-overlay { padding-bottom: 40px; }
+        .attraction-overlay .tag {
+            display: inline-block; padding: 4px 12px; margin-bottom: 10px;
+            background: rgba(212, 175, 55, 0.25); border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 15px; color: var(--uae-gold); font-size: 0.75rem;
+        }
+        .attraction-overlay h3 { color: white; font-size: 1.5rem; margin-bottom: 8px; }
+        .attraction-overlay p { color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; }
+
+        .stats-section {
+            background: linear-gradient(135deg, var(--uae-night), #1a2340);
+            padding: 70px 20px; position: relative; overflow: hidden;
+        }
+        .stats-section::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Dubai%20Palm%20Jumeirah%20aerial%20view%20luxury%20villa%20beach%20sunset&image_size=landscape_16_9') center/cover;
+            opacity: 0.1;
+        }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+        .stat-item { padding: 20px; }
+        .stat-item .value { font-size: 3.2rem; color: var(--uae-gold); font-weight: 700; margin-bottom: 8px; text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3); }
+        .stat-item .label { font-size: 1rem; color: rgba(255, 255, 255, 0.85); }
+
+        .itinerary-section { background: white; }
+        .itinerary-container { max-width: 900px; margin: 0 auto; }
+        .itinerary-day {
+            display: flex; gap: 30px; margin-bottom: 30px; align-items: flex-start;
+            background: white; border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 25px; padding: 30px; transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.05);
+        }
+        .itinerary-day:hover { border-color: rgba(212, 175, 55, 0.3); transform: translateX(10px); box-shadow: 0 15px 40px rgba(212, 175, 55, 0.1); }
+        .day-number {
+            flex-shrink: 0; width: 70px; height: 70px;
+            background: linear-gradient(135deg, var(--uae-gold), var(--uae-dark-gold));
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; font-weight: 700; color: white;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+        }
+        .day-content h3 { color: var(--uae-night); font-size: 1.4rem; margin-bottom: 10px; }
+        .day-content .day-tag { color: var(--uae-gold); font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
+        .day-content p { color: #52525b; line-height: 1.7; }
+        .day-activities { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+        .day-activities span {
+            padding: 4px 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 15px; color: var(--uae-gold); font-size: 0.8rem;
+        }
+
+        .food-section { background: var(--uae-cream); }
+        .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; max-width: 1100px; margin: 0 auto; }
+        .food-card {
+            background: white; border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s ease;
+        }
+        .food-card:hover { transform: translateY(-8px); border-color: rgba(212, 175, 55, 0.2); box-shadow: 0 20px 45px rgba(212, 175, 55, 0.1); }
+        .food-image { height: 200px; overflow: hidden; }
+        .food-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .food-card:hover .food-image img { transform: scale(1.1); }
+        .food-info { padding: 22px; }
+        .food-name { font-size: 1.3rem; color: var(--uae-night); margin-bottom: 6px; }
+        .food-type { color: var(--uae-gold); font-size: 0.85rem; margin-bottom: 10px; font-weight: 600; }
+        .food-desc { color: #52525b; font-size: 0.9rem; line-height: 1.6; }
+        .food-price { color: var(--uae-dark-gold); font-size: 1.1rem; font-weight: 700; margin-top: 12px; }
+
+        .stay-section { background: white; }
+        .stay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .stay-card {
+            background: white; border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 25px; overflow: hidden; transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.08);
+        }
+        .stay-card:hover { transform: translateY(-10px); border-color: rgba(212, 175, 55, 0.3); box-shadow: 0 25px 55px rgba(212, 175, 55, 0.15); }
+        .stay-image { height: 220px; overflow: hidden; position: relative; }
+        .stay-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .stay-card:hover .stay-image img { transform: scale(1.08); }
+        .stay-rating {
+            position: absolute; top: 15px; left: 15px;
+            background: linear-gradient(135deg, var(--uae-gold), var(--uae-dark-gold)); color: white;
+            padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700;
+        }
+        .stay-info { padding: 25px; }
+        .stay-name { font-size: 1.5rem; color: var(--uae-night); margin-bottom: 8px; }
+        .stay-loc { color: var(--uae-gold); font-size: 0.9rem; margin-bottom: 12px; }
+        .stay-features { display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 15px; }
+        .stay-features span { color: #52525b; font-size: 0.85rem; }
+        .stay-price { color: var(--uae-dark-gold); font-size: 1.4rem; font-weight: 700; }
+        .stay-price span { font-size: 0.85rem; color: #a1a1aa; font-weight: normal; }
+
+        .info-section { background: var(--uae-cream); }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; max-width: 1000px; margin: 0 auto; }
+        .info-card {
+            background: white; border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 20px; padding: 30px; text-align: center; transition: all 0.4s ease;
+        }
+        .info-card:hover { transform: translateY(-5px); border-color: rgba(212, 175, 55, 0.25); box-shadow: 0 15px 35px rgba(212, 175, 55, 0.1); }
+        .info-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .info-card h3 { color: var(--uae-night); font-size: 1.2rem; margin-bottom: 10px; }
+        .info-card p { color: #52525b; font-size: 0.9rem; line-height: 1.6; }
+
+        .cta-section {
+            position: relative; padding: 120px 20px; text-align: center;
+            background: linear-gradient(rgba(10, 17, 40, 0.75), rgba(10, 17, 40, 0.85)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Dubai%20desert%20safari%20sunset%20dune%20bashing%20camel%20luxury%20Arabian&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+            background-attachment: fixed;
+        }
+        .cta-content { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
+        .cta-section h2 { font-size: 2.8rem; color: white; margin-bottom: 20px; }
+        .cta-section h2 span { background: linear-gradient(135deg, var(--uae-gold), var(--uae-dark-gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .cta-section p { color: rgba(255, 255, 255, 0.85); font-size: 1.1rem; margin-bottom: 35px; line-height: 1.7; }
+        .cta-btn {
+            display: inline-block; padding: 18px 50px; font-size: 1.1rem; font-weight: 600;
+            background: linear-gradient(135deg, var(--uae-gold), var(--uae-dark-gold)); color: var(--uae-night);
+            border: none; border-radius: 35px; cursor: pointer; text-decoration: none;
+            transition: all 0.3s ease; box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4);
+        }
+        .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 45px rgba(212, 175, 55, 0.5); }
+
+        .footer { background: var(--uae-night); padding: 60px 40px 30px; color: rgba(255, 255, 255, 0.7); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto 40px; }
+        .footer-col h4 { color: white; font-size: 1.1rem; margin-bottom: 20px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a { color: rgba(255, 255, 255, 0.65); text-decoration: none; transition: color 0.3s ease; font-size: 0.9rem; }
+        .footer-col a:hover { color: var(--uae-gold); }
+        .social-links { display: flex; gap: 15px; }
+        .social-links a {
+            width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 50%; transition: all 0.3s ease;
+        }
+        .social-links a:hover { background: rgba(212, 175, 55, 0.15); border-color: var(--uae-gold); transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.85rem; }
+
+        img { animation: fadeIn 0.8s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        @media (max-width: 768px) {
+            .hero-header { padding: 15px 20px; }
+            .hero-header nav, .auth-buttons { display: none; }
+            .mobile-menu-btn { display: block; }
+            .back-btn { top: 75px; left: 15px; padding: 10px 18px; font-size: 12px; }
+            .hero h1 { font-size: 3rem; }
+            .hero p { font-size: 1.1rem; }
+            .section-title h2 { font-size: 2rem; }
+            .itinerary-day { flex-direction: column; gap: 15px; }
+            .section { padding: 60px 15px; }
+            .footer { padding: 40px 20px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero-header" id="heroHeader">
+        <div class="logo">✈ GoGlobe</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">搜索</a></li>
+                <li><a href="index.html#destinations">目的地</a></li>
+                <li><a href="index.html#services">服务</a></li>
+                <li class="dropdown">
+                    <a>租赁 ▼</a>
+                    <div class="dropdown-content">
+                        <a href="#">🚗 租车</a>
+                        <a href="#">🏨 公寓</a>
+                        <a href="#">🚲 骑行</a>
+                        <a href="#">🎿 装备</a>
+                    </div>
+                </li>
+                <li><a href="#">评论</a></li>
+                <li><a href="#newsletter">订阅</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <button class="btn btn-secondary">登录</button>
+            <button class="btn btn-primary">注册</button>
+        </div>
+        <button class="mobile-menu-btn" onclick="document.getElementById('mobileMenu').classList.toggle('active')">☰</button>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">首页</a>
+        <a href="index.html#destinations">目的地</a>
+        <a href="index.html#services">服务</a>
+        <a href="#">评论</a>
+        <a href="#newsletter">订阅</a>
+        <a href="#">登录</a>
+        <a href="#">注册</a>
+    </div>
+
+    <a href="index.html" class="back-btn">
+        <span class="arrow">←</span> 返回首页
+    </a>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">阿联酋 · United Arab Emirates</span>
+            <h1>阿联酋 <span>UAE</span></h1>
+            <p>从迪拜的摩天大楼到阿布扎比的金色清真寺，从沙漠冲沙到海底潜水</p>
+            <div class="hero-btns">
+                <button class="hero-btn primary">开启旅程</button>
+                <button class="hero-btn secondary">探索攻略</button>
+            </div>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <section class="section culture-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">文化地标 · Cultural Heritage</span>
+            <h2>沙漠中的现代奇迹</h2>
+            <p>从古老的贝都因传统到世界级现代建筑，探索阿联酋的独特魅力</p>
+        </div>
+        <div class="culture-grid">
+            <div class="culture-card">
+                <div class="culture-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Burj%20Khalifa%20Dubai%20tallest%20building%20sky%20night%20illuminated%20architecture&image_size=landscape_4_3" alt="哈利法塔">
+                    <span class="culture-badge">世界之最</span>
+                </div>
+                <div class="culture-info">
+                    <div class="culture-category">地标 · Icon</div>
+                    <h3 class="culture-name">哈利法塔 Burj Khalifa</h3>
+                    <p class="culture-desc">世界最高建筑828米，迪拜天际线的璀璨明珠，124层观景台俯瞰整个城市。</p>
+                    <a href="#" class="culture-link">了解更多 →</a>
+                </div>
+            </div>
+            <div class="culture-card">
+                <div class="culture-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sheikh%20Zayed%20Grand%20Mosque%20Abu%20Dhabi%20white%20marble%20golden%20domes&image_size=landscape_4_3" alt="扎耶德清真寺">
+                    <span class="culture-badge">国家地标</span>
+                </div>
+                <div class="culture-info">
+                    <div class="culture-category">宗教 · Religious</div>
+                    <h3 class="culture-name">扎耶德大清真寺</h3>
+                    <p class="culture-desc">全球最美清真寺之一，白色大理石建造，82个穹顶，融合摩尔、Mughal和哥特风格。</p>
+                    <a href="#" class="culture-link">了解更多 →</a>
+                </div>
+            </div>
+            <div class="culture-card">
+                <div class="culture-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Palm%20Jumeirah%20Dubai%20aerial%20view%20luxury%20island%20artificial%20reclamation&image_size=landscape_4_3" alt="朱美拉棕榈岛">
+                    <span class="culture-badge">人造奇迹</span>
+                </div>
+                <div class="culture-info">
+                    <div class="culture-category">工程 · Engineering</div>
+                    <h3 class="culture-name">朱美拉棕榈岛 Palm Jumeirah</h3>
+                    <p class="culture-desc">世界最大的人造岛屿，棕榈树形延伸至阿拉伯湾，汇集全球顶级度假酒店。</p>
+                    <a href="#" class="culture-link">了解更多 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section attractions-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">精选景点 · Top Destinations</span>
+            <h2>奢华都市与沙漠秘境</h2>
+            <p>从迪拜购物天堂到阿布扎比文化之都，从富查伊拉海岸到内陆绿洲</p>
+        </div>
+        <div class="attractions-grid">
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Dubai%20downtown%20skyline%20Burj%20Khalifa%20Dubai%20Mall%20night%20lights&image_size=landscape_4_3" alt="迪拜">
+                <div class="attraction-overlay">
+                    <span class="tag">都市</span>
+                    <h3>迪拜 Dubai</h3>
+                    <p>哈利法塔、迪拜购物中心、喷泉秀，沙漠中的不夜城</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Abu%20Dhabi%20Corniche%20skyline%20modern%20architecture%20Emirates%20Palace&image_size=landscape_4_3" alt="阿布扎比">
+                <div class="attraction-overlay">
+                    <span class="tag">首都</span>
+                    <h3>阿布扎比 Abu Dhabi</h3>
+                    <p>谢赫扎耶德清真寺、卢浮宫分馆、亚斯岛F1赛道</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sharjah%20Blue%20Souk%20traditional%20market%20UAE%20culture%20heritage&image_size=landscape_4_3" alt="沙迦">
+                <div class="attraction-overlay">
+                    <span class="tag">文化</span>
+                    <h3>沙迦 Sharjah</h3>
+                    <p>蓝市场、古兰经博物馆、老城区，传统与现代的交汇</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Dubai%20desert%20safari%20dune%20bashing%20camel%20ride%20sunset%20sand&image_size=landscape_4_3" alt="沙漠">
+                <div class="attraction-overlay">
+                    <span class="tag">沙漠</span>
+                    <h3>沙漠冲沙 Desert Safari</h3>
+                    <p>红沙丘冲沙、骆驼骑行、肚皮舞表演、星空晚餐</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Fujairah%20beach%20coastline%20Indian%20Ocean%20UAE%20diving%20snorkeling&image_size=landscape_4_3" alt="富查伊拉">
+                <div class="attraction-overlay">
+                    <span class="tag">海岸</span>
+                    <h3>富查伊拉 Fujairah</h3>
+                    <p>印度洋海滩、珊瑚礁潜水、阿曼山脉，自然纯净之地</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Al%20Ain%20oasis%20desert%20hot%20springs%20green%20mountains%20UAE%20heritage&image_size=landscape_4_3" alt="艾恩">
+                <div class="attraction-overlay">
+                    <span class="tag">绿洲</span>
+                    <h3>艾恩 Al Ain</h3>
+                    <p>绿洲、温泉、骆驼市场，阿联酋的文化根源之地</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="value">7</div>
+                <div class="label">酋长国</div>
+            </div>
+            <div class="stat-item">
+                <div class="value">21M+</div>
+                <div class="label">年国际游客</div>
+            </div>
+            <div class="stat-item">
+                <div class="value">828m</div>
+                <div class="label">最高建筑</div>
+            </div>
+            <div class="stat-item">
+                <div class="value">1,300</div>
+                <div class="label">公里海岸线</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section itinerary-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">7日经典行程 · Classic Itinerary</span>
+            <h2>迪拜+阿布扎比精华之旅</h2>
+            <p>从现代都市到文化传统，一站式体验阿联酋的多元魅力</p>
+        </div>
+        <div class="itinerary-container">
+            <div class="itinerary-day">
+                <div class="day-number">1</div>
+                <div class="day-content">
+                    <div class="day-tag">迪拜 · Dubai</div>
+                    <h3>现代都市初体验</h3>
+                    <p>上午哈利法塔观景，下午迪拜购物中心，晚上喷泉秀与灯光秀，感受不夜城魅力。</p>
+                    <div class="day-activities">
+                        <span>哈利法塔</span>
+                        <span>迪拜Mall</span>
+                        <span>喷泉秀</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">2</div>
+                <div class="day-content">
+                    <div class="day-tag">迪拜 · Dubai</div>
+                    <h3>人造奇迹之旅</h3>
+                    <p>上午棕榈朱美拉岛观光，下午水上飞机俯瞰，晚上帆船酒店晚餐。</p>
+                    <div class="day-activities">
+                        <span>棕榈岛</span>
+                        <span>水上飞机</span>
+                        <span>帆船酒店</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">3</div>
+                <div class="day-content">
+                    <div class="day-tag">阿布扎比 · Abu Dhabi</div>
+                    <h3>文化首都之旅</h3>
+                    <p>上午扎耶德大清真寺，下午卢浮宫分馆，晚上亚斯岛F1赛道或华纳兄弟乐园。</p>
+                    <div class="day-activities">
+                        <span>大清真寺</span>
+                        <span>卢浮宫</span>
+                        <span>F1赛道</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">4</div>
+                <div class="day-content">
+                    <div class="day-tag">沙漠 · Desert</div>
+                    <h3>沙丘冒险体验</h3>
+                    <p>下午红沙丘冲沙、骆驼骑行，晚上贝都因营地晚餐、肚皮舞表演、星空观赏。</p>
+                    <div class="day-activities">
+                        <span>冲沙</span>
+                        <span>骆驼骑行</span>
+                        <span>贝都因营地</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">5</div>
+                <div class="day-content">
+                    <div class="day-tag">沙迦 · Sharjah</div>
+                    <h3>传统文化探索</h3>
+                    <p>上午蓝市场购物，下午老城区博物馆，傍晚传统渔船港口漫步。</p>
+                    <div class="day-activities">
+                        <span>蓝市场</span>
+                        <span>老城区</span>
+                        <span>渔港</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">6</div>
+                <div class="day-content">
+                    <div class="day-tag">富查伊拉 · Fujairah</div>
+                    <h3>海岸自然之旅</h3>
+                    <p>上午浮潜或深潜看珊瑚礁，下午沙滩放松，晚餐海鲜大排档。</p>
+                    <div class="day-activities">
+                        <span>浮潜</span>
+                        <span>沙滩</span>
+                        <span>海鲜晚餐</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">7</div>
+                <div class="day-content">
+                    <div class="day-tag">返程 · Departure</div>
+                    <h3>满载而归</h3>
+                    <p>上午最后购物：黄金、香料、椰枣。从迪拜国际机场乘航班回家。</p>
+                    <div class="day-activities">
+                        <span>黄金市场</span>
+                        <span>香料市场</span>
+                        <span>机场返程</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section food-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">美食推荐 · Emirati Cuisine</span>
+            <h2>阿拉伯风味与国际美食</h2>
+            <p>从传统椰枣配阿拉伯咖啡到米其林星级餐厅</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Arabic%20mandi%20lamb%20rice%20traditional%20UAE%20dish%20gourmet%20plate&image_size=landscape_4_3" alt="阿拉伯香料饭">
+                </div>
+                <div class="food-info">
+                    <h3 class="food-name">阿拉伯香料饭 Mandi</h3>
+                    <div class="food-type">传统菜肴 · 羊肉</div>
+                    <p class="food-desc">慢炖的羊肉配芳香米饭，藏红花、香料层层叠加，海湾地区经典。</p>
+                    <div class="food-price">AED 80 - 150</div>
+                </div>
+            </div>
+            <div class="food-card">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Arabic%20coffee%20with%20dates%20traditional%20UAE%20hospitality%20golden%20saffron&image_size=landscape_4_3" alt="阿拉伯咖啡配椰枣">
+                </div>
+                <div class="food-info">
+                    <h3 class="food-name">阿拉伯咖啡配椰枣</h3>
+                    <div class="food-type">国饮 · 传统</div>
+                    <p class="food-desc">加香料的浅金色阿拉伯咖啡，配甜蜜椰枣，阿联酋待客之道。</p>
+                    <div class="food-price">AED 20 - 50</div>
+                </div>
+            </div>
+            <div class="food-card">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Grilled%20shish%20taouk%20chicken%20kebab%20Arabic%20BBQ%20sauce%20gourmet&image_size=landscape_4_3" alt="烤肉串">
+                </div>
+                <div class="food-info">
+                    <h3 class="food-name">烤肉串 Shish Tawook</h3>
+                    <div class="food-type">烧烤 ·  popular</div>
+                    <p class="food-desc">腌制鸡柳烤串配大蒜酱和扁面包，街头小吃之王。</p>
+                    <div class="food-price">AED 30 - 60</div>
+                </div>
+            </div>
+            <div class="food-card">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=UAE%20Luqaimat%20sweet%20dessert%20honey%20dough%20traditional%20ramadan%20food&image_size=landscape_4_3" alt="卢盖马特甜点">
+                </div>
+                <div class="food-info">
+                    <h3 class="food-name">卢盖马特 Luqaimat</h3>
+                    <div class="food-type">甜点 · 传统</div>
+                    <p class="food-desc">炸至金黄的小面团球浸在焦糖糖浆中，斋月期间的经典甜点。</p>
+                    <div class="food-price">AED 25 - 45</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section stay-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">精选住宿 · Where to Stay</span>
+            <h2>从奢华帆船到沙漠度假村</h2>
+            <p>体验迪拜的极致奢华与阿布扎比的文化氛围</p>
+        </div>
+        <div class="stay-grid">
+            <div class="stay-card">
+                <div class="stay-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Burj%20Al%20Arab%20Dubai%20luxury%20hotel%20sail%20shaped%20suite%20ocean%20view&image_size=landscape_4_3" alt="帆船酒店">
+                    <span class="stay-rating">★ 5.0 · 传奇</span>
+                </div>
+                <div class="stay-info">
+                    <h3 class="stay-name">帆船酒店 Burj Al Arab</h3>
+                    <div class="stay-loc">📍 迪拜 · 朱美拉海滩</div>
+                    <div class="stay-features">
+                        <span>⛵ 帆船造型</span>
+                        <span>🌊 海景套房</span>
+                        <span>🍽 顶级餐厅</span>
+                    </div>
+                    <div class="stay-price">AED 5,000 <span>/ 晚起</span></div>
+                </div>
+            </div>
+            <div class="stay-card">
+                <div class="stay-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Atlantis%20Dubai%20Palm%20Jumeirah%20waterpark%20luxury%20resort&image_size=landscape_4_3" alt="亚特兰蒂斯酒店">
+                    <span class="stay-rating">★ 4.9 · 亲子</span>
+                </div>
+                <div class="stay-info">
+                    <h3 class="stay-name">亚特兰蒂斯酒店</h3>
+                    <div class="stay-loc">📍 迪拜 · 棕榈岛</div>
+                    <div class="stay-features">
+                        <span>🌊 水上乐园</span>
+                        <span>🐬 海豚湾</span>
+                        <span>🏨 海洋世界</span>
+                    </div>
+                    <div class="stay-price">AED 1,800 <span>/ 晚起</span></div>
+                </div>
+            </div>
+            <div class="stay-card">
+                <div class="stay-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Desert%20resort%20Dubai%20luxury%20camping%20Bedouin%20style%20suite%20pool&image_size=landscape_4_3" alt="沙漠度假村">
+                    <span class="stay-rating">★ 4.8 · 独特</span>
+                </div>
+                <div class="stay-info">
+                    <h3 class="stay-name">阿玛哈沙漠度假村</h3>
+                    <div class="stay-loc">📍 迪拜 · 利瓦沙漠</div>
+                    <div class="stay-features">
+                        <span>🏜 沙漠景观</span>
+                        <span>🏊 私人泳池</span>
+                        <span>🌙 星空晚餐</span>
+                    </div>
+                    <div class="stay-price">AED 2,500 <span>/ 晚起</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section info-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">实用信息 · Practical Tips</span>
+            <h2>让您的阿联酋之旅更顺畅</h2>
+            <p>签证、交通、礼仪，出行前的必读指南</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-icon">☀️</div>
+                <h3>最佳季节</h3>
+                <p>11-3月冬季凉爽，4-5月春秋，6-10月炎热夏季</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">💰</div>
+                <h3>货币消费</h3>
+                <p>迪拉姆(AED)，1美元≈3.67迪拉姆，信用卡广泛接受</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🕌</div>
+                <h3>语言宗教</h3>
+                <p>阿拉伯语官方语言，英语通用，伊斯兰教为国教</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🔌</div>
+                <h3>电压插座</h3>
+                <p>230V，英标三方型(G型)，需转换插头</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🚕</div>
+                <h3>交通出行</h3>
+                <p>出租车便捷，迪拜地铁发达，RTA交通卡通用</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🎁</div>
+                <h3>礼仪文化</h3>
+                <p>尊重穆斯林习俗，着装得体，斋月期间白天不公开饮食</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="newsletter">
+        <div class="cta-content">
+            <h2>奢华之旅 <span>启程</span></h2>
+            <p>从迪拜的哈利法塔到阿布扎比的金色清真寺，从沙漠的星空到海底的珊瑚礁，阿联酋将给您带来前所未有的奢华体验。</p>
+            <button class="cta-btn">立即预订行程</button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>关于阿联酋</h4>
+                <ul>
+                    <li><a href="#">国家概况</a></li>
+                    <li><a href="#">七大酋长国</a></li>
+                    <li><a href="#">文化传统</a></li>
+                    <li><a href="#">旅游指南</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>旅行服务</h4>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="#">服务</a></li>
+                    <li><a href="#">租赁</a></li>
+                    <li><a href="#">行程定制</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>帮助中心</h4>
+                <ul>
+                    <li><a href="#">常见问题</a></li>
+                    <li><a href="#">联系客服</a></li>
+                    <li><a href="#">签证信息</a></li>
+                    <li><a href="#">保险服务</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>关注我们</h4>
+                <div class="social-links">
+                    <a href="#" title="微信">💬</a>
+                    <a href="#" title="微博">📱</a>
+                    <a href="#" title="小红书">📖</a>
+                    <a href="#" title="抖音">🎵</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2024 GoGlobe. 保留所有权利。
+        </div>
+    </footer>
+
+    <script>
+        const header = document.getElementById('heroHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        document.querySelectorAll('.dropdown > a').forEach(toggle => {
+            toggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                toggle.parentElement.classList.toggle('active');
+            });
+        });
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown.active').forEach(d => d.classList.remove('active'));
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.scroll-animation').forEach(el => observer.observe(el));
+
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('mobileMenu');
+            if (!e.target.closest('.mobile-menu') && !e.target.closest('.mobile-menu-btn')) {
+                menu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

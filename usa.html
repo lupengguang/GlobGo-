@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美国 - 多元文化与无限可能 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --usa-blue: #002868;
+            --usa-red: #BF0A30;
+            --usa-white: #ffffff;
+            --usa-gold: #B2A58A;
+            --usa-cream: #f8f7f5;
+            --usa-dark: #1a1a2e;
+            --usa-navy: #1e3a5f;
+            --usa-gray: #6c757d;
+        }
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            overflow-x: hidden;
+            background: var(--usa-cream);
+            color: var(--usa-dark);
+        }
+
+        .hero-header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 20px 40px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(0, 40, 104, 0.35); backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .hero-header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .hero-header.scrolled { background: rgba(0, 40, 104, 0.95); padding: 15px 40px; }
+        .logo {
+            font-size: 24px; font-weight: bold;
+            background: linear-gradient(135deg, #ffffff, #BF0A30);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9); text-decoration: none; font-weight: 500;
+            position: relative; padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px);
+            border: 1px solid rgba(191, 10, 48, 0.2); border-radius: 20px;
+            transition: all 0.3s ease; font-size: 14px;
+        }
+        .nav-links a:hover {
+            background: rgba(191, 10, 48, 0.15); border-color: rgba(191, 10, 48, 0.5);
+            color: #ffcccc; box-shadow: 0 0 15px rgba(191, 10, 48, 0.2);
+        }
+        .dropdown { position: relative; }
+        .dropdown > a {
+            display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+            padding: 8px 16px; font-weight: 500; font-size: inherit; line-height: 1;
+            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px);
+            border: 1px solid rgba(191, 10, 48, 0.2); border-radius: 20px;
+            transition: all 0.3s ease; cursor: pointer; color: rgba(255, 255, 255, 0.9);
+        }
+        .dropdown > a:hover {
+            background: rgba(191, 10, 48, 0.15); border-color: rgba(191, 10, 48, 0.5);
+            color: #ffcccc;
+        }
+        .dropdown-content {
+            display: none; position: absolute; top: calc(100% + 15px); left: 0;
+            background: rgba(0, 40, 104, 0.75); backdrop-filter: blur(25px);
+            border: 1px solid rgba(191, 10, 48, 0.15); border-radius: 20px;
+            min-width: 180px; padding: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            z-index: 1001; animation: dropdownFadeIn 0.3s ease;
+        }
+        @keyframes dropdownFadeIn { from { opacity: 0; transform: translateY(-10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .dropdown.active .dropdown-content { display: block; }
+        .dropdown-content a {
+            display: flex; align-items: center; gap: 10px; padding: 12px 15px;
+            color: rgba(255, 255, 255, 0.85); text-decoration: none; border-radius: 12px;
+            transition: all 0.3s ease; font-size: 14px;
+        }
+        .dropdown-content a:hover { background: rgba(191, 10, 48, 0.15); color: #ffcccc; transform: translateX(5px); }
+        .auth-buttons { display: flex; gap: 15px; }
+        .btn { padding: 10px 25px; border-radius: 25px; font-weight: 600; border: none; cursor: pointer; font-size: 14px; transition: all 0.3s ease; }
+        .btn-primary { background: linear-gradient(135deg, #BF0A30, #ffffff); color: var(--usa-blue); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(191, 10, 48, 0.4); }
+        .btn-secondary { background: transparent; color: var(--usa-white); border: 2px solid var(--usa-gold); }
+        .btn-secondary:hover { background: var(--usa-gold); color: var(--usa-dark); }
+        .mobile-menu-btn { display: none; background: none; border: none; color: var(--usa-white); font-size: 24px; cursor: pointer; }
+        .mobile-menu { display: none; position: fixed; top: 80px; left: 20px; right: 20px; background: rgba(0, 40, 104, 0.95); backdrop-filter: blur(20px); border-radius: 20px; padding: 20px; z-index: 999; border: 1px solid rgba(191, 10, 48, 0.2); }
+        .mobile-menu.active { display: block; animation: dropdownFadeIn 0.3s ease; }
+        .mobile-menu a { display: block; padding: 12px 15px; color: var(--usa-white); text-decoration: none; border-radius: 10px; transition: all 0.3s ease; }
+        .mobile-menu a:hover { background: rgba(191, 10, 48, 0.15); color: #ffcccc; }
+
+        .back-btn {
+            position: fixed; top: 90px; left: 30px; z-index: 999;
+            display: flex; align-items: center; gap: 8px;
+            padding: 12px 24px; background: rgba(0, 40, 104, 0.6); backdrop-filter: blur(15px);
+            border: 1px solid rgba(191, 10, 48, 0.25); border-radius: 30px;
+            color: var(--usa-white); text-decoration: none; font-size: 14px; font-weight: 500;
+            transition: all 0.3s ease; cursor: pointer;
+        }
+        .back-btn:hover {
+            background: rgba(191, 10, 48, 0.15); border-color: #BF0A30;
+            transform: translateX(-5px); box-shadow: 0 5px 20px rgba(191, 10, 48, 0.2);
+        }
+        .back-btn .arrow { font-size: 18px; transition: transform 0.3s ease; }
+        .back-btn:hover .arrow { transform: translateX(-3px); }
+
+        .hero {
+            position: relative; height: 100vh;
+            background: linear-gradient(rgba(0, 40, 104, 0.35), rgba(0, 40, 104, 0.65)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=New%20York%20City%20skyline%20Manhattan%20statue%20of%20liberty%20sunset%20America%20iconic&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            background-attachment: fixed;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 40, 104, 0.3) 100%);
+        }
+        .hero-content { max-width: 900px; padding: 0 20px; animation: fadeInUp 1.2s ease; position: relative; z-index: 2; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 24px; margin-bottom: 25px;
+            background: rgba(191, 10, 48, 0.15); border: 1px solid rgba(191, 10, 48, 0.4);
+            border-radius: 30px; color: #ffcccc; font-size: 0.9rem; letter-spacing: 3px;
+            text-transform: uppercase; backdrop-filter: blur(10px);
+        }
+        .hero h1 {
+            font-size: 5rem; margin-bottom: 20px; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            font-weight: 700; line-height: 1.1; color: var(--usa-white);
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, #ffffff, #BF0A30, #002868);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero p {
+            font-size: 1.4rem; margin-bottom: 35px; color: rgba(255, 255, 255, 0.9);
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+        .hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .hero-btn {
+            padding: 16px 40px; font-size: 1.05rem; border: none; border-radius: 35px;
+            cursor: pointer; font-weight: 600; transition: all 0.3s ease;
+        }
+        .hero-btn.primary { background: linear-gradient(135deg, #BF0A30, #ffffff); color: var(--usa-blue); position: relative; }
+        .hero-btn.primary:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(191, 10, 48, 0.4); }
+        .hero-btn.primary::after {
+            content: ''; position: absolute; inset: -2px; border-radius: 35px;
+            border: 2px solid #BF0A30; opacity: 0;
+            animation: pulseRing 2s ease-out infinite;
+        }
+        @keyframes pulseRing { 0% { opacity: 0.6; transform: scale(1); } 100% { opacity: 0; transform: scale(1.1); } }
+        .hero-btn.secondary { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); color: var(--usa-white); border: 1px solid rgba(255, 255, 255, 0.25); }
+        .hero-btn.secondary:hover { background: rgba(255, 255, 255, 0.15); border-color: #BF0A30; }
+
+        .scroll-indicator {
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+            color: #ffcccc; font-size: 2rem; animation: bounce 2s infinite; z-index: 2;
+        }
+        @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        .section { padding: 100px 20px; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title .subtitle {
+            color: var(--usa-red); font-size: 0.9rem; letter-spacing: 4px;
+            text-transform: uppercase; margin-bottom: 10px; font-weight: 600;
+        }
+        .section-title h2 { font-size: 2.8rem; color: var(--usa-dark); margin-bottom: 15px; font-weight: 700; }
+        .section-title p { color: #52525b; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        .scroll-animation { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .scroll-animation.visible { opacity: 1; transform: translateY(0); }
+
+        .culture-section { background: linear-gradient(180deg, var(--usa-cream), var(--usa-white)); }
+        .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .culture-card {
+            background: white; border: 1px solid rgba(0, 40, 104, 0.08);
+            border-radius: 25px; overflow: hidden; transition: all 0.5s ease; position: relative;
+            box-shadow: 0 4px 20px rgba(0, 40, 104, 0.06);
+        }
+        .culture-card:hover { transform: translateY(-12px); border-color: rgba(191, 10, 48, 0.2); box-shadow: 0 25px 60px rgba(191, 10, 48, 0.12); }
+        .culture-image { height: 260px; overflow: hidden; position: relative; }
+        .culture-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .culture-card:hover .culture-image img { transform: scale(1.1); }
+        .culture-badge {
+            position: absolute; top: 15px; right: 15px;
+            background: rgba(191, 10, 48, 0.9); color: white;
+            padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700;
+        }
+        .culture-info { padding: 28px; }
+        .culture-category { color: var(--usa-red); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; font-weight: 600; }
+        .culture-name { font-size: 1.6rem; color: var(--usa-dark); margin-bottom: 12px; }
+        .culture-desc { color: #52525b; line-height: 1.7; font-size: 0.95rem; }
+        .culture-link {
+            display: inline-flex; align-items: center; gap: 8px; margin-top: 18px;
+            color: var(--usa-red); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+            transition: gap 0.3s ease;
+        }
+        .culture-link:hover { gap: 15px; }
+
+        .attractions-section { background: white; }
+        .attractions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+        .attraction-card {
+            position: relative; height: 380px; border-radius: 25px; overflow: hidden; cursor: pointer;
+            transition: all 0.5s ease; border: 1px solid rgba(0, 40, 104, 0.08);
+        }
+        .attraction-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0,0,0,0.15); border-color: rgba(191, 10, 48, 0.15); }
+        .attraction-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .attraction-card:hover img { transform: scale(1.1); }
+        .attraction-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0; padding: 30px;
+            background: linear-gradient(transparent, rgba(0, 40, 104, 0.95));
+            transition: padding 0.4s ease;
+        }
+        .attraction-card:hover .attraction-overlay { padding-bottom: 40px; }
+        .attraction-overlay .tag {
+            display: inline-block; padding: 4px 12px; margin-bottom: 10px;
+            background: rgba(191, 10, 48, 0.25); border: 1px solid rgba(191, 10, 48, 0.4);
+            border-radius: 15px; color: #ffcccc; font-size: 0.75rem;
+        }
+        .attraction-overlay h3 { color: white; font-size: 1.5rem; margin-bottom: 8px; }
+        .attraction-overlay p { color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; }
+
+        .stats-section {
+            background: linear-gradient(135deg, var(--usa-blue), var(--usa-navy));
+            padding: 70px 20px; position: relative; overflow: hidden;
+        }
+        .stats-section::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Grand%20Canyon%20aerial%20view%20Arizona%20USA%20natural%20wonder%20sunset&image_size=landscape_16_9') center/cover;
+            opacity: 0.08;
+        }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+        .stat-item { padding: 20px; }
+        .stat-item .value { font-size: 3.2rem; color: #ffcccc; font-weight: 700; margin-bottom: 8px; text-shadow: 0 2px 10px rgba(255, 204, 204, 0.3); }
+        .stat-item .label { font-size: 1rem; color: rgba(255, 255, 255, 0.85); }
+
+        .itinerary-section { background: var(--usa-white); }
+        .itinerary-container { max-width: 900px; margin: 0 auto; }
+        .itinerary-day {
+            display: flex; gap: 30px; margin-bottom: 30px; align-items: flex-start;
+            background: white; border: 1px solid rgba(0, 40, 104, 0.08);
+            border-radius: 25px; padding: 30px; transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(0, 40, 104, 0.04);
+        }
+        .itinerary-day:hover { border-color: rgba(191, 10, 48, 0.2); transform: translateX(10px); box-shadow: 0 15px 40px rgba(191, 10, 48, 0.08); }
+        .day-number {
+            flex-shrink: 0; width: 70px; height: 70px;
+            background: linear-gradient(135deg, #BF0A30, #ffffff);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; font-weight: 700; color: var(--usa-blue);
+            box-shadow: 0 8px 25px rgba(191, 10, 48, 0.3);
+        }
+        .day-content h3 { color: var(--usa-dark); font-size: 1.4rem; margin-bottom: 10px; }
+        .day-content .day-tag { color: var(--usa-red); font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
+        .day-content p { color: #52525b; line-height: 1.7; }
+        .day-activities { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+        .day-activities span {
+            padding: 4px 12px; background: rgba(191, 10, 48, 0.08); border: 1px solid rgba(191, 10, 48, 0.15);
+            border-radius: 15px; color: var(--usa-red); font-size: 0.8rem;
+        }
+
+        .food-section { background: white; }
+        .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; max-width: 1100px; margin: 0 auto; }
+        .food-card {
+            background: var(--usa-white); border: 1px solid rgba(0, 40, 104, 0.06);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s ease;
+        }
+        .food-card:hover { transform: translateY(-8px); border-color: rgba(191, 10, 48, 0.15); box-shadow: 0 20px 45px rgba(191, 10, 48, 0.1); }
+        .food-image { height: 200px; overflow: hidden; }
+        .food-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .food-card:hover .food-image img { transform: scale(1.1); }
+        .food-info { padding: 22px; }
+        .food-name { font-size: 1.3rem; color: var(--usa-dark); margin-bottom: 6px; }
+        .food-type { color: var(--usa-red); font-size: 0.85rem; margin-bottom: 10px; font-weight: 600; }
+        .food-desc { color: #52525b; font-size: 0.9rem; line-height: 1.6; }
+        .food-price { color: var(--usa-gold); font-size: 1.1rem; font-weight: 700; margin-top: 12px; }
+
+        .stay-section { background: var(--usa-white); }
+        .stay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .stay-card {
+            background: white; border: 1px solid rgba(0, 40, 104, 0.08);
+            border-radius: 25px; overflow: hidden; transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(0, 40, 104, 0.05);
+        }
+        .stay-card:hover { transform: translateY(-10px); border-color: rgba(191, 10, 48, 0.2); box-shadow: 0 25px 55px rgba(191, 10, 48, 0.12); }
+        .stay-image { height: 220px; overflow: hidden; position: relative; }
+        .stay-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .stay-card:hover .stay-image img { transform: scale(1.08); }
+        .stay-rating {
+            position: absolute; top: 15px; left: 15px;
+            background: rgba(191, 10, 48, 0.9); color: white;
+            padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700;
+        }
+        .stay-info { padding: 25px; }
+        .stay-name { font-size: 1.5rem; color: var(--usa-dark); margin-bottom: 8px; }
+        .stay-loc { color: var(--usa-red); font-size: 0.9rem; margin-bottom: 12px; }
+        .stay-features { display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 15px; }
+        .stay-features span { color: #52525b; font-size: 0.85rem; }
+        .stay-price { color: var(--usa-gold); font-size: 1.4rem; font-weight: 700; }
+        .stay-price span { font-size: 0.85rem; color: #a1a1aa; font-weight: normal; }
+
+        .info-section { background: white; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; max-width: 1000px; margin: 0 auto; }
+        .info-card {
+            background: var(--usa-white); border: 1px solid rgba(0, 40, 104, 0.06);
+            border-radius: 20px; padding: 30px; text-align: center; transition: all 0.4s ease;
+        }
+        .info-card:hover { transform: translateY(-5px); border-color: rgba(191, 10, 48, 0.15); box-shadow: 0 15px 35px rgba(191, 10, 48, 0.08); }
+        .info-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .info-card h3 { color: var(--usa-dark); font-size: 1.2rem; margin-bottom: 10px; }
+        .info-card p { color: #52525b; font-size: 0.9rem; line-height: 1.6; }
+
+        .cta-section {
+            position: relative; padding: 120px 20px; text-align: center;
+            background: linear-gradient(rgba(0, 40, 104, 0.75), rgba(0, 40, 104, 0.85)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Las%20Vegas%20Strip%20night%20neon%20lights%20entertainment%20capital%20America&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+            background-attachment: fixed;
+        }
+        .cta-content { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
+        .cta-section h2 { font-size: 2.8rem; color: var(--usa-white); margin-bottom: 20px; }
+        .cta-section h2 span { background: linear-gradient(135deg, #ffcccc, #BF0A30); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .cta-section p { color: rgba(255, 255, 255, 0.85); font-size: 1.1rem; margin-bottom: 35px; line-height: 1.7; }
+        .cta-btn {
+            display: inline-block; padding: 18px 50px; font-size: 1.1rem; font-weight: 600;
+            background: linear-gradient(135deg, #BF0A30, #ffffff); color: var(--usa-blue);
+            border: none; border-radius: 35px; cursor: pointer; text-decoration: none;
+            transition: all 0.3s ease; box-shadow: 0 8px 30px rgba(191, 10, 48, 0.3);
+        }
+        .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 45px rgba(191, 10, 48, 0.5); }
+
+        .footer { background: var(--usa-dark); padding: 60px 40px 30px; color: rgba(255, 255, 255, 0.7); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto 40px; }
+        .footer-col h4 { color: var(--usa-white); font-size: 1.1rem; margin-bottom: 20px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a { color: rgba(255, 255, 255, 0.65); text-decoration: none; transition: color 0.3s ease; font-size: 0.9rem; }
+        .footer-col a:hover { color: #ffcccc; }
+        .social-links { display: flex; gap: 15px; }
+        .social-links a {
+            width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(191, 10, 48, 0.15);
+            border-radius: 50%; transition: all 0.3s ease;
+        }
+        .social-links a:hover { background: rgba(191, 10, 48, 0.15); border-color: #BF0A30; transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.85rem; }
+
+        img { animation: fadeIn 0.8s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        @media (max-width: 768px) {
+            .hero-header { padding: 15px 20px; }
+            .hero-header nav, .auth-buttons { display: none; }
+            .mobile-menu-btn { display: block; }
+            .back-btn { top: 75px; left: 15px; padding: 10px 18px; font-size: 12px; }
+            .hero h1 { font-size: 3rem; }
+            .hero p { font-size: 1.1rem; }
+            .section-title h2 { font-size: 2rem; }
+            .itinerary-day { flex-direction: column; gap: 15px; }
+            .section { padding: 60px 15px; }
+            .footer { padding: 40px 20px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero-header" id="heroHeader">
+        <div class="logo">✈ GoGlobe</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">搜索</a></li>
+                <li><a href="index.html#destinations">目的地</a></li>
+                <li><a href="index.html#services">服务</a></li>
+                <li class="dropdown">
+                    <a>租赁 ▼</a>
+                    <div class="dropdown-content">
+                        <a href="#">🚗 租车</a>
+                        <a href="#">🏨 公寓</a>
+                        <a href="#">🚲 骑行</a>
+                        <a href="#">🎿 装备</a>
+                    </div>
+                </li>
+                <li><a href="#">评论</a></li>
+                <li><a href="#newsletter">订阅</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <button class="btn btn-secondary">登录</button>
+            <button class="btn btn-primary">注册</button>
+        </div>
+        <button class="mobile-menu-btn" onclick="document.getElementById('mobileMenu').classList.toggle('active')">☰</button>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">首页</a>
+        <a href="index.html#destinations">目的地</a>
+        <a href="index.html#services">服务</a>
+        <a href="#">评论</a>
+        <a href="#newsletter">订阅</a>
+        <a href="#">登录</a>
+        <a href="#">注册</a>
+    </div>
+
+    <a href="index.html" class="back-btn">
+        <span class="arrow">←</span> 返回首页
+    </a>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">美国 · United States of America</span>
+            <h1>美国 <span>America</span></h1>
+            <p>从纽约的天际线到大峡谷的壮丽，从硅谷的创新到好莱坞的星光</p>
+            <div class="hero-btns">
+                <button class="hero-btn primary">开启旅程</button>
+                <button class="hero-btn secondary">探索攻略</button>
+            </div>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <section class="section culture-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">国家地标 · American Landmarks</span>
+            <h2>传奇地标与自然奇观</h2>
+            <p>从自由女神像到大峡谷，探索美国最具代表性的地标</p>
+        </div>
+        <div class="culture-grid">
+            <div class="culture-card">
+                <div class="culture-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Statue%20of%20Liberty%20New%20York%20harbor%20symbol%20America%20freedom%20iconic&image_size=landscape_4_3" alt="自由女神像">
+                    <span class="culture-badge">国家地标</span>
+                </div>
+                <div class="culture-info">
+                    <div class="culture-category">象征 · Icon</div>
+                    <h3 class="culture-name">自由女神像 Statue of Liberty</h3>
+                    <p class="culture-desc">法国赠予美国的礼物，矗立在纽约港自由岛，象征着自由与机遇的永恒灯塔。</p>
+                    <a href="#" class="culture-link">了解更多 →</a>
+                </div>
+            </div>
+            <div class="culture-card">
+                <div class="culture-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Grand%20Canyon%20National%20Park%20Arizona%20aerial%20view%20natural%20wonder%20sunset&image_size=landscape_4_3" alt="大峡谷">
+                    <span class="culture-badge">世界遗产</span>
+                </div>
+                <div class="culture-info">
+                    <div class="culture-category">自然 · Nature</div>
+                    <h3 class="culture-name">大峡谷 Grand Canyon</h3>
+                    <p class="culture-desc">科罗拉多河雕刻出的446公里长的峡谷，展示着20亿年的地质历史，令人震撼。</p>
+                    <a href="#" class="culture-link">了解更多 →</a>
+                </div>
+            </div>
+            <div class="culture-card">
+                <div class="culture-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Golden%20Gate%20Bridge%20San%20Francisco%20California%20suspension%20bridge%20iconic&image_size=landscape_4_3" alt="金门大桥">
+                    <span class="culture-badge">国家地标</span>
+                </div>
+                <div class="culture-info">
+                    <div class="culture-category">建筑 · Architecture</div>
+                    <h3 class="culture-name">金门大桥 Golden Gate Bridge</h3>
+                    <p class="culture-desc">旧金山湾区的标志性红色大桥，1937年通车，是世界最著名的悬索桥之一。</p>
+                    <a href="#" class="culture-link">了解更多 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section attractions-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">精选景点 · Top Destinations</span>
+            <h2>必游之地，多元魅力</h2>
+            <p>从都市繁华到自然风光，体验美国的无限可能</p>
+        </div>
+        <div class="attractions-grid">
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=New%20York%20City%20Manhattan%20skyline%20Empire%20State%20Building%20night&image_size=landscape_4_3" alt="纽约">
+                <div class="attraction-overlay">
+                    <span class="tag">都市</span>
+                    <h3>纽约 New York</h3>
+                    <p>时代广场、中央公园、帝国大厦，不夜城的繁华与多元文化</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Los%20Angeles%20Hollywood%20sign%20Beverly%20Hills%20California%20sunset&image_size=landscape_4_3" alt="洛杉矶">
+                <div class="attraction-overlay">
+                    <span class="tag">星光</span>
+                    <h3>洛杉矶 Los Angeles</h3>
+                    <p>好莱坞星光大道、比弗利山庄、圣塔莫尼卡海滩，电影之都</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=San%20Francisco%20Golden%20Gate%20Bridge%20Alcatraz%20California%20fog&image_size=landscape_4_3" alt="旧金山">
+                <div class="attraction-overlay">
+                    <span class="tag">海湾</span>
+                    <h3>旧金山 San Francisco</h3>
+                    <p>金门大桥、九曲花街、渔人码头，湾区的彩虹之城</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Las%20Vegas%20Strip%20night%20neon%20lights%20Bellagio%20fountains%20entertainment&image_size=landscape_4_3" alt="拉斯维加斯">
+                <div class="attraction-overlay">
+                    <span class="tag">娱乐</span>
+                    <h3>拉斯维加斯 Las Vegas</h3>
+                    <p>长街霓虹、百乐宫喷泉、赌场秀，不夜城的极致娱乐</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Hawaii%20beach%20Waikiki%20Diamond%20Head%20sunset%20tropical%20paradise&image_size=landscape_4_3" alt="夏威夷">
+                <div class="attraction-overlay">
+                    <span class="tag">海岛</span>
+                    <h3>夏威夷 Hawaii</h3>
+                    <p>威基基海滩、钻石山、波利尼西亚文化，太平洋的热带天堂</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Yellowstone%20National%20Park%20geyser%20Old%20Faithful%20wildlife%20landscape&image_size=landscape_4_3" alt="黄石公园">
+                <div class="attraction-overlay">
+                    <span class="tag">自然</span>
+                    <h3>黄石公园 Yellowstone</h3>
+                    <p>老忠实间歇泉、大峡谷、野牛群，世界首个国家公园</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="value">63</div>
+                <div class="label">国家公园</div>
+            </div>
+            <div class="stat-item">
+                <div class="value">82M+</div>
+                <div class="label">年国际游客</div>
+            </div>
+            <div class="stat-item">
+                <div class="value">50</div>
+                <div class="label">州份</div>
+            </div>
+            <div class="stat-item">
+                <div class="value">9.8M</div>
+                <div class="label">平方公里国土</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section itinerary-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">10日经典行程 · Classic Itinerary</span>
+            <h2>东西海岸精华之旅</h2>
+            <p>从纽约到洛杉矶，从都市到自然，一网打尽美国精华</p>
+        </div>
+        <div class="itinerary-container">
+            <div class="itinerary-day">
+                <div class="day-number">1</div>
+                <div class="day-content">
+                    <div class="day-tag">纽约 · New York</div>
+                    <h3>曼哈顿经典游</h3>
+                    <p>上午帝国大厦观景，中午中央公园野餐，下午时代广场购物，晚上百老汇音乐剧。</p>
+                    <div class="day-activities">
+                        <span>帝国大厦</span>
+                        <span>中央公园</span>
+                        <span>百老汇</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">2</div>
+                <div class="day-content">
+                    <div class="day-tag">纽约 · New York</div>
+                    <h3>自由女神与博物馆</h3>
+                    <p>上午乘船游自由女神岛，下午自然历史博物馆或古根海姆美术馆，晚上夜游布鲁克林大桥。</p>
+                    <div class="day-activities">
+                        <span>自由女神像</span>
+                        <span>古根海姆</span>
+                        <span>布鲁克林大桥</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">3</div>
+                <div class="day-content">
+                    <div class="day-tag">华盛顿 · Washington D.C.</div>
+                    <h3>首都历史之旅</h3>
+                    <p>上午参观白宫、国会山，下午美国国家航空航天博物馆，晚上乔治城街区漫步。</p>
+                    <div class="day-activities">
+                        <span>白宫</span>
+                        <span>国会山</span>
+                        <span>航空航天博物馆</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">4</div>
+                <div class="day-content">
+                    <div class="day-tag">纽约 → 洛杉矶</div>
+                    <h3>飞越美国西海岸</h3>
+                    <p>上午乘飞机前往洛杉矶，下午入住圣塔莫尼卡酒店，傍晚漫步海滨步道欣赏日落。</p>
+                    <div class="day-activities">
+                        <span>航班飞行</span>
+                        <span>圣塔莫尼卡</span>
+                        <span>海滨日落</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">5</div>
+                <div class="day-content">
+                    <div class="day-tag">洛杉矶 · Los Angeles</div>
+                    <h3>好莱坞与星光</h3>
+                    <p>上午好莱坞星光大道、杜比剧院，下午环球影城，晚上比弗利山庄购物。</p>
+                    <div class="day-activities">
+                        <span>星光大道</span>
+                        <span>环球影城</span>
+                        <span>比弗利山庄</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">6</div>
+                <div class="day-content">
+                    <div class="day-tag">旧金山 · San Francisco</div>
+                    <h3>湾区浪漫之旅</h3>
+                    <p>上午金门大桥、十七英里，下午九曲花街、渔人码头，晚上恶魔岛夜游。</p>
+                    <div class="day-activities">
+                        <span>金门大桥</span>
+                        <span>九曲花街</span>
+                        <span>渔人码头</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">7</div>
+                <div class="day-content">
+                    <div class="day-tag">拉斯维加斯 · Las Vegas</div>
+                    <h3>不夜城体验</h3>
+                    <p>下午抵达拉斯维加斯，晚上逛长街、看百乐宫喷泉、参加O秀或其他精彩表演。</p>
+                    <div class="day-activities">
+                        <span>长街霓虹</span>
+                        <span>百乐宫喷泉</span>
+                        <span>O秀表演</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">8</div>
+                <div class="day-content">
+                    <div class="day-tag">大峡谷 · Grand Canyon</div>
+                    <h3>自然奇观探索</h3>
+                    <p>上午从拉斯维加斯出发前往大峡谷，下午游览南缘步道，欣赏壮丽日落。</p>
+                    <div class="day-activities">
+                        <span>大峡谷南缘</span>
+                        <span>日落观景</span>
+                        <span>星空露营</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">9</div>
+                <div class="day-content">
+                    <div class="day-tag">夏威夷 · Hawaii</div>
+                    <h3>热带海岛度假</h3>
+                    <p>上午飞抵檀香山，下午威基基海滩冲浪，晚上卢奥晚宴欣赏波利尼西亚文化。</p>
+                    <div class="day-activities">
+                        <span>威基基海滩</span>
+                        <span>冲浪体验</span>
+                        <span>卢奥晚宴</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">10</div>
+                <div class="day-content">
+                    <div class="day-tag">返程 · Departure</div>
+                    <h3>满载而归</h3>
+                    <p>上午最后购物，夏威夷特产、加州红酒、纽约伴手礼。从檀香山或洛杉矶乘航班回家。</p>
+                    <div class="day-activities">
+                        <span>最后购物</span>
+                        <span>机场返程</span>
+                        <span>满载而归</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section food-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">美食推荐 · American Cuisine</span>
+            <h2>从汉堡到龙虾，美式风味</h2>
+            <p>融合多元文化的美食，从快餐到精致餐饮</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=American%20classic%20cheeseburger%20bacon%20juicy%20gourmet%20restaurant%20style&image_size=landscape_4_3" alt="美式汉堡">
+                </div>
+                <div class="food-info">
+                    <h3 class="food-name">经典汉堡 Cheeseburger</h3>
+                    <div class="food-type">国民美食 · 经典</div>
+                    <p class="food-desc">美式厚切牛肉饼、切达芝士、培根，配薯条和奶昔，全美最爱的快餐。</p>
+                    <div class="food-price">$ 12 - 25</div>
+                </div>
+            </div>
+            <div class="food-card">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Boston%20lobster%20roll%20Maine%20seafood%20gourmet%20restaurant%20dish&image_size=landscape_4_3" alt="龙虾卷">
+                </div>
+                <div class="food-info">
+                    <h3 class="food-name">龙虾卷 Lobster Roll</h3>
+                    <div class="food-type">新英格兰 · 海鲜</div>
+                    <p class="food-desc">缅因州大龙虾肉配黄油蛋黄酱，夹在烤热的布里欧修面包中，海边经典。</p>
+                    <div class="food-price">$ 35 - 60</div>
+                </div>
+            </div>
+            <div class="food-card">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=BBQ%20ribs%20smoked%20barbecue%20slow%20cooked%20Southern%20style%20meat&image_size=landscape_4_3" alt="BBQ肋排">
+                </div>
+                <div class="food-info">
+                    <h3 class="food-name">BBQ 烟熏肋排 BBQ Ribs</h3>
+                    <div class="food-type">南方烧烤 · 粗犷</div>
+                    <p class="food-desc">德克萨斯或孟菲斯风格，慢熏12小时的牛肋排，配甜辣酱和玉米面包。</p>
+                    <div class="food-price">$ 28 - 50</div>
+                </div>
+            </div>
+            <div class="food-card">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=New%20York%20style%20pizza%20slice%20classic%20cheese%20thin%20crust&image_size=landscape_4_3" alt="纽约披萨">
+                </div>
+                <div class="food-info">
+                    <h3 class="food-name">纽约披萨 NY Pizza</h3>
+                    <div class="food-type">都市快餐 · 经典</div>
+                    <p class="food-desc">大块薄片披萨，番茄芝士基础款，街头即买即走的纽约特色。</p>
+                    <div class="food-price">$ 3 - 5/片</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section stay-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">精选住宿 · Where to Stay</span>
+            <h2>从奢华酒店到精品民宿</h2>
+            <p>在纽约的艺术氛围与夏威夷的海滩之间，体验美式 hospitality</p>
+        </div>
+        <div class="stay-grid">
+            <div class="stay-card">
+                <div class="stay-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=New%20York%20luxury%20hotel%20The%20Plaza%20Central%20Park%20suite%20classic&image_size=landscape_4_3" alt="纽约广场酒店">
+                    <span class="stay-rating">★ 5.0 · 传奇</span>
+                </div>
+                <div class="stay-info">
+                    <h3 class="stay-name">纽约广场酒店 The Plaza</h3>
+                    <div class="stay-loc">📍 纽约 · 中央公园</div>
+                    <div class="stay-features">
+                        <span>🏛 历史地标</span>
+                        <span>🌳 中央公园景</span>
+                        <span>🍽 米其林餐厅</span>
+                    </div>
+                    <div class="stay-price">$ 1,500 <span>/ 晚起</span></div>
+                </div>
+            </div>
+            <div class="stay-card">
+                <div class="stay-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Los%20Angeles%20Beverly%20Hills%20hotel%20The%20Beverly%20Hills%20Hotel%20iconic&image_size=landscape_4_3" alt="比弗利山庄酒店">
+                    <span class="stay-rating">★ 4.9 · 名流</span>
+                </div>
+                <div class="stay-info">
+                    <h3 class="stay-name">比弗利山庄酒店</h3>
+                    <div class="stay-loc">📍 洛杉矶 · 比弗利山庄</div>
+                    <div class="stay-features">
+                        <span>⭐ 名人常去</span>
+                        <span>🏊 泳池别墅</span>
+                        <span>🌸 花园露台</span>
+                    </div>
+                    <div class="stay-price">$ 800 <span>/ 晚起</span></div>
+                </div>
+            </div>
+            <div class="stay-card">
+                <div class="stay-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Hawaii%20resort%20Waikiki%20beachfront%20hotel%20ocean%20view%20tropical&image_size=landscape_4_3" alt="夏威夷度假酒店">
+                    <span class="stay-rating">★ 4.8 · 海景</span>
+                </div>
+                <div class="stay-info">
+                    <h3 class="stay-name">夏威夷皇家度假酒店</h3>
+                    <div class="stay-loc">📍 檀香山 · 威基基海滩</div>
+                    <div class="stay-features">
+                        <span>🌊 海景房</span>
+                        <span>🏊 无边泳池</span>
+                        <span>🌺 热带花园</span>
+                    </div>
+                    <div class="stay-price">$ 350 <span>/ 晚起</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section info-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">实用信息 · Practical Tips</span>
+            <h2>让您的美国之旅更顺畅</h2>
+            <p>签证、交通、礼仪，出行前的必读指南</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-icon">🌤</div>
+                <h3>最佳季节</h3>
+                <p>4-6月春秋宜人，7-8月夏季炎热，10-11月秋季红叶</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">💵</div>
+                <h3>货币消费</h3>
+                <p>美元(USD)，人均约$150-400/天，信用卡广泛接受</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🗽</div>
+                <h3>语言沟通</h3>
+                <p>英语为官方语言，西班牙语也广泛使用，华人区可用中文</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🔌</div>
+                <h3>电压插座</h3>
+                <p>120V，美标双扁头(A型)，需转换插头</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🚗</div>
+                <h3>交通出行</h3>
+                <p>租车自驾方便，大城市地铁发达，长途建议飞国内航班</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">📋</div>
+                <h3>签证信息</h3>
+                <p>B1/B2商务旅游签证，需提前2-3个月申请面签</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="newsletter">
+        <div class="cta-content">
+            <h2>美国等您来探索 <span>启程</span></h2>
+            <p>从纽约的时代广场到拉斯维加斯的长街霓虹，从大峡谷的壮丽到夏威夷的海滩，这个国家将给您带来无限惊喜。</p>
+            <button class="cta-btn">立即预订行程</button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>关于美国</h4>
+                <ul>
+                    <li><a href="#">国家概况</a></li>
+                    <li><a href="#">历史文化</a></li>
+                    <li><a href="#">节庆活动</a></li>
+                    <li><a href="#">旅游指南</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>旅行服务</h4>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="#">服务</a></li>
+                    <li><a href="#">租赁</a></li>
+                    <li><a href="#">行程定制</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>帮助中心</h4>
+                <ul>
+                    <li><a href="#">常见问题</a></li>
+                    <li><a href="#">联系客服</a></li>
+                    <li><a href="#">签证信息</a></li>
+                    <li><a href="#">保险服务</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>关注我们</h4>
+                <div class="social-links">
+                    <a href="#" title="微信">💬</a>
+                    <a href="#" title="微博">📱</a>
+                    <a href="#" title="小红书">📖</a>
+                    <a href="#" title="抖音">🎵</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2024 GoGlobe. 保留所有权利。
+        </div>
+    </footer>
+
+    <script>
+        const header = document.getElementById('heroHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        document.querySelectorAll('.dropdown > a').forEach(toggle => {
+            toggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                toggle.parentElement.classList.toggle('active');
+            });
+        });
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown.active').forEach(d => d.classList.remove('active'));
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.scroll-animation').forEach(el => observer.observe(el));
+
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('mobileMenu');
+            if (!e.target.closest('.mobile-menu') && !e.target.closest('.mobile-menu-btn')) {
+                menu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>希腊 - 爱琴海的明珠 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --greece-blue: #0a2e5c;
+            --greece-sky: #1a56a8;
+            --greece-white: #f8f9fc;
+            --greece-gold: #d4a853;
+            --greece-light: #e8eef7;
+            --greece-accent: #2563eb;
+        }
+        body {
+            font-family: 'Georgia', 'Songti SC', serif;
+            overflow-x: hidden;
+            background: var(--greece-white);
+            color: var(--greece-blue);
+        }
+
+        /* 顶部导航 */
+        .hero-header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 20px 40px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(10, 46, 92, 0.35); backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .hero-header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .hero-header.scrolled { background: rgba(10, 46, 92, 0.95); padding: 15px 40px; }
+        .logo {
+            font-size: 24px; font-weight: bold;
+            background: linear-gradient(135deg, #60a5fa, #93c5fd);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a {
+            color: rgba(248, 249, 252, 0.9); text-decoration: none; font-weight: 500;
+            position: relative; padding: 8px 16px;
+            background: rgba(248, 249, 252, 0.05); backdrop-filter: blur(10px);
+            border: 1px solid rgba(147, 197, 253, 0.2); border-radius: 20px;
+            transition: all 0.3s ease; font-size: 14px;
+        }
+        .nav-links a:hover {
+            background: rgba(147, 197, 253, 0.15); border-color: rgba(147, 197, 253, 0.5);
+            color: #93c5fd; box-shadow: 0 0 15px rgba(147, 197, 253, 0.2);
+        }
+        .dropdown { position: relative; }
+        .dropdown > a {
+            display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+            padding: 8px 16px; font-weight: 500; font-size: inherit; line-height: 1;
+            background: rgba(248, 249, 252, 0.05); backdrop-filter: blur(10px);
+            border: 1px solid rgba(147, 197, 253, 0.2); border-radius: 20px;
+            transition: all 0.3s ease; cursor: pointer; color: rgba(248, 249, 252, 0.9);
+        }
+        .dropdown > a:hover {
+            background: rgba(147, 197, 253, 0.15); border-color: rgba(147, 197, 253, 0.5);
+            color: #93c5fd;
+        }
+        .dropdown-content {
+            display: none; position: absolute; top: calc(100% + 15px); left: 0;
+            background: rgba(10, 46, 92, 0.75); backdrop-filter: blur(25px);
+            border: 1px solid rgba(147, 197, 253, 0.15); border-radius: 20px;
+            min-width: 180px; padding: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            z-index: 1001; animation: dropdownFadeIn 0.3s ease;
+        }
+        @keyframes dropdownFadeIn { from { opacity: 0; transform: translateY(-10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .dropdown.active .dropdown-content { display: block; }
+        .dropdown-content a {
+            display: flex; align-items: center; gap: 10px; padding: 12px 15px;
+            color: rgba(248, 249, 252, 0.85); text-decoration: none; border-radius: 12px;
+            transition: all 0.3s ease; font-size: 14px;
+        }
+        .dropdown-content a:hover { background: rgba(147, 197, 253, 0.15); color: #93c5fd; transform: translateX(5px); }
+        .auth-buttons { display: flex; gap: 15px; }
+        .btn { padding: 10px 25px; border-radius: 25px; font-weight: 600; border: none; cursor: pointer; font-size: 14px; transition: all 0.3s ease; }
+        .btn-primary { background: linear-gradient(135deg, #60a5fa, #93c5fd); color: var(--greece-blue); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(96, 165, 250, 0.4); }
+        .btn-secondary { background: transparent; color: var(--greece-white); border: 2px solid var(--greece-gold); }
+        .btn-secondary:hover { background: var(--greece-gold); color: var(--greece-blue); }
+        .mobile-menu-btn { display: none; background: none; border: none; color: var(--greece-white); font-size: 24px; cursor: pointer; }
+
+        /* 返回按钮 */
+        .back-btn {
+            position: fixed; top: 90px; left: 30px; z-index: 999;
+            display: flex; align-items: center; gap: 8px;
+            padding: 12px 24px; background: rgba(10, 46, 92, 0.6); backdrop-filter: blur(15px);
+            border: 1px solid rgba(147, 197, 253, 0.25); border-radius: 30px;
+            color: var(--greece-white); text-decoration: none; font-size: 14px; font-weight: 500;
+            transition: all 0.3s ease; cursor: pointer;
+        }
+        .back-btn:hover {
+            background: rgba(147, 197, 253, 0.15); border-color: #93c5fd;
+            transform: translateX(-5px); box-shadow: 0 5px 20px rgba(147, 197, 253, 0.2);
+        }
+        .back-btn .arrow { font-size: 18px; transition: transform 0.3s ease; }
+        .back-btn:hover .arrow { transform: translateX(-3px); }
+
+        /* Hero区域 */
+        .hero {
+            position: relative; height: 100vh;
+            background: linear-gradient(rgba(10, 46, 92, 0.35), rgba(10, 46, 92, 0.65)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Santorini%20Greece%20white%20buildings%20blue%20dome%20churches%20sunset%20Aegean%20Sea%20caldera%20view%20dramatic%20sky&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            background-attachment: fixed;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(10, 46, 92, 0.3) 100%);
+        }
+        .hero-content { max-width: 900px; padding: 0 20px; animation: fadeInUp 1.2s ease; position: relative; z-index: 2; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 24px; margin-bottom: 25px;
+            background: rgba(147, 197, 253, 0.15); border: 1px solid rgba(147, 197, 253, 0.4);
+            border-radius: 30px; color: #93c5fd; font-size: 0.9rem; letter-spacing: 3px;
+            text-transform: uppercase; backdrop-filter: blur(10px);
+        }
+        .hero h1 {
+            font-size: 5rem; margin-bottom: 20px; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            font-weight: 700; line-height: 1.1;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, #93c5fd, #60a5fa, #ffffff);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero p {
+            font-size: 1.4rem; margin-bottom: 35px; color: rgba(248, 249, 252, 0.9);
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5); font-style: italic;
+        }
+        .hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .hero-btn {
+            padding: 16px 40px; font-size: 1.05rem; border: none; border-radius: 35px;
+            cursor: pointer; font-weight: 600; transition: all 0.3s ease;
+        }
+        .hero-btn.primary { background: linear-gradient(135deg, #60a5fa, #93c5fd); color: var(--greece-blue); }
+        .hero-btn.primary:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(96, 165, 250, 0.4); }
+        .hero-btn.secondary { background: rgba(248, 249, 252, 0.1); backdrop-filter: blur(10px); color: var(--greece-white); border: 1px solid rgba(248, 249, 252, 0.25); }
+        .hero-btn.secondary:hover { background: rgba(248, 249, 252, 0.15); border-color: #93c5fd; }
+
+        .scroll-indicator {
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+            color: #93c5fd; font-size: 2rem; animation: bounce 2s infinite; z-index: 2;
+        }
+        @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        /* 通用Section */
+        .section { padding: 100px 20px; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title .subtitle {
+            color: var(--greece-accent); font-size: 0.9rem; letter-spacing: 4px;
+            text-transform: uppercase; margin-bottom: 10px; font-weight: 600;
+        }
+        .section-title h2 { font-size: 2.8rem; color: var(--greece-blue); margin-bottom: 15px; font-weight: 700; }
+        .section-title p { color: #64748b; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        /* 文化体验 */
+        .culture-section { background: linear-gradient(180deg, var(--greece-white), var(--greece-light)); }
+        .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .culture-card {
+            background: white; border: 1px solid rgba(10, 46, 92, 0.08);
+            border-radius: 25px; overflow: hidden; transition: all 0.5s ease; position: relative;
+            box-shadow: 0 4px 20px rgba(10, 46, 92, 0.06);
+        }
+        .culture-card:hover { transform: translateY(-12px); border-color: rgba(10, 46, 92, 0.2); box-shadow: 0 25px 60px rgba(10, 46, 92, 0.12); }
+        .culture-image { height: 260px; overflow: hidden; position: relative; }
+        .culture-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .culture-card:hover .culture-image img { transform: scale(1.1); }
+        .culture-badge {
+            position: absolute; top: 15px; right: 15px;
+            background: rgba(37, 99, 235, 0.9); color: white;
+            padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700;
+        }
+        .culture-info { padding: 28px; }
+        .culture-category { color: var(--greece-accent); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; font-weight: 600; }
+        .culture-name { font-size: 1.6rem; color: var(--greece-blue); margin-bottom: 12px; }
+        .culture-desc { color: #64748b; line-height: 1.7; font-size: 0.95rem; }
+        .culture-link {
+            display: inline-flex; align-items: center; gap: 8px; margin-top: 18px;
+            color: var(--greece-accent); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+            transition: gap 0.3s ease;
+        }
+        .culture-link:hover { gap: 15px; }
+
+        /* 精选景点 */
+        .attractions-section { background: white; }
+        .attractions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+        .attraction-card {
+            position: relative; height: 380px; border-radius: 25px; overflow: hidden; cursor: pointer;
+            transition: all 0.5s ease; border: 1px solid rgba(10, 46, 92, 0.08);
+        }
+        .attraction-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0,0,0,0.15); border-color: rgba(10, 46, 92, 0.15); }
+        .attraction-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .attraction-card:hover img { transform: scale(1.1); }
+        .attraction-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0; padding: 30px;
+            background: linear-gradient(transparent, rgba(10, 46, 92, 0.95));
+            transition: padding 0.4s ease;
+        }
+        .attraction-card:hover .attraction-overlay { padding-bottom: 40px; }
+        .attraction-overlay .tag {
+            display: inline-block; padding: 4px 12px; margin-bottom: 10px;
+            background: rgba(147, 197, 253, 0.25); border: 1px solid rgba(147, 197, 253, 0.4);
+            border-radius: 15px; color: #93c5fd; font-size: 0.75rem;
+        }
+        .attraction-overlay h3 { color: white; font-size: 1.5rem; margin-bottom: 8px; }
+        .attraction-overlay p { color: rgba(248, 249, 252, 0.8); font-size: 0.9rem; }
+
+        /* 数据统计 */
+        .stats-section {
+            background: linear-gradient(135deg, var(--greece-blue), var(--greece-sky));
+            padding: 70px 20px; position: relative; overflow: hidden;
+        }
+        .stats-section::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Greek%20columns%20ancient%20ruins%20Athens%20blue%20sky%20marble&image_size=landscape_16_9') center/cover;
+            opacity: 0.08;
+        }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+        .stat-item { padding: 20px; }
+        .stat-item .value { font-size: 3.2rem; color: #93c5fd; font-weight: 700; margin-bottom: 8px; text-shadow: 0 2px 10px rgba(147, 197, 253, 0.3); }
+        .stat-item .label { font-size: 1rem; color: rgba(248, 249, 252, 0.85); }
+
+        /* 行程推荐 */
+        .itinerary-section { background: var(--greece-light); }
+        .itinerary-container { max-width: 900px; margin: 0 auto; }
+        .itinerary-day {
+            display: flex; gap: 30px; margin-bottom: 30px; align-items: flex-start;
+            background: white; border: 1px solid rgba(10, 46, 92, 0.08);
+            border-radius: 25px; padding: 30px; transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(10, 46, 92, 0.04);
+        }
+        .itinerary-day:hover { border-color: rgba(10, 46, 92, 0.2); transform: translateX(10px); box-shadow: 0 15px 40px rgba(10, 46, 92, 0.08); }
+        .day-number {
+            flex-shrink: 0; width: 70px; height: 70px;
+            background: linear-gradient(135deg, #60a5fa, #93c5fd);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; font-weight: 700; color: white;
+            box-shadow: 0 8px 25px rgba(96, 165, 250, 0.3);
+        }
+        .day-content h3 { color: var(--greece-blue); font-size: 1.4rem; margin-bottom: 10px; }
+        .day-content .day-tag { color: var(--greece-accent); font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
+        .day-content p { color: #475569; line-height: 1.7; }
+        .day-activities { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+        .day-activities span {
+            padding: 4px 12px; background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.15);
+            border-radius: 15px; color: var(--greece-accent); font-size: 0.8rem;
+        }
+
+        /* 美食推荐 */
+        .food-section { background: white; }
+        .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; max-width: 1100px; margin: 0 auto; }
+        .food-card {
+            background: var(--greece-light); border: 1px solid rgba(10, 46, 92, 0.06);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s ease;
+        }
+        .food-card:hover { transform: translateY(-8px); border-color: rgba(10, 46, 92, 0.15); box-shadow: 0 20px 45px rgba(10, 46, 92, 0.1); }
+        .food-image { height: 200px; overflow: hidden; }
+        .food-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .food-card:hover .food-image img { transform: scale(1.1); }
+        .food-info { padding: 22px; }
+        .food-name { font-size: 1.3rem; color: var(--greece-blue); margin-bottom: 6px; }
+        .food-type { color: var(--greece-accent); font-size: 0.85rem; margin-bottom: 10px; font-weight: 600; }
+        .food-desc { color: #64748b; font-size: 0.9rem; line-height: 1.6; }
+        .food-price { color: var(--greece-gold); font-size: 1.1rem; font-weight: 700; margin-top: 12px; }
+
+        /* 住宿推荐 */
+        .stay-section { background: var(--greece-light); }
+        .stay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .stay-card {
+            background: white; border: 1px solid rgba(10, 46, 92, 0.08);
+            border-radius: 25px; overflow: hidden; transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(10, 46, 92, 0.05);
+        }
+        .stay-card:hover { transform: translateY(-10px); border-color: rgba(10, 46, 92, 0.2); box-shadow: 0 25px 55px rgba(10, 46, 92, 0.12); }
+        .stay-image { height: 220px; overflow: hidden; position: relative; }
+        .stay-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .stay-card:hover .stay-image img { transform: scale(1.08); }
+        .stay-rating {
+            position: absolute; top: 15px; left: 15px;
+            background: rgba(37, 99, 235, 0.9); color: white;
+            padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700;
+        }
+        .stay-info { padding: 25px; }
+        .stay-name { font-size: 1.5rem; color: var(--greece-blue); margin-bottom: 8px; }
+        .stay-loc { color: var(--greece-accent); font-size: 0.9rem; margin-bottom: 12px; }
+        .stay-features { display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 15px; }
+        .stay-features span { color: #64748b; font-size: 0.85rem; }
+        .stay-price { color: var(--greece-gold); font-size: 1.4rem; font-weight: 700; }
+        .stay-price span { font-size: 0.85rem; color: #94a3b8; font-weight: normal; }
+
+        /* 实用信息 */
+        .info-section { background: white; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; max-width: 1000px; margin: 0 auto; }
+        .info-card {
+            background: var(--greece-light); border: 1px solid rgba(10, 46, 92, 0.06);
+            border-radius: 20px; padding: 30px; text-align: center; transition: all 0.4s ease;
+        }
+        .info-card:hover { transform: translateY(-5px); border-color: rgba(10, 46, 92, 0.15); box-shadow: 0 15px 30px rgba(10, 46, 92, 0.08); }
+        .info-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .info-card h3 { color: var(--greece-blue); margin-bottom: 10px; font-size: 1.2rem; }
+        .info-card p { color: #64748b; font-size: 0.9rem; line-height: 1.6; }
+
+        /* CTA区域 */
+        .cta-section {
+            position: relative; padding: 120px 20px; text-align: center;
+            background: linear-gradient(rgba(10, 46, 92, 0.85), rgba(10, 46, 92, 0.9)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Greek%20island%20aerial%20view%20Santorini%20white%20village%20blue%20sea%20drone%20sunset&image_size=landscape_16_9');
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+        .cta-content { max-width: 700px; margin: 0 auto; }
+        .cta-content h2 { font-size: 3rem; color: white; margin-bottom: 20px; font-weight: 700; }
+        .cta-content h2 span { color: #93c5fd; }
+        .cta-content p { color: rgba(248, 249, 252, 0.85); font-size: 1.2rem; margin-bottom: 35px; }
+        .cta-btn {
+            padding: 18px 50px; font-size: 1.1rem; border: none; border-radius: 35px;
+            background: linear-gradient(135deg, #60a5fa, #93c5fd); color: var(--greece-blue);
+            cursor: pointer; font-weight: 700; transition: all 0.3s ease;
+        }
+        .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(96, 165, 250, 0.5); }
+
+        /* Footer */
+        footer { background: #071d3b; padding: 60px 20px 20px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-section h4 { color: var(--greece-white); margin-bottom: 20px; font-size: 1rem; }
+        .footer-section a { display: block; color: rgba(248, 249, 252, 0.5); text-decoration: none; margin-bottom: 10px; transition: color 0.3s; }
+        .footer-section a:hover { color: #93c5fd; }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(147, 197, 253, 0.15); color: rgba(248, 249, 252, 0.4); }
+
+        .mobile-menu { display: none; position: fixed; top: 70px; left: 0; right: 0; background: rgba(10, 46, 92, 0.98); backdrop-filter: blur(10px); padding: 20px; z-index: 999; }
+        .mobile-menu.active { display: block; }
+        .mobile-menu ul { list-style: none; }
+        .mobile-menu ul li { margin-bottom: 15px; }
+        .mobile-menu ul li a { color: var(--greece-white); text-decoration: none; display: block; padding: 10px 0; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; } .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 3rem; } .back-btn { top: 80px; left: 15px; }
+            .itinerary-day { flex-direction: column; }
+            .hero { background-attachment: scroll; }
+        }
+
+        .scroll-animation { opacity: 0; transform: translateY(40px); transition: all 0.9s ease; }
+        .scroll-animation.visible { opacity: 1; transform: translateY(0); }
+
+        /* 额外动画 */
+        .float { animation: float 4s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+        .pulse-ring {
+            position: relative;
+        }
+        .pulse-ring::after {
+            content: ''; position: absolute; inset: -3px; border-radius: inherit;
+            border: 2px solid rgba(147, 197, 253, 0.5);
+            animation: pulseRing 2s ease-out infinite;
+        }
+        @keyframes pulseRing {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.15); opacity: 0; }
+        }
+
+        /* 图片加载骨架屏 */
+        .culture-image, .food-image, .stay-image, .attraction-card {
+            background: linear-gradient(135deg, #e8eef7 0%, #f1f5f9 50%, #e8eef7 100%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s ease-in-out infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .culture-image img, .food-image img, .stay-image img, .attraction-card img {
+            animation: imageFadeIn 0.8s ease-out forwards;
+        }
+        @keyframes imageFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero-header" id="heroHeader">
+        <div class="logo">GoGlobe</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html#search-section">搜索</a></li>
+                <li><a href="index.html#destinations">目的地</a></li>
+                <li><a href="services.html">服务</a></li>
+                <li class="dropdown">
+                    <a href="rentals.html">租赁 ▼</a>
+                    <div class="dropdown-content">
+                        <a href="car-rental.html">🚗 汽车租赁</a>
+                        <a href="boats-rental.html">⛵ 船只租赁</a>
+                        <a href="motorcycle-rental.html">🏍️ 摩托车租赁</a>
+                    </div>
+                </li>
+                <li><a href="index.html#reviews">评论</a></li>
+                <li><a href="index.html#subscribe">订阅</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <button class="btn btn-secondary">登录</button>
+            <button class="btn btn-primary">注册</button>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    </header>
+
+    <a href="index.html#destinations" class="back-btn">
+        <span class="arrow">←</span>
+        <span>返回首页</span>
+    </a>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="index.html#search-section">搜索</a></li>
+            <li><a href="index.html#destinations">目的地</a></li>
+            <li><a href="services.html">服务</a></li>
+            <li><a href="car-rental.html">汽车租赁</a></li>
+            <li><a href="boats-rental.html">船只租赁</a></li>
+            <li><a href="motorcycle-rental.html">摩托车租赁</a></li>
+            <li><a href="index.html#reviews">评论</a></li>
+            <li><a href="index.html#subscribe">订阅</a></li>
+        </ul>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">爱琴海明珠 · Aegean Pearl</span>
+            <h1>希腊 <span>Greece</span></h1>
+            <p>在蓝白之间，邂逅千年神话与爱琴海的浪漫</p>
+            <div class="hero-btns">
+                <button class="hero-btn primary pulse-ring">开启旅程</button>
+                <button class="hero-btn secondary">探索攻略</button>
+            </div>
+        </div>
+        <div class="scroll-indicator">⌄</div>
+    </section>
+
+    <section class="section culture-section">
+        <div class="section-title scroll-animation">
+            <div class="subtitle">Ancient Heritage</div>
+            <h2>文化遗产</h2>
+            <p>从雅典卫城到德尔斐神庙，探索西方文明的摇篮</p>
+        </div>
+        <div class="culture-grid">
+            <div class="culture-card scroll-animation">
+                <div class="culture-image">
+                    <span class="culture-badge">世界遗产</span>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Acropolis%20Athens%20Parthenon%20ancient%20Greek%20temple%20ruins%20blue%20sky%20marble%20columns&image_size=landscape_4_3" alt="雅典卫城">
+                </div>
+                <div class="culture-info">
+                    <div class="culture-category">ANCIENT CITADEL</div>
+                    <h3 class="culture-name">雅典卫城 Acropolis</h3>
+                    <p class="culture-desc">西方文明的发源地，帕台农神庙矗立千年，承载着古希腊的辉煌与智慧。</p>
+                    <a href="#" class="culture-link">了解更多 →</a>
+                </div>
+            </div>
+            <div class="culture-card scroll-animation">
+                <div class="culture-image">
+                    <span class="culture-badge">圣地</span>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Delphi%20ancient%20ruins%20Greek%20columns%20mountains%20background%20archaeological%20site&image_size=landscape_4_3" alt="德尔斐">
+                </div>
+                <div class="culture-info">
+                    <div class="culture-category">ORACLE SHRINE</div>
+                    <h3 class="culture-name">德尔斐 Delphi</h3>
+                    <p class="culture-desc">古希腊著名的神谕所在地，"认识你自己"的箴言回响在阿波罗神庙的石柱之间。</p>
+                    <a href="#" class="culture-link">了解更多 →</a>
+                </div>
+            </div>
+            <div class="culture-card scroll-animation">
+                <div class="culture-image">
+                    <span class="culture-badge">奇迹</span>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Meteora%20monasteries%20Greece%20floating%20rocks%20cliff%20top%20Orthodox%20mountain&image_size=landscape_4_3" alt="迈泰奥拉">
+                </div>
+                <div class="culture-info">
+                    <div class="culture-category">HANGING MONASTERY</div>
+                    <h3 class="culture-name">迈泰奥拉 Meteora</h3>
+                    <p class="culture-desc">悬于天空的修道院，在天然石柱上矗立数百年，被誉为"天上之城"。</p>
+                    <a href="#" class="culture-link">了解更多 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section attractions-section">
+        <div class="section-title scroll-animation">
+            <div class="subtitle">Popular Attractions</div>
+            <h2>精选景点</h2>
+            <p>从圣托里尼的日落到克里特岛的迷宫，体验希腊的多元魅力</p>
+        </div>
+        <div class="attractions-grid">
+            <div class="attraction-card scroll-animation">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Santorini%20Oia%20village%20white%20houses%20blue%20domes%20sunset%20view%20caldera&image_size=portrait_4_3" alt="圣托里尼">
+                <div class="attraction-overlay">
+                    <span class="tag">浪漫海岛</span>
+                    <h3>圣托里尼 Santorini</h3>
+                    <p>爱琴海上最璀璨的明珠，伊亚小镇的蓝顶白墙与落日余晖美不胜收</p>
+                </div>
+            </div>
+            <div class="attraction-card scroll-animation">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Athens%20Plaka%20neighborhood%20traditional%20houses%20ancient%20agora%20Europe&image_size=portrait_4_3" alt="雅典">
+                <div class="attraction-overlay">
+                    <span class="tag">历史名城</span>
+                    <h3>雅典 Athens</h3>
+                    <p>西方民主的起源地，漫步普拉卡老区感受千年历史与现代生活的交融</p>
+                </div>
+            </div>
+            <div class="attraction-card scroll-animation">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Crete%20island%20Greece%20Knossos%20palace%20Minoan%20ruins%20ancient%20labyrinth&image_size=portrait_4_3" alt="克里特岛">
+                <div class="attraction-overlay">
+                    <span class="tag">神话之地</span>
+                    <h3>克里特岛 Crete</h3>
+                    <p>米诺斯文明的发源地，克诺索斯迷宫的传说与爱琴海的风光交织</p>
+                </div>
+            </div>
+            <div class="attraction-card scroll-animation">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mykonos%20Greece%20windmills%20white%20buildings%20blue%20sea%20sunset&image_size=portrait_4_3" alt="米克诺斯">
+                <div class="attraction-overlay">
+                    <span class="tag">度假天堂</span>
+                    <h3>米克诺斯 Mykonos</h3>
+                    <p>"希腊的威尼斯"，以风车、白色小巷和著名的夜生活闻名</p>
+                </div>
+            </div>
+            <div class="attraction-card scroll-animation">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Olympia%20ancient%20ruins%20Greek%20columns%20stadium%20birthplace%20of%20Olympics&image_size=portrait_4_3" alt="奥林匹亚">
+                <div class="attraction-overlay">
+                    <span class="tag">体育圣地</span>
+                    <h3>奥林匹亚 Olympia</h3>
+                    <p>古代奥林匹克运动会的发源地，在废墟中感受体育精神的起源</p>
+                </div>
+            </div>
+            <div class="attraction-card scroll-animation">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Thessaloniki%20Greece%20city%20skyline%20White%20Tower%20Aegean%20sea%20sunset&image_size=portrait_4_3" alt="塞萨洛尼基">
+                <div class="attraction-overlay">
+                    <span class="tag">文化之都</span>
+                    <h3>塞萨洛尼基 Thessaloniki</h3>
+                    <p>希腊第二大城市，拜占庭建筑与现代艺术并存的文化中心</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item scroll-animation">
+                <div class="value">6,000+</div>
+                <div class="label">岛屿数量</div>
+            </div>
+            <div class="stat-item scroll-animation">
+                <div class="value">18</div>
+                <div class="label">处世界遗产</div>
+            </div>
+            <div class="stat-item scroll-animation">
+                <div class="value">3,000</div>
+                <div class="label">年文明历史</div>
+            </div>
+            <div class="stat-item scroll-animation">
+                <div class="value">360</div>
+                <div class="label">天阳光普照</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section itinerary-section">
+        <div class="section-title scroll-animation">
+            <div class="subtitle">Recommended Itinerary</div>
+            <h2>7日经典行程</h2>
+            <p>神话、海岛、文化与美食的完美融合</p>
+        </div>
+        <div class="itinerary-container">
+            <div class="itinerary-day scroll-animation">
+                <div class="day-number">1</div>
+                <div class="day-content">
+                    <div class="day-tag">DAY 1 · 雅典初印象</div>
+                    <h3>卫城与普拉卡</h3>
+                    <p>抵达雅典后前往卫城，参观帕台农神庙和伊瑞克提翁神庙，下午漫步普拉卡老区，傍晚在 Anafiotika 品尝传统晚餐。</p>
+                    <div class="day-activities">
+                        <span>🏛️ 雅典卫城</span><span>🏘️ 普拉卡老区</span><span>🍷 本地晚宴</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day scroll-animation">
+                <div class="day-number">2</div>
+                <div class="day-content">
+                    <div class="day-tag">DAY 2 · 圣地之旅</div>
+                    <h3>德尔斐神话探秘</h3>
+                    <p>全天前往德尔斐，参观阿波罗神庙、雅典雅典娜神庙和德尔斐博物馆，感受古希腊神谕的神秘氛围。</p>
+                    <div class="day-activities">
+                        <span>🏛️ 德尔斐遗址</span><span>🏛️ 考古博物馆</span><span>⛰️ 帕纳索斯山</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day scroll-animation">
+                <div class="day-number">3</div>
+                <div class="day-content">
+                    <div class="day-tag">DAY 3 · 天空之城</div>
+                    <h3>迈泰奥拉奇观</h3>
+                    <p>清晨飞往塞萨洛尼基，下午驱车前往迈泰奥拉，参观悬崖上的修道院，日落时的山谷景色令人震撼。</p>
+                    <div class="day-activities">
+                        <span>⛪ 空中修道院</span><span>🚗 山谷徒步</span><span>🌅 日落观景</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day scroll-animation">
+                <div class="day-number">4</div>
+                <div class="day-content">
+                    <div class="day-tag">DAY 4 · 海岛时光</div>
+                    <h3>圣托里尼浪漫日</h3>
+                    <p>乘飞机前往圣托里尼，入住伊亚小镇酒店，下午在红沙滩和黑沙滩漫步，傍晚观赏世界最美日落。</p>
+                    <div class="day-activities">
+                        <span>🏖️ 红沙滩</span><span>🌋 火山徒步</span><span>🌅 伊亚日落</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day scroll-animation">
+                <div class="day-number">5</div>
+                <div class="day-content">
+                    <div class="day-tag">DAY 5 · 海岛探索</div>
+                    <h3>圣托里尼深度游</h3>
+                    <p>上午参观费拉小镇和史前博物馆，下午乘船前往火山岛温泉，晚上在悬崖餐厅享受浪漫晚餐。</p>
+                    <div class="day-activities">
+                        <span>⛵ 火山游船</span><span>♨️ 温泉</span><span>🍽️ 悬崖晚餐</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day scroll-animation">
+                <div class="day-number">6</div>
+                <div class="day-content">
+                    <div class="day-tag">DAY 6 · 米克诺斯风情</div>
+                    <h3>梦幻风车岛</h3>
+                    <p>早班船前往米克诺斯，参观标志性风车、小威尼斯区，下午在超级天堂海滩放松，晚上感受岛上夜生活。</p>
+                    <div class="day-activities">
+                        <span>🌬️ 风车</span><span>🏖️ 海滩</span><span>🌃 夜生活</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day scroll-animation">
+                <div class="day-number">7</div>
+                <div class="day-content">
+                    <div class="day-tag">DAY 7 · 告别雅典</div>
+                    <h3>购物与返程</h3>
+                    <p>上午在雅典 Kolonaki 商业区购物，下午参观奥林匹亚宙斯神庙，晚上乘航班结束美好旅程。</p>
+                    <div class="day-activities">
+                        <span>🛍️ 购物</span><span>🏛️ 宙斯神庙</span><span>✈️ 返程</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section food-section">
+        <div class="section-title scroll-animation">
+            <div class="subtitle">Greek Cuisine</div>
+            <h2>地道美食</h2>
+            <p>地中海饮食的代表，橄榄油、蜂蜜与海鲜的完美交响</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card scroll-animation">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Moussaka%20Greek%20layered%20eggplant%20casserole%20bechamel%20traditional%20dish&image_size=landscape_4_3" alt="慕萨卡">
+                </div>
+                <div class="food-info">
+                    <div class="food-type">国菜经典</div>
+                    <h3 class="food-name">慕萨卡 Moussaka</h3>
+                    <p class="food-desc">茄子肉酱千层派，覆盖奶油白酱烘烤，是希腊最具代表性的家常菜。</p>
+                    <div class="food-price">¥60-100</div>
+                </div>
+            </div>
+            <div class="food-card scroll-animation">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Souvlaki%20Greek%20pita%20wrap%20grilled%20meat%20tzatziki%20traditional%20fast%20food&image_size=landscape_4_3" alt="苏夫拉基">
+                </div>
+                <div class="food-info">
+                    <div class="food-type">街头小吃</div>
+                    <h3 class="food-name">苏夫拉基 Souvlaki</h3>
+                    <p class="food-desc">烤肉卷饼，配酸奶酱、番茄和洋葱，希腊最受欢迎的快餐。</p>
+                    <div class="food-price">¥25-45</div>
+                </div>
+            </div>
+            <div class="food-card scroll-animation">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Greek%20salad%20fresh%20tomato%20cucumber%20olive%20feta%20cheese%20oregano%20olive%20oil&image_size=landscape_4_3" alt="希腊沙拉">
+                </div>
+                <div class="food-info">
+                    <div class="food-type">健康前菜</div>
+                    <h3 class="food-name">希腊沙拉 Greek Salad</h3>
+                    <p class="food-desc">番茄、黄瓜、橄榄与大块费塔奶酪，淋上橄榄油和牛至叶。</p>
+                    <div class="food-price">¥45-70</div>
+                </div>
+            </div>
+            <div class="food-card scroll-animation">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Greek%20seafood%20platter%20grilled%20octopus%20squid%20shrimp%20lemon%20mediterranean&image_size=landscape_4_3" alt="海鲜拼盘">
+                </div>
+                <div class="food-info">
+                    <div class="food-type">爱琴海海鲜</div>
+                    <h3 class="food-name">海鲜拼盘</h3>
+                    <p class="food-desc">烤章鱼、鱿鱼、大虾配柠檬和橄榄，最地道的爱琴海风味。</p>
+                    <div class="food-price">¥120-200</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section stay-section">
+        <div class="section-title scroll-animation">
+            <div class="subtitle">Where to Stay</div>
+            <h2>精选住宿</h2>
+            <p>从悬崖洞穴别墅到雅典精品酒店，体验希腊式优雅</p>
+        </div>
+        <div class="stay-grid">
+            <div class="stay-card scroll-animation">
+                <div class="stay-image">
+                    <span class="stay-rating">★ 5.0</span>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Santorini%20cave%20hotel%20infinity%20pool%20Oia%20caldera%20view%20luxury%20white&image_size=landscape_4_3" alt="悬崖洞穴酒店">
+                </div>
+                <div class="stay-info">
+                    <h3 class="stay-name">伊亚悬崖洞穴酒店</h3>
+                    <div class="stay-loc">📍 圣托里尼 · 伊亚小镇</div>
+                    <div class="stay-features">
+                        <span>♾️ 无边泳池</span><span>🌊 火山海景</span><span>💆 SPA</span>
+                    </div>
+                    <div class="stay-price">¥4,500<span>/晚起</span></div>
+                </div>
+            </div>
+            <div class="stay-card scroll-animation">
+                <div class="stay-image">
+                    <span class="stay-rating">★ 4.9</span>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Athens%20luxury%20hotel%20suite%20Acropolis%20view%20rooftop%20pool%20modern&image_size=landscape_4_3" alt="雅典卫景酒店">
+                </div>
+                <div class="stay-info">
+                    <h3 class="stay-name">雅典卫景酒店</h3>
+                    <div class="stay-loc">📍 雅典 · 普拉卡区</div>
+                    <div class="stay-features">
+                        <span>🏛️ 卫城景观</span><span>🏊 屋顶泳池</span><span>🍳 早餐</span>
+                    </div>
+                    <div class="stay-price">¥2,800<span>/晚起</span></div>
+                </div>
+            </div>
+            <div class="stay-card scroll-animation">
+                <div class="stay-image">
+                    <span class="stay-rating">★ 4.8</span>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mykonos%20beach%20villa%20private%20pool%20sea%20view%20Cyclades%20architecture&image_size=landscape_4_3" alt="米克诺斯海滩别墅">
+                </div>
+                <div class="stay-info">
+                    <h3 class="stay-name">米克诺斯海滩别墅</h3>
+                    <div class="stay-loc">📍 米克诺斯 · 海滩直通</div>
+                    <div class="stay-features">
+                        <span>🏖️ 私人海滩</span><span>🍷 酒吧</span><span>🧖 SPA</span>
+                    </div>
+                    <div class="stay-price">¥3,200<span>/晚起</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section info-section">
+        <div class="section-title scroll-animation">
+            <div class="subtitle">Travel Tips</div>
+            <h2>实用信息</h2>
+            <p>让您的希腊之旅更加顺畅</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card scroll-animation">
+                <div class="info-icon">📅</div>
+                <h3>最佳季节</h3>
+                <p>5-10月为最佳旅游时间，地中海气候宜人，阳光充足</p>
+            </div>
+            <div class="info-card scroll-animation">
+                <div class="info-icon">💰</div>
+                <h3>货币消费</h3>
+                <p>欧元(EUR)，人均消费约€100-150/天，接受主流信用卡</p>
+            </div>
+            <div class="info-card scroll-animation">
+                <div class="info-icon">🗣️</div>
+                <h3>语言沟通</h3>
+                <p>官方语言希腊语，旅游区通用英语，热情好客的希腊人乐于助人</p>
+            </div>
+            <div class="info-card scroll-animation">
+                <div class="info-icon">⚡</div>
+                <h3>电压插座</h3>
+                <p>230V，欧标双圆孔插座，建议携带转换插头</p>
+            </div>
+            <div class="info-card scroll-animation">
+                <div class="info-icon">⛴️</div>
+                <h3>交通出行</h3>
+                <p>雅典地铁便捷，岛屿间乘渡轮，租车约€50/天</p>
+            </div>
+            <div class="info-card scroll-animation">
+                <div class="info-icon">🏛️</div>
+                <h3>参观礼仪</h3>
+                <p>进入教堂和神庙需着装得体，避免穿露肩装和短裤</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-content scroll-animation">
+            <h2>希腊在召唤您<span>启程</span></h2>
+            <p>从神话到现实，从雅典的古迹到爱琴海的浪花，这片土地将让您流连忘返</p>
+            <button class="cta-btn">立即预订行程</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>关于希腊</h4>
+                <a href="#">国家概况</a>
+                <a href="#">历史文化</a>
+                <a href="#">节庆活动</a>
+                <a href="#">旅游指南</a>
+            </div>
+            <div class="footer-section">
+                <h4>旅行服务</h4>
+                <a href="index.html">首页</a>
+                <a href="services.html">服务</a>
+                <a href="rentals.html">租赁</a>
+                <a href="#">行程定制</a>
+            </div>
+            <div class="footer-section">
+                <h4>帮助中心</h4>
+                <a href="#">常见问题</a>
+                <a href="#">联系客服</a>
+                <a href="#">签证信息</a>
+                <a href="#">保险服务</a>
+            </div>
+            <div class="footer-section">
+                <h4>关注我们</h4>
+                <a href="#">微信公众号</a>
+                <a href="#">微博</a>
+                <a href="#">小红书</a>
+                <a href="#">抖音</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2024 GoGlobe 旅行. 保留所有权利. | 希腊 · 爱琴海的明珠
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('active'); });
+
+        const dropdowns = document.querySelectorAll('.dropdown');
+        dropdowns.forEach(dropdown => {
+            const dropdownBtn = dropdown.querySelector('a');
+            dropdownBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                dropdowns.forEach(d => { if (d !== dropdown) d.classList.remove('active'); });
+                dropdown.classList.toggle('active');
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.mobile-menu') && !e.target.closest('.mobile-menu-btn')) {
+                mobileMenu.classList.remove('active');
+            }
+            if (!e.target.closest('.dropdown')) {
+                dropdowns.forEach(dropdown => { dropdown.classList.remove('active'); });
+            }
+        });
+
+        const heroHeader = document.getElementById('heroHeader');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) { heroHeader.classList.add('scrolled'); }
+            else { heroHeader.classList.remove('scrolled'); }
+        });
+
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('visible'); }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.scroll-animation').forEach(animation => { observer.observe(animation); });
+
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if (this.classList.contains('cta-btn') || this.classList.contains('primary') || this.classList.contains('hero-btn')) {
+                    e.preventDefault();
+                    alert('行程预订功能即将上线，敬请期待！');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

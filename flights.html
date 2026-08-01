@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>航班预订 - 四大航司精选 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --sky-blue: #1e90ff;
+            --sky-dark: #0052A5;
+            --sky-light: #e6f2ff;
+            --cloud: #f0f8ff;
+            --jet: #2c3e50;
+            --amber: #ff6b35;
+            --gold: #f5a623;
+            --coral: #e74c3c;
+            --emerald: #27ae60;
+            --ink: #1a1a2e;
+            --gray: #6c757d;
+            --light-gray: #f8f9fa;
+        }
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            overflow-x: hidden;
+            background: var(--light-gray);
+            color: var(--jet);
+        }
+
+        .hero-header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 20px 40px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(0, 82, 165, 0.35); backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .hero-header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .hero-header.scrolled { background: rgba(0, 82, 165, 0.95); padding: 15px 40px; }
+        .logo {
+            font-size: 24px; font-weight: bold;
+            background: linear-gradient(135deg, var(--sky-blue), var(--sky-dark));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9); text-decoration: none; font-weight: 500;
+            position: relative; padding: 8px 16px;
+            background: rgba(30, 144, 255, 0.08); backdrop-filter: blur(10px);
+            border: 1px solid rgba(30, 144, 255, 0.3); border-radius: 20px;
+            transition: all 0.3s ease; font-size: 14px;
+        }
+        .nav-links a:hover {
+            background: rgba(30, 144, 255, 0.15); border-color: var(--sky-blue);
+            color: var(--sky-blue); box-shadow: 0 0 15px rgba(30, 144, 255, 0.2);
+        }
+        .dropdown { position: relative; }
+        .dropdown > a {
+            display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+            padding: 8px 16px; font-weight: 500; font-size: inherit; line-height: 1;
+            background: rgba(30, 144, 255, 0.08); backdrop-filter: blur(10px);
+            border: 1px solid rgba(30, 144, 255, 0.3); border-radius: 20px;
+            transition: all 0.3s ease; cursor: pointer; color: rgba(255, 255, 255, 0.9);
+        }
+        .dropdown > a:hover {
+            background: rgba(30, 144, 255, 0.15); border-color: var(--sky-blue);
+            color: var(--sky-blue);
+        }
+        .dropdown-content {
+            display: none; position: absolute; top: calc(100% + 15px); left: 0;
+            background: rgba(0, 82, 165, 0.75); backdrop-filter: blur(25px);
+            border: 1px solid rgba(30, 144, 255, 0.15); border-radius: 20px;
+            min-width: 180px; padding: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            z-index: 1001; animation: dropdownFadeIn 0.3s ease;
+        }
+        @keyframes dropdownFadeIn { from { opacity: 0; transform: translateY(-10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .dropdown.active .dropdown-content { display: block; }
+        .dropdown-content a {
+            display: flex; align-items: center; gap: 10px; padding: 12px 15px;
+            color: rgba(255, 255, 255, 0.85); text-decoration: none; border-radius: 12px;
+            transition: all 0.3s ease; font-size: 14px;
+        }
+        .dropdown-content a:hover { background: rgba(30, 144, 255, 0.15); color: var(--sky-blue); transform: translateX(5px); }
+        .auth-buttons { display: flex; gap: 15px; }
+        .btn { padding: 10px 25px; border-radius: 25px; font-weight: 600; border: none; cursor: pointer; font-size: 14px; transition: all 0.3s ease; }
+        .btn-primary { background: linear-gradient(135deg, var(--sky-blue), var(--sky-dark)); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(30, 144, 255, 0.4); }
+        .btn-secondary { background: transparent; color: white; border: 2px solid var(--sky-blue); }
+        .btn-secondary:hover { background: var(--sky-blue); color: white; }
+        .mobile-menu-btn { display: none; background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+        .mobile-menu { display: none; position: fixed; top: 80px; left: 20px; right: 20px; background: rgba(0, 82, 165, 0.95); backdrop-filter: blur(20px); border-radius: 20px; padding: 20px; z-index: 999; border: 1px solid rgba(30, 144, 255, 0.2); }
+        .mobile-menu.active { display: block; animation: dropdownFadeIn 0.3s ease; }
+        .mobile-menu a { display: block; padding: 12px 15px; color: white; text-decoration: none; border-radius: 10px; transition: all 0.3s ease; }
+        .mobile-menu a:hover { background: rgba(30, 144, 255, 0.15); color: var(--sky-blue); }
+
+        .back-btn {
+            position: fixed; top: 90px; left: 30px; z-index: 999;
+            display: flex; align-items: center; gap: 8px;
+            padding: 12px 24px; background: rgba(0, 82, 165, 0.5); backdrop-filter: blur(15px);
+            border: 1px solid rgba(30, 144, 255, 0.3); border-radius: 30px;
+            color: white; text-decoration: none; font-size: 14px; font-weight: 500;
+            transition: all 0.3s ease; cursor: pointer;
+        }
+        .back-btn:hover {
+            background: rgba(30, 144, 255, 0.15); border-color: var(--sky-blue);
+            transform: translateX(-5px); box-shadow: 0 5px 20px rgba(30, 144, 255, 0.2);
+        }
+        .back-btn .arrow { font-size: 18px; transition: transform 0.3s ease; }
+        .back-btn:hover .arrow { transform: translateX(-3px); }
+
+        .hero {
+            position: relative; min-height: 65vh;
+            background: linear-gradient(rgba(0, 82, 165, 0.3), rgba(0, 82, 165, 0.6)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=airplane%20jet%20flying%20above%20clouds%20blue%20sky%20sunset%20aviation&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 82, 165, 0.3) 100%);
+        }
+        .hero-content { max-width: 900px; padding: 120px 20px 60px; animation: fadeInUp 1.2s ease; position: relative; z-index: 2; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 24px; margin-bottom: 25px;
+            background: rgba(30, 144, 255, 0.15); border: 1px solid rgba(30, 144, 255, 0.4);
+            border-radius: 30px; color: var(--sky-light); font-size: 0.9rem; letter-spacing: 3px;
+            text-transform: uppercase; backdrop-filter: blur(10px);
+        }
+        .hero h1 {
+            font-size: 4.5rem; margin-bottom: 20px; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            font-weight: 700; line-height: 1.1; color: white;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--sky-blue), var(--gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero p {
+            font-size: 1.3rem; margin-bottom: 35px; color: rgba(255, 255, 255, 0.92);
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+
+        .search-box {
+            max-width: 720px; margin: 0 auto; background: white; border-radius: 25px;
+            padding: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 15px; align-items: center;
+            position: relative; z-index: 2;
+        }
+        .search-field { display: flex; flex-direction: column; }
+        .search-field label { font-size: 0.75rem; color: var(--gray); margin-bottom: 6px; font-weight: 600; }
+        .search-field input, .search-field select {
+            padding: 12px 15px; border: 1px solid #e0e0e0; border-radius: 12px;
+            font-size: 0.95rem; outline: none; transition: all 0.3s ease; background: var(--cloud);
+        }
+        .search-field input:focus, .search-field select:focus { border-color: var(--sky-blue); background: white; box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.15); }
+        .search-btn {
+            padding: 12px 30px; background: linear-gradient(135deg, var(--sky-blue), var(--sky-dark));
+            color: white; border: none; border-radius: 12px; font-size: 0.95rem; font-weight: 700;
+            cursor: pointer; transition: all 0.3s ease; white-space: nowrap;
+        }
+        .search-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(30, 144, 255, 0.4); }
+
+        .airlines-section { background: white; padding: 100px 20px; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title .subtitle {
+            color: var(--sky-blue); font-size: 0.9rem; letter-spacing: 4px;
+            text-transform: uppercase; margin-bottom: 10px; font-weight: 600;
+        }
+        .section-title h2 { font-size: 2.8rem; color: var(--ink); margin-bottom: 15px; font-weight: 700; }
+        .section-title p { color: #52525b; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        .scroll-animation { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .scroll-animation.visible { opacity: 1; transform: translateY(0); }
+
+        .carousel-wrapper {
+            position: relative; max-width: 1300px; margin: 0 auto;
+            overflow: hidden; padding: 20px 0;
+        }
+        .carousel-track {
+            display: flex; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .airlines-grid {
+            display: flex; gap: 30px;
+        }
+        .airline-card {
+            flex: 0 0 calc(50% - 15px); margin-right: 30px;
+            background: white; border-radius: 25px; overflow: hidden;
+            border: 1px solid rgba(30, 144, 255, 0.1);
+            transition: all 0.5s ease; position: relative;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+        .carousel-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 50px; height: 50px; border-radius: 50%;
+            background: white; border: 1px solid rgba(30, 144, 255, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer; z-index: 10;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; color: var(--sky-blue);
+            transition: all 0.3s ease;
+        }
+        .carousel-btn:hover { background: var(--sky-blue); color: white; box-shadow: 0 6px 20px rgba(30, 144, 255, 0.3); }
+        .carousel-btn.prev { left: -25px; }
+        .carousel-btn.next { right: -25px; }
+        .carousel-dots {
+            display: flex; justify-content: center; gap: 10px; margin-top: 30px;
+        }
+        .carousel-dots .dot {
+            width: 12px; height: 12px; border-radius: 50%;
+            background: rgba(30, 144, 255, 0.3);
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        .carousel-dots .dot.active {
+            background: var(--sky-blue); width: 30px; border-radius: 6px;
+        }
+        .airline-card:hover { transform: translateY(-12px); box-shadow: 0 30px 60px rgba(0, 82, 165, 0.15); }
+        .airline-header {
+            height: 160px; display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+        }
+        .airline-card:nth-child(1) .airline-header { background: linear-gradient(135deg, #FF6B35, #E74C3C); }
+        .airline-card:nth-child(2) .airline-header { background: linear-gradient(135deg, #1E90FF, #0052A5); }
+        .airline-card:nth-child(3) .airline-header { background: linear-gradient(135deg, #27AE60, #145A32); }
+        .airline-card:nth-child(4) .airline-header { background: linear-gradient(135deg, #F39C12, #D68910); }
+        .airline-header::before {
+            content: ''; position: absolute; inset: 0;
+            background: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=airplane%20jet%20illustration%20white%20silhouette%20clouds%20sky&image_size=landscape_16_9') center/cover;
+            opacity: 0.08;
+        }
+        .airline-logo {
+            width: 80px; height: 80px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25); backdrop-filter: blur(10px);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; font-weight: 700; color: white;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            transition: all 0.4s ease; position: relative; z-index: 1;
+        }
+        .airline-card:hover .airline-logo { transform: scale(1.1) rotate(-5deg); }
+        .airline-body { padding: 28px; }
+        .airline-name { font-size: 1.6rem; color: var(--ink); margin-bottom: 4px; font-weight: 700; }
+        .airline-en { color: var(--gray); font-size: 0.9rem; margin-bottom: 14px; }
+        .airline-desc { color: #52525b; line-height: 1.7; font-size: 0.93rem; margin-bottom: 18px; }
+        .airline-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+        .airline-stat {
+            text-align: center; padding: 10px 6px; background: var(--cloud);
+            border-radius: 12px; transition: all 0.3s ease;
+        }
+        .airline-card:hover .airline-stat { background: var(--sky-light); }
+        .airline-stat .stat-value { font-size: 1.2rem; font-weight: 700; color: var(--sky-dark); }
+        .airline-stat .stat-label { font-size: 0.72rem; color: var(--gray); margin-top: 3px; }
+        .airline-routes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+        .route-tag {
+            padding: 4px 12px; background: var(--sky-light); color: var(--sky-dark);
+            border-radius: 12px; font-size: 0.78rem; font-weight: 500;
+        }
+        .airline-actions { display: flex; gap: 12px; }
+        .airline-btn {
+            flex: 1; padding: 10px 16px; border: none; border-radius: 12px;
+            font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+            text-align: center; text-decoration: none; display: inline-block;
+        }
+        .airline-btn.primary { background: linear-gradient(135deg, var(--sky-blue), var(--sky-dark)); color: white; }
+        .airline-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(30, 144, 255, 0.4); }
+        .airline-btn.outline { background: white; color: var(--sky-dark); border: 1px solid var(--sky-blue); }
+        .airline-btn.outline:hover { background: var(--sky-light); }
+
+        .routes-section { background: var(--cloud); padding: 100px 20px; }
+        .routes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+        .route-card {
+            background: white; border-radius: 20px; padding: 24px;
+            border: 1px solid rgba(30, 144, 255, 0.1);
+            transition: all 0.4s ease; display: flex; flex-direction: column; gap: 12px;
+        }
+        .route-card:hover { transform: translateY(-6px); box-shadow: 0 20px 45px rgba(0, 82, 165, 0.12); border-color: rgba(30, 144, 255, 0.25); }
+        .route-airline { display: flex; align-items: center; gap: 10px; }
+        .route-airline .mini-logo {
+            width: 36px; height: 36px; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; color: white;
+        }
+        .route-airline .airline-name { font-weight: 600; font-size: 0.9rem; color: var(--ink); }
+        .route-path { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+        .route-city { text-align: center; }
+        .route-city .code { font-size: 1.3rem; font-weight: 700; color: var(--ink); }
+        .route-city .name { font-size: 0.72rem; color: var(--gray); }
+        .route-line { flex: 1; display: flex; align-items: center; }
+        .route-line .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sky-blue); }
+        .route-line .dashed { flex: 1; height: 2px; background: repeating-linear-gradient(to right, var(--sky-blue) 0, var(--sky-blue) 4px, transparent 4px, transparent 8px); }
+        .route-line .plane-icon { font-size: 1rem; color: var(--amber); }
+        .route-info { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid #eee; }
+        .route-duration { font-size: 0.85rem; color: var(--gray); }
+        .route-price { font-size: 1.3rem; font-weight: 700; color: var(--coral); }
+        .route-price span { font-size: 0.8rem; color: var(--gray); font-weight: normal; }
+        .route-book {
+            width: 100%; padding: 10px; background: linear-gradient(135deg, var(--amber), var(--coral));
+            color: white; border: none; border-radius: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+        }
+        .route-book:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4); }
+
+        .tips-section { background: white; padding: 100px 20px; }
+        .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; max-width: 1100px; margin: 0 auto; }
+        .tip-card {
+            background: linear-gradient(135deg, var(--cloud), white);
+            border: 1px solid rgba(30, 144, 255, 0.08); border-radius: 20px;
+            padding: 28px; text-align: center; transition: all 0.4s ease;
+        }
+        .tip-card:hover { transform: translateY(-6px); box-shadow: 0 20px 45px rgba(0, 82, 165, 0.1); }
+        .tip-icon { font-size: 2.8rem; margin-bottom: 15px; }
+        .tip-card h3 { color: var(--ink); font-size: 1.15rem; margin-bottom: 10px; }
+        .tip-card p { color: #52525b; font-size: 0.9rem; line-height: 1.6; }
+
+        .cta-section {
+            position: relative; padding: 100px 20px; text-align: center;
+            background: linear-gradient(rgba(0, 82, 165, 0.8), rgba(0, 30, 90, 0.9)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=airplane%20flying%20sunset%20clouds%20golden%20hour%20sky%20aviation&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+            background-attachment: fixed;
+        }
+        .cta-content { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
+        .cta-section h2 { font-size: 2.8rem; color: white; margin-bottom: 20px; }
+        .cta-section h2 span { background: linear-gradient(135deg, var(--gold), var(--amber)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .cta-section p { color: rgba(255, 255, 255, 0.85); font-size: 1.1rem; margin-bottom: 35px; line-height: 1.7; }
+        .cta-btn {
+            display: inline-block; padding: 18px 50px; font-size: 1.1rem; font-weight: 600;
+            background: linear-gradient(135deg, var(--gold), var(--amber)); color: white;
+            border: none; border-radius: 35px; cursor: pointer; text-decoration: none;
+            transition: all 0.3s ease; box-shadow: 0 8px 30px rgba(245, 166, 35, 0.4);
+        }
+        .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 45px rgba(245, 166, 35, 0.5); }
+
+        .footer { background: var(--ink); padding: 60px 40px 30px; color: rgba(255, 255, 255, 0.7); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto 40px; }
+        .footer-col h4 { color: white; font-size: 1.1rem; margin-bottom: 20px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a { color: rgba(255, 255, 255, 0.65); text-decoration: none; transition: color 0.3s ease; font-size: 0.9rem; }
+        .footer-col a:hover { color: var(--sky-blue); }
+        .social-links { display: flex; gap: 15px; }
+        .social-links a {
+            width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(30, 144, 255, 0.2);
+            border-radius: 50%; transition: all 0.3s ease;
+        }
+        .social-links a:hover { background: rgba(30, 144, 255, 0.15); border-color: var(--sky-blue); transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.85rem; }
+
+        img { animation: fadeIn 0.8s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        @media (max-width: 768px) {
+            .hero-header { padding: 15px 20px; }
+            .hero-header nav, .auth-buttons { display: none; }
+            .mobile-menu-btn { display: block; }
+            .back-btn { top: 75px; left: 15px; padding: 10px 18px; font-size: 12px; }
+            .hero h1 { font-size: 2.8rem; }
+            .hero p { font-size: 1.05rem; }
+            .search-box { grid-template-columns: 1fr; }
+            .section-title h2 { font-size: 2rem; }
+            .section { padding: 60px 15px; }
+            .footer { padding: 40px 20px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero-header" id="heroHeader">
+        <div class="logo">✈ GoGlobe</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="index.html#destinations">目的地</a></li>
+                <li><a href="flights.html">航班</a></li>
+                <li class="dropdown">
+                    <a>租赁 ▼</a>
+                    <div class="dropdown-content">
+                        <a href="#">🚗 租车</a>
+                        <a href="#">🏨 公寓</a>
+                        <a href="#">🚲 骑行</a>
+                        <a href="#">🎿 装备</a>
+                    </div>
+                </li>
+                <li><a href="#">评论</a></li>
+                <li><a href="#newsletter">订阅</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <button class="btn btn-secondary">登录</button>
+            <button class="btn btn-primary">注册</button>
+        </div>
+        <button class="mobile-menu-btn" onclick="document.getElementById('mobileMenu').classList.toggle('active')">☰</button>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">首页</a>
+        <a href="index.html#destinations">目的地</a>
+        <a href="flights.html">航班</a>
+        <a href="#">评论</a>
+        <a href="#newsletter">订阅</a>
+        <a href="#">登录</a>
+        <a href="#">注册</a>
+    </div>
+
+    <a href="index.html" class="back-btn">
+        <span class="arrow">←</span> 返回首页
+    </a>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">航班预订 · Flight Booking</span>
+            <h1>特价机票 <span>尽在掌握</span></h1>
+            <p>四大航司精选，覆盖全国，低至2折起</p>
+        </div>
+        <div class="search-box">
+            <div class="search-field">
+                <label>出发城市</label>
+                <input type="text" placeholder="如：北京" value="北京">
+            </div>
+            <div class="search-field">
+                <label>到达城市</label>
+                <input type="text" placeholder="如：上海" value="上海">
+            </div>
+            <div class="search-field">
+                <label>出发日期</label>
+                <input type="date" value="2025-08-15">
+            </div>
+            <button class="search-btn">搜索航班</button>
+        </div>
+    </section>
+
+    <section class="airlines-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">合作航司 · Partner Airlines</span>
+            <h2>四大精选航司</h2>
+            <p>奥凯航空、吉祥航空、春秋航空、华夏航空，覆盖全国主要航线</p>
+        </div>
+        <div class="carousel-wrapper" id="airlinesCarousel">
+            <button class="carousel-btn prev" onclick="changeSlide(-1)" aria-label="上一张">‹</button>
+            <div class="carousel-track">
+                <div class="airlines-grid" id="airlinesTrack">
+                    <div class="airline-card">
+                        <div class="airline-header">
+                            <div class="airline-logo">OK</div>
+                        </div>
+                        <div class="airline-body">
+                            <h3 class="airline-name">奥凯航空</h3>
+                            <div class="airline-en">Okay Airways · BK</div>
+                            <p class="airline-desc">中国首家民营低成本航空，以天津、长沙为基地，航线覆盖全国主要城市，年轻活力的品牌形象。</p>
+                            <div class="airline-stats">
+                                <div class="airline-stat"><div class="stat-value">100+</div><div class="stat-label">航线</div></div>
+                                <div class="airline-stat"><div class="stat-value">30+</div><div class="stat-label">飞机</div></div>
+                                <div class="airline-stat"><div class="stat-value">2005</div><div class="stat-label">成立</div></div>
+                            </div>
+                            <div class="airline-routes">
+                                <span class="route-tag">天津</span>
+                                <span class="route-tag">长沙</span>
+                                <span class="route-tag">北京</span>
+                                <span class="route-tag">上海</span>
+                                <span class="route-tag">成都</span>
+                            </div>
+                            <div class="airline-actions">
+                                <a href="okay-airways.html" class="airline-btn primary">预订机票</a>
+                                <a href="okay-airways.html" class="airline-btn outline">查看航线</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="airline-card">
+                        <div class="airline-header">
+                            <div class="airline-logo">HO</div>
+                        </div>
+                        <div class="airline-body">
+                            <h3 class="airline-name">吉祥航空</h3>
+                            <div class="airline-en">Juneyao Airlines · HO</div>
+                            <p class="airline-desc">上海本土航司，以"吉祥"命名，服务温馨舒适，航线覆盖国内外，星空联盟成员。</p>
+                            <div class="airline-stats">
+                                <div class="airline-stat"><div class="stat-value">150+</div><div class="stat-label">航线</div></div>
+                                <div class="airline-stat"><div class="stat-value">70+</div><div class="stat-label">飞机</div></div>
+                                <div class="airline-stat"><div class="stat-value">2006</div><div class="stat-label">成立</div></div>
+                            </div>
+                            <div class="airline-routes">
+                                <span class="route-tag">上海</span>
+                                <span class="route-tag">北京</span>
+                                <span class="route-tag">深圳</span>
+                                <span class="route-tag">广州</span>
+                                <span class="route-tag">曼谷</span>
+                            </div>
+                            <div class="airline-actions">
+                                <a href="juneyao-airlines.html" class="airline-btn primary">预订机票</a>
+                                <a href="juneyao-airlines.html" class="airline-btn outline">查看航线</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="airline-card">
+                        <div class="airline-header">
+                            <div class="airline-logo">9C</div>
+                        </div>
+                        <div class="airline-body">
+                            <h3 class="airline-name">春秋航空</h3>
+                            <div class="airline-en">Spring Airlines · 9C</div>
+                            <p class="airline-desc">中国最成功的低成本航空，以"让人人都坐得起飞机"为使命，票价低至1元起。</p>
+                            <div class="airline-stats">
+                                <div class="airline-stat"><div class="stat-value">200+</div><div class="stat-label">航线</div></div>
+                                <div class="airline-stat"><div class="stat-value">100+</div><div class="stat-label">飞机</div></div>
+                                <div class="airline-stat"><div class="stat-value">2005</div><div class="stat-label">成立</div></div>
+                            </div>
+                            <div class="airline-routes">
+                                <span class="route-tag">上海</span>
+                                <span class="route-tag">石家庄</span>
+                                <span class="route-tag">广州</span>
+                                <span class="route-tag">昆明</span>
+                                <span class="route-tag">东京</span>
+                            </div>
+                            <div class="airline-actions">
+                                <a href="spring-airlines.html" class="airline-btn primary">预订机票</a>
+                                <a href="spring-airlines.html" class="airline-btn outline">查看航线</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="airline-card">
+                        <div class="airline-header">
+                            <div class="airline-logo">GS</div>
+                        </div>
+                        <div class="airline-body">
+                            <h3 class="airline-name">华夏航空</h3>
+                            <div class="airline-en">China Express Airlines · G5</div>
+                            <p class="airline-desc">以支线航空为特色，连接中小城市与枢纽机场，"中国支线航空第一品牌"。</p>
+                            <div class="airline-stats">
+                                <div class="airline-stat"><div class="stat-value">180+</div><div class="stat-label">航线</div></div>
+                                <div class="airline-stat"><div class="stat-value">50+</div><div class="stat-label">飞机</div></div>
+                                <div class="airline-stat"><div class="stat-value">2006</div><div class="stat-label">成立</div></div>
+                            </div>
+                            <div class="airline-routes">
+                                <span class="route-tag">贵阳</span>
+                                <span class="route-tag">重庆</span>
+                                <span class="route-tag">兰州</span>
+                                <span class="route-tag">呼和浩特</span>
+                                <span class="route-tag">遵义</span>
+                            </div>
+                            <div class="airline-actions">
+                                <a href="china-express.html" class="airline-btn primary">预订机票</a>
+                                <a href="china-express.html" class="airline-btn outline">查看航线</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-btn next" onclick="changeSlide(1)" aria-label="下一张">›</button>
+            <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+    </section>
+
+    <section class="routes-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">热门航线 · Popular Routes</span>
+            <h2>精选特价航线</h2>
+            <p>四大航司热门航线特价，价格实时更新</p>
+        </div>
+        <div class="routes-grid">
+            <div class="route-card">
+                <div class="route-airline">
+                    <div class="mini-logo" style="background: linear-gradient(135deg, #FF6B35, #E74C3C);">OK</div>
+                    <span class="airline-name">奥凯航空</span>
+                </div>
+                <div class="route-path">
+                    <div class="route-city"><div class="code">PEK</div><div class="name">北京</div></div>
+                    <div class="route-line"><div class="dot"></div><div class="dashed"></div><div class="plane-icon">✈</div><div class="dashed"></div><div class="dot"></div></div>
+                    <div class="route-city"><div class="code">SHA</div><div class="name">上海</div></div>
+                </div>
+                <div class="route-info">
+                    <span class="route-duration">2h 15m</span>
+                    <span class="route-price">¥380 <span>起</span></span>
+                </div>
+                <button class="route-book">立即预订</button>
+            </div>
+
+            <div class="route-card">
+                <div class="route-airline">
+                    <div class="mini-logo" style="background: linear-gradient(135deg, #1E90FF, #0052A5);">HO</div>
+                    <span class="airline-name">吉祥航空</span>
+                </div>
+                <div class="route-path">
+                    <div class="route-city"><div class="code">SHA</div><div class="name">上海</div></div>
+                    <div class="route-line"><div class="dot"></div><div class="dashed"></div><div class="plane-icon">✈</div><div class="dashed"></div><div class="dot"></div></div>
+                    <div class="route-city"><div class="code">SZX</div><div class="name">深圳</div></div>
+                </div>
+                <div class="route-info">
+                    <span class="route-duration">2h 25m</span>
+                    <span class="route-price">¥420 <span>起</span></span>
+                </div>
+                <button class="route-book">立即预订</button>
+            </div>
+
+            <div class="route-card">
+                <div class="route-airline">
+                    <div class="mini-logo" style="background: linear-gradient(135deg, #27AE60, #145A32);">9C</div>
+                    <span class="airline-name">春秋航空</span>
+                </div>
+                <div class="route-path">
+                    <div class="route-city"><div class="code">SHA</div><div class="name">上海</div></div>
+                    <div class="route-line"><div class="dot"></div><div class="dashed"></div><div class="plane-icon">✈</div><div class="dashed"></div><div class="dot"></div></div>
+                    <div class="route-city"><div class="code">KMG</div><div class="name">昆明</div></div>
+                </div>
+                <div class="route-info">
+                    <span class="route-duration">3h 30m</span>
+                    <span class="route-price">¥299 <span>起</span></span>
+                </div>
+                <button class="route-book">立即预订</button>
+            </div>
+
+            <div class="route-card">
+                <div class="route-airline">
+                    <div class="mini-logo" style="background: linear-gradient(135deg, #F39C12, #D68910);">GS</div>
+                    <span class="airline-name">华夏航空</span>
+                </div>
+                <div class="route-path">
+                    <div class="route-city"><div class="code">CKG</div><div class="name">重庆</div></div>
+                    <div class="route-line"><div class="dot"></div><div class="dashed"></div><div class="plane-icon">✈</div><div class="dashed"></div><div class="dot"></div></div>
+                    <div class="route-city"><div class="code">ZUH</div><div class="name">遵义</div></div>
+                </div>
+                <div class="route-info">
+                    <span class="route-duration">1h 05m</span>
+                    <span class="route-price">¥199 <span>起</span></span>
+                </div>
+                <button class="route-book">立即预订</button>
+            </div>
+
+            <div class="route-card">
+                <div class="route-airline">
+                    <div class="mini-logo" style="background: linear-gradient(135deg, #FF6B35, #E74C3C);">OK</div>
+                    <span class="airline-name">奥凯航空</span>
+                </div>
+                <div class="route-path">
+                    <div class="route-city"><div class="code">CSX</div><div class="name">长沙</div></div>
+                    <div class="route-line"><div class="dot"></div><div class="dashed"></div><div class="plane-icon">✈</div><div class="dashed"></div><div class="dot"></div></div>
+                    <div class="route-city"><div class="code">CTU</div><div class="name">成都</div></div>
+                </div>
+                <div class="route-info">
+                    <span class="route-duration">2h 30m</span>
+                    <span class="route-price">¥350 <span>起</span></span>
+                </div>
+                <button class="route-book">立即预订</button>
+            </div>
+
+            <div class="route-card">
+                <div class="route-airline">
+                    <div class="mini-logo" style="background: linear-gradient(135deg, #1E90FF, #0052A5);">HO</div>
+                    <span class="airline-name">吉祥航空</span>
+                </div>
+                <div class="route-path">
+                    <div class="route-city"><div class="code">PEK</div><div class="name">北京</div></div>
+                    <div class="route-line"><div class="dot"></div><div class="dashed"></div><div class="plane-icon">✈</div><div class="dashed"></div><div class="dot"></div></div>
+                    <div class="route-city"><div class="code">SHA</div><div class="name">上海</div></div>
+                </div>
+                <div class="route-info">
+                    <span class="route-duration">2h 10m</span>
+                    <span class="route-price">¥480 <span>起</span></span>
+                </div>
+                <button class="route-book">立即预订</button>
+            </div>
+
+            <div class="route-card">
+                <div class="route-airline">
+                    <div class="mini-logo" style="background: linear-gradient(135deg, #27AE60, #145A32);">9C</div>
+                    <span class="airline-name">春秋航空</span>
+                </div>
+                <div class="route-path">
+                    <div class="route-city"><div class="code">CAN</div><div class="name">广州</div></div>
+                    <div class="route-line"><div class="dot"></div><div class="dashed"></div><div class="plane-icon">✈</div><div class="dashed"></div><div class="dot"></div></div>
+                    <div class="route-city"><div class="code">SHA</div><div class="name">上海</div></div>
+                </div>
+                <div class="route-info">
+                    <span class="route-duration">2h 20m</span>
+                    <span class="route-price">¥320 <span>起</span></span>
+                </div>
+                <button class="route-book">立即预订</button>
+            </div>
+
+            <div class="route-card">
+                <div class="route-airline">
+                    <div class="mini-logo" style="background: linear-gradient(135deg, #F39C12, #D68910);">GS</div>
+                    <span class="airline-name">华夏航空</span>
+                </div>
+                <div class="route-path">
+                    <div class="route-city"><div class="code">KWE</div><div class="name">贵阳</div></div>
+                    <div class="route-line"><div class="dot"></div><div class="dashed"></div><div class="plane-icon">✈</div><div class="dashed"></div><div class="dot"></div></div>
+                    <div class="route-city"><div class="code">LXA</div><div class="name">拉萨</div></div>
+                </div>
+                <div class="route-info">
+                    <span class="route-duration">2h 40m</span>
+                    <span class="route-price">¥520 <span>起</span></span>
+                </div>
+                <button class="route-book">立即预订</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="tips-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">购票贴士 · Booking Tips</span>
+            <h2>省钱购票攻略</h2>
+            <p>掌握这些技巧，让您的飞行更经济</p>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-card">
+                <div class="tip-icon">📅</div>
+                <h3>提前预订</h3>
+                <p>提前30-60天预订，可享受最低折扣，部分航线低至2折</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">⏰</div>
+                <h3>周二周三出行</h3>
+                <p>周中出行票价通常更低，避开周末高峰节省预算</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">🎯</div>
+                <h3>廉航特价</h3>
+                <p>春秋、奥凯等廉航常有1元秒杀、9元特价等促销活动</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">💳</div>
+                <h3>里程累积</h3>
+                <p>吉祥航空星空联盟里程可兑换免费机票，积累越多价值越大</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">📱</div>
+                <h3>APP专享</h3>
+                <p>航司APP常有专属优惠，会员日折扣力度更大</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">🔄</div>
+                <h3>往返联程</h3>
+                <p>购买往返或联程票往往比单张购买更优惠</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="newsletter">
+        <div class="cta-content">
+            <h2>开启旅程 <span>启程</span></h2>
+            <p>四大航司精选，全国航线覆盖，特价机票低至2折，现在预订，开启精彩旅程！</p>
+            <button class="cta-btn">立即搜索航班</button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>关于我们</h4>
+                <ul>
+                    <li><a href="#">公司介绍</a></li>
+                    <li><a href="#">合作伙伴</a></li>
+                    <li><a href="#">新闻动态</a></li>
+                    <li><a href="#">加入我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>热门服务</h4>
+                <ul>
+                    <li><a href="flights.html">航班预订</a></li>
+                    <li><a href="#">酒店预订</a></li>
+                    <li><a href="#">度假套餐</a></li>
+                    <li><a href="#">旅行保险</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>帮助中心</h4>
+                <ul>
+                    <li><a href="#">常见问题</a></li>
+                    <li><a href="#">联系客服</a></li>
+                    <li><a href="#">退改签规则</a></li>
+                    <li><a href="#">行李规定</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>关注我们</h4>
+                <div class="social-links">
+                    <a href="#" title="微信">💬</a>
+                    <a href="#" title="微博">📱</a>
+                    <a href="#" title="小红书">📖</a>
+                    <a href="#" title="抖音">🎵</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2024 GoGlobe. 保留所有权利。
+        </div>
+    </footer>
+
+    <script>
+        const header = document.getElementById('heroHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        document.querySelectorAll('.dropdown > a').forEach(toggle => {
+            toggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                toggle.parentElement.classList.toggle('active');
+            });
+        });
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown.active').forEach(d => d.classList.remove('active'));
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.scroll-animation').forEach(el => observer.observe(el));
+
+        document.querySelectorAll('.route-book, .search-btn, .cta-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const btnText = this.textContent.trim();
+                const routeFrom = this.closest('.route-card') ? this.closest('.route-card').querySelectorAll('.code')[0]?.textContent : '';
+                const routeTo = this.closest('.route-card') ? this.closest('.route-card').querySelectorAll('.code')[1]?.textContent : '';
+                if (routeFrom && routeTo) {
+                    alert(`即将为您搜索 ${routeFrom} → ${routeTo} 的航班...`);
+                } else {
+                    alert('正在为您搜索航班，请稍候...');
+                }
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('mobileMenu');
+            if (!e.target.closest('.mobile-menu') && !e.target.closest('.mobile-menu-btn')) {
+                menu.classList.remove('active');
+            }
+        });
+
+        // Carousel functionality
+        const carouselWrapper = document.getElementById('airlinesCarousel');
+        const track = document.getElementById('airlinesTrack');
+        const dotsContainer = document.getElementById('carouselDots');
+        let currentPage = 0;
+        let cardsPerPage = window.innerWidth > 768 ? 2 : 1;
+        const totalCards = track.children.length;
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+        let hasMoved = false;
+
+        function getTotalPages() {
+            return Math.ceil(totalCards / cardsPerPage);
+        }
+
+        function updateCarousel() {
+            const cardWidth = track.children[0].offsetWidth + 30; // gap
+            const offset = currentPage * cardsPerPage * cardWidth;
+            track.style.transform = `translateX(-${offset}px)`;
+            updateDots();
+        }
+
+        function changeSlide(direction) {
+            const totalPages = getTotalPages();
+            if (direction === -1) {
+                currentPage = currentPage > 0 ? currentPage - 1 : totalPages - 1;
+            } else {
+                currentPage = currentPage < totalPages - 1 ? currentPage + 1 : 0;
+            }
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentPage = index;
+            updateCarousel();
+        }
+
+        function createDots() {
+            const totalPages = getTotalPages();
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < totalPages; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                if (i === currentPage) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function updateDots() {
+            document.querySelectorAll('.carousel-dots .dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentPage);
+            });
+        }
+
+        // Mouse drag support
+        carouselWrapper.addEventListener('mousedown', (e) => {
+            isDown = true;
+            hasMoved = false;
+            carouselWrapper.style.cursor = 'grabbing';
+            startX = e.pageX - track.offsetLeft;
+            scrollLeft = currentPage * cardsPerPage * (track.children[0].offsetWidth + 30);
+        });
+
+        carouselWrapper.addEventListener('mouseleave', () => {
+            isDown = false;
+            carouselWrapper.style.cursor = 'grab';
+        });
+
+        carouselWrapper.addEventListener('mouseup', () => {
+            isDown = false;
+            carouselWrapper.style.cursor = 'grab';
+            // Snap to nearest page
+            const movedX = Math.abs(startX - (currentPage * cardsPerPage * (track.children[0].offsetWidth + 30)));
+            if (hasMoved) {
+                const cardWidth = track.children[0].offsetWidth + 30;
+                const deltaX = (startX - (currentPage * cardsPerPage * cardWidth));
+                // This is simplified; the main drag logic is below
+            }
+        });
+
+        carouselWrapper.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            hasMoved = true;
+            const x = e.pageX - track.offsetLeft;
+            const walk = (x - startX);
+            // Determine direction and change page
+            if (walk < -50) { // Swipe left
+                changeSlide(1);
+                isDown = false;
+            } else if (walk > 50) { // Swipe right
+                changeSlide(-1);
+                isDown = false;
+            }
+        });
+
+        // Disable link clicks when dragging
+        track.addEventListener('click', (e) => {
+            if (hasMoved) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        }, true);
+
+        // Touch support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        let touchHasMoved = false;
+
+        carouselWrapper.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            touchHasMoved = false;
+        }, { passive: true });
+
+        carouselWrapper.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchEndX - touchStartX;
+            if (Math.abs(diff) > 50 && !touchHasMoved) {
+                if (diff < 0) {
+                    changeSlide(1);
+                } else {
+                    changeSlide(-1);
+                }
+                touchHasMoved = true;
+            }
+        }, { passive: true });
+
+        // Disable link clicks on touch if dragged
+        track.addEventListener('click', (e) => {
+            if (touchHasMoved) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        }, true);
+
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // Touch move tracking
+        carouselWrapper.addEventListener('touchmove', (e) => {
+            const currentX = e.changedTouches[0].screenX;
+            if (Math.abs(currentX - touchStartX) > 10) {
+                touchHasMoved = true;
+            }
+        }, { passive: true });
+
+        // Initialize
+        function initCarousel() {
+            cardsPerPage = window.innerWidth > 768 ? 2 : 1;
+            currentPage = 0;
+            createDots();
+            updateCarousel();
+        }
+
+        initCarousel();
+        window.addEventListener('resize', initCarousel);
+    </script>
+</body>
+</html>

@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本 - 樱花与千年古都 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --japan-red: #b91c1c;
+            --japan-crimson: #991b1b;
+            --japan-black: #18181b;
+            --japan-cream: #fdfaf6;
+            --japan-sakura: #fecdd3;
+            --japan-gold: #ca8a04;
+            --japan-indigo: #1e3a5f;
+            --japan-washi: #fef7f0;
+        }
+        body {
+            font-family: 'Georgia', 'Songti SC', 'Yu Mincho', serif;
+            overflow-x: hidden;
+            background: var(--japan-cream);
+            color: var(--japan-black);
+        }
+
+        /* 顶部导航 */
+        .hero-header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 20px 40px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(24, 24, 27, 0.35); backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .hero-header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .hero-header.scrolled { background: rgba(24, 24, 27, 0.95); padding: 15px 40px; }
+        .logo {
+            font-size: 24px; font-weight: bold;
+            background: linear-gradient(135deg, #fca5a5, #b91c1c);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a {
+            color: rgba(253, 250, 246, 0.9); text-decoration: none; font-weight: 500;
+            position: relative; padding: 8px 16px;
+            background: rgba(253, 250, 246, 0.05); backdrop-filter: blur(10px);
+            border: 1px solid rgba(252, 165, 165, 0.2); border-radius: 20px;
+            transition: all 0.3s ease; font-size: 14px;
+        }
+        .nav-links a:hover {
+            background: rgba(252, 165, 165, 0.15); border-color: rgba(252, 165, 165, 0.5);
+            color: #fca5a5; box-shadow: 0 0 15px rgba(252, 165, 165, 0.2);
+        }
+        .dropdown { position: relative; }
+        .dropdown > a {
+            display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+            padding: 8px 16px; font-weight: 500; font-size: inherit; line-height: 1;
+            background: rgba(253, 250, 246, 0.05); backdrop-filter: blur(10px);
+            border: 1px solid rgba(252, 165, 165, 0.2); border-radius: 20px;
+            transition: all 0.3s ease; cursor: pointer; color: rgba(253, 250, 246, 0.9);
+        }
+        .dropdown > a:hover {
+            background: rgba(252, 165, 165, 0.15); border-color: rgba(252, 165, 165, 0.5);
+            color: #fca5a5;
+        }
+        .dropdown-content {
+            display: none; position: absolute; top: calc(100% + 15px); left: 0;
+            background: rgba(24, 24, 27, 0.75); backdrop-filter: blur(25px);
+            border: 1px solid rgba(252, 165, 165, 0.15); border-radius: 20px;
+            min-width: 180px; padding: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            z-index: 1001; animation: dropdownFadeIn 0.3s ease;
+        }
+        @keyframes dropdownFadeIn { from { opacity: 0; transform: translateY(-10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .dropdown.active .dropdown-content { display: block; }
+        .dropdown-content a {
+            display: flex; align-items: center; gap: 10px; padding: 12px 15px;
+            color: rgba(253, 250, 246, 0.85); text-decoration: none; border-radius: 12px;
+            transition: all 0.3s ease; font-size: 14px;
+        }
+        .dropdown-content a:hover { background: rgba(252, 165, 165, 0.15); color: #fca5a5; transform: translateX(5px); }
+        .auth-buttons { display: flex; gap: 15px; }
+        .btn { padding: 10px 25px; border-radius: 25px; font-weight: 600; border: none; cursor: pointer; font-size: 14px; transition: all 0.3s ease; }
+        .btn-primary { background: linear-gradient(135deg, #b91c1c, #fca5a5); color: var(--japan-cream); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(185, 28, 28, 0.4); }
+        .btn-secondary { background: transparent; color: var(--japan-cream); border: 2px solid var(--japan-gold); }
+        .btn-secondary:hover { background: var(--japan-gold); color: var(--japan-black); }
+        .mobile-menu-btn { display: none; background: none; border: none; color: var(--japan-cream); font-size: 24px; cursor: pointer; }
+        .mobile-menu { display: none; position: fixed; top: 80px; left: 20px; right: 20px; background: rgba(24, 24, 27, 0.95); backdrop-filter: blur(20px); border-radius: 20px; padding: 20px; z-index: 999; border: 1px solid rgba(252, 165, 165, 0.2); }
+        .mobile-menu.active { display: block; animation: dropdownFadeIn 0.3s ease; }
+        .mobile-menu a { display: block; padding: 12px 15px; color: var(--japan-cream); text-decoration: none; border-radius: 10px; transition: all 0.3s ease; }
+        .mobile-menu a:hover { background: rgba(252, 165, 165, 0.15); color: #fca5a5; }
+
+        /* 返回按钮 */
+        .back-btn {
+            position: fixed; top: 90px; left: 30px; z-index: 999;
+            display: flex; align-items: center; gap: 8px;
+            padding: 12px 24px; background: rgba(24, 24, 27, 0.6); backdrop-filter: blur(15px);
+            border: 1px solid rgba(252, 165, 165, 0.25); border-radius: 30px;
+            color: var(--japan-cream); text-decoration: none; font-size: 14px; font-weight: 500;
+            transition: all 0.3s ease; cursor: pointer;
+        }
+        .back-btn:hover {
+            background: rgba(252, 165, 165, 0.15); border-color: #fca5a5;
+            transform: translateX(-5px); box-shadow: 0 5px 20px rgba(252, 165, 165, 0.2);
+        }
+        .back-btn .arrow { font-size: 18px; transition: transform 0.3s ease; }
+        .back-btn:hover .arrow { transform: translateX(-3px); }
+
+        /* Hero区域 */
+        .hero {
+            position: relative; height: 100vh;
+            background: linear-gradient(rgba(24, 24, 27, 0.35), rgba(24, 24, 27, 0.65)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kyoto%20Japan%20Mt%20Fuji%20cherry%20blossoms%20sakura%20sunrise%20pagoda%20spring%20scenic%20landscape&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            background-attachment: fixed;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(24, 24, 27, 0.3) 100%);
+        }
+        .hero-content { max-width: 900px; padding: 0 20px; animation: fadeInUp 1.2s ease; position: relative; z-index: 2; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 24px; margin-bottom: 25px;
+            background: rgba(252, 165, 165, 0.15); border: 1px solid rgba(252, 165, 165, 0.4);
+            border-radius: 30px; color: #fecdd3; font-size: 0.9rem; letter-spacing: 3px;
+            text-transform: uppercase; backdrop-filter: blur(10px);
+        }
+        .hero h1 {
+            font-size: 5rem; margin-bottom: 20px; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            font-weight: 700; line-height: 1.1; color: var(--japan-cream);
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, #fecdd3, #b91c1c, #fdfaf6);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero p {
+            font-size: 1.4rem; margin-bottom: 35px; color: rgba(253, 250, 246, 0.9);
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5); font-style: italic;
+        }
+        .hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .hero-btn {
+            padding: 16px 40px; font-size: 1.05rem; border: none; border-radius: 35px;
+            cursor: pointer; font-weight: 600; transition: all 0.3s ease;
+        }
+        .hero-btn.primary { background: linear-gradient(135deg, #b91c1c, #fca5a5); color: var(--japan-cream); position: relative; }
+        .hero-btn.primary:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(185, 28, 28, 0.4); }
+        .hero-btn.primary::after {
+            content: ''; position: absolute; inset: -2px; border-radius: 35px;
+            border: 2px solid #b91c1c; opacity: 0;
+            animation: pulseRing 2s ease-out infinite;
+        }
+        @keyframes pulseRing { 0% { opacity: 0.6; transform: scale(1); } 100% { opacity: 0; transform: scale(1.1); } }
+        .hero-btn.secondary { background: rgba(253, 250, 246, 0.1); backdrop-filter: blur(10px); color: var(--japan-cream); border: 1px solid rgba(253, 250, 246, 0.25); }
+        .hero-btn.secondary:hover { background: rgba(253, 250, 246, 0.15); border-color: #fca5a5; }
+
+        .scroll-indicator {
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+            color: #fca5a5; font-size: 2rem; animation: bounce 2s infinite; z-index: 2;
+        }
+        @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        /* 通用Section */
+        .section { padding: 100px 20px; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title .subtitle {
+            color: var(--japan-red); font-size: 0.9rem; letter-spacing: 4px;
+            text-transform: uppercase; margin-bottom: 10px; font-weight: 600;
+        }
+        .section-title h2 { font-size: 2.8rem; color: var(--japan-black); margin-bottom: 15px; font-weight: 700; }
+        .section-title p { color: #52525b; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        /* 滚动动画 */
+        .scroll-animation { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .scroll-animation.visible { opacity: 1; transform: translateY(0); }
+
+        /* 文化体验 */
+        .culture-section { background: linear-gradient(180deg, var(--japan-cream), var(--japan-washi)); }
+        .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .culture-card {
+            background: white; border: 1px solid rgba(24, 24, 27, 0.08);
+            border-radius: 25px; overflow: hidden; transition: all 0.5s ease; position: relative;
+            box-shadow: 0 4px 20px rgba(24, 24, 27, 0.06);
+        }
+        .culture-card:hover { transform: translateY(-12px); border-color: rgba(185, 28, 28, 0.2); box-shadow: 0 25px 60px rgba(185, 28, 28, 0.12); }
+        .culture-image { height: 260px; overflow: hidden; position: relative; }
+        .culture-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .culture-card:hover .culture-image img { transform: scale(1.1); }
+        .culture-badge {
+            position: absolute; top: 15px; right: 15px;
+            background: rgba(185, 28, 28, 0.9); color: white;
+            padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700;
+        }
+        .culture-info { padding: 28px; }
+        .culture-category { color: var(--japan-red); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; font-weight: 600; }
+        .culture-name { font-size: 1.6rem; color: var(--japan-black); margin-bottom: 12px; }
+        .culture-desc { color: #52525b; line-height: 1.7; font-size: 0.95rem; }
+        .culture-link {
+            display: inline-flex; align-items: center; gap: 8px; margin-top: 18px;
+            color: var(--japan-red); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+            transition: gap 0.3s ease;
+        }
+        .culture-link:hover { gap: 15px; }
+
+        /* 精选景点 */
+        .attractions-section { background: white; }
+        .attractions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+        .attraction-card {
+            position: relative; height: 380px; border-radius: 25px; overflow: hidden; cursor: pointer;
+            transition: all 0.5s ease; border: 1px solid rgba(24, 24, 27, 0.08);
+        }
+        .attraction-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0,0,0,0.15); border-color: rgba(185, 28, 28, 0.15); }
+        .attraction-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .attraction-card:hover img { transform: scale(1.1); }
+        .attraction-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0; padding: 30px;
+            background: linear-gradient(transparent, rgba(24, 24, 27, 0.95));
+            transition: padding 0.4s ease;
+        }
+        .attraction-card:hover .attraction-overlay { padding-bottom: 40px; }
+        .attraction-overlay .tag {
+            display: inline-block; padding: 4px 12px; margin-bottom: 10px;
+            background: rgba(252, 165, 165, 0.25); border: 1px solid rgba(252, 165, 165, 0.4);
+            border-radius: 15px; color: #fecdd3; font-size: 0.75rem;
+        }
+        .attraction-overlay h3 { color: white; font-size: 1.5rem; margin-bottom: 8px; }
+        .attraction-overlay p { color: rgba(253, 250, 246, 0.8); font-size: 0.9rem; }
+
+        /* 数据统计 */
+        .stats-section {
+            background: linear-gradient(135deg, var(--japan-black), var(--japan-indigo));
+            padding: 70px 20px; position: relative; overflow: hidden;
+        }
+        .stats-section::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20torii%20gate%20sunset%20silhouette%20mountain%20traditional&image_size=landscape_16_9') center/cover;
+            opacity: 0.08;
+        }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+        .stat-item { padding: 20px; }
+        .stat-item .value { font-size: 3.2rem; color: #fca5a5; font-weight: 700; margin-bottom: 8px; text-shadow: 0 2px 10px rgba(252, 165, 165, 0.3); }
+        .stat-item .label { font-size: 1rem; color: rgba(253, 250, 246, 0.85); }
+
+        /* 行程推荐 */
+        .itinerary-section { background: var(--japan-washi); }
+        .itinerary-container { max-width: 900px; margin: 0 auto; }
+        .itinerary-day {
+            display: flex; gap: 30px; margin-bottom: 30px; align-items: flex-start;
+            background: white; border: 1px solid rgba(24, 24, 27, 0.08);
+            border-radius: 25px; padding: 30px; transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(24, 24, 27, 0.04);
+        }
+        .itinerary-day:hover { border-color: rgba(185, 28, 28, 0.2); transform: translateX(10px); box-shadow: 0 15px 40px rgba(185, 28, 28, 0.08); }
+        .day-number {
+            flex-shrink: 0; width: 70px; height: 70px;
+            background: linear-gradient(135deg, #b91c1c, #fca5a5);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; font-weight: 700; color: white;
+            box-shadow: 0 8px 25px rgba(185, 28, 28, 0.3);
+        }
+        .day-content h3 { color: var(--japan-black); font-size: 1.4rem; margin-bottom: 10px; }
+        .day-content .day-tag { color: var(--japan-red); font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
+        .day-content p { color: #52525b; line-height: 1.7; }
+        .day-activities { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+        .day-activities span {
+            padding: 4px 12px; background: rgba(185, 28, 28, 0.08); border: 1px solid rgba(185, 28, 28, 0.15);
+            border-radius: 15px; color: var(--japan-red); font-size: 0.8rem;
+        }
+
+        /* 美食推荐 */
+        .food-section { background: white; }
+        .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; max-width: 1100px; margin: 0 auto; }
+        .food-card {
+            background: var(--japan-washi); border: 1px solid rgba(24, 24, 27, 0.06);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s ease;
+        }
+        .food-card:hover { transform: translateY(-8px); border-color: rgba(185, 28, 28, 0.15); box-shadow: 0 20px 45px rgba(185, 28, 28, 0.1); }
+        .food-image { height: 200px; overflow: hidden; }
+        .food-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .food-card:hover .food-image img { transform: scale(1.1); }
+        .food-info { padding: 22px; }
+        .food-name { font-size: 1.3rem; color: var(--japan-black); margin-bottom: 6px; }
+        .food-type { color: var(--japan-red); font-size: 0.85rem; margin-bottom: 10px; font-weight: 600; }
+        .food-desc { color: #52525b; font-size: 0.9rem; line-height: 1.6; }
+        .food-price { color: var(--japan-gold); font-size: 1.1rem; font-weight: 700; margin-top: 12px; }
+
+        /* 住宿推荐 */
+        .stay-section { background: var(--japan-washi); }
+        .stay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .stay-card {
+            background: white; border: 1px solid rgba(24, 24, 27, 0.08);
+            border-radius: 25px; overflow: hidden; transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(24, 24, 27, 0.05);
+        }
+        .stay-card:hover { transform: translateY(-10px); border-color: rgba(185, 28, 28, 0.2); box-shadow: 0 25px 55px rgba(185, 28, 28, 0.12); }
+        .stay-image { height: 220px; overflow: hidden; position: relative; }
+        .stay-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .stay-card:hover .stay-image img { transform: scale(1.08); }
+        .stay-rating {
+            position: absolute; top: 15px; left: 15px;
+            background: rgba(185, 28, 28, 0.9); color: white;
+            padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700;
+        }
+        .stay-info { padding: 25px; }
+        .stay-name { font-size: 1.5rem; color: var(--japan-black); margin-bottom: 8px; }
+        .stay-loc { color: var(--japan-red); font-size: 0.9rem; margin-bottom: 12px; }
+        .stay-features { display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 15px; }
+        .stay-features span { color: #52525b; font-size: 0.85rem; }
+        .stay-price { color: var(--japan-gold); font-size: 1.4rem; font-weight: 700; }
+        .stay-price span { font-size: 0.85rem; color: #a1a1aa; font-weight: normal; }
+
+        /* 实用信息 */
+        .info-section { background: white; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; max-width: 1000px; margin: 0 auto; }
+        .info-card {
+            background: var(--japan-washi); border: 1px solid rgba(24, 24, 27, 0.06);
+            border-radius: 20px; padding: 30px; text-align: center; transition: all 0.4s ease;
+        }
+        .info-card:hover { transform: translateY(-5px); border-color: rgba(185, 28, 28, 0.15); box-shadow: 0 15px 35px rgba(185, 28, 28, 0.08); }
+        .info-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .info-card h3 { color: var(--japan-black); font-size: 1.2rem; margin-bottom: 10px; }
+        .info-card p { color: #52525b; font-size: 0.9rem; line-height: 1.6; }
+
+        /* CTA 区域 */
+        .cta-section {
+            position: relative; padding: 120px 20px; text-align: center;
+            background: linear-gradient(rgba(24, 24, 27, 0.75), rgba(24, 24, 27, 0.85)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20lanterns%20night%20Kyoto%20street%20traditional%20temple%20snow%20winter&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+            background-attachment: fixed;
+        }
+        .cta-content { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
+        .cta-section h2 { font-size: 2.8rem; color: var(--japan-cream); margin-bottom: 20px; }
+        .cta-section h2 span { background: linear-gradient(135deg, #fecdd3, #b91c1c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .cta-section p { color: rgba(253, 250, 246, 0.85); font-size: 1.1rem; margin-bottom: 35px; line-height: 1.7; }
+        .cta-btn {
+            display: inline-block; padding: 18px 50px; font-size: 1.1rem; font-weight: 600;
+            background: linear-gradient(135deg, #b91c1c, #fca5a5); color: var(--japan-cream);
+            border: none; border-radius: 35px; cursor: pointer; text-decoration: none;
+            transition: all 0.3s ease; box-shadow: 0 8px 30px rgba(185, 28, 28, 0.3);
+        }
+        .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 45px rgba(185, 28, 28, 0.5); }
+
+        /* 页脚 */
+        .footer { background: var(--japan-black); padding: 60px 40px 30px; color: rgba(253, 250, 246, 0.7); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto 40px; }
+        .footer-col h4 { color: var(--japan-cream); font-size: 1.1rem; margin-bottom: 20px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a { color: rgba(253, 250, 246, 0.65); text-decoration: none; transition: color 0.3s ease; font-size: 0.9rem; }
+        .footer-col a:hover { color: #fca5a5; }
+        .social-links { display: flex; gap: 15px; }
+        .social-links a {
+            width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
+            background: rgba(253, 250, 246, 0.05); border: 1px solid rgba(252, 165, 165, 0.15);
+            border-radius: 50%; transition: all 0.3s ease;
+        }
+        .social-links a:hover { background: rgba(252, 165, 165, 0.15); border-color: #fca5a5; transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(253, 250, 246, 0.1); font-size: 0.85rem; }
+
+        /* 图片加载动画 */
+        img { animation: fadeIn 0.8s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* 移动端 */
+        @media (max-width: 768px) {
+            .hero-header { padding: 15px 20px; }
+            .hero-header nav, .auth-buttons { display: none; }
+            .mobile-menu-btn { display: block; }
+            .back-btn { top: 75px; left: 15px; padding: 10px 18px; font-size: 12px; }
+            .hero h1 { font-size: 3rem; }
+            .hero p { font-size: 1.1rem; }
+            .section-title h2 { font-size: 2rem; }
+            .itinerary-day { flex-direction: column; gap: 15px; }
+            .section { padding: 60px 15px; }
+            .footer { padding: 40px 20px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="hero-header" id="heroHeader">
+        <div class="logo">✈ GoGlobe</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">搜索</a></li>
+                <li><a href="index.html#destinations">目的地</a></li>
+                <li><a href="index.html#services">服务</a></li>
+                <li class="dropdown">
+                    <a>租赁 ▼</a>
+                    <div class="dropdown-content">
+                        <a href="#">🚗 租车</a>
+                        <a href="#">🏨 公寓</a>
+                        <a href="#">🚲 骑行</a>
+                        <a href="#">🎿 装备</a>
+                    </div>
+                </li>
+                <li><a href="#">评论</a></li>
+                <li><a href="#newsletter">订阅</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <button class="btn btn-secondary">登录</button>
+            <button class="btn btn-primary">注册</button>
+        </div>
+        <button class="mobile-menu-btn" onclick="document.getElementById('mobileMenu').classList.toggle('active')">☰</button>
+    </header>
+
+    <!-- 移动端菜单 -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">首页</a>
+        <a href="index.html#destinations">目的地</a>
+        <a href="index.html#services">服务</a>
+        <a href="#">评论</a>
+        <a href="#newsletter">订阅</a>
+        <a href="#">登录</a>
+        <a href="#">注册</a>
+    </div>
+
+    <!-- 返回首页按钮 -->
+    <a href="index.html" class="back-btn">
+        <span class="arrow">←</span> 返回首页
+    </a>
+
+    <!-- Hero区域 -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">日本 · Japan · 日本国</span>
+            <h1>日本 <span>Japan</span></h1>
+            <p>在樱花飘舞的古都与未来都市之间，感受千年传统与现代科技的完美交融</p>
+            <div class="hero-btns">
+                <button class="hero-btn primary">开启旅程</button>
+                <button class="hero-btn secondary">探索攻略</button>
+            </div>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <!-- 文化体验 -->
+    <section class="section culture-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">文化遗产 · Cultural Heritage</span>
+            <h2>传承千年的文化瑰宝</h2>
+            <p>从京都古寺到富士山麓，探索日本独有的美学与哲学</p>
+        </div>
+        <div class="culture-grid">
+            <div class="culture-card">
+                <div class="culture-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kyoto%20Fushimi%20Inari%20shrine%20thousand%20vermilion%20torii%20gates%20forest%20path%20mystical&image_size=landscape_4_3" alt="伏见稻荷大社">
+                    <span class="culture-badge">世界遗产</span>
+                </div>
+                <div class="culture-info">
+                    <div class="culture-category">神社 · Shinto</div>
+                    <h3 class="culture-name">伏见稻荷大社</h3>
+                    <p class="culture-desc">京都最具代表性的神社，千本鸟居蜿蜒于山间，宛如穿越时空的红色隧道，供奉着保佑商业繁荣的稻荷神。</p>
+                    <a href="#" class="culture-link">了解更多 →</a>
+                </div>
+            </div>
+            <div class="culture-card">
+                <div class="culture-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Nara%20Todaiji%20temple%20giant%20buddha%20statue%20deer%20park%20ancient%20wooden%20hall&image_size=landscape_4_3" alt="东大寺">
+                    <span class="culture-badge">世界遗产</span>
+                </div>
+                <div class="culture-info">
+                    <div class="culture-category">寺院 · Buddhism</div>
+                    <h3 class="culture-name">奈良东大寺</h3>
+                    <p class="culture-desc">世界最大的木造建筑，供奉着15米高的卢舍那大佛。漫步古寺与神鹿同行，梦回奈良时代的繁华盛景。</p>
+                    <a href="#" class="culture-link">了解更多 →</a>
+                </div>
+            </div>
+            <div class="culture-card">
+                <div class="culture-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Himeji%20Castle%20Japan%20white%20heron%20castle%20cherry%20blossom%20spring%20samurai%20fortress&image_size=landscape_4_3" alt="姬路城">
+                    <span class="culture-badge">世界遗产</span>
+                </div>
+                <div class="culture-info">
+                    <div class="culture-category">城郭 · Castle</div>
+                    <h3 class="culture-name">姬路城</h3>
+                    <p class="culture-desc">被誉为"白鹭之城"的日本第一名城，纯白的城墙在樱花季节更显优雅。历经战国风雨，见证武士时代的荣耀。</p>
+                    <a href="#" class="culture-link">了解更多 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 精选景点 -->
+    <section class="section attractions-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">精选景点 · Top Attractions</span>
+            <h2>必游之地，一生难忘</h2>
+            <p>从东京的霓虹闪烁到京都的古寺清幽，体验日本的多元魅力</p>
+        </div>
+        <div class="attractions-grid">
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Tokyo%20Shibuya%20crossing%20neon%20night%20cityscape%20crowded%20modern%20urban&image_size=landscape_4_3" alt="东京涩谷">
+                <div class="attraction-overlay">
+                    <span class="tag">都市</span>
+                    <h3>东京 Tokyo</h3>
+                    <p>涩谷十字路口、东京塔、秋叶原、银座……永不停歇的未来都市</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kyoto%20Arashiyama%20bamboo%20grove%20morning%20light%20zen%20peaceful%20green&image_size=landscape_4_3" alt="京都岚山">
+                <div class="attraction-overlay">
+                    <span class="tag">古都</span>
+                    <h3>京都 Kyoto</h3>
+                    <p>竹林小径、金阁寺、艺伎花见小路，千年古都的宁静与雅致</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mt%20Fuji%20Lake%20Kawaguchi%20reflection%20snow%20peak%20sunrise%20autumn%20leaves&image_size=landscape_4_3" alt="富士山">
+                <div class="attraction-overlay">
+                    <span class="tag">自然</span>
+                    <h3>富士山 Mt. Fuji</h3>
+                    <p>日本的圣山，河口湖倒映着完美的圆锥形雪峰，四季皆绝美</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Osaka%20Castle%20night%20illumination%20cherry%20blossom%20Dotonbori%20street%20food&image_size=landscape_4_3" alt="大阪">
+                <div class="attraction-overlay">
+                    <span class="tag">美食</span>
+                    <h3>大阪 Osaka</h3>
+                    <p>"日本的厨房"，章鱼烧、大阪烧、道顿堀美食街，吃货的天堂</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Hiroshima%20Miyajima%20Itsukushima%20shrine%20floating%20torii%20gate%20sunset%20deer&image_size=landscape_4_3" alt="广岛宫岛">
+                <div class="attraction-overlay">
+                    <span class="tag">历史</span>
+                    <h3>宫岛 Miyajima</h3>
+                    <p>海上鸟居屹立于濑户内海，与神鹿为伴，感受严岛神社的神圣之美</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Hokkaido%20Sapporo%20snow%20festival%20ice%20sculptures%20winter%20night%20lights&image_size=landscape_4_3" alt="北海道">
+                <div class="attraction-overlay">
+                    <span class="tag">北国</span>
+                    <h3>北海道 Hokkaido</h3>
+                    <p>小樽运河、札幌雪祭、富良野薰衣草花海，北国大地的四季浪漫</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 数据统计 -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="value">25</div>
+                <div class="label">世界文化遗产</div>
+            </div>
+            <div class="stat-item">
+                <div class="value">6,852</div>
+                <div class="label">岛屿总数</div>
+            </div>
+            <div class="stat-item">
+                <div class="value">122M+</div>
+                <div class="label">年游客人次</div>
+            </div>
+            <div class="stat-item">
+                <div class="value">31M+</div>
+                <div class="label">外国游客</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 行程推荐 -->
+    <section class="section itinerary-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">7日经典行程 · Classic Itinerary</span>
+            <h2>从关东到关西的完美之旅</h2>
+            <p>樱花、古都、美食、现代，一网打尽日本精华</p>
+        </div>
+        <div class="itinerary-container">
+            <div class="itinerary-day">
+                <div class="day-number">1</div>
+                <div class="day-content">
+                    <div class="day-tag">东京 · Tokyo</div>
+                    <h3>都市初体验</h3>
+                    <p>抵达成田/羽田机场，前往涩谷感受世界最繁忙的十字路口，登东京都厅俯瞰夜景，在新宿歌舞伎町体验霓虹夜生活。</p>
+                    <div class="day-activities">
+                        <span>涩谷十字路口</span>
+                        <span>东京塔</span>
+                        <span>新宿夜景</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">2</div>
+                <div class="day-content">
+                    <div class="day-tag">东京 · Tokyo</div>
+                    <h3>历史与现代交融</h3>
+                    <p>清晨浅草寺祈福，上午漫步秋叶原电器街，下午上野公园赏樱（春季）或参观博物馆，傍晚台场海滨公园看彩虹桥。</p>
+                    <div class="day-activities">
+                        <span>浅草寺</span>
+                        <span>秋叶原</span>
+                        <span>台场彩虹桥</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">3</div>
+                <div class="day-content">
+                    <div class="day-tag">富士山 · Mt. Fuji</div>
+                    <h3>圣山朝圣之旅</h3>
+                    <p>乘新宿高速巴士前往河口湖，富士五湖地区观光，最佳季节可登富士山（夏季），晚上泡温泉旅馆享怀石料理。</p>
+                    <div class="day-activities">
+                        <span>河口湖</span>
+                        <span>富士山观景</span>
+                        <span>温泉旅馆</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">4</div>
+                <div class="day-content">
+                    <div class="day-tag">京都 · Kyoto</div>
+                    <h3>千年古都漫步</h3>
+                    <p>乘坐东海道新干线前往京都，上午清水寺与高台寺，下午漫步祇园花见小路，偶遇艺伎，傍晚岚山竹林。</p>
+                    <div class="day-activities">
+                        <span>清水寺</span>
+                        <span>祇园花见小路</span>
+                        <span>岚山竹林</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">5</div>
+                <div class="day-content">
+                    <div class="day-tag">京都 → 奈良 · Nara</div>
+                    <h3>古寺神鹿物语</h3>
+                    <p>上午伏见稻荷千本鸟居，下午乘JR前往奈良，东大寺大佛前与神鹿互动，春日大社参道漫步，傍晚返回京都。</p>
+                    <div class="day-activities">
+                        <span>伏见稻荷大社</span>
+                        <span>东大寺大佛</span>
+                        <span>奈良神鹿</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">6</div>
+                <div class="day-content">
+                    <div class="day-tag">大阪 · Osaka</div>
+                    <h3>美食与娱乐天堂</h3>
+                    <p>前往大阪，上午大阪城天守阁，下午道顿堀美食街：章鱼烧、大阪烧、蟹道乐、一兰拉面，夜晚心斋桥购物。</p>
+                    <div class="day-activities">
+                        <span>大阪城</span>
+                        <span>道顿堀美食</span>
+                        <span>心斋桥购物</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">7</div>
+                <div class="day-content">
+                    <div class="day-tag">返程 · Departure</div>
+                    <h3>满载而归</h3>
+                    <p>上午梅田或难波最后购物，药妆、电器、伴手礼齐入手。从关西国际机场搭乘航班，带走最美好的日本记忆。</p>
+                    <div class="day-activities">
+                        <span>最后购物</span>
+                        <span>关西机场</span>
+                        <span>满载而归</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 美食推荐 -->
+    <section class="section food-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">地道美食 · Japanese Cuisine</span>
+            <h2>味蕾的极致之旅</h2>
+            <p>从怀石料理到街头小吃，日本是当之无愧的美食王国</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20sushi%20platter%20salmon%20tuna%20nigiri%20maki%20wasabi%20soy%20sauce%20elegant&image_size=landscape_4_3" alt="寿司">
+                </div>
+                <div class="food-info">
+                    <h3 class="food-name">寿司 Sushi</h3>
+                    <div class="food-type">江户前料理 · 高级</div>
+                    <p class="food-desc">新鲜的海鱼与醋饭的完美结合，从回转寿司到米其林三星，每一口都是海洋的馈赠。</p>
+                    <div class="food-price">¥ 800 - 20,000+</div>
+                </div>
+            </div>
+            <div class="food-card">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20ramen%20tonkotsu%20pork%20broth%20noodles%20chashu%20egg%20nori%20steam&image_size=landscape_4_3" alt="拉面">
+                </div>
+                <div class="food-info">
+                    <h3 class="food-name">拉面 Ramen</h3>
+                    <div class="food-type">国民料理 · 家常</div>
+                    <p class="food-desc">豚骨、酱油、味噌、盐味，汤头熬煮数十小时。一兰、一风堂、道顿堀金龙各具特色。</p>
+                    <div class="food-price">¥ 700 - 1,500</div>
+                </div>
+            </div>
+            <div class="food-card">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20wagyu%20beef%20steak%20teppanyaki%20A5%20grade%20marbling%20grilled&image_size=landscape_4_3" alt="和牛">
+                </div>
+                <div class="food-info">
+                    <h3 class="food-name">和牛 Wagyu</h3>
+                    <div class="food-type">顶级食材 · 铁板烧</div>
+                    <p class="food-desc">神户牛、松阪牛、近江牛三大和牛，雪花般的大理石纹在口中融化，是极致奢华的味觉体验。</p>
+                    <div class="food-price">¥ 5,000 - 30,000+</div>
+                </div>
+            </div>
+            <div class="food-card">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20takoyaki%20octopus%20balls%20street%20food%20sauce%20bonito%20flakes%20Osaka&image_size=landscape_4_3" alt="章鱼烧">
+                </div>
+                <div class="food-info">
+                    <h3 class="food-name">章鱼烧 Takoyaki</h3>
+                    <div class="food-type">B级美食 · 街头</div>
+                    <p class="food-desc">大阪发源的灵魂小吃，章鱼块、面糊、蛋黄酱、鲣鱼片，外焦里嫩，是路边摊最美的烟火气。</p>
+                    <div class="food-price">¥ 400 - 800</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 住宿推荐 -->
+    <section class="section stay-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">精选住宿 · Where to Stay</span>
+            <h2>从温泉旅馆到奢华酒店</h2>
+            <p>在榻榻米与摩登之间，体验日本式的贴心服务</p>
+        </div>
+        <div class="stay-grid">
+            <div class="stay-card">
+                <div class="stay-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kyoto%20traditional%20ryokan%20tatami%20room%20onsen%20spa%20zen%20garden%20view&image_size=landscape_4_3" alt="京都温泉旅馆">
+                    <span class="stay-rating">★ 4.9 · 顶级</span>
+                </div>
+                <div class="stay-info">
+                    <h3 class="stay-name">京都祇园温泉旅馆</h3>
+                    <div class="stay-loc">📍 京都 · 祇园地区</div>
+                    <div class="stay-features">
+                        <span>♨ 露天温泉</span>
+                        <span>🍱 怀石料理</span>
+                        <span>🏯 榻榻米房</span>
+                    </div>
+                    <div class="stay-price">¥ 45,000 <span>/ 晚起</span></div>
+                </div>
+            </div>
+            <div class="stay-card">
+                <div class="stay-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Tokyo%20luxury%20hotel%20Shinjuku%20skyline%20view%20modern%20suite%20window%20night%20city&image_size=landscape_4_3" alt="东京新宿酒店">
+                    <span class="stay-rating">★ 4.8 · 豪华</span>
+                </div>
+                <div class="stay-info">
+                    <h3 class="stay-name">东京新宿柏悦酒店</h3>
+                    <div class="stay-loc">📍 东京 · 新宿</div>
+                    <div class="stay-features">
+                        <span>🏙 高层城景</span>
+                        <span>🏊 无边泳池</span>
+                        <span>🍽 米其林餐厅</span>
+                    </div>
+                    <div class="stay-price">¥ 38,000 <span>/ 晚起</span></div>
+                </div>
+            </div>
+            <div class="stay-card">
+                <div class="stay-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Hakone%20ryokan%20Mt%20Fuji%20view%20private%20onsen%20bath%20futon%20bed%20tradition&image_size=landscape_4_3" alt="箱根温泉旅馆">
+                    <span class="stay-rating">★ 4.9 · 绝景</span>
+                </div>
+                <div class="stay-info">
+                    <h3 class="stay-name">箱根富士山景旅馆</h3>
+                    <div class="stay-loc">📍 神奈川 · 箱根</div>
+                    <div class="stay-features">
+                        <span>🗻 富士山景</span>
+                        <span>♨ 私汤温泉</span>
+                        <span>🍤 会席料理</span>
+                    </div>
+                    <div class="stay-price">¥ 52,000 <span>/ 晚起</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 实用信息 -->
+    <section class="section info-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">实用信息 · Travel Tips</span>
+            <h2>让您的日本之旅更顺畅</h2>
+            <p>签证、交通、礼仪，出行前的必读指南</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-icon">🌸</div>
+                <h3>最佳季节</h3>
+                <p>3-4月樱花、5月新绿、11月红叶、2月雪祭，各有独特的魅力</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">💴</div>
+                <h3>货币消费</h3>
+                <p>日元(JPY)，人均约¥15,000-25,000/天，支持银联/信用卡，现金备些</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🗣</div>
+                <h3>语言沟通</h3>
+                <p>日语为官方语言，大城市英语可用，翻译APP和手势交流很方便</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🔌</div>
+                <h3>电压插座</h3>
+                <p>100V，两脚扁插(A型)，两孔插座为主，需确认电器电压兼容</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🚅</div>
+                <h3>交通出行</h3>
+                <p>JR Pass、Suica西瓜卡、新干线贯穿全国，地铁公交极为便捷</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🙏</div>
+                <h3>参观礼仪</h3>
+                <p>入室脱鞋、神社净手、电车内静音、不边走边吃，尊重传统文化</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA 区域 -->
+    <section class="cta-section" id="newsletter">
+        <div class="cta-content">
+            <h2>日本在召唤您 <span>启程</span></h2>
+            <p>从樱花飘落的京都古寺到霓虹闪烁的东京街头，从怀石料理的精致到温泉旅馆的惬意，这个国家将让您流连忘返。</p>
+            <button class="cta-btn">立即预订行程</button>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>关于日本</h4>
+                <ul>
+                    <li><a href="#">国家概况</a></li>
+                    <li><a href="#">历史文化</a></li>
+                    <li><a href="#">节庆活动</a></li>
+                    <li><a href="#">旅游指南</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>旅行服务</h4>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="#">服务</a></li>
+                    <li><a href="#">租赁</a></li>
+                    <li><a href="#">行程定制</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>帮助中心</h4>
+                <ul>
+                    <li><a href="#">常见问题</a></li>
+                    <li><a href="#">联系客服</a></li>
+                    <li><a href="#">签证信息</a></li>
+                    <li><a href="#">保险服务</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>关注我们</h4>
+                <div class="social-links">
+                    <a href="#" title="微信">💬</a>
+                    <a href="#" title="微博">📱</a>
+                    <a href="#" title="小红书">📖</a>
+                    <a href="#" title="抖音">🎵</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2024 GoGlobe. 保留所有权利。
+        </div>
+    </footer>
+
+    <script>
+        // 导航栏滚动效果
+        const header = document.getElementById('heroHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        // 下拉菜单
+        document.querySelectorAll('.dropdown > a').forEach(toggle => {
+            toggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                toggle.parentElement.classList.toggle('active');
+            });
+        });
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown.active').forEach(d => d.classList.remove('active'));
+        });
+
+        // 滚动动画
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.scroll-animation').forEach(el => observer.observe(el));
+
+        // 移动端菜单点击外部关闭
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('mobileMenu');
+            if (!e.target.closest('.mobile-menu') && !e.target.closest('.mobile-menu-btn')) {
+                menu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

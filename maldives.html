@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>马尔代夫 - 人间天堂与海底秘境 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --mv-turquoise: #00CED1;
+            --mv-ocean: #008B8B;
+            --mv-sky: #87CEEB;
+            --mv-sand: #F4E4BC;
+            --mv-deep: #003366;
+            --mv-coral: #FF7F50;
+            --mv-lagoon: #48D1CC;
+            --mv-white: #ffffff;
+            --mv-navy: #001f3f;
+            --mv-gray: #6c757d;
+        }
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            overflow-x: hidden;
+            background: var(--mv-white);
+            color: var(--mv-navy);
+        }
+
+        .hero-header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 20px 40px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(0, 31, 63, 0.3); backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .hero-header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .hero-header.scrolled { background: rgba(0, 31, 63, 0.9); padding: 15px 40px; }
+        .logo {
+            font-size: 24px; font-weight: bold;
+            background: linear-gradient(135deg, var(--mv-turquoise), var(--mv-lagoon));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9); text-decoration: none; font-weight: 500;
+            position: relative; padding: 8px 16px;
+            background: rgba(0, 206, 209, 0.08); backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 206, 209, 0.3); border-radius: 20px;
+            transition: all 0.3s ease; font-size: 14px;
+        }
+        .nav-links a:hover {
+            background: rgba(0, 206, 209, 0.15); border-color: var(--mv-turquoise);
+            color: var(--mv-turquoise); box-shadow: 0 0 15px rgba(0, 206, 209, 0.2);
+        }
+        .dropdown { position: relative; }
+        .dropdown > a {
+            display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+            padding: 8px 16px; font-weight: 500; font-size: inherit; line-height: 1;
+            background: rgba(0, 206, 209, 0.08); backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 206, 209, 0.3); border-radius: 20px;
+            transition: all 0.3s ease; cursor: pointer; color: rgba(255, 255, 255, 0.9);
+        }
+        .dropdown > a:hover {
+            background: rgba(0, 206, 209, 0.15); border-color: var(--mv-turquoise);
+            color: var(--mv-turquoise);
+        }
+        .dropdown-content {
+            display: none; position: absolute; top: calc(100% + 15px); left: 0;
+            background: rgba(0, 31, 63, 0.75); backdrop-filter: blur(25px);
+            border: 1px solid rgba(0, 206, 209, 0.15); border-radius: 20px;
+            min-width: 180px; padding: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            z-index: 1001; animation: dropdownFadeIn 0.3s ease;
+        }
+        @keyframes dropdownFadeIn { from { opacity: 0; transform: translateY(-10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .dropdown.active .dropdown-content { display: block; }
+        .dropdown-content a {
+            display: flex; align-items: center; gap: 10px; padding: 12px 15px;
+            color: rgba(255, 255, 255, 0.85); text-decoration: none; border-radius: 12px;
+            transition: all 0.3s ease; font-size: 14px;
+        }
+        .dropdown-content a:hover { background: rgba(0, 206, 209, 0.15); color: var(--mv-turquoise); transform: translateX(5px); }
+        .auth-buttons { display: flex; gap: 15px; }
+        .btn { padding: 10px 25px; border-radius: 25px; font-weight: 600; border: none; cursor: pointer; font-size: 14px; transition: all 0.3s ease; }
+        .btn-primary { background: linear-gradient(135deg, var(--mv-turquoise), var(--mv-ocean)); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(0, 206, 209, 0.4); }
+        .btn-secondary { background: transparent; color: white; border: 2px solid var(--mv-turquoise); }
+        .btn-secondary:hover { background: var(--mv-turquoise); color: var(--mv-navy); }
+        .mobile-menu-btn { display: none; background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+        .mobile-menu { display: none; position: fixed; top: 80px; left: 20px; right: 20px; background: rgba(0, 31, 63, 0.95); backdrop-filter: blur(20px); border-radius: 20px; padding: 20px; z-index: 999; border: 1px solid rgba(0, 206, 209, 0.2); }
+        .mobile-menu.active { display: block; animation: dropdownFadeIn 0.3s ease; }
+        .mobile-menu a { display: block; padding: 12px 15px; color: white; text-decoration: none; border-radius: 10px; transition: all 0.3s ease; }
+        .mobile-menu a:hover { background: rgba(0, 206, 209, 0.15); color: var(--mv-turquoise); }
+
+        .back-btn {
+            position: fixed; top: 90px; left: 30px; z-index: 999;
+            display: flex; align-items: center; gap: 8px;
+            padding: 12px 24px; background: rgba(0, 31, 63, 0.55); backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 206, 209, 0.3); border-radius: 30px;
+            color: white; text-decoration: none; font-size: 14px; font-weight: 500;
+            transition: all 0.3s ease; cursor: pointer;
+        }
+        .back-btn:hover {
+            background: rgba(0, 206, 209, 0.15); border-color: var(--mv-turquoise);
+            transform: translateX(-5px); box-shadow: 0 5px 20px rgba(0, 206, 209, 0.2);
+        }
+        .back-btn .arrow { font-size: 18px; transition: transform 0.3s ease; }
+        .back-btn:hover .arrow { transform: translateX(-3px); }
+
+        .hero {
+            position: relative; height: 100vh;
+            background: linear-gradient(rgba(0, 31, 63, 0.25), rgba(0, 31, 63, 0.55)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20overwater%20bungalows%20crystal%20clear%20turquoise%20ocean%20tropical%20paradise%20sunset&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            background-attachment: fixed;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 31, 63, 0.2) 100%);
+        }
+        .hero-content { max-width: 900px; padding: 0 20px; animation: fadeInUp 1.2s ease; position: relative; z-index: 2; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 24px; margin-bottom: 25px;
+            background: rgba(0, 206, 209, 0.15); border: 1px solid rgba(0, 206, 209, 0.4);
+            border-radius: 30px; color: var(--mv-turquoise); font-size: 0.9rem; letter-spacing: 3px;
+            text-transform: uppercase; backdrop-filter: blur(10px);
+        }
+        .hero h1 {
+            font-size: 5rem; margin-bottom: 20px; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            font-weight: 700; line-height: 1.1; color: white;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--mv-turquoise), var(--mv-lagoon), var(--mv-sky));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero p {
+            font-size: 1.4rem; margin-bottom: 35px; color: rgba(255, 255, 255, 0.92);
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+        .hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .hero-btn {
+            padding: 16px 40px; font-size: 1.05rem; border: none; border-radius: 35px;
+            cursor: pointer; font-weight: 600; transition: all 0.3s ease;
+        }
+        .hero-btn.primary { background: linear-gradient(135deg, var(--mv-turquoise), var(--mv-ocean)); color: white; position: relative; }
+        .hero-btn.primary:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(0, 206, 209, 0.4); }
+        .hero-btn.primary::after {
+            content: ''; position: absolute; inset: -2px; border-radius: 35px;
+            border: 2px solid var(--mv-turquoise); opacity: 0;
+            animation: pulseRing 2s ease-out infinite;
+        }
+        @keyframes pulseRing { 0% { opacity: 0.6; transform: scale(1); } 100% { opacity: 0; transform: scale(1.1); } }
+        .hero-btn.secondary { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); color: white; border: 1px solid rgba(255, 255, 255, 0.25); }
+        .hero-btn.secondary:hover { background: rgba(255, 255, 255, 0.15); border-color: var(--mv-turquoise); }
+
+        .scroll-indicator {
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+            color: var(--mv-turquoise); font-size: 2rem; animation: bounce 2s infinite; z-index: 2;
+        }
+        @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        .section { padding: 100px 20px; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title .subtitle {
+            color: var(--mv-turquoise); font-size: 0.9rem; letter-spacing: 4px;
+            text-transform: uppercase; margin-bottom: 10px; font-weight: 600;
+        }
+        .section-title h2 { font-size: 2.8rem; color: var(--mv-navy); margin-bottom: 15px; font-weight: 700; }
+        .section-title p { color: #52525b; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        .scroll-animation { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .scroll-animation.visible { opacity: 1; transform: translateY(0); }
+
+        .culture-section { background: linear-gradient(180deg, #f0fbff, white); }
+        .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .culture-card {
+            background: white; border: 1px solid rgba(0, 206, 209, 0.15);
+            border-radius: 25px; overflow: hidden; transition: all 0.5s ease; position: relative;
+            box-shadow: 0 4px 20px rgba(0, 206, 209, 0.08);
+        }
+        .culture-card:hover { transform: translateY(-12px); border-color: rgba(0, 206, 209, 0.4); box-shadow: 0 25px 60px rgba(0, 206, 209, 0.15); }
+        .culture-image { height: 260px; overflow: hidden; position: relative; }
+        .culture-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .culture-card:hover .culture-image img { transform: scale(1.1); }
+        .culture-badge {
+            position: absolute; top: 15px; right: 15px;
+            background: linear-gradient(135deg, var(--mv-turquoise), var(--mv-ocean)); color: white;
+            padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700;
+        }
+        .culture-info { padding: 28px; }
+        .culture-category { color: var(--mv-turquoise); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; font-weight: 600; }
+        .culture-name { font-size: 1.6rem; color: var(--mv-navy); margin-bottom: 12px; }
+        .culture-desc { color: #52525b; line-height: 1.7; font-size: 0.95rem; }
+        .culture-link {
+            display: inline-flex; align-items: center; gap: 8px; margin-top: 18px;
+            color: var(--mv-turquoise); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+            transition: gap 0.3s ease;
+        }
+        .culture-link:hover { gap: 15px; }
+
+        .attractions-section { background: white; }
+        .attractions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+        .attraction-card {
+            position: relative; height: 380px; border-radius: 25px; overflow: hidden; cursor: pointer;
+            transition: all 0.5s ease; border: 1px solid rgba(0, 206, 209, 0.15);
+        }
+        .attraction-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0,0,0,0.15); border-color: rgba(0, 206, 209, 0.3); }
+        .attraction-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .attraction-card:hover img { transform: scale(1.1); }
+        .attraction-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0; padding: 30px;
+            background: linear-gradient(transparent, rgba(0, 31, 63, 0.95));
+            transition: padding 0.4s ease;
+        }
+        .attraction-card:hover .attraction-overlay { padding-bottom: 40px; }
+        .attraction-overlay .tag {
+            display: inline-block; padding: 4px 12px; margin-bottom: 10px;
+            background: rgba(0, 206, 209, 0.25); border: 1px solid rgba(0, 206, 209, 0.4);
+            border-radius: 15px; color: var(--mv-turquoise); font-size: 0.75rem;
+        }
+        .attraction-overlay h3 { color: white; font-size: 1.5rem; margin-bottom: 8px; }
+        .attraction-overlay p { color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; }
+
+        .stats-section {
+            background: linear-gradient(135deg, var(--mv-deep), var(--mv-navy));
+            padding: 70px 20px; position: relative; overflow: hidden;
+        }
+        .stats-section::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20aerial%20view%20coral%20reef%20atolls%20turquoise%20lagoon%20islands&image_size=landscape_16_9') center/cover;
+            opacity: 0.08;
+        }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+        .stat-item { padding: 20px; }
+        .stat-item .value { font-size: 3.2rem; color: var(--mv-turquoise); font-weight: 700; margin-bottom: 8px; text-shadow: 0 2px 10px rgba(0, 206, 209, 0.3); }
+        .stat-item .label { font-size: 1rem; color: rgba(255, 255, 255, 0.85); }
+
+        .itinerary-section { background: white; }
+        .itinerary-container { max-width: 900px; margin: 0 auto; }
+        .itinerary-day {
+            display: flex; gap: 30px; margin-bottom: 30px; align-items: flex-start;
+            background: white; border: 1px solid rgba(0, 206, 209, 0.12);
+            border-radius: 25px; padding: 30px; transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(0, 206, 209, 0.05);
+        }
+        .itinerary-day:hover { border-color: rgba(0, 206, 209, 0.3); transform: translateX(10px); box-shadow: 0 15px 40px rgba(0, 206, 209, 0.1); }
+        .day-number {
+            flex-shrink: 0; width: 70px; height: 70px;
+            background: linear-gradient(135deg, var(--mv-turquoise), var(--mv-ocean));
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; font-weight: 700; color: white;
+            box-shadow: 0 8px 25px rgba(0, 206, 209, 0.3);
+        }
+        .day-content h3 { color: var(--mv-navy); font-size: 1.4rem; margin-bottom: 10px; }
+        .day-content .day-tag { color: var(--mv-turquoise); font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
+        .day-content p { color: #52525b; line-height: 1.7; }
+        .day-activities { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+        .day-activities span {
+            padding: 4px 12px; background: rgba(0, 206, 209, 0.1); border: 1px solid rgba(0, 206, 209, 0.2);
+            border-radius: 15px; color: var(--mv-ocean); font-size: 0.8rem;
+        }
+
+        .food-section { background: #f0fbff; }
+        .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; max-width: 1100px; margin: 0 auto; }
+        .food-card {
+            background: white; border: 1px solid rgba(0, 206, 209, 0.1);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s ease;
+        }
+        .food-card:hover { transform: translateY(-8px); border-color: rgba(0, 206, 209, 0.2); box-shadow: 0 20px 45px rgba(0, 206, 209, 0.1); }
+        .food-image { height: 200px; overflow: hidden; }
+        .food-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .food-card:hover .food-image img { transform: scale(1.1); }
+        .food-info { padding: 22px; }
+        .food-name { font-size: 1.3rem; color: var(--mv-navy); margin-bottom: 6px; }
+        .food-type { color: var(--mv-turquoise); font-size: 0.85rem; margin-bottom: 10px; font-weight: 600; }
+        .food-desc { color: #52525b; font-size: 0.9rem; line-height: 1.6; }
+        .food-price { color: var(--mv-ocean); font-size: 1.1rem; font-weight: 700; margin-top: 12px; }
+
+        .stay-section { background: white; }
+        .stay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .stay-card {
+            background: white; border: 1px solid rgba(0, 206, 209, 0.15);
+            border-radius: 25px; overflow: hidden; transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(0, 206, 209, 0.08);
+        }
+        .stay-card:hover { transform: translateY(-10px); border-color: rgba(0, 206, 209, 0.3); box-shadow: 0 25px 55px rgba(0, 206, 209, 0.15); }
+        .stay-image { height: 220px; overflow: hidden; position: relative; }
+        .stay-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .stay-card:hover .stay-image img { transform: scale(1.08); }
+        .stay-rating {
+            position: absolute; top: 15px; left: 15px;
+            background: linear-gradient(135deg, var(--mv-turquoise), var(--mv-ocean)); color: white;
+            padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700;
+        }
+        .stay-info { padding: 25px; }
+        .stay-name { font-size: 1.5rem; color: var(--mv-navy); margin-bottom: 8px; }
+        .stay-loc { color: var(--mv-turquoise); font-size: 0.9rem; margin-bottom: 12px; }
+        .stay-features { display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 15px; }
+        .stay-features span { color: #52525b; font-size: 0.85rem; }
+        .stay-price { color: var(--mv-ocean); font-size: 1.4rem; font-weight: 700; }
+        .stay-price span { font-size: 0.85rem; color: #a1a1aa; font-weight: normal; }
+
+        .info-section { background: #f0fbff; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; max-width: 1000px; margin: 0 auto; }
+        .info-card {
+            background: white; border: 1px solid rgba(0, 206, 209, 0.1);
+            border-radius: 20px; padding: 30px; text-align: center; transition: all 0.4s ease;
+        }
+        .info-card:hover { transform: translateY(-5px); border-color: rgba(0, 206, 209, 0.25); box-shadow: 0 15px 35px rgba(0, 206, 209, 0.1); }
+        .info-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .info-card h3 { color: var(--mv-navy); font-size: 1.2rem; margin-bottom: 10px; }
+        .info-card p { color: #52525b; font-size: 0.9rem; line-height: 1.6; }
+
+        .cta-section {
+            position: relative; padding: 120px 20px; text-align: center;
+            background: linear-gradient(rgba(0, 31, 63, 0.7), rgba(0, 31, 63, 0.8)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20underwater%20hotel%20room%20ocean%20view%20luxury%20tropical%20fish&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+            background-attachment: fixed;
+        }
+        .cta-content { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
+        .cta-section h2 { font-size: 2.8rem; color: white; margin-bottom: 20px; }
+        .cta-section h2 span { background: linear-gradient(135deg, var(--mv-turquoise), var(--mv-lagoon)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .cta-section p { color: rgba(255, 255, 255, 0.85); font-size: 1.1rem; margin-bottom: 35px; line-height: 1.7; }
+        .cta-btn {
+            display: inline-block; padding: 18px 50px; font-size: 1.1rem; font-weight: 600;
+            background: linear-gradient(135deg, var(--mv-turquoise), var(--mv-ocean)); color: white;
+            border: none; border-radius: 35px; cursor: pointer; text-decoration: none;
+            transition: all 0.3s ease; box-shadow: 0 8px 30px rgba(0, 206, 209, 0.4);
+        }
+        .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 45px rgba(0, 206, 209, 0.5); }
+
+        .footer { background: var(--mv-navy); padding: 60px 40px 30px; color: rgba(255, 255, 255, 0.7); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto 40px; }
+        .footer-col h4 { color: white; font-size: 1.1rem; margin-bottom: 20px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a { color: rgba(255, 255, 255, 0.65); text-decoration: none; transition: color 0.3s ease; font-size: 0.9rem; }
+        .footer-col a:hover { color: var(--mv-turquoise); }
+        .social-links { display: flex; gap: 15px; }
+        .social-links a {
+            width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(0, 206, 209, 0.2);
+            border-radius: 50%; transition: all 0.3s ease;
+        }
+        .social-links a:hover { background: rgba(0, 206, 209, 0.15); border-color: var(--mv-turquoise); transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.85rem; }
+
+        img { animation: fadeIn 0.8s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        @media (max-width: 768px) {
+            .hero-header { padding: 15px 20px; }
+            .hero-header nav, .auth-buttons { display: none; }
+            .mobile-menu-btn { display: block; }
+            .back-btn { top: 75px; left: 15px; padding: 10px 18px; font-size: 12px; }
+            .hero h1 { font-size: 3rem; }
+            .hero p { font-size: 1.1rem; }
+            .section-title h2 { font-size: 2rem; }
+            .itinerary-day { flex-direction: column; gap: 15px; }
+            .section { padding: 60px 15px; }
+            .footer { padding: 40px 20px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero-header" id="heroHeader">
+        <div class="logo">✈ GoGlobe</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">搜索</a></li>
+                <li><a href="index.html#destinations">目的地</a></li>
+                <li><a href="index.html#services">服务</a></li>
+                <li class="dropdown">
+                    <a>租赁 ▼</a>
+                    <div class="dropdown-content">
+                        <a href="#">🚗 租车</a>
+                        <a href="#">🏨 公寓</a>
+                        <a href="#">🚲 骑行</a>
+                        <a href="#">🎿 装备</a>
+                    </div>
+                </li>
+                <li><a href="#">评论</a></li>
+                <li><a href="#newsletter">订阅</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <button class="btn btn-secondary">登录</button>
+            <button class="btn btn-primary">注册</button>
+        </div>
+        <button class="mobile-menu-btn" onclick="document.getElementById('mobileMenu').classList.toggle('active')">☰</button>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">首页</a>
+        <a href="index.html#destinations">目的地</a>
+        <a href="index.html#services">服务</a>
+        <a href="#">评论</a>
+        <a href="#newsletter">订阅</a>
+        <a href="#">登录</a>
+        <a href="#">注册</a>
+    </div>
+
+    <a href="index.html" class="back-btn">
+        <span class="arrow">←</span> 返回首页
+    </a>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">马尔代夫 · Maldives</span>
+            <h1>马尔代夫 <span>Maldives</span></h1>
+            <p>从水上别墅到海底餐厅，从白色沙滩到珊瑚礁潜水，人间天堂的极致体验</p>
+            <div class="hero-btns">
+                <button class="hero-btn primary">开启旅程</button>
+                <button class="hero-btn secondary">探索攻略</button>
+            </div>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <section class="section culture-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">群岛瑰宝 · Island Gems</span>
+            <h2>印度洋上的珍珠</h2>
+            <p>1192个珊瑚岛组成的群岛国家，世界最奢华的度假胜地</p>
+        </div>
+        <div class="culture-grid">
+            <div class="culture-card">
+                <div class="culture-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20overwater%20villa%20with%20glass%20floor%20turquoise%20ocean%20luxury%20resort&image_size=landscape_4_3" alt="水上别墅">
+                    <span class="culture-badge">奢华住宿</span>
+                </div>
+                <div class="culture-info">
+                    <div class="culture-category">住宿 · Stay</div>
+                    <h3 class="culture-name">水上别墅 Overwater Villa</h3>
+                    <p class="culture-desc">建于环礁之上的玻璃地板别墅，推窗即见珊瑚礁和热带鱼，马尔代夫的标志性体验。</p>
+                    <a href="#" class="culture-link">了解更多 →</a>
+                </div>
+            </div>
+            <div class="culture-card">
+                <div class="culture-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20snorkeling%20diving%20coral%20reef%20tropical%20fish%20crystal%20clear%20water&image_size=landscape_4_3" alt="潜水胜地">
+                    <span class="culture-badge">海底世界</span>
+                </div>
+                <div class="culture-info">
+                    <div class="culture-category">海洋 · Ocean</div>
+                    <h3 class="culture-name">潜水与浮潜 Diving & Snorkeling</h3>
+                    <p class="culture-desc">全球顶级潜水胜地，1000多种鱼类、200多种珊瑚，与魔鬼鱼、鲸鲨共游。</p>
+                    <a href="#" class="culture-link">了解更多 →</a>
+                </div>
+            </div>
+            <div class="culture-card">
+                <div class="culture-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20underwater%20restaurant%20glass%20aquarium%20tropical%20fish%20luxury%20dining&image_size=landscape_4_3" alt="海底餐厅">
+                    <span class="culture-badge">独特体验</span>
+                </div>
+                <div class="culture-info">
+                    <div class="culture-category">美食 · Dining</div>
+                    <h3 class="culture-name">海底餐厅 Underwater Restaurant</h3>
+                    <p class="culture-desc">全透明玻璃海底餐厅，与2000多条鱼共进晚餐，全球独一无二的用餐体验。</p>
+                    <a href="#" class="culture-link">了解更多 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section attractions-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">精选环礁 · Top Atolls</span>
+            <h2>畅游马尔代夫各环礁</h2>
+            <p>从北部的奢华度假岛到南部的原始珊瑚礁，每个环礁都有独特魅力</p>
+        </div>
+        <div class="attractions-grid">
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20North%20Male%20Atoll%20luxury%20resort%20overwater%20bungalows%20turquoise&image_size=landscape_4_3" alt="北马累环礁">
+                <div class="attraction-overlay">
+                    <span class="tag">热门</span>
+                    <h3>北马累环礁 North Malé Atoll</h3>
+                    <p>最繁忙的环礁，云集全球顶级度假村，距马累仅20分钟快艇</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20South%20Ari%20Atoll%20house%20reef%20whale%20shark%20diving%20snorkeling&image_size=landscape_4_3" alt="南阿里环礁">
+                <div class="attraction-overlay">
+                    <span class="tag">潜水</span>
+                    <h3>南阿里环礁 South Ari Atoll</h3>
+                    <p>世界最佳潜水地之一，常年可以看到鲸鲨和魔鬼鱼</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20Baa%20Atoll%20biosphere%20reserve%20coral%20reef%20tropical%20paradise&image_size=landscape_4_3" alt="芭环礁">
+                <div class="attraction-overlay">
+                    <span class="tag">自然</span>
+                    <h3>芭环礁 Baa Atoll</h3>
+                    <p>联合国生物圈保护区，海龟、海豚、珊瑚礁原始生态</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20Raa%20Atoll%20sand%20bank%20picnic%20island%20deserted%20beach&image_size=landscape_4_3" alt="拉环礁">
+                <div class="attraction-overlay">
+                    <span class="tag">静谧</span>
+                    <h3>拉环礁 Raa Atoll</h3>
+                    <p>马尔代夫最大的环礁，原始海岛文化，人迹罕至的白沙滩</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20Faafu%20Atoll%20luxury%20resort%20house%20reef%20snorkeling&image_size=landscape_4_3" alt="法环礁">
+                <div class="attraction-overlay">
+                    <span class="tag">度假</span>
+                    <h3>法环礁 Faafu Atoll</h3>
+                    <p>新兴度假环礁，奢华度假村聚集地，清净私密</p>
+                </div>
+            </div>
+            <div class="attraction-card">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20Addu%20Atoll%20southernmost%20islands%20unique%20culture%20heritage&image_size=landscape_4_3" alt="阿杜环礁">
+                <div class="attraction-overlay">
+                    <span class="tag">文化</span>
+                    <h3>阿杜环礁 Addu Atoll</h3>
+                    <p>最南端的环礁，独特的文化传统，英国皇家海军历史</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="value">1,192</div>
+                <div class="label">珊瑚岛屿</div>
+            </div>
+            <div class="stat-item">
+                <div class="value">26</div>
+                <div class="label">环礁数量</div>
+            </div>
+            <div class="stat-item">
+                <div class="value">1,000+</div>
+                <div class="label">海洋物种</div>
+            </div>
+            <div class="stat-item">
+                <div class="value">1,200km</div>
+                <div class="label">南北延伸</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section itinerary-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">7日经典行程 · Classic Itinerary</span>
+            <h2>马尔代夫蜜月之旅</h2>
+            <p>从抵达马累到水上别墅，沉浸式体验印度洋的极致魅力</p>
+        </div>
+        <div class="itinerary-container">
+            <div class="itinerary-day">
+                <div class="day-number">1</div>
+                <div class="day-content">
+                    <div class="day-tag">抵达马累 · Malé</div>
+                    <h3>初到天堂</h3>
+                    <p>抵达马累国际机场，水飞或快艇转机至度假岛，入住水上别墅，傍晚沙滩漫步欣赏日落。</p>
+                    <div class="day-activities">
+                        <span>水飞转机</span>
+                        <span>入住别墅</span>
+                        <span>日落沙滩</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">2</div>
+                <div class="day-content">
+                    <div class="day-tag">度假村 · Resort</div>
+                    <h3>海上活动日</h3>
+                    <p>上午浮潜看珊瑚礁，下午海钓或独木舟，晚上星空沙滩电影，享受全包度假村美食。</p>
+                    <div class="day-activities">
+                        <span>浮潜</span>
+                        <span>海钓</span>
+                        <span>沙滩电影</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">3</div>
+                <div class="day-content">
+                    <div class="day-tag">潜水 · Diving</div>
+                    <h3>海底世界探索</h3>
+                    <p>上午PADI认证潜水或浮潜，与魔鬼鱼、海龟共游，下午海底餐厅午餐。</p>
+                    <div class="day-activities">
+                        <span>体验潜水</span>
+                        <span>海底餐厅</span>
+                        <span>魔鬼鱼共游</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">4</div>
+                <div class="day-content">
+                    <div class="day-tag">当地文化 · Local</div>
+                    <h3>岛屿文化体验</h3>
+                    <p>上午访问当地岛屿，了解马尔代夫文化，下午海豚游船，晚上星空晚餐。</p>
+                    <div class="day-activities">
+                        <span>岛屿观光</span>
+                        <span>海豚游船</span>
+                        <span>星空晚餐</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">5</div>
+                <div class="day-content">
+                    <div class="day-tag">水上活动 · Water</div>
+                    <h3>肾上腺素日</h3>
+                    <p>上午水上摩托艇或帆板，下午双体船航行，晚上香槟沙滩晚宴。</p>
+                    <div class="day-activities">
+                        <span>水上摩托</span>
+                        <span>双体船</span>
+                        <span>沙滩晚宴</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">6</div>
+                <div class="day-content">
+                    <div class="day-tag">放松 · Relax</div>
+                    <h3>SPA与终极放松</h3>
+                    <p>上午全身体验SPA，下午私人海滩时间，晚上香槟晚餐和星空观赏。</p>
+                    <div class="day-activities">
+                        <span>水上SPA</span>
+                        <span>私人海滩</span>
+                        <span>星空晚餐</span>
+                    </div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-number">7</div>
+                <div class="day-content">
+                    <div class="day-tag">返程 · Departure</div>
+                    <h3>告别天堂</h3>
+                    <p>上午最后浮潜，水飞回马累机场，结束难忘的马尔代夫之旅。</p>
+                    <div class="day-activities">
+                        <span>最后浮潜</span>
+                        <span>水飞返程</span>
+                        <span>机场离开</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section food-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">美食精选 · Dining</span>
+            <h2>从海底餐厅到星空晚餐</h2>
+            <p>马尔代夫的美食体验同样奢华，涵盖全球各种风味</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20fresh%20seafood%20grilled%20lobster%20tropical%20fish%20gourmet%20beach%20dinner&image_size=landscape_4_3" alt="海鲜大餐">
+                </div>
+                <div class="food-info">
+                    <h3 class="food-name">海鲜大餐 Seafood Platter</h3>
+                    <div class="food-type">特色 · 海鲜</div>
+                    <p class="food-desc">新鲜龙虾、金枪鱼、石斑鱼，印度洋海鲜的极致美味。</p>
+                    <div class="food-price">USD 80 - 150</div>
+                </div>
+            </div>
+            <div class="food-card">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldivian%20garudhiya%20traditional%20fish%20soup%20coconut%20tropical%20herbs&image_size=landscape_4_3" alt="马尔代夫鱼汤">
+                </div>
+                <div class="food-info">
+                    <h3 class="food-name">马尔代夫鱼汤 Garudhiya</h3>
+                    <div class="food-type">传统 · 国菜</div>
+                    <p class="food-desc">马尔代夫国菜，椰奶煮鱼配米饭，岛上居民日常主食。</p>
+                    <div class="food-price">USD 15 - 30</div>
+                </div>
+            </div>
+            <div class="food-card">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20underwater%20restaurant%20dining%20glass%20tank%20fish%20luxury&image_size=landscape_4_3" alt="海底餐厅">
+                </div>
+                <div class="food-info">
+                    <h3 class="food-name">海底餐厅晚餐</h3>
+                    <div class="food-type">独特 · 体验</div>
+                    <p class="food-desc">全玻璃海底餐厅，与2000条鱼共进晚餐，马尔代夫独家体验。</p>
+                    <div class="food-price">USD 250+</div>
+                </div>
+            </div>
+            <div class="food-card">
+                <div class="food-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20beach%20dinner%20sunset%20candlelight%20tropical%20romantic%20dining&image_size=landscape_4_3" alt="沙滩晚宴">
+                </div>
+                <div class="food-info">
+                    <h3 class="food-name">沙滩烛光晚宴</h3>
+                    <div class="food-type">浪漫 · 沙滩</div>
+                    <p class="food-desc">私人沙滩烛光晚餐，香槟配热带水果，浪漫至极。</p>
+                    <div class="food-price">USD 150 - 300</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section stay-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">精选住宿 · Where to Stay</span>
+            <h2>从水上别墅到海底套房</h2>
+            <p>体验马尔代夫的极致奢华与私密</p>
+        </div>
+        <div class="stay-grid">
+            <div class="stay-card">
+                <div class="stay-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Soneva%20Fushi%20Maldives%20luxury%20resort%20overwater%20villa%20private%20beach&image_size=landscape_4_3" alt="索尼娃富士">
+                    <span class="stay-rating">★ 5.0 · 顶级</span>
+                </div>
+                <div class="stay-info">
+                    <h3 class="stay-name">索尼娃富士 Soneva Fushi</h3>
+                    <div class="stay-loc">📍 芭环礁 · 私人岛屿</div>
+                    <div class="stay-features">
+                        <span>🏝 私人岛</span>
+                        <span>🏊 水上泳池</span>
+                        <span>🍽 米其林</span>
+                    </div>
+                    <div class="stay-price">USD 2,800 <span>/ 晚起</span></div>
+                </div>
+            </div>
+            <div class="stay-card">
+                <div class="stay-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20Four%20Seasons%20landaa%20giraavaru%20luxury%20resort%20overwater%20bungalow&image_size=landscape_4_3" alt="四季度假村">
+                    <span class="stay-rating">★ 4.9 · 经典</span>
+                </div>
+                <div class="stay-info">
+                    <h3 class="stay-name">马尔代夫四季度假村</h3>
+                    <div class="stay-loc">📍 北马累环礁</div>
+                    <div class="stay-features">
+                        <span>🏖 沙滩别墅</span>
+                        <span>🌊 水上别墅</span>
+                        <span>🏊 泳池别墅</span>
+                    </div>
+                    <div class="stay-price">USD 1,500 <span>/ 晚起</span></div>
+                </div>
+            </div>
+            <div class="stay-card">
+                <div class="stay-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20Conrad%20Rangali%20island%20luxury%20underwater%20hotel%20suite&image_size=landscape_4_3" alt="港丽岛">
+                    <span class="stay-rating">★ 4.8 · 特色</span>
+                </div>
+                <div class="stay-info">
+                    <h3 class="stay-name">港丽岛 Conrad Rangali</h3>
+                    <div class="stay-loc">📍 南阿里环礁</div>
+                    <div class="stay-features">
+                        <span>🌊 海底套房</span>
+                        <span>🐠 潜水中心</span>
+                        <span>🍽 海底餐厅</span>
+                    </div>
+                    <div class="stay-price">USD 1,800 <span>/ 晚起</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section info-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">实用信息 · Practical Tips</span>
+            <h2>让您的马尔代夫之旅更顺畅</h2>
+            <p>签证、交通、气候，出行前的必读指南</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-icon">☀️</div>
+                <h3>最佳季节</h3>
+                <p>11-4月旱季晴朗，5-10月雨季但海水清澈，全年适合</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">💵</div>
+                <h3>货币消费</h3>
+                <p>美元通用，马尔代夫拉菲亚(MVR)，度假村基本全包</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🗣️</div>
+                <h3>语言</h3>
+                <p>迪维希语官方语言，英语在度假村通用</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🔌</div>
+                <h3>电压插座</h3>
+                <p>230V，英标三方型(G型)，部分别墅有USB</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">✈️</div>
+                <h3>交通出行</h3>
+                <p>马累国际机场转机，水飞/快艇/内飞至各岛</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">📋</div>
+                <h3>签证信息</h3>
+                <p>中国公民免签30天，有效期6个月以上护照</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="newsletter">
+        <div class="cta-content">
+            <h2>天堂之旅 <span>启程</span></h2>
+            <p>从水上别墅的晨光到海底餐厅的晚餐，从珊瑚礁的浮潜到星空下的SPA，马尔代夫将给您带来一生难忘的体验。</p>
+            <button class="cta-btn">立即预订行程</button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>关于马尔代夫</h4>
+                <ul>
+                    <li><a href="#">国家概况</a></li>
+                    <li><a href="#">环礁介绍</a></li>
+                    <li><a href="#">文化传统</a></li>
+                    <li><a href="#">旅游指南</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>旅行服务</h4>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="#">服务</a></li>
+                    <li><a href="#">租赁</a></li>
+                    <li><a href="#">行程定制</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>帮助中心</h4>
+                <ul>
+                    <li><a href="#">常见问题</a></li>
+                    <li><a href="#">联系客服</a></li>
+                    <li><a href="#">签证信息</a></li>
+                    <li><a href="#">保险服务</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>关注我们</h4>
+                <div class="social-links">
+                    <a href="#" title="微信">💬</a>
+                    <a href="#" title="微博">📱</a>
+                    <a href="#" title="小红书">📖</a>
+                    <a href="#" title="抖音">🎵</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2024 GoGlobe. 保留所有权利。
+        </div>
+    </footer>
+
+    <script>
+        const header = document.getElementById('heroHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        document.querySelectorAll('.dropdown > a').forEach(toggle => {
+            toggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                toggle.parentElement.classList.toggle('active');
+            });
+        });
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown.active').forEach(d => d.classList.remove('active'));
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.scroll-animation').forEach(el => observer.observe(el));
+
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('mobileMenu');
+            if (!e.target.closest('.mobile-menu') && !e.target.closest('.mobile-menu-btn')) {
+                menu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

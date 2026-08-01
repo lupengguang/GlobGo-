@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>万豪国际酒店 - 全球奢华酒店品牌 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --marriott-wine: #722F37;
+            --marriott-rose: #B76E79;
+            --marriott-cream: #FBF7F4;
+            --marriott-gold: #C9A962;
+            --marriott-dark: #2C1810;
+            --marriott-light: #FDF8F5;
+            --marriott-accent: #D4A5A5;
+            --marriott-deep: #5A242A;
+        }
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            overflow-x: hidden;
+            background: var(--marriott-cream);
+            color: var(--marriott-dark);
+        }
+
+        .hero-header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 20px 40px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(114, 47, 55, 0.35); backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .hero-header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .hero-header.scrolled { background: rgba(114, 47, 55, 0.95); padding: 15px 40px; }
+        .logo {
+            font-size: 24px; font-weight: bold;
+            background: linear-gradient(135deg, var(--marriott-rose), var(--marriott-wine));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9); text-decoration: none; font-weight: 500;
+            position: relative; padding: 8px 16px;
+            background: rgba(183, 110, 121, 0.08); backdrop-filter: blur(10px);
+            border: 1px solid rgba(183, 110, 121, 0.3); border-radius: 20px;
+            transition: all 0.3s ease; font-size: 14px;
+        }
+        .nav-links a:hover {
+            background: rgba(183, 110, 121, 0.18); border-color: var(--marriott-rose);
+            color: var(--marriott-rose); box-shadow: 0 0 15px rgba(183, 110, 121, 0.2);
+        }
+        .dropdown { position: relative; }
+        .dropdown > a {
+            display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+            padding: 8px 16px; font-weight: 500; font-size: inherit; line-height: 1;
+            background: rgba(183, 110, 121, 0.08); backdrop-filter: blur(10px);
+            border: 1px solid rgba(183, 110, 121, 0.3); border-radius: 20px;
+            transition: all 0.3s ease; cursor: pointer; color: rgba(255, 255, 255, 0.9);
+        }
+        .dropdown > a:hover {
+            background: rgba(183, 110, 121, 0.18); border-color: var(--marriott-rose);
+            color: var(--marriott-rose);
+        }
+        .dropdown-content {
+            display: none; position: absolute; top: calc(100% + 15px); left: 0;
+            background: rgba(90, 36, 42, 0.8); backdrop-filter: blur(25px);
+            border: 1px solid rgba(183, 110, 121, 0.15); border-radius: 20px;
+            min-width: 180px; padding: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            z-index: 1001; animation: dropdownFadeIn 0.3s ease;
+        }
+        @keyframes dropdownFadeIn { from { opacity: 0; transform: translateY(-10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .dropdown.active .dropdown-content { display: block; }
+        .dropdown-content a {
+            display: flex; align-items: center; gap: 10px; padding: 12px 15px;
+            color: rgba(255, 255, 255, 0.85); text-decoration: none; border-radius: 12px;
+            transition: all 0.3s ease; font-size: 14px; border: none; background: transparent;
+        }
+        .dropdown-content a:hover { background: rgba(183, 110, 121, 0.2); color: var(--marriott-rose); transform: translateX(5px); }
+        .auth-buttons { display: flex; gap: 15px; }
+        .btn { padding: 10px 25px; border-radius: 25px; font-weight: 600; border: none; cursor: pointer; font-size: 14px; transition: all 0.3s ease; }
+        .btn-primary { background: linear-gradient(135deg, var(--marriott-rose), var(--marriott-wine)); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(183, 110, 121, 0.4); }
+        .btn-secondary { background: transparent; color: white; border: 2px solid var(--marriott-rose); }
+        .btn-secondary:hover { background: var(--marriott-rose); color: white; }
+        .mobile-menu-btn { display: none; background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+        .mobile-menu { display: none; position: fixed; top: 80px; left: 20px; right: 20px; background: rgba(90, 36, 42, 0.95); backdrop-filter: blur(20px); border-radius: 20px; padding: 20px; z-index: 999; border: 1px solid rgba(183, 110, 121, 0.2); }
+        .mobile-menu.active { display: block; animation: dropdownFadeIn 0.3s ease; }
+        .mobile-menu a { display: block; padding: 12px 15px; color: white; text-decoration: none; border-radius: 10px; transition: all 0.3s ease; }
+        .mobile-menu a:hover { background: rgba(183, 110, 121, 0.2); color: var(--marriott-rose); }
+
+        .back-btn {
+            position: fixed; top: 90px; left: 30px; z-index: 999;
+            display: flex; align-items: center; gap: 8px;
+            padding: 12px 24px; background: rgba(114, 47, 55, 0.6); backdrop-filter: blur(15px);
+            border: 1px solid rgba(183, 110, 121, 0.3); border-radius: 30px;
+            color: white; text-decoration: none; font-size: 14px; font-weight: 500;
+            transition: all 0.3s ease; cursor: pointer;
+        }
+        .back-btn:hover {
+            background: rgba(183, 110, 121, 0.18); border-color: var(--marriott-rose);
+            transform: translateX(-5px); box-shadow: 0 5px 20px rgba(183, 110, 121, 0.2);
+        }
+        .back-btn .arrow { font-size: 18px; transition: transform 0.3s ease; }
+        .back-btn:hover .arrow { transform: translateX(-3px); }
+
+        .hero {
+            position: relative; height: 100vh;
+            background: linear-gradient(rgba(114, 47, 55, 0.45), rgba(90, 36, 42, 0.7)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Marriott%20luxury%20hotel%20grand%20lobby%20chandelier%20wine%20rose%20elegant%20interior%205%20star&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            background-attachment: fixed;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(114, 47, 55, 0.3) 100%);
+        }
+        .hero-content { max-width: 900px; padding: 0 20px; animation: fadeInUp 1.2s ease; position: relative; z-index: 2; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 24px; margin-bottom: 25px;
+            background: rgba(183, 110, 121, 0.18); border: 1px solid rgba(183, 110, 121, 0.4);
+            border-radius: 30px; color: var(--marriott-rose); font-size: 0.9rem; letter-spacing: 3px;
+            text-transform: uppercase; backdrop-filter: blur(10px);
+        }
+        .hero h1 {
+            font-size: 5rem; margin-bottom: 20px; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            font-weight: 700; line-height: 1.1; color: white;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--marriott-rose), #E8B4B8, var(--marriott-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero p {
+            font-size: 1.4rem; margin-bottom: 35px; color: rgba(255, 255, 255, 0.9);
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+        .hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .hero-btn {
+            padding: 16px 40px; font-size: 1.05rem; border: none; border-radius: 35px;
+            cursor: pointer; font-weight: 600; transition: all 0.3s ease; text-decoration: none;
+            display: inline-block;
+        }
+        .hero-btn.primary { background: linear-gradient(135deg, var(--marriott-rose), var(--marriott-wine)); color: white; position: relative; }
+        .hero-btn.primary:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(183, 110, 121, 0.4); }
+        .hero-btn.primary::after {
+            content: ''; position: absolute; inset: -2px; border-radius: 35px;
+            border: 2px solid var(--marriott-rose); opacity: 0;
+            animation: pulseRing 2s ease-out infinite;
+        }
+        @keyframes pulseRing { 0% { opacity: 0.6; transform: scale(1); } 100% { opacity: 0; transform: scale(1.1); } }
+        .hero-btn.secondary { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); color: white; border: 1px solid rgba(255, 255, 255, 0.25); }
+        .hero-btn.secondary:hover { background: rgba(255, 255, 255, 0.15); border-color: var(--marriott-rose); }
+
+        .scroll-indicator {
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+            color: var(--marriott-rose); font-size: 2rem; animation: bounce 2s infinite; z-index: 2;
+        }
+        @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        .section { padding: 100px 20px; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title .subtitle {
+            color: var(--marriott-rose); font-size: 0.9rem; letter-spacing: 4px;
+            text-transform: uppercase; margin-bottom: 10px; font-weight: 600;
+        }
+        .section-title h2 { font-size: 2.8rem; color: var(--marriott-dark); margin-bottom: 15px; font-weight: 700; }
+        .section-title p { color: #6B5B5B; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        .scroll-animation { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .scroll-animation.visible { opacity: 1; transform: translateY(0); }
+
+        .about-section { background: linear-gradient(180deg, var(--marriott-cream), white); }
+        .about-wrapper { max-width: 1200px; margin: 0 auto; }
+        .about-two-col {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 50px;
+            align-items: center; margin-bottom: 60px;
+        }
+        .about-text h3 {
+            font-size: 2rem; color: var(--marriott-wine); margin-bottom: 20px; font-weight: 700;
+        }
+        .about-text p {
+            color: #5A4A4A; line-height: 1.8; font-size: 1rem; margin-bottom: 15px;
+        }
+        .about-image {
+            height: 400px; border-radius: 25px; overflow: hidden;
+            box-shadow: 0 20px 60px rgba(114, 47, 55, 0.15);
+            border: 1px solid rgba(183, 110, 121, 0.15);
+        }
+        .about-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .about-image:hover img { transform: scale(1.05); }
+        .features-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px;
+        }
+        .feature-card {
+            background: white; border: 1px solid rgba(183, 110, 121, 0.15);
+            border-radius: 20px; padding: 35px 25px; text-align: center;
+            transition: all 0.4s ease; box-shadow: 0 4px 20px rgba(114, 47, 55, 0.06);
+        }
+        .feature-card:hover {
+            transform: translateY(-10px); border-color: rgba(183, 110, 121, 0.4);
+            box-shadow: 0 20px 50px rgba(183, 110, 121, 0.15);
+        }
+        .feature-icon {
+            width: 70px; height: 70px; margin: 0 auto 18px;
+            background: linear-gradient(135deg, var(--marriott-rose), var(--marriott-wine));
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; color: white;
+            box-shadow: 0 8px 20px rgba(183, 110, 121, 0.3);
+        }
+        .feature-number { font-size: 2.2rem; font-weight: 700; color: var(--marriott-wine); margin-bottom: 6px; }
+        .feature-label { color: #6B5B5B; font-size: 0.95rem; font-weight: 500; }
+
+        .brands-section { background: white; }
+        .brands-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px;
+            max-width: 1200px; margin: 0 auto;
+        }
+        .brand-card {
+            background: white; border: 1px solid rgba(183, 110, 121, 0.12);
+            border-radius: 22px; overflow: hidden; transition: all 0.5s ease;
+            box-shadow: 0 4px 18px rgba(114, 47, 55, 0.05);
+        }
+        .brand-card:hover {
+            transform: translateY(-12px) scale(1.02); border-color: rgba(183, 110, 121, 0.35);
+            box-shadow: 0 30px 60px rgba(183, 110, 121, 0.18);
+        }
+        .brand-image { height: 200px; overflow: hidden; position: relative; }
+        .brand-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .brand-card:hover .brand-image img { transform: scale(1.1); }
+        .brand-tier {
+            position: absolute; top: 15px; right: 15px;
+            background: linear-gradient(135deg, var(--marriott-rose), var(--marriott-wine)); color: white;
+            padding: 5px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 1px;
+        }
+        .brand-info { padding: 25px; }
+        .brand-name {
+            font-size: 1.5rem; color: var(--marriott-dark); margin-bottom: 10px; font-weight: 700;
+        }
+        .brand-tagline { color: var(--marriott-rose); font-size: 0.85rem; font-weight: 600; margin-bottom: 12px; letter-spacing: 1px; }
+        .brand-desc { color: #6B5B5B; line-height: 1.7; font-size: 0.92rem; }
+
+        .services-section { background: var(--marriott-cream); }
+        .services-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;
+            max-width: 1200px; margin: 0 auto;
+        }
+        .service-card {
+            background: white; border: 1px solid rgba(183, 110, 121, 0.12);
+            border-radius: 22px; padding: 35px 30px; transition: all 0.4s ease;
+            display: flex; gap: 20px; align-items: flex-start;
+            box-shadow: 0 4px 18px rgba(114, 47, 55, 0.05);
+        }
+        .service-card:hover {
+            transform: translateY(-8px); border-color: rgba(183, 110, 121, 0.35);
+            box-shadow: 0 20px 50px rgba(183, 110, 121, 0.15);
+        }
+        .service-icon {
+            flex-shrink: 0; width: 60px; height: 60px;
+            background: linear-gradient(135deg, rgba(183, 110, 121, 0.12), rgba(114, 47, 55, 0.08));
+            border-radius: 16px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem;
+        }
+        .service-content h3 { font-size: 1.2rem; color: var(--marriott-dark); margin-bottom: 8px; font-weight: 700; }
+        .service-content p { color: #6B5B5B; line-height: 1.6; font-size: 0.9rem; }
+
+        .recommend-section { background: white; }
+        .recommend-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;
+            max-width: 1200px; margin: 0 auto;
+        }
+        .hotel-card {
+            background: white; border: 1px solid rgba(183, 110, 121, 0.12);
+            border-radius: 25px; overflow: hidden; transition: all 0.5s ease;
+            box-shadow: 0 4px 20px rgba(114, 47, 55, 0.06);
+        }
+        .hotel-card:hover {
+            transform: translateY(-12px); border-color: rgba(183, 110, 121, 0.4);
+            box-shadow: 0 30px 60px rgba(183, 110, 121, 0.18);
+        }
+        .hotel-image { height: 240px; overflow: hidden; position: relative; }
+        .hotel-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .hotel-card:hover .hotel-image img { transform: scale(1.08); }
+        .hotel-badge {
+            position: absolute; top: 15px; left: 15px;
+            background: linear-gradient(135deg, var(--marriott-rose), var(--marriott-wine)); color: white;
+            padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;
+        }
+        .hotel-rating {
+            position: absolute; top: 15px; right: 15px;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+            padding: 5px 12px; border-radius: 15px; font-size: 12px; font-weight: 700;
+            color: var(--marriott-wine);
+        }
+        .hotel-info { padding: 28px; }
+        .hotel-brand { color: var(--marriott-rose); font-size: 0.8rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+        .hotel-name { font-size: 1.5rem; color: var(--marriott-dark); margin-bottom: 8px; font-weight: 700; }
+        .hotel-loc { color: #8B7B7B; font-size: 0.9rem; margin-bottom: 15px; display: flex; align-items: center; gap: 5px; }
+        .hotel-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+        .hotel-tags span {
+            padding: 4px 12px; background: rgba(183, 110, 121, 0.08);
+            border: 1px solid rgba(183, 110, 121, 0.2);
+            border-radius: 15px; color: var(--marriott-wine); font-size: 0.78rem; font-weight: 500;
+        }
+        .hotel-bottom { display: flex; justify-content: space-between; align-items: center; }
+        .hotel-price { color: var(--marriott-wine); }
+        .hotel-price .amount { font-size: 1.8rem; font-weight: 700; }
+        .hotel-price .unit { font-size: 0.85rem; color: #8B7B7B; }
+        .hotel-book-btn {
+            padding: 10px 22px; border-radius: 22px; font-weight: 600; font-size: 0.88rem;
+            background: linear-gradient(135deg, var(--marriott-rose), var(--marriott-wine)); color: white;
+            text-decoration: none; border: none; cursor: pointer; transition: all 0.3s ease;
+        }
+        .hotel-book-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(183, 110, 121, 0.35); }
+
+        .booking-section { background: var(--marriott-cream); }
+        .booking-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px;
+            max-width: 1000px; margin: 0 auto;
+        }
+        .booking-card {
+            background: white; border: 1px solid rgba(183, 110, 121, 0.15);
+            border-radius: 25px; padding: 40px 30px; text-align: center; transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(114, 47, 55, 0.06);
+        }
+        .booking-card:hover {
+            transform: translateY(-10px); border-color: rgba(183, 110, 121, 0.4);
+            box-shadow: 0 25px 55px rgba(183, 110, 121, 0.18);
+        }
+        .booking-icon {
+            width: 80px; height: 80px; margin: 0 auto 22px;
+            background: linear-gradient(135deg, var(--marriott-rose), var(--marriott-wine));
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; color: white;
+            box-shadow: 0 10px 25px rgba(183, 110, 121, 0.3);
+        }
+        .booking-card h3 { font-size: 1.4rem; color: var(--marriott-dark); margin-bottom: 10px; font-weight: 700; }
+        .booking-card .desc { color: #6B5B5B; font-size: 0.95rem; margin-bottom: 18px; line-height: 1.6; }
+        .booking-card .contact { color: var(--marriott-wine); font-size: 1.1rem; font-weight: 700; margin-bottom: 18px; }
+        .booking-link {
+            display: inline-block; padding: 12px 30px; border-radius: 25px; font-weight: 600;
+            background: linear-gradient(135deg, var(--marriott-rose), var(--marriott-wine)); color: white;
+            text-decoration: none; font-size: 0.92rem; transition: all 0.3s ease;
+        }
+        .booking-link:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(183, 110, 121, 0.35); }
+
+        .cta-section {
+            position: relative; padding: 120px 20px; text-align: center;
+            background: linear-gradient(rgba(114, 47, 55, 0.75), rgba(90, 36, 42, 0.85)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Marriott%20hotel%20luxury%20suite%20rose%20wine%20ambient%20lighting%20elegant%20bedroom%20romantic&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+            background-attachment: fixed;
+        }
+        .cta-content { max-width: 750px; margin: 0 auto; position: relative; z-index: 1; }
+        .cta-section h2 { font-size: 2.8rem; color: white; margin-bottom: 20px; }
+        .cta-section h2 span { background: linear-gradient(135deg, var(--marriott-rose), #F5D0D0, var(--marriott-gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .cta-section p { color: rgba(255, 255, 255, 0.88); font-size: 1.1rem; margin-bottom: 35px; line-height: 1.7; }
+        .cta-btn {
+            display: inline-block; padding: 20px 55px; font-size: 1.1rem; font-weight: 600;
+            background: linear-gradient(135deg, var(--marriott-rose), var(--marriott-wine)); color: white;
+            border: none; border-radius: 40px; cursor: pointer; text-decoration: none;
+            transition: all 0.3s ease; box-shadow: 0 10px 35px rgba(183, 110, 121, 0.45);
+            position: relative; animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 10px 35px rgba(183, 110, 121, 0.45); }
+            50% { box-shadow: 0 10px 50px rgba(183, 110, 121, 0.7), 0 0 0 12px rgba(183, 110, 121, 0.15); }
+        }
+        .cta-btn:hover { transform: translateY(-3px); }
+
+        .footer { background: var(--marriott-deep); padding: 60px 40px 30px; color: rgba(255, 255, 255, 0.7); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto 40px; }
+        .footer-col h4 { color: white; font-size: 1.1rem; margin-bottom: 20px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a { color: rgba(255, 255, 255, 0.65); text-decoration: none; transition: color 0.3s ease; font-size: 0.9rem; }
+        .footer-col a:hover { color: var(--marriott-rose); }
+        .social-links { display: flex; gap: 15px; }
+        .social-links a {
+            width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(183, 110, 121, 0.25);
+            border-radius: 50%; transition: all 0.3s ease;
+        }
+        .social-links a:hover { background: rgba(183, 110, 121, 0.2); border-color: var(--marriott-rose); transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.85rem; }
+
+        img { animation: fadeIn 0.8s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        @media (max-width: 768px) {
+            .hero-header { padding: 15px 20px; }
+            .hero-header nav, .auth-buttons { display: none; }
+            .mobile-menu-btn { display: block; }
+            .back-btn { top: 75px; left: 15px; padding: 10px 18px; font-size: 12px; }
+            .hero h1 { font-size: 3rem; }
+            .hero p { font-size: 1.1rem; }
+            .section-title h2 { font-size: 2rem; }
+            .about-two-col { grid-template-columns: 1fr; gap: 30px; }
+            .about-image { height: 280px; }
+            .section { padding: 60px 15px; }
+            .footer { padding: 40px 20px 20px; }
+            .service-card { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero-header" id="heroHeader">
+        <div class="logo">✈ GoGlobe</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">搜索</a></li>
+                <li><a href="index.html#destinations">目的地</a></li>
+                <li><a href="hotels.html">酒店</a></li>
+                <li class="dropdown">
+                    <a>租赁 ▼</a>
+                    <div class="dropdown-content">
+                        <a href="car-rental.html">🚗 租车</a>
+                        <a href="#">🏨 公寓</a>
+                        <a href="motorcycle-rental.html">🏍 摩托</a>
+                        <a href="boats-rental.html">⛵ 游艇</a>
+                    </div>
+                </li>
+                <li><a href="#">评论</a></li>
+                <li><a href="#newsletter">订阅</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <button class="btn btn-secondary">登录</button>
+            <button class="btn btn-primary">注册</button>
+        </div>
+        <button class="mobile-menu-btn" onclick="document.getElementById('mobileMenu').classList.toggle('active')">☰</button>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">首页</a>
+        <a href="index.html#destinations">目的地</a>
+        <a href="hotels.html">酒店</a>
+        <a href="rentals.html">租赁</a>
+        <a href="#">评论</a>
+        <a href="#newsletter">订阅</a>
+        <a href="#">登录</a>
+        <a href="#">注册</a>
+    </div>
+
+    <a href="hotels.html" class="back-btn">
+        <span class="arrow">←</span> 返回酒店列表
+    </a>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">万豪国际 · Marriott International</span>
+            <h1>万豪酒店 <span>奢华之旅</span></h1>
+            <p>全球8000+酒店，139个国家和地区，30+卓越品牌，为您打造非凡住宿体验</p>
+            <div class="hero-btns">
+                <a href="#booking" class="hero-btn primary">立即预订</a>
+                <a href="#brands" class="hero-btn secondary">探索品牌</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <section class="section about-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">关于万豪 · About Marriott</span>
+            <h2>全球领先的酒店管理集团</h2>
+            <p>近百年传承，以卓越服务缔造奢华体验，连接世界每一个角落</p>
+        </div>
+        <div class="about-wrapper">
+            <div class="about-two-col">
+                <div class="about-text">
+                    <h3>近百年的奢华传承</h3>
+                    <p>万豪国际集团由J. Willard Marriott于1927年创立，从华盛顿一家小型根汁啤酒摊起步，如今已发展成为全球最大的酒店管理公司之一。</p>
+                    <p>我们坚信"以人为本"的理念，每一位宾客都能在万豪酒店感受到家的温暖与奢华的体验。从商务出行到休闲度假，从城市地标到秘境度假，万豪始终以卓越品质和贴心服务陪伴您的每一段旅程。</p>
+                    <p>万豪旅享家会员计划让您每一次入住都更有价值，积分兑换免费住宿、专属礼遇、升级体验，尽享旅行的美好。</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Marriott%20hotel%20exterior%20grand%20entrance%20luxury%20wine%20rose%20lighting%20evening%205%20star&image_size=landscape_4_3" alt="万豪酒店外观">
+                </div>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏨</div>
+                    <div class="feature-number">8,000+</div>
+                    <div class="feature-label">全球酒店数量</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <div class="feature-number">139</div>
+                    <div class="feature-label">覆盖国家和地区</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <div class="feature-number">万豪旅享家</div>
+                    <div class="feature-label">全球会员计划</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <div class="feature-number">30+</div>
+                    <div class="feature-label">卓越酒店品牌</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section brands-section scroll-animation" id="brands">
+        <div class="section-title">
+            <span class="subtitle">品牌矩阵 · Brand Portfolio</span>
+            <h2>30+卓越品牌 任您选择</h2>
+            <p>从奢华经典到时尚潮流，从商务精英到家庭度假，总有一款适合您</p>
+        </div>
+        <div class="brands-grid">
+            <div class="brand-card">
+                <div class="brand-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Ritz%20Carlton%20luxury%20hotel%20grand%20elegant%20lobby%20gold%20chandelier%205%20star%20royal&image_size=landscape_4_3" alt="丽思卡尔顿">
+                    <span class="brand-tier">奢华 LUXURY</span>
+                </div>
+                <div class="brand-info">
+                    <h3 class="brand-name">丽思卡尔顿</h3>
+                    <div class="brand-tagline">The Ritz-Carlton</div>
+                    <p class="brand-desc">全球奢华酒店标杆，以绅士淑女的态度服务绅士淑女，经典优雅中融合当地文化精髓。</p>
+                </div>
+            </div>
+            <div class="brand-card">
+                <div class="brand-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Marriott%20hotel%20modern%20business%20lobby%20sleek%20contemporary%20design%20executive&image_size=landscape_4_3" alt="万豪">
+                    <span class="brand-tier">高端 PREMIUM</span>
+                </div>
+                <div class="brand-info">
+                    <h3 class="brand-name">万豪酒店</h3>
+                    <div class="brand-tagline">Marriott Hotels</div>
+                    <p class="brand-desc">品牌旗舰，商务与休闲完美融合，卓越设施与贴心服务，让差旅成为享受。</p>
+                </div>
+            </div>
+            <div class="brand-card">
+                <div class="brand-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sheraton%20hotel%20warm%20welcoming%20lobby%20social%20space%20community%20table%20elegant&image_size=landscape_4_3" alt="喜来登">
+                    <span class="brand-tier">高端 PREMIUM</span>
+                </div>
+                <div class="brand-info">
+                    <h3 class="brand-name">喜来登</h3>
+                    <div class="brand-tagline">Sheraton</div>
+                    <p class="brand-desc">温暖如家的待客之道，标志性社交空间，是商务会议与家庭聚会的理想之所。</p>
+                </div>
+            </div>
+            <div class="brand-card">
+                <div class="brand-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Westin%20hotel%20wellness%20spa%20nature%20inspired%20heavenly%20bed%20serene%20calm&image_size=landscape_4_3" alt="威斯汀">
+                    <span class="brand-tier">高端 PREMIUM</span>
+                </div>
+                <div class="brand-info">
+                    <h3 class="brand-name">威斯汀</h3>
+                    <div class="brand-tagline">Westin</div>
+                    <p class="brand-desc">健康生活方式引领者，天梦之床、健康美食、清新空气，让您焕发身心活力。</p>
+                </div>
+            </div>
+            <div class="brand-card">
+                <div class="brand-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Courtyard%20by%20Marriott%20modern%20bright%20hotel%20lobby%20business%20casual%20cozy&image_size=landscape_4_3" alt="万怡">
+                    <span class="brand-tier">精选 SELECT</span>
+                </div>
+                <div class="brand-info">
+                    <h3 class="brand-name">万怡</h3>
+                    <div class="brand-tagline">Courtyard by Marriott</div>
+                    <p class="brand-desc">灵活高效的商务空间，舒适温馨的居住体验，为追求平衡的旅行者打造。</p>
+                </div>
+            </div>
+            <div class="brand-card">
+                <div class="brand-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Renaissance%20hotel%20artistic%20boutique%20lobby%20unique%20cultural%20design%20stylish&image_size=landscape_4_3" alt="万丽">
+                    <span class="brand-tier">高端 PREMIUM</span>
+                </div>
+                <div class="brand-info">
+                    <h3 class="brand-name">万丽</h3>
+                    <div class="brand-tagline">Renaissance</div>
+                    <p class="brand-desc">艺术与文化交融的精品风格，独具特色的建筑设计，发现不一样的精彩。</p>
+                </div>
+            </div>
+            <div class="brand-card">
+                <div class="brand-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=St%20Regis%20luxury%20hotel%20butler%20service%20grand%20sophisticated%20champagne%20elegant&image_size=landscape_4_3" alt="瑞吉">
+                    <span class="brand-tier">奢华 LUXURY</span>
+                </div>
+                <div class="brand-info">
+                    <h3 class="brand-name">瑞吉</h3>
+                    <div class="brand-tagline">St. Regis</div>
+                    <p class="brand-desc">百年经典奢华传承，传奇管家服务，血腥玛丽发源地，每个细节都精致非凡。</p>
+                </div>
+            </div>
+            <div class="brand-card">
+                <div class="brand-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Aloft%20hotel%20trendy%20modern%20young%20vibrant%20lobby%20bar%20music%20colorful%20stylish&image_size=landscape_4_3" alt="Aloft">
+                    <span class="brand-tier">时尚 LIFESTYLE</span>
+                </div>
+                <div class="brand-info">
+                    <h3 class="brand-name">Aloft 雅乐轩</h3>
+                    <div class="brand-tagline">Aloft Hotels</div>
+                    <p class="brand-desc">年轻时尚的生活方式品牌，动感音乐、潮流酒吧、社交空间，开启新潮旅宿体验。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section services-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">特色服务 · Exclusive Benefits</span>
+            <h2>万豪旅享家 专属礼遇</h2>
+            <p>加入万豪旅享家，解锁更多专属权益，让每次入住都物超所值</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">👑</div>
+                <div class="service-content">
+                    <h3>会员专属礼遇</h3>
+                    <p>银卡、金卡、白金卡、钛金卡、大使会员多级礼遇，包含房型升级、延迟退房、专属接待等尊贵体验。</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🍳</div>
+                <div class="service-content">
+                    <h3>免费早餐服务</h3>
+                    <p>金卡及以上会员专享免费双人早餐，中西式美味自助，开启元气满满的每一天。</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🥂</div>
+                <div class="service-content">
+                    <h3>行政酒廊礼遇</h3>
+                    <p>白金卡及以上会员专享行政酒廊，全天茶点、欢乐时光、商务中心，尊享私密空间。</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎁</div>
+                <div class="service-content">
+                    <h3>积分兑换房晚</h3>
+                    <p>每次入住累积积分，可兑换全球8000+酒店免费住宿，积分加现金灵活兑换。</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔄</div>
+                <div class="service-content">
+                    <h3>灵活取消政策</h3>
+                    <p>大部分弹性房价支持免费取消，让您的行程安排更加从容无忧。</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎉</div>
+                <div class="service-content">
+                    <h3>专属会员活动</h3>
+                    <p>限时闪购、品牌日特惠、周末促销、套餐礼遇，会员专享活动不断更新。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section recommend-section scroll-animation">
+        <div class="section-title">
+            <span class="subtitle">精选推荐 · Featured Hotels</span>
+            <h2>国内外热门万豪系酒店</h2>
+            <p>精选6家口碑之选，从城市天际线到海岛秘境，开启您的万豪之旅</p>
+        </div>
+        <div class="recommend-grid">
+            <div class="hotel-card">
+                <div class="hotel-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=JW%20Marriott%20Shanghai%20skyline%20Bund%20view%20luxury%20room%20night%20Huangpu%20river&image_size=landscape_4_3" alt="上海JW万豪">
+                    <span class="hotel-badge">城景地标</span>
+                    <span class="hotel-rating">★ 4.9</span>
+                </div>
+                <div class="hotel-info">
+                    <div class="hotel-brand">JW MARRIOTT · JW万豪</div>
+                    <h3 class="hotel-name">上海JW万豪酒店</h3>
+                    <div class="hotel-loc">📍 中国上海 · 黄浦外滩</div>
+                    <div class="hotel-tags">
+                        <span>外滩江景</span>
+                        <span>行政酒廊</span>
+                        <span>米其林餐厅</span>
+                    </div>
+                    <div class="hotel-bottom">
+                        <div class="hotel-price">
+                            <span class="amount">¥1,888</span>
+                            <span class="unit"> / 晚起</span>
+                        </div>
+                        <a href="#booking" class="hotel-book-btn">立即预订</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hotel-card">
+                <div class="hotel-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Beijing%20Marriott%20hotel%20city%20view%20central%20business%20district%20luxury%20chinese%20style&image_size=landscape_4_3" alt="北京万豪">
+                    <span class="hotel-badge">商务首选</span>
+                    <span class="hotel-rating">★ 4.8</span>
+                </div>
+                <div class="hotel-info">
+                    <div class="hotel-brand">MARRIOTT · 万豪</div>
+                    <h3 class="hotel-name">北京万豪酒店</h3>
+                    <div class="hotel-loc">📍 中国北京 · CBD国贸</div>
+                    <div class="hotel-tags">
+                        <span>地铁直达</span>
+                        <span>会议设施</span>
+                        <span>行政套房</span>
+                    </div>
+                    <div class="hotel-bottom">
+                        <div class="hotel-price">
+                            <span class="amount">¥1,288</span>
+                            <span class="unit"> / 晚起</span>
+                        </div>
+                        <a href="#booking" class="hotel-book-btn">立即预订</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hotel-card">
+                <div class="hotel-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=St%20Regis%20Sanya%20Yalong%20Bay%20beach%20resort%20infinity%20pool%20ocean%20view%20tropical%20luxury&image_size=landscape_4_3" alt="三亚亚龙湾瑞吉">
+                    <span class="hotel-badge">度假胜地</span>
+                    <span class="hotel-rating">★ 4.9</span>
+                </div>
+                <div class="hotel-info">
+                    <div class="hotel-brand">ST. REGIS · 瑞吉</div>
+                    <h3 class="hotel-name">三亚亚龙湾瑞吉</h3>
+                    <div class="hotel-loc">📍 中国海南 · 亚龙湾</div>
+                    <div class="hotel-tags">
+                        <span>私家海滩</span>
+                        <span>管家服务</span>
+                        <span>无边泳池</span>
+                    </div>
+                    <div class="hotel-bottom">
+                        <div class="hotel-price">
+                            <span class="amount">¥2,688</span>
+                            <span class="unit"> / 晚起</span>
+                        </div>
+                        <a href="#booking" class="hotel-book-btn">立即预订</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hotel-card">
+                <div class="hotel-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Ritz%20Carlton%20Hong%20Kong%20Victoria%20Harbour%20view%20suite%20night%20skyline%20luxury&image_size=landscape_4_3" alt="香港丽思卡尔顿">
+                    <span class="hotel-badge">天际奢华</span>
+                    <span class="hotel-rating">★ 5.0</span>
+                </div>
+                <div class="hotel-info">
+                    <div class="hotel-brand">RITZ-CARLTON · 丽思卡尔顿</div>
+                    <h3 class="hotel-name">香港丽思卡尔顿</h3>
+                    <div class="hotel-loc">📍 中国香港 · 九龙ICC</div>
+                    <div class="hotel-tags">
+                        <span>维港景观</span>
+                        <span>顶层酒店</span>
+                        <span>米其林三星</span>
+                    </div>
+                    <div class="hotel-bottom">
+                        <div class="hotel-price">
+                            <span class="amount">HK$6,888</span>
+                            <span class="unit"> / 晚起</span>
+                        </div>
+                        <a href="#booking" class="hotel-book-btn">立即预订</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hotel-card">
+                <div class="hotel-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=New%20York%20Marriott%20Times%20Square%20Manhattan%20skyline%20luxury%20room%20Broadway&image_size=landscape_4_3" alt="纽约万豪">
+                    <span class="hotel-badge">世界之都</span>
+                    <span class="hotel-rating">★ 4.7</span>
+                </div>
+                <div class="hotel-info">
+                    <div class="hotel-brand">MARRIOTT · 万豪</div>
+                    <h3 class="hotel-name">纽约时代广场万豪</h3>
+                    <div class="hotel-loc">📍 美国纽约 · 曼哈顿时代广场</div>
+                    <div class="hotel-tags">
+                        <span>时代广场</span>
+                        <span>百老汇</span>
+                        <span>中央公园</span>
+                    </div>
+                    <div class="hotel-bottom">
+                        <div class="hotel-price">
+                            <span class="amount">$399</span>
+                            <span class="unit"> / 晚起</span>
+                        </div>
+                        <a href="#booking" class="hotel-book-btn">立即预订</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hotel-card">
+                <div class="hotel-image">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=St%20Regis%20Maldives%20overwater%20villa%20infinity%20pool%20ocean%20sunset%20private%20luxury%20resort&image_size=landscape_4_3" alt="马尔代夫瑞吉">
+                    <span class="hotel-badge">蜜月天堂</span>
+                    <span class="hotel-rating">★ 5.0</span>
+                </div>
+                <div class="hotel-info">
+                    <div class="hotel-brand">ST. REGIS · 瑞吉</div>
+                    <h3 class="hotel-name">马尔代夫瑞吉度假村</h3>
+                    <div class="hotel-loc">📍 马尔代夫 · 沃木里环礁</div>
+                    <div class="hotel-tags">
+                        <span>水上别墅</span>
+                        <span>私人管家</span>
+                        <span>潜水胜地</span>
+                    </div>
+                    <div class="hotel-bottom">
+                        <div class="hotel-price">
+                            <span class="amount">$1,299</span>
+                            <span class="unit"> / 晚起</span>
+                        </div>
+                        <a href="#booking" class="hotel-book-btn">立即预订</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section booking-section scroll-animation" id="booking">
+        <div class="section-title">
+            <span class="subtitle">预订方式 · How to Book</span>
+            <h2>多种渠道 轻松预订</h2>
+            <p>选择最便捷的方式，开启您的万豪奢华之旅</p>
+        </div>
+        <div class="booking-grid">
+            <div class="booking-card">
+                <div class="booking-icon">💻</div>
+                <h3>官方网站预订</h3>
+                <p class="desc">全球官网同步房价，最优价格保证，会员专享更多折扣与礼遇</p>
+                <div class="contact">www.marriott.com</div>
+                <a href="https://www.marriott.com" target="_blank" class="booking-link">访问官网 →</a>
+            </div>
+            <div class="booking-card">
+                <div class="booking-icon">📱</div>
+                <h3>万豪旅享家APP</h3>
+                <p class="desc">随时随地查询预订，手机办理入住，一键开启蓝牙房卡，行程管理更便捷</p>
+                <div class="contact">iOS / Android 均可下载</div>
+                <a href="#" class="booking-link">下载APP →</a>
+            </div>
+            <div class="booking-card">
+                <div class="booking-icon">📞</div>
+                <h3>客服电话预订</h3>
+                <p class="desc">7×24小时中文客服，专业顾问为您推荐最优房型和会员专属优惠</p>
+                <div class="contact">400-830-0251</div>
+                <a href="tel:4008300251" class="booking-link">立即拨打 →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="newsletter">
+        <div class="cta-content">
+            <h2>开启您的 <span>万豪奢华之旅</span></h2>
+            <p>从繁华都市的天际线到碧海蓝天的秘境度假村，从商务会议的高效空间到家庭度假的温馨时光，万豪国际30+品牌为您量身打造每一段难忘旅程。立即加入万豪旅享家，解锁全球8000+酒店专属礼遇。</p>
+            <a href="#booking" class="cta-btn">立即加入并预订</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>关于万豪</h4>
+                <ul>
+                    <li><a href="#">集团简介</a></li>
+                    <li><a href="#brands">品牌矩阵</a></li>
+                    <li><a href="#">发展历史</a></li>
+                    <li><a href="#">可持续发展</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>会员服务</h4>
+                <ul>
+                    <li><a href="#">万豪旅享家</a></li>
+                    <li><a href="#">会员等级</a></li>
+                    <li><a href="#">积分兑换</a></li>
+                    <li><a href="#">专属礼遇</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>帮助中心</h4>
+                <ul>
+                    <li><a href="hotels.html">酒店列表</a></li>
+                    <li><a href="#">预订须知</a></li>
+                    <li><a href="#">取消政策</a></li>
+                    <li><a href="#booking">联系客服</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>关注我们</h4>
+                <div class="social-links">
+                    <a href="#" title="微信">💬</a>
+                    <a href="#" title="微博">📱</a>
+                    <a href="#" title="小红书">📖</a>
+                    <a href="#" title="抖音">🎵</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2024 GoGlobe × Marriott International. 保留所有权利。
+        </div>
+    </footer>
+
+    <script>
+        const header = document.getElementById('heroHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        document.querySelectorAll('.dropdown > a').forEach(toggle => {
+            toggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                toggle.parentElement.classList.toggle('active');
+            });
+        });
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown.active').forEach(d => d.classList.remove('active'));
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.scroll-animation').forEach(el => observer.observe(el));
+
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('mobileMenu');
+            if (!e.target.closest('.mobile-menu') && !e.target.closest('.mobile-menu-btn')) {
+                menu.classList.remove('active');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href.length > 1) {
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

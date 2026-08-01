@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>租赁 - GoGlobe 旅行</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            position: relative;
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20car%20rental%20service%20sports%20car%20beach%20travel%20vacation%20beautiful%20scenery&image_size=landscape_16_9');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+            animation: heroFadeIn 1.5s ease-out;
+        }
+
+        @keyframes heroFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .hero-header nav {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .hero-header.scrolled {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 40px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(0, 217, 255, 0.3);
+            color: #00d9ff;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.1);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 16px;
+            width: calc(100% - 32px);
+            height: 2px;
+            background: linear-gradient(90deg, #00d9ff, #00ff88);
+            transition: width 0.3s ease;
+            width: 0;
+        }
+
+        .nav-links a:hover::after {
+            width: calc(100% - 32px);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown > a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 8px 16px;
+            font-weight: 500;
+            font-size: inherit;
+            line-height: 1;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .dropdown > a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(0, 217, 255, 0.3);
+            color: #00d9ff;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.1);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: calc(100% + 15px);
+            left: 0;
+            background: rgba(10, 10, 15, 0.6);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            min-width: 180px;
+            padding: 10px;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            z-index: 1001;
+            animation: dropdownFadeIn 0.3s ease;
+        }
+
+        @keyframes dropdownFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .dropdown-content::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 25px;
+            width: 12px;
+            height: 12px;
+            background: rgba(20, 20, 25, 0.85);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+        }
+
+        .dropdown.active .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(0, 217, 255, 0.15);
+            color: #00d9ff;
+            transform: translateX(5px);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            color: black;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: black;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .services-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            background: white;
+            color: #334155;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            color: black;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 217, 255, 0.4);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-section {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .service-section.active {
+            display: block;
+        }
+
+        .service-intro {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .service-intro h2 {
+            font-size: 36px;
+            color: #1e293b;
+            margin-bottom: 15px;
+        }
+
+        .service-intro p {
+            font-size: 16px;
+            color: #64748b;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: transparent;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .showcase-section {
+            margin-bottom: 60px;
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .showcase-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 250px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .showcase-card:hover {
+            transform: scale(1.05);
+        }
+
+        .showcase-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .showcase-card:hover img {
+            transform: scale(1.15);
+        }
+
+        .showcase-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .showcase-card:hover .showcase-overlay {
+            opacity: 1;
+        }
+
+        .showcase-overlay h4 {
+            font-size: 20px;
+            margin-bottom: 5px;
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+
+        .showcase-card:hover .showcase-overlay h4 {
+            transform: translateY(0);
+        }
+
+        .showcase-overlay p {
+            font-size: 13px;
+            opacity: 0.8;
+            transform: translateY(20px);
+            transition: transform 0.4s ease 0.1s;
+        }
+
+        .showcase-card:hover .showcase-overlay p {
+            transform: translateY(0);
+        }
+
+        .stats-section {
+            background: linear-gradient(135deg, #00d9ff 0%, #00ff88 100%);
+            border-radius: 25px;
+            padding: 50px;
+            margin-bottom: 60px;
+            color: black;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .booking-section {
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            margin-bottom: 60px;
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .booking-input {
+            padding: 15px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .booking-input:focus {
+            outline: none;
+            border-color: #00d9ff;
+            box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.1);
+        }
+
+        .booking-btn {
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            color: black;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            grid-column: 1 / -1;
+        }
+
+        .booking-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.4);
+        }
+
+        .testimonials-section {
+            margin-bottom: 60px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        .testimonial-stars {
+            color: #fbbf24;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-text {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: black;
+            font-weight: 600;
+        }
+
+        .author-info h5 {
+            font-size: 15px;
+            color: #1e293b;
+            margin-bottom: 2px;
+        }
+
+        .author-info p {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        footer {
+            background: #0f172a;
+            color: white;
+            padding: 60px 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #00ff88;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.95);
+            padding: 20px;
+            z-index: 100;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        .mobile-menu ul li {
+            margin-bottom: 15px;
+        }
+
+        .mobile-menu ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-header {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .hero-content p {
+                font-size: 15px;
+            }
+
+            .tab-btn {
+                padding: 12px 25px;
+                font-size: 14px;
+            }
+
+            .service-intro h2 {
+                font-size: 28px;
+            }
+
+            .stats-section {
+                padding: 30px;
+            }
+
+            .stat-value {
+                font-size: 32px;
+            }
+
+            .booking-section {
+                padding: 30px;
+            }
+
+            .showcase-card {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <header class="hero-header" id="heroHeader">
+            <div class="logo" onclick="window.location.href='index.html'">GoGlobe</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html#search-section">搜索</a></li>
+                    <li><a href="index.html#destinations">目的地</a></li>
+                    <li><a href="services.html">服务</a></li>
+                    <li class="dropdown">
+                        <a href="rentals.html" style="color: #00d9ff;">租赁 ▼</a>
+                        <div class="dropdown-content">
+                            <a href="car-rental.html">🚗 汽车租赁</a>
+                            <a href="boats-rental.html">⛵ 船只租赁</a>
+                            <a href="motorcycle-rental.html">🏍️ 摩托车租赁</a>
+                        </div>
+                    </li>
+                    <li><a href="index.html#reviews">评论</a></li>
+                    <li><a href="index.html#subscribe">订阅</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-secondary">登录</button>
+                <button class="btn btn-primary">注册</button>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </header>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <ul>
+                <li><a href="index.html#search-section">搜索</a></li>
+                <li><a href="index.html#destinations">目的地</a></li>
+                <li><a href="services.html">服务</a></li>
+                <li><a href="car-rental.html">汽车租赁</a></li>
+                <li><a href="rentals.html">租赁</a></li>
+                <li><a href="index.html#reviews">评论</a></li>
+                <li><a href="index.html#subscribe">订阅</a></li>
+            </ul>
+        </div>
+
+        <div class="hero-content">
+            <h1>出行租赁服务</h1>
+            <p>自驾探索，自由出行，享受旅途的每一刻</p>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <div class="services-tabs">
+            <button class="tab-btn active" onclick="showService('cars')">🚗 汽车租赁</button>
+            <button class="tab-btn" onclick="showService('boats')">⛵ 船只租赁</button>
+            <button class="tab-btn" onclick="showService('motorcycles')">🏍️ 摩托车租赁</button>
+        </div>
+
+        <div id="cars-section" class="service-section active">
+            <div class="service-intro">
+                <h2>🚗 汽车租赁</h2>
+                <p>全球超过200个国家和地区，提供各类车型租赁服务。从经济型轿车到豪华跑车，满足您的各种出行需求。</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚙</div>
+                    <h3>海量车型</h3>
+                    <p>超过1000种车型可供选择，涵盖轿车、SUV、跑车、商务车等</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>全球网点</h3>
+                    <p>覆盖全球各大机场、火车站和城市中心，取还车便捷</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>透明定价</h3>
+                    <p>价格透明无隐藏费用，提前预订享受更多优惠</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>全面保障</h3>
+                    <p>提供多种保险方案，24小时道路救援服务</p>
+                </div>
+            </div>
+
+            <div class="showcase-section">
+                <h3 style="text-align: center; margin-bottom: 25px; color: #1e293b;">热门车型</h3>
+                <div class="showcase-grid">
+                    <div class="showcase-card">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20sports%20car%20red%20Ferrari%20beautiful%20scenery%20mountain%20road&image_size=landscape_4_3" alt="豪华跑车">
+                        <div class="showcase-overlay">
+                            <h4>豪华跑车</h4>
+                            <p>¥1,500/天起</p>
+                        </div>
+                    </div>
+                    <div class="showcase-card">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=SUV%20car%20off-road%20adventure%20mountains%20forest%20travel&image_size=landscape_4_3" alt="越野SUV">
+                        <div class="showcase-overlay">
+                            <h4>越野SUV</h4>
+                            <p>¥800/天起</p>
+                        </div>
+                    </div>
+                    <div class="showcase-card">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=family%20minivan%20comfortable%20road%20trip%20scenic%20route&image_size=landscape_4_3" alt="家庭MPV">
+                        <div class="showcase-overlay">
+                            <h4>家庭MPV</h4>
+                            <p>¥500/天起</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">1000+</div>
+                        <div class="stat-label">车型选择</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">200+</div>
+                        <div class="stat-label">覆盖国家</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">50万+</div>
+                        <div class="stat-label">年租赁次数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">24/7</div>
+                        <div class="stat-label">客服支持</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-section">
+                <h3 style="text-align: center; margin-bottom: 25px; color: #1e293b;">快速预订租车</h3>
+                <form class="booking-form">
+                    <input type="text" class="booking-input" placeholder="取车地点">
+                    <input type="text" class="booking-input" placeholder="还车地点">
+                    <input type="date" class="booking-input" placeholder="取车日期">
+                    <input type="date" class="booking-input" placeholder="还车日期">
+                    <button type="submit" class="booking-btn">搜索车辆</button>
+                </form>
+            </div>
+
+            <div class="testimonials-section">
+                <h3 style="text-align: center; margin-bottom: 25px; color: #1e293b;">用户评价</h3>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <div class="testimonial-text">"租车过程非常顺利，车型很新，服务态度也很好。下次旅行还会选择这里！"</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">张</div>
+                            <div class="author-info">
+                                <h5>张先生</h5>
+                                <p>三亚自驾</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <div class="testimonial-text">"价格透明，没有任何隐藏费用。车很干净，取还车都很方便。"</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">李</div>
+                            <div class="author-info">
+                                <h5>李女士</h5>
+                                <p>大理旅行</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <div class="testimonial-text">"租了一辆跑车，体验非常棒！客服很耐心，解答了我所有问题。"</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">王</div>
+                            <div class="author-info">
+                                <h5>王先生</h5>
+                                <p>厦门自驾游</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="boats-section" class="service-section">
+            <div class="service-intro">
+                <h2>⛵ 船只租赁</h2>
+                <p>探索海洋，体验自由航行的乐趣。从小型帆船到豪华游艇，满足您的海上冒险梦想。</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚤</div>
+                    <h3>多种船只</h3>
+                    <p>帆船、摩托艇、快艇、豪华游艇等多种选择</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌊</div>
+                    <h3>优质水域</h3>
+                    <p>覆盖全球热门海域，提供最佳航行体验</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍✈️</div>
+                    <h3>专业船长</h3>
+                    <p>可配备专业船长和船员，安全无忧</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎉</div>
+                    <h3>定制服务</h3>
+                    <p>生日派对、婚礼庆典等定制化海上活动</p>
+                </div>
+            </div>
+
+            <div class="showcase-section">
+                <h3 style="text-align: center; margin-bottom: 25px; color: #1e293b;">热门船只</h3>
+                <div class="showcase-grid">
+                    <div class="showcase-card">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20yacht%20crystal%20clear%20turquoise%20water%20Caribbean%20sunset&image_size=landscape_4_3" alt="豪华游艇">
+                        <div class="showcase-overlay">
+                            <h4>豪华游艇</h4>
+                            <p>¥8,000/天起</p>
+                        </div>
+                    </div>
+                    <div class="showcase-card">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=white%20sailboat%20mediterranean%20sea%20beautiful%20coastline&image_size=landscape_4_3" alt="优雅帆船">
+                        <div class="showcase-overlay">
+                            <h4>优雅帆船</h4>
+                            <p>¥3,000/天起</p>
+                        </div>
+                    </div>
+                    <div class="showcase-card">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=speed%20boat%20racing%20ocean%20waves%20adventure%20water%20sport&image_size=landscape_4_3" alt="极速快艇">
+                        <div class="showcase-overlay">
+                            <h4>极速快艇</h4>
+                            <p>¥1,500/天起</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">500+</div>
+                        <div class="stat-label">船只数量</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">50+</div>
+                        <div class="stat-label">热门海域</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">10万+</div>
+                        <div class="stat-label">出海次数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">98%</div>
+                        <div class="stat-label">好评率</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-section">
+                <h3 style="text-align: center; margin-bottom: 25px; color: #1e293b;">快速预订船只</h3>
+                <form class="booking-form">
+                    <select class="booking-input">
+                        <option>选择船只类型</option>
+                        <option>豪华游艇</option>
+                        <option>优雅帆船</option>
+                        <option>极速快艇</option>
+                        <option>摩托艇</option>
+                    </select>
+                    <input type="text" class="booking-input" placeholder="出海地点">
+                    <input type="date" class="booking-input" placeholder="出海日期">
+                    <select class="booking-input">
+                        <option>是否需要船长</option>
+                        <option>需要</option>
+                        <option>不需要</option>
+                    </select>
+                    <button type="submit" class="booking-btn">搜索船只</button>
+                </form>
+            </div>
+
+            <div class="testimonials-section">
+                <h3 style="text-align: center; margin-bottom: 25px; color: #1e293b;">用户评价</h3>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <div class="testimonial-text">"游艇体验太棒了！船长很专业，带我们去了很多美丽的地方。"</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">陈</div>
+                            <div class="author-info">
+                                <h5>陈女士</h5>
+                                <p>三亚游艇派对</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <div class="testimonial-text">"帆船出海的感觉太自由了！工作人员服务很周到。"</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">刘</div>
+                            <div class="author-info">
+                                <h5>刘先生</h5>
+                                <p>青岛帆船体验</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <div class="testimonial-text">"快艇速度很快，非常刺激！是一次难忘的海上体验。"</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">赵</div>
+                            <div class="author-info">
+                                <h5>赵女士</h5>
+                                <p>普吉岛快艇游</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="motorcycles-section" class="service-section">
+            <div class="service-intro">
+                <h2>🏍️ 摩托车租赁</h2>
+                <p>驰骋公路，感受自由。驾驶摩托车探索壮丽风景，体验与众不同的旅行方式。</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏍️</div>
+                    <h3>经典车型</h3>
+                    <p>巡航车、跑车、ADV、街车等多种车型可选</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛣️</div>
+                    <h3>骑行路线</h3>
+                    <p>精选公路骑行路线，穿越山脉海岸</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⛑️</div>
+                    <h3>安全保障</h3>
+                    <p>提供头盔、护具和全面保险保障</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏁</div>
+                    <h3>专业支持</h3>
+                    <p>专业骑行指导，24小时道路救援</p>
+                </div>
+            </div>
+
+            <div class="showcase-section">
+                <h3 style="text-align: center; margin-bottom: 25px; color: #1e293b;">热门车型</h3>
+                <div class="showcase-grid">
+                    <div class="showcase-card">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cruiser%20motorcycle%20black%20chrome%20highway%20sunset%20scenic&image_size=landscape_4_3" alt="巡航摩托车">
+                        <div class="showcase-overlay">
+                            <h4>巡航摩托车</h4>
+                            <p>¥600/天起</p>
+                        </div>
+                    </div>
+                    <div class="showcase-card">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=sport%20motorcycle%20red%20racing%20track%20speed%20dynamic&image_size=landscape_4_3" alt="运动摩托车">
+                        <div class="showcase-overlay">
+                            <h4>运动摩托车</h4>
+                            <p>¥800/天起</p>
+                        </div>
+                    </div>
+                    <div class="showcase-card">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=adventure%20motorcycle%20off-road%20mountains%20forest%20adventure&image_size=landscape_4_3" alt="探险摩托车">
+                        <div class="showcase-overlay">
+                            <h4>探险摩托车</h4>
+                            <p>¥700/天起</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">500+</div>
+                        <div class="stat-label">摩托车数量</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">50+</div>
+                        <div class="stat-label">城市覆盖</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">20万+</div>
+                        <div class="stat-label">年骑行次数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">24小时</div>
+                        <div class="stat-label">救援服务</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-section">
+                <h3 style="text-align: center; margin-bottom: 25px; color: #1e293b;">快速预订摩托车</h3>
+                <form class="booking-form">
+                    <select class="booking-input">
+                        <option>选择车型</option>
+                        <option>巡航摩托车</option>
+                        <option>运动摩托车</option>
+                        <option>探险摩托车</option>
+                        <option>街车</option>
+                    </select>
+                    <input type="text" class="booking-input" placeholder="取车地点">
+                    <input type="date" class="booking-input" placeholder="取车日期">
+                    <select class="booking-input">
+                        <option>租用时长</option>
+                        <option>半天</option>
+                        <option>1天</option>
+                        <option>3天</option>
+                        <option>1周</option>
+                        <option>1个月</option>
+                    </select>
+                    <button type="submit" class="booking-btn">搜索摩托车</button>
+                </form>
+            </div>
+
+            <div class="testimonials-section">
+                <h3 style="text-align: center; margin-bottom: 25px; color: #1e293b;">用户评价</h3>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <div class="testimonial-text">"在西湖边租了一辆电动车，骑行体验非常棒！方便又环保。"</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">周</div>
+                            <div class="author-info">
+                                <h5>周女士</h5>
+                                <p>杭州西湖骑行</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <div class="testimonial-text">"山地车性能很好，在山间骑行非常过瘾。推荐给喜欢户外运动的朋友！"</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">吴</div>
+                            <div class="author-info">
+                                <h5>吴先生</h5>
+                                <p>黄山骑行</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <div class="testimonial-text">"租车很方便，网点很多。骑着自行车逛古城，感觉非常惬意。"</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">郑</div>
+                            <div class="author-info">
+                                <h5>郑女士</h5>
+                                <p>丽江古城骑行</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>关于我们</h4>
+                <ul>
+                    <li><a href="#">公司介绍</a></li>
+                    <li><a href="#">团队成员</a></li>
+                    <li><a href="#">联系我们</a></li>
+                    <li><a href="#">加入我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>服务支持</h4>
+                <ul>
+                    <li><a href="#">帮助中心</a></li>
+                    <li><a href="#">常见问题</a></li>
+                    <li><a href="#">隐私政策</a></li>
+                    <li><a href="#">服务条款</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>合作伙伴</h4>
+                <ul>
+                    <li><a href="#">租车公司</a></li>
+                    <li><a href="#">船运公司</a></li>
+                    <li><a href="#">自行车品牌</a></li>
+                    <li><a href="#">旅行社</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>联系方式</h4>
+                <ul>
+                    <li>客服热线: 400-888-8888</li>
+                    <li>邮箱: service@goglobe.com</li>
+                    <li>工作时间: 9:00-21:00</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 GoGlobe 旅行. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showService(service) {
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const sections = document.querySelectorAll('.service-section');
+            sections.forEach(s => s.classList.remove('active'));
+
+            document.getElementById(service + '-section').classList.add('active');
+        }
+
+        const heroHeader = document.getElementById('heroHeader');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                heroHeader.classList.add('scrolled');
+            } else {
+                heroHeader.classList.remove('scrolled');
+            }
+        });
+
+        const navLinks = document.querySelectorAll('.nav-links a, .mobile-menu ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId.startsWith('#')) {
+                    e.preventDefault();
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+                document.getElementById('mobileMenu').classList.remove('active');
+            });
+        });
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('active');
+        });
+
+        const dropdowns = document.querySelectorAll('.dropdown');
+        dropdowns.forEach(dropdown => {
+            const dropdownBtn = dropdown.querySelector('a');
+            dropdownBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                dropdowns.forEach(d => {
+                    if (d !== dropdown) d.classList.remove('active');
+                });
+                dropdown.classList.toggle('active');
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.mobile-menu') && !e.target.closest('.mobile-menu-btn')) {
+                mobileMenu.classList.remove('active');
+            }
+            if (!e.target.closest('.dropdown')) {
+                dropdowns.forEach(dropdown => {
+                    dropdown.classList.remove('active');
+                });
+            }
+        });
+
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('搜索功能即将推出！');
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .showcase-card, .testimonial-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

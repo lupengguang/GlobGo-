@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>服务 - GoGlobe 旅行</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            position: relative;
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20travel%20services%20airplane%20cruise%20ship%20hotel%20collage%20beautiful%20destinations%20world%20map%20adventure&image_size=landscape_16_9');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+            animation: heroFadeIn 1.5s ease-out;
+        }
+
+        @keyframes heroFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .hero-header nav {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .hero-header.scrolled {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 40px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(0, 217, 255, 0.3);
+            color: #00d9ff;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.1);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 16px;
+            width: calc(100% - 32px);
+            height: 2px;
+            background: linear-gradient(90deg, #00d9ff, #00ff88);
+            transition: width 0.3s ease;
+            width: 0;
+        }
+
+        .nav-links a:hover::after {
+            width: calc(100% - 32px);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown > a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 8px 16px;
+            font-weight: 500;
+            font-size: inherit;
+            line-height: 1;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .dropdown > a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(0, 217, 255, 0.3);
+            color: #00d9ff;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.1);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: calc(100% + 15px);
+            left: 0;
+            background: rgba(10, 10, 15, 0.6);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            min-width: 180px;
+            padding: 10px;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            z-index: 1001;
+            animation: dropdownFadeIn 0.3s ease;
+        }
+
+        @keyframes dropdownFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .dropdown-content::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 25px;
+            width: 12px;
+            height: 12px;
+            background: rgba(20, 20, 25, 0.85);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+        }
+
+        .dropdown.active .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(0, 217, 255, 0.15);
+            color: #00d9ff;
+            transform: translateX(5px);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            color: black;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: black;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeUp 1s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .services-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            background: white;
+            color: #334155;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-section {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .service-section.active {
+            display: block;
+        }
+
+        .service-intro {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .service-intro h2 {
+            font-size: 36px;
+            color: #1e293b;
+            margin-bottom: 15px;
+        }
+
+        .service-intro p {
+            font-size: 16px;
+            color: #64748b;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: transparent;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .showcase-section {
+            margin-bottom: 60px;
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .showcase-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 250px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .showcase-card:hover {
+            transform: scale(1.05);
+        }
+
+        .showcase-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .showcase-card:hover img {
+            transform: scale(1.15);
+        }
+
+        .showcase-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .showcase-card:hover .showcase-overlay {
+            opacity: 1;
+        }
+
+        .showcase-overlay h4 {
+            font-size: 20px;
+            margin-bottom: 5px;
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+
+        .showcase-card:hover .showcase-overlay h4 {
+            transform: translateY(0);
+        }
+
+        .showcase-overlay p {
+            font-size: 13px;
+            opacity: 0.8;
+            transform: translateY(20px);
+            transition: transform 0.4s ease 0.1s;
+        }
+
+        .showcase-card:hover .showcase-overlay p {
+            transform: translateY(0);
+        }
+
+        .stats-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 25px;
+            padding: 50px;
+            margin-bottom: 60px;
+            color: white;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 50%);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            animation: countUp 2s ease-out;
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .booking-section {
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            margin-bottom: 60px;
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .booking-input {
+            padding: 15px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .booking-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .booking-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            grid-column: 1 / -1;
+        }
+
+        .booking-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .testimonials-section {
+            margin-bottom: 60px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        .testimonial-stars {
+            color: #fbbf24;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-text {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .author-info h5 {
+            font-size: 15px;
+            color: #1e293b;
+            margin-bottom: 2px;
+        }
+
+        .author-info p {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        footer {
+            background: #0f172a;
+            color: white;
+            padding: 60px 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.95);
+            padding: 20px;
+            z-index: 100;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        .mobile-menu ul li {
+            margin-bottom: 15px;
+        }
+
+        .mobile-menu ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-header {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .tab-btn {
+                padding: 12px 25px;
+                font-size: 14px;
+            }
+
+            .service-intro h2 {
+                font-size: 28px;
+            }
+
+            .stats-section {
+                padding: 30px;
+            }
+
+            .stat-value {
+                font-size: 32px;
+            }
+
+            .booking-section {
+                padding: 30px;
+            }
+
+            .showcase-card {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <header class="hero-header" id="heroHeader">
+            <div class="logo" onclick="window.location.href='index.html'">GoGlobe</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html#search-section">搜索</a></li>
+                    <li><a href="index.html#destinations">目的地</a></li>
+                    <li><a href="services.html" style="color: #00d9ff;">服务</a></li>
+                    <li class="dropdown">
+                        <a href="rentals.html">租赁 ▼</a>
+                        <div class="dropdown-content">
+                            <a href="car-rental.html">🚗 汽车租赁</a>
+                            <a href="boats-rental.html">⛵ 船只租赁</a>
+                            <a href="motorcycle-rental.html">🏍️ 摩托车租赁</a>
+                        </div>
+                    </li>
+                    <li><a href="index.html#reviews">评论</a></li>
+                    <li><a href="index.html#subscribe">订阅</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-secondary">登录</button>
+                <button class="btn btn-primary">注册</button>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </header>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <ul>
+                <li><a href="index.html#search-section">搜索</a></li>
+                <li><a href="index.html#destinations">目的地</a></li>
+                <li><a href="services.html">服务</a></li>
+                <li><a href="car-rental.html">汽车租赁</a></li>
+                <li><a href="rentals.html">租赁</a></li>
+                <li><a href="index.html#reviews">评论</a></li>
+                <li><a href="index.html#subscribe">订阅</a></li>
+            </ul>
+        </div>
+
+        <div class="hero-content">
+            <h1>我们提供最佳服务</h1>
+            <p>探索世界，享受旅行的每一刻</p>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <div class="services-tabs">
+            <button class="tab-btn active" onclick="showService('flights')">✈️ 航班预订</button>
+            <button class="tab-btn" onclick="showService('hotels')">🏨 酒店住宿</button>
+            <button class="tab-btn" onclick="showService('cruise')">🚢 海上航行</button>
+        </div>
+
+        <div id="flights-section" class="service-section active">
+            <div class="service-intro">
+                <h2>✈️ 航班预订</h2>
+                <p>搜索并比较全球航空公司的最佳机票价格，轻松预订国内外航班。我们与500多家航空公司合作，为您提供最优惠的价格和最便捷的预订体验。</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>全球航线覆盖</h3>
+                    <p>覆盖全球200多个国家和地区，超过50000条航线供您选择</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>价格对比</h3>
+                    <p>智能比价系统，一键比较多家航空公司价格，帮您省钱</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>即时预订</h3>
+                    <p>在线实时预订，电子机票秒速发送，出行无忧</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>安全保障</h3>
+                    <p>全程保险可选，24小时客服支持，旅行更安心</p>
+                </div>
+            </div>
+
+            <div class="showcase-section">
+                <h3 style="text-align: center; margin-bottom: 25px; color: #1e293b;">热门航线</h3>
+                <div class="showcase-grid">
+                    <div class="showcase-card">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Beijing%20to%20Tokyo%20flight%20airplane%20sunset%20clouds%20travel&image_size=landscape_4_3" alt="北京到东京">
+                        <div class="showcase-overlay">
+                            <h4>北京 → 东京</h4>
+                            <p>最低 ¥1,200 起</p>
+                        </div>
+                    </div>
+                    <div class="showcase-card">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Shanghai%20to%20Paris%20flight%20airplane%20night%20city%20lights&image_size=landscape_4_3" alt="上海到巴黎">
+                        <div class="showcase-overlay">
+                            <h4>上海 → 巴黎</h4>
+                            <p>最低 ¥3,800 起</p>
+                        </div>
+                    </div>
+                    <div class="showcase-card">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Guangzhou%20to%20Dubai%20flight%20airplane%20desert%20sunset&image_size=landscape_4_3" alt="广州到迪拜">
+                        <div class="showcase-overlay">
+                            <h4>广州 → 迪拜</h4>
+                            <p>最低 ¥2,500 起</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">500+</div>
+                        <div class="stat-label">合作航空公司</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">50万+</div>
+                        <div class="stat-label">月预订量</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">98%</div>
+                        <div class="stat-label">准时率</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">24/7</div>
+                        <div class="stat-label">客服支持</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-section">
+                <h3 style="text-align: center; margin-bottom: 25px; color: #1e293b;">快速预订航班</h3>
+                <form class="booking-form">
+                    <input type="text" class="booking-input" placeholder="出发地">
+                    <input type="text" class="booking-input" placeholder="目的地">
+                    <input type="date" class="booking-input">
+                    <select class="booking-input">
+                        <option>1 乘客</option>
+                        <option>2 乘客</option>
+                        <option>3 乘客</option>
+                        <option>4+ 乘客</option>
+                    </select>
+                    <button type="submit" class="booking-btn">搜索航班</button>
+                </form>
+            </div>
+
+            <div class="testimonials-section">
+                <h3 style="text-align: center; margin-bottom: 25px; color: #1e293b;">用户评价</h3>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <div class="testimonial-text">"预订过程非常顺畅，价格也很实惠。客服响应很快，有问题都能及时解决。"</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">张</div>
+                            <div class="author-info">
+                                <h5>张先生</h5>
+                                <p>北京 → 东京</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <div class="testimonial-text">"比价功能很强大，帮我省了不少钱。推荐给身边的朋友了！"</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">李</div>
+                            <div class="author-info">
+                                <h5>李女士</h5>
+                                <p>上海 → 巴黎</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <div class="testimonial-text">"第一次在这里订票，体验很好。电子机票很快就收到了，流程很清晰。"</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">王</div>
+                            <div class="author-info">
+                                <h5>王先生</h5>
+                                <p>广州 → 迪拜</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="hotels-section" class="service-section">
+            <div class="service-intro">
+                <h2>🏨 酒店住宿</h2>
+                <p>发现全球顶级酒店和度假村，享受完美住宿体验。从经济型到奢华级，我们为您精选各类住宿选择，满足不同旅行需求。</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏰</div>
+                    <h3>海量酒店</h3>
+                    <p>全球超过100万家酒店，覆盖各类档次和风格</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>智能筛选</h3>
+                    <p>按价格、评分、设施等多维度筛选，精准找到心仪酒店</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h3>独家优惠</h3>
+                    <p>会员专享折扣，部分酒店最高可省50%</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>灵活取消</h3>
+                    <p>多数酒店支持免费取消，行程变更无忧</p>
+                </div>
+            </div>
+
+            <div class="showcase-section">
+                <h3 style="text-align: center; margin-bottom: 25px; color: #1e293b;">热门酒店</h3>
+                <div class="showcase-grid">
+                    <div class="showcase-card">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20Bali%20resort%20infinity%20pool%20tropical%20beach%20sunset&image_size=landscape_4_3" alt="巴厘岛度假酒店">
+                        <div class="showcase-overlay">
+                            <h4>巴厘岛豪华度假村</h4>
+                            <p>¥2,500/晚起</p>
+                        </div>
+                    </div>
+                    <div class="showcase-card">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Paris%20luxury%20hotel%20room%20Eiffel%20Tower%20view%20romantic&image_size=landscape_4_3" alt="巴黎浪漫酒店">
+                        <div class="showcase-overlay">
+                            <h4>巴黎艾菲尔景观酒店</h4>
+                            <p>¥4,800/晚起</p>
+                        </div>
+                    </div>
+                    <div class="showcase-card">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20overwater%20bungalow%20sunset%20crystal%20clear%20ocean&image_size=landscape_4_3" alt="马尔代夫水上别墅">
+                        <div class="showcase-overlay">
+                            <h4>马尔代夫水上别墅</h4>
+                            <p>¥6,800/晚起</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">100万+</div>
+                        <div class="stat-label">全球酒店</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">50%</div>
+                        <div class="stat-label">最高折扣</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">4.8</div>
+                        <div class="stat-label">平均评分</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">95%</div>
+                        <div class="stat-label">好评率</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-section">
+                <h3 style="text-align: center; margin-bottom: 25px; color: #1e293b;">快速预订酒店</h3>
+                <form class="booking-form" onsubmit="event.preventDefault(); window.location.href='hotels.html';">
+                    <input type="text" class="booking-input" placeholder="目的地">
+                    <input type="date" class="booking-input" placeholder="入住日期">
+                    <input type="date" class="booking-input" placeholder="退房日期">
+                    <select class="booking-input">
+                        <option>1 间房</option>
+                        <option>2 间房</option>
+                        <option>3 间房</option>
+                    </select>
+                    <a href="hotels.html" class="booking-btn" style="text-decoration:none;display:inline-block;padding:16px 14px;width:100%;text-align:center;">搜索酒店</a>
+                </form>
+            </div>
+
+            <div class="testimonials-section">
+                <h3 style="text-align: center; margin-bottom: 25px; color: #1e293b;">用户评价</h3>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <div class="testimonial-text">"酒店位置很好，服务也很周到。预订过程简单，价格比其他平台便宜。"</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">陈</div>
+                            <div class="author-info">
+                                <h5>陈女士</h5>
+                                <p>巴厘岛度假</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <div class="testimonial-text">"筛选功能很强大，帮我找到了性价比很高的酒店。下次还会再来！"</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">刘</div>
+                            <div class="author-info">
+                                <h5>刘先生</h5>
+                                <p>巴黎旅行</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <div class="testimonial-text">"水上别墅太惊艳了！客服还帮我免费升级了房型，服务真的很棒！"</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">赵</div>
+                            <div class="author-info">
+                                <h5>赵女士</h5>
+                                <p>马尔代夫蜜月</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="cruise-section" class="service-section">
+            <div class="service-intro">
+                <h2>🚢 海上航行</h2>
+                <p>搭乘豪华邮轮畅游碧海蓝天，体验独特的海上度假与岸上观光之旅。从地中海到加勒比海，探索世界最美海岸线。</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⛵</div>
+                    <h3>豪华邮轮</h3>
+                    <p>精选全球顶级邮轮品牌，享受五星级海上度假体验</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌊</div>
+                    <h3>多样航线</h3>
+                    <p>覆盖地中海、加勒比海、阿拉斯加等热门航线</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🍽️</div>
+                    <h3>美食体验</h3>
+                    <p>船上米其林餐厅，享受各国美食盛宴</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎪</div>
+                    <h3>丰富活动</h3>
+                    <p>赌场、剧院、游泳池、SPA等一站式娱乐设施</p>
+                </div>
+            </div>
+
+            <div class="showcase-section">
+                <h3 style="text-align: center; margin-bottom: 25px; color: #1e293b;">热门航线</h3>
+                <div class="showcase-grid">
+                    <div class="showcase-card">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mediterranean%20cruise%20ship%20Greek%20islands%20blue%20sea%20white%20buildings&image_size=landscape_4_3" alt="地中海航线">
+                        <div class="showcase-overlay">
+                            <h4>地中海风情之旅</h4>
+                            <p>10天9晚 ¥12,800起</p>
+                        </div>
+                    </div>
+                    <div class="showcase-card">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Caribbean%20cruise%20tropical%20islands%20turquoise%20water%20sunset&image_size=landscape_4_3" alt="加勒比海航线">
+                        <div class="showcase-overlay">
+                            <h4>加勒比海梦幻之旅</h4>
+                            <p>7天6晚 ¥15,800起</p>
+                        </div>
+                    </div>
+                    <div class="showcase-card">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Alaska%20cruise%20glacier%20fjord%20mountains%20wilderness%20nature&image_size=landscape_4_3" alt="阿拉斯加航线">
+                        <div class="showcase-overlay">
+                            <h4>阿拉斯加冰川之旅</h4>
+                            <p>12天11晚 ¥18,800起</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">50+</div>
+                        <div class="stat-label">精选邮轮</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">100+</div>
+                        <div class="stat-label">目的地港口</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">2000+</div>
+                        <div class="stat-label">每晚床位</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">99%</div>
+                        <div class="stat-label">客户满意度</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-section">
+                <h3 style="text-align: center; margin-bottom: 25px; color: #1e293b;">快速预订邮轮</h3>
+                <form class="booking-form">
+                    <select class="booking-input">
+                        <option>选择航线</option>
+                        <option>地中海风情之旅</option>
+                        <option>加勒比海梦幻之旅</option>
+                        <option>阿拉斯加冰川之旅</option>
+                    </select>
+                    <input type="date" class="booking-input" placeholder="出发日期">
+                    <select class="booking-input">
+                        <option>舱房类型</option>
+                        <option>内舱房</option>
+                        <option>海景房</option>
+                        <option>阳台房</option>
+                        <option>套房</option>
+                    </select>
+                    <select class="booking-input">
+                        <option>乘客人数</option>
+                        <option>2人</option>
+                        <option>3人</option>
+                        <option>4人</option>
+                    </select>
+                    <button type="submit" class="booking-btn">搜索航线</button>
+                </form>
+            </div>
+
+            <div class="testimonials-section">
+                <h3 style="text-align: center; margin-bottom: 25px; color: #1e293b;">用户评价</h3>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <div class="testimonial-text">"地中海邮轮之旅太棒了！每天都有新的风景，船上的服务也很周到。"</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">周</div>
+                            <div class="author-info">
+                                <h5>周先生</h5>
+                                <p>地中海航线</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <div class="testimonial-text">"加勒比海的海水太美了！每天都有不同的海岛可以登陆，超值体验！"</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">吴</div>
+                            <div class="author-info">
+                                <h5>吴女士</h5>
+                                <p>加勒比海航线</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <div class="testimonial-text">"阿拉斯加的冰川太震撼了！邮轮设施很齐全，老人小孩都玩得很开心。"</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">郑</div>
+                            <div class="author-info">
+                                <h5>郑先生</h5>
+                                <p>阿拉斯加航线</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>关于我们</h4>
+                <ul>
+                    <li><a href="#">公司介绍</a></li>
+                    <li><a href="#">团队成员</a></li>
+                    <li><a href="#">联系我们</a></li>
+                    <li><a href="#">加入我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>服务支持</h4>
+                <ul>
+                    <li><a href="#">帮助中心</a></li>
+                    <li><a href="#">常见问题</a></li>
+                    <li><a href="#">隐私政策</a></li>
+                    <li><a href="#">服务条款</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>合作伙伴</h4>
+                <ul>
+                    <li><a href="#">航空公司</a></li>
+                    <li><a href="#">酒店集团</a></li>
+                    <li><a href="#">邮轮公司</a></li>
+                    <li><a href="#">旅行社</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>联系方式</h4>
+                <ul>
+                    <li>客服热线: 400-888-8888</li>
+                    <li>邮箱: service@goglobe.com</li>
+                    <li>工作时间: 9:00-21:00</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 GoGlobe 旅行. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showService(service) {
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const sections = document.querySelectorAll('.service-section');
+            sections.forEach(s => s.classList.remove('active'));
+
+            document.getElementById(service + '-section').classList.add('active');
+        }
+
+        const heroHeader = document.getElementById('heroHeader');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                heroHeader.classList.add('scrolled');
+            } else {
+                heroHeader.classList.remove('scrolled');
+            }
+        });
+
+        const navLinks = document.querySelectorAll('.nav-links a, .mobile-menu ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId.startsWith('#')) {
+                    e.preventDefault();
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+                document.getElementById('mobileMenu').classList.remove('active');
+            });
+        });
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('active');
+        });
+
+        const dropdowns = document.querySelectorAll('.dropdown');
+        dropdowns.forEach(dropdown => {
+            const dropdownBtn = dropdown.querySelector('a');
+            dropdownBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                dropdowns.forEach(d => {
+                    if (d !== dropdown) d.classList.remove('active');
+                });
+                dropdown.classList.toggle('active');
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.mobile-menu') && !e.target.closest('.mobile-menu-btn')) {
+                mobileMenu.classList.remove('active');
+            }
+            if (!e.target.closest('.dropdown')) {
+                dropdowns.forEach(dropdown => {
+                    dropdown.classList.remove('active');
+                });
+            }
+        });
+
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('搜索功能即将推出！');
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .showcase-card, .testimonial-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
