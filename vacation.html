@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>度假套餐 · Vacation Packages | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #006B7F; /* 深海洋蓝 */
+            --c2: #FF6B47; /* 珊瑚橙 */
+            --c3: #FFD166; /* 暖金 */
+            --c4: #F0F7FA; /* 冰蓝白 */
+            --c5: #0A1929; /* 深海黑 */
+            --c6: #003D5C; /* 深蓝 */
+            --c7: #013A63; /* 午夜蓝 */
+            --c8: #5EC8C8; /* 薄荷青 */
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Georgia', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; background: var(--c5); color: var(--c4); overflow-x: hidden; }
+
+        /* ===== 导航栏 ===== */
+        .header { position: fixed; top: 0; left: 0; right: 0; z-index: 999; padding: 18px 48px; display: flex; justify-content: space-between; align-items: center; background: rgba(10,25,41,0.5); backdrop-filter: blur(14px); transition: all 0.4s ease; }
+        .header.scrolled { background: rgba(10,25,41,0.95); padding: 12px 48px; box-shadow: 0 4px 24px rgba(0,107,127,0.15); }
+        .logo { font-size: 1.35rem; font-weight: 800; background: linear-gradient(135deg, var(--c8), var(--c2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 16px; }
+        .nav a { color: rgba(240,247,250,0.85); text-decoration: none; font-size: 0.85rem; padding: 8px 16px; background: rgba(94,200,200,0.05); border: 1px solid rgba(94,200,200,0.15); border-radius: 22px; backdrop-filter: blur(10px); transition: all 0.3s; }
+        .nav a:hover { background: rgba(0,107,127,0.15); color: var(--c8); border-color: rgba(94,200,200,0.4); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; display: inline-block; }
+        .btn-primary { background: linear-gradient(135deg, var(--c2), #e8553a); color: var(--c4); border: 1px solid rgba(255,209,102,0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(255,107,71,0.45); }
+        .btn-secondary { background: transparent; color: var(--c4); border: 2px solid var(--c8); }
+        .btn-secondary:hover { background: var(--c8); color: var(--c5); }
+        .back { position: fixed; top: 84px; left: 30px; z-index: 998; padding: 10px 22px; background: rgba(10,25,41,0.7); backdrop-filter: blur(14px); border: 1px solid rgba(94,200,200,0.22); border-radius: 28px; color: var(--c4); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: all 0.3s; }
+        .back:hover { background: rgba(0,107,127,0.2); border-color: var(--c8); transform: translateX(-5px); }
+
+        /* ===== Hero ===== */
+        .hero { min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center;
+            background: linear-gradient(rgba(10,25,41,0.45), rgba(10,25,41,0.78)), url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tropical%20island%20resort%20maldives%20overwater%20villa%20turquoise%20sea%20sunset%20palms&image_size=landscape_16_9');
+            background-size: cover; background-position: center; background-attachment: fixed; }
+        .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, transparent 0%, rgba(10,25,41,0.4) 100%); }
+        .hero-inner { position: relative; z-index: 2; max-width: 950px; padding: 0 28px; animation: fadeUp 1.1s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag { display: inline-block; padding: 8px 24px; margin-bottom: 22px; background: rgba(255,209,102,0.12); border: 1px solid rgba(255,209,102,0.35); border-radius: 28px; color: var(--c3); font-size: 0.85rem; letter-spacing: 3px; }
+        .hero h1 { font-size: 4.5rem; margin-bottom: 14px; font-weight: 700; line-height: 1.1; }
+        .hero h1 span { background: linear-gradient(135deg, var(--c8), var(--c2), var(--c3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero p { font-size: 1.18rem; margin-bottom: 32px; color: rgba(240,247,250,0.82); }
+        .hero-btns { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+        .hbtn { padding: 15px 38px; font-size: 1rem; border-radius: 32px; font-weight: 600; border: none; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block; }
+        .hbtn.p { background: linear-gradient(135deg, var(--c2), #e8553a); color: var(--c4); border: 1px solid rgba(255,209,102,0.4); }
+        .hbtn.p:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(255,107,71,0.5); }
+        .hbtn.s { background: rgba(240,247,250,0.08); backdrop-filter: blur(12px); color: var(--c4); border: 1px solid rgba(94,200,200,0.3); }
+        .hbtn.s:hover { border-color: var(--c8); background: rgba(94,200,200,0.1); }
+        .scroll { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); color: var(--c8); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0);} 50%{transform: translateX(-50%) translateY(15px);} }
+
+        /* ===== 通用 Section ===== */
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 { font-size: 2.4rem; margin-bottom: 12px; background: linear-gradient(135deg, var(--c8), var(--c2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .sec-head p { color: rgba(240,247,250,0.65); font-size: 1rem; }
+        .sec-head .deco { width: 60px; height: 3px; margin: 16px auto 0; background: linear-gradient(90deg, var(--c1), var(--c2)); border-radius: 2px; }
+
+        /* ===== 统计 ===== */
+        .stats { background: linear-gradient(180deg, var(--c5) 0%, var(--c7) 100%); }
+        .stat-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+        .stat-card { padding: 36px 24px; text-align: center; background: rgba(94,200,200,0.03); border: 1px solid rgba(94,200,200,0.1); border-radius: 22px; transition: all 0.4s; }
+        .stat-card:hover { transform: translateY(-6px); border-color: rgba(255,107,71,0.35); background: rgba(255,107,71,0.04); }
+        .stat-num { font-size: 2.8rem; font-weight: 800; color: var(--c3); margin-bottom: 8px; }
+        .stat-label { color: rgba(240,247,250,0.65); font-size: 0.88rem; }
+
+        /* ===== 产品类型 Tabs ===== */
+        .types { background: var(--c7); }
+        .tab-bar { display: flex; justify-content: center; gap: 8px; margin-bottom: 40px; flex-wrap: wrap; }
+        .tab-btn { padding: 10px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: 1px solid rgba(94,200,200,0.2); background: rgba(94,200,200,0.04); color: rgba(240,247,250,0.6); transition: all 0.3s; }
+        .tab-btn:hover { color: var(--c8); border-color: rgba(94,200,200,0.4); }
+        .tab-btn.on { background: linear-gradient(135deg, var(--c1), var(--c6)); color: var(--c3); border-color: var(--c8); box-shadow: 0 4px 18px rgba(0,107,127,0.35); }
+        .tab-panel { display: none; max-width: 1100px; margin: 0 auto; animation: fadeIn 0.5s ease; }
+        .tab-panel.on { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .type-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 36px; background: rgba(94,200,200,0.03); border: 1px solid rgba(94,200,200,0.12); border-radius: 24px; }
+        .type-detail:hover { border-color: rgba(255,107,71,0.3); }
+        .type-detail-left h3 { font-size: 1.8rem; color: var(--c8); margin-bottom: 6px; }
+        .type-detail-left .type-code { display: inline-block; padding: 4px 14px; background: rgba(255,107,71,0.15); border: 1px solid rgba(255,107,71,0.3); border-radius: 16px; color: var(--c2); font-size: 0.8rem; font-weight: 600; margin-bottom: 16px; }
+        .type-detail-left p { font-size: 0.9rem; color: rgba(240,247,250,0.7); line-height: 1.8; margin-bottom: 14px; }
+        .type-detail-right h4 { font-size: 1.05rem; color: var(--c3); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(94,200,200,0.15); }
+        .type-detail-right ul { list-style: none; }
+        .type-detail-right li { font-size: 0.85rem; color: rgba(240,247,250,0.65); line-height: 2; padding-left: 20px; position: relative; }
+        .type-detail-right li::before { content: '◆'; position: absolute; left: 0; color: var(--c2); font-size: 0.7rem; top: 2px; }
+
+        /* ===== 热门套餐卡片 ===== */
+        .hot { background: var(--c5); }
+        .hot-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 26px; max-width: 1250px; margin: 0 auto; }
+        .pkg-card { background: rgba(94,200,200,0.03); border: 1px solid rgba(94,200,200,0.1); border-radius: 24px; overflow: hidden; transition: all 0.4s; cursor: pointer; }
+        .pkg-card:hover { transform: translateY(-8px); border-color: rgba(255,107,71,0.35); box-shadow: 0 18px 44px rgba(0,0,0,0.35); }
+        .pkg-img { width: 100%; height: 220px; object-fit: cover; transition: transform 0.6s; }
+        .pkg-card:hover .pkg-img { transform: scale(1.08); }
+        .pkg-img-wrap { overflow: hidden; position: relative; }
+        .pkg-badge { position: absolute; top: 14px; left: 14px; padding: 5px 12px; background: linear-gradient(135deg, var(--c2), #e8553a); color: var(--c4); font-size: 0.72rem; font-weight: 700; border-radius: 12px; z-index: 2; }
+        .pkg-body { padding: 24px; }
+        .pkg-title { font-size: 1.15rem; font-weight: 700; color: var(--c4); margin-bottom: 8px; }
+        .pkg-desc { font-size: 0.82rem; color: rgba(240,247,250,0.55); line-height: 1.6; margin-bottom: 14px; }
+        .pkg-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+        .pkg-tag { padding: 4px 10px; font-size: 0.72rem; background: rgba(94,200,200,0.1); border: 1px solid rgba(94,200,200,0.2); border-radius: 12px; color: var(--c8); }
+        .pkg-bottom { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 14px; border-top: 1px solid rgba(94,200,200,0.1); }
+        .pkg-price { font-size: 1.6rem; font-weight: 800; color: var(--c2); }
+        .pkg-price .unit { font-size: 0.75rem; font-weight: 400; color: rgba(240,247,250,0.5); }
+        .pkg-price .old { font-size: 0.8rem; color: rgba(240,247,250,0.35); text-decoration: line-through; margin-left: 6px; }
+        .pkg-btn { padding: 8px 18px; background: linear-gradient(135deg, var(--c1), var(--c6)); color: var(--c3); border: none; border-radius: 18px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .pkg-btn:hover { background: linear-gradient(135deg, var(--c2), #e8553a); color: var(--c4); }
+
+        /* ===== 限时特惠倒计时 ===== */
+        .flash { background: var(--c7); }
+        .flash-bar { max-width: 1100px; margin: 0 auto 40px; padding: 28px 36px; background: linear-gradient(135deg, rgba(255,107,71,0.12), rgba(255,209,102,0.08)); border: 1px solid rgba(255,209,102,0.2); border-radius: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .flash-title { font-size: 1.3rem; color: var(--c3); font-weight: 700; }
+        .flash-title span { color: var(--c2); }
+        .countdown { display: flex; gap: 12px; }
+        .cd-box { text-align: center; }
+        .cd-num { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; background: var(--c5); border: 1px solid rgba(255,209,102,0.3); border-radius: 14px; font-size: 1.6rem; font-weight: 800; color: var(--c3); }
+        .cd-label { font-size: 0.7rem; color: rgba(240,247,250,0.5); margin-top: 4px; }
+
+        /* ===== 主题旅行 ===== */
+        .themes { background: var(--c5); }
+        .theme-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1250px; margin: 0 auto; }
+        .theme-card { padding: 36px 26px; background: rgba(94,200,200,0.03); border: 1px solid rgba(94,200,200,0.12); border-radius: 24px; transition: all 0.4s; text-align: center; position: relative; overflow: hidden; }
+        .theme-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--c1), var(--c2)); transform: scaleX(0); transition: transform 0.4s; }
+        .theme-card:hover { transform: translateY(-8px); border-color: rgba(94,200,200,0.4); box-shadow: 0 18px 44px rgba(0,0,0,0.35); }
+        .theme-card:hover::before { transform: scaleX(1); }
+        .theme-icon { font-size: 2.5rem; margin-bottom: 16px; }
+        .theme-card h3 { font-size: 1.15rem; color: var(--c8); margin-bottom: 8px; }
+        .theme-card p { font-size: 0.82rem; color: rgba(240,247,250,0.6); line-height: 1.7; }
+
+        /* ===== 私家团 vs 拼团 对比 ===== */
+        .compare { background: var(--c7); }
+        .cmp-table { max-width: 900px; margin: 0 auto; border-radius: 20px; overflow: hidden; border: 1px solid rgba(94,200,200,0.15); }
+        .cmp-row { display: grid; grid-template-columns: 1.5fr 1fr 1fr; padding: 18px 28px; align-items: center; transition: all 0.3s; border-bottom: 1px solid rgba(94,200,200,0.06); }
+        .cmp-row.header { background: linear-gradient(135deg, var(--c1), var(--c6)); font-weight: 700; color: var(--c3); font-size: 0.9rem; }
+        .cmp-row:not(.header):hover { background: rgba(94,200,200,0.05); }
+        .cmp-row div { font-size: 0.85rem; color: rgba(240,247,250,0.7); }
+        .cmp-row.header div { color: var(--c3); }
+        .cmp-row .cmp-label { font-weight: 600; color: var(--c8); }
+        .cmp-row .cmp-private { color: var(--c2); font-weight: 600; }
+
+        /* ===== 预订流程 ===== */
+        .booking { background: var(--c5); }
+        .steps-wrap { max-width: 1200px; margin: 0 auto; position: relative; }
+        .step-line { position: absolute; top: 40px; left: 10%; right: 10%; height: 3px; background: linear-gradient(90deg, var(--c1), var(--c8), var(--c2)); border-radius: 2px; opacity: 0.3; }
+        .step-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; position: relative; }
+        .step-item { text-align: center; cursor: pointer; transition: all 0.4s; }
+        .step-item:hover { transform: translateY(-8px); }
+        .step-circle { width: 80px; height: 80px; margin: 0 auto 18px; border-radius: 50%; background: rgba(94,200,200,0.05); border: 2px solid rgba(94,200,200,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; transition: all 0.4s; position: relative; z-index: 2; }
+        .step-item:hover .step-circle { background: linear-gradient(135deg, var(--c1), var(--c6)); border-color: var(--c8); box-shadow: 0 8px 28px rgba(0,107,127,0.4); transform: scale(1.1); }
+        .step-item:hover .step-circle .step-num { color: var(--c3); }
+        .step-num { font-size: 1.6rem; font-weight: 800; color: var(--c8); transition: color 0.3s; }
+        .step-item h3 { font-size: 1rem; color: var(--c4); margin-bottom: 8px; }
+        .step-item p { font-size: 0.78rem; color: rgba(240,247,250,0.55); line-height: 1.6; padding: 0 8px; }
+
+        /* ===== 用户评价 ===== */
+        .reviews { background: var(--c7); }
+        .rev-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+        .rev-card { padding: 32px 28px; background: rgba(94,200,200,0.03); border: 1px solid rgba(94,200,200,0.1); border-radius: 22px; transition: all 0.4s; }
+        .rev-card:hover { transform: translateY(-6px); border-color: rgba(255,107,71,0.3); }
+        .rev-stars { color: var(--c3); font-size: 1.1rem; margin-bottom: 14px; letter-spacing: 3px; }
+        .rev-text { font-size: 0.88rem; color: rgba(240,247,250,0.7); line-height: 1.8; margin-bottom: 18px; font-style: italic; }
+        .rev-user { display: flex; align-items: center; gap: 12px; }
+        .rev-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--c1), var(--c2)); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--c4); font-size: 1rem; }
+        .rev-name { font-size: 0.9rem; color: var(--c4); font-weight: 600; }
+        .rev-trip { font-size: 0.75rem; color: rgba(240,247,250,0.5); }
+
+        /* ===== FAQ ===== */
+        .faq { background: var(--c5); padding-bottom: 120px; }
+        .faq-wrap { max-width: 850px; margin: 0 auto; }
+        .faq-item { background: rgba(94,200,200,0.03); border: 1px solid rgba(94,200,200,0.1); border-radius: 16px; margin-bottom: 12px; overflow: hidden; transition: all 0.3s; }
+        .faq-item:hover { border-color: rgba(94,200,200,0.3); }
+        .faq-item.on { border-color: var(--c2); }
+        .faq-q { padding: 20px 26px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 0.95rem; }
+        .faq-item.on .faq-q { color: var(--c8); }
+        .faq-ico { font-size: 1.2rem; transition: transform 0.4s; color: var(--c2); }
+        .faq-item.on .faq-ico { transform: rotate(45deg); }
+        .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.5s, padding 0.3s; padding: 0 26px; font-size: 0.88rem; color: rgba(240,247,250,0.6); line-height: 1.85; }
+        .faq-item.on .faq-a { max-height: 400px; padding: 0 26px 22px; }
+
+        /* ===== Footer ===== */
+        .foot { padding: 60px 56px 40px; border-top: 1px solid rgba(94,200,200,0.1); background: var(--c5); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 32px; }
+        .foot-sec h5 { color: var(--c8); margin-bottom: 16px; font-size: 0.95rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 10px; }
+        .foot-sec a { color: rgba(240,247,250,0.55); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c2); }
+        .foot-bot { max-width: 1200px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid rgba(240,247,250,0.08); text-align: center; font-size: 0.8rem; color: rgba(240,247,250,0.35); }
+
+        /* ===== 动画 ===== */
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.9s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        /* ===== CTA横幅 ===== */
+        .cta-banner { max-width: 1100px; margin: 0 auto 60px; padding: 48px; text-align: center; background: linear-gradient(135deg, rgba(0,107,127,0.12), rgba(255,107,71,0.08)); border: 1px solid rgba(94,200,200,0.2); border-radius: 28px; position: relative; overflow: hidden; }
+        .cta-banner::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(94,200,200,0.05) 0%, transparent 60%); animation: pulse 6s ease-in-out infinite; }
+        @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .cta-banner h3 { font-size: 1.8rem; color: var(--c3); margin-bottom: 12px; position: relative; z-index: 1; }
+        .cta-banner p { font-size: 0.95rem; color: rgba(240,247,250,0.6); margin-bottom: 24px; position: relative; z-index: 1; }
+        .cta-banner .hbtn { position: relative; z-index: 1; }
+
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .stat-grid { grid-template-columns: repeat(2,1fr); }
+            .step-grid { grid-template-columns: repeat(2,1fr); gap: 24px; }
+            .step-line { display: none; }
+            .hot-grid { grid-template-columns: 1fr; }
+            .type-detail { grid-template-columns: 1fr; }
+            .theme-grid { grid-template-columns: repeat(2,1fr); }
+            .rev-grid { grid-template-columns: 1fr; }
+            .cmp-row { grid-template-columns: 1fr; gap: 8px; }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .hero h1 { font-size: 3rem; }
+            .section { padding: 70px 24px; }
+            .flash-bar { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe</div>
+        <nav><ul class="nav">
+            <li><a href="#types">产品类型</a></li>
+            <li><a href="#hot">热门套餐</a></li>
+            <li><a href="#themes">主题旅行</a></li>
+            <li><a href="#compare">私家团对比</a></li>
+            <li><a href="#booking">预订流程</a></li>
+            <li><a href="#faq">常见问题</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="index.html" class="back">← 返回首页</a>
+
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+        <div class="hero-inner">
+            <span class="hero-tag">VACATION · 度假套餐</span>
+            <h1>度假套餐 <span>一站式出行</span></h1>
+            <p>自由行 · 跟团游 · 私家团 · 半自助游 · 邮轮 · 定制游 — 覆盖全球200+目的地</p>
+            <div class="hero-btns">
+                <a href="#hot" class="hbtn p" style="text-decoration:none;">🏝️ 浏览热门套餐</a>
+                <a href="#types" class="hbtn s" style="text-decoration:none;">🔍 了解产品类型</a>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <!-- ===== 统计 ===== -->
+    <section class="section stats">
+        <div class="stat-grid">
+            <div class="stat-card sa"><div class="stat-num" data-c="200">0</div><div class="stat-label">全球目的地</div></div>
+            <div class="stat-card sa"><div class="stat-num" data-c="8">0</div><div class="stat-label">产品类型</div></div>
+            <div class="stat-card sa"><div class="stat-num" data-c="5000">0</div><div class="stat-label">精选套餐+</div></div>
+            <div class="stat-card sa"><div class="stat-num" data-c="98">0</div><div class="stat-label">用户好评率%</div></div>
+        </div>
+    </section>
+
+    <!-- ===== 限时特惠 ===== -->
+    <section class="section flash" style="padding-bottom:0;">
+        <div class="flash-bar sa">
+            <div class="flash-title">⚡ 限时特惠 <span>暑期大促</span> · 全场满3000减300</div>
+            <div class="countdown" id="cd">
+                <div class="cd-box"><div class="cd-num" id="cd-d">00</div><div class="cd-label">天</div></div>
+                <div class="cd-box"><div class="cd-num" id="cd-h">00</div><div class="cd-label">时</div></div>
+                <div class="cd-box"><div class="cd-num" id="cd-m">00</div><div class="cd-label">分</div></div>
+                <div class="cd-box"><div class="cd-num" id="cd-s">00</div><div class="cd-label">秒</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 产品类型 ===== -->
+    <section class="section types" id="types" style="padding-top:60px;">
+        <div class="sec-head sa"><h2>度假产品类型</h2><p>8大产品线，满足不同出行需求</p><div class="deco"></div></div>
+        <div class="sa" style="text-align:center; margin-bottom:30px;">
+            <div class="tab-bar">
+                <button class="tab-btn on" data-tab="t-free">自由行</button>
+                <button class="tab-btn" data-tab="t-group">跟团游</button>
+                <button class="tab-btn" data-tab="t-private">私家团</button>
+                <button class="tab-btn" data-tab="t-semi">半自助游</button>
+                <button class="tab-btn" data-tab="t-cruise">邮轮</button>
+                <button class="tab-btn" data-tab="t-custom">定制游</button>
+            </div>
+        </div>
+        <div class="sa">
+            <!-- 自由行 -->
+            <div class="tab-panel on" id="t-free">
+                <div class="type-detail">
+                    <div class="type-detail-left">
+                        <h3>自由行</h3>
+                        <span class="type-code">机+酒 自由组合</span>
+                        <p>倡导自由享受与深度体验的旅游度假方式。解决"住"和"行"的问题，"去哪玩""怎么玩""玩多久"都由客人自己决定。</p>
+                        <p><strong style="color:var(--c3);">产品特色：</strong>特惠、经典、顶级三大系列，涵盖3-5星酒店选择和飞机、火车、巴士等灵活交通工具，提供丰富可选项目。</p>
+                    </div>
+                    <div class="type-detail-right">
+                        <h4>包含内容</h4>
+                        <ul>
+                            <li>往返机票/高铁票（可选直飞/中转）</li>
+                            <li>全程酒店住宿（3-5星可选）</li>
+                            <li>机场接送服务（可选）</li>
+                            <li>目的地游玩项目（可选加购）</li>
+                            <li>旅行保险（可选）</li>
+                            <li>24小时客服支持</li>
+                            <li>电子行程单+目的地攻略</li>
+                            <li>签证代办服务（出境游）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- 跟团游 -->
+            <div class="tab-panel" id="t-group">
+                <div class="type-detail">
+                    <div class="type-detail-left">
+                        <h3>跟团游</h3>
+                        <span class="type-code">全程陪同 省心省力</span>
+                        <p>摈弃传统团队走马观花的形式，玩得深入游得彻底。合理行程安排和充足自由活动时间，精选3星以上酒店，专业导游领队全程陪同。</p>
+                        <p><strong style="color:var(--c3);">100%透明团：</strong>食、住、行、游、购、娱样样透明，无强制购物，无强制自费，让客人明明白白去旅游。</p>
+                    </div>
+                    <div class="type-detail-right">
+                        <h4>包含内容</h4>
+                        <ul>
+                            <li>往返交通（机票/高铁/大巴）</li>
+                            <li>全程酒店住宿（3-5星）</li>
+                            <li>行程内景点门票</li>
+                            <li>专业导游+领队服务</li>
+                            <li>行程内餐饮（标明餐数）</li>
+                            <li>当地旅游大巴</li>
+                            <li>旅行社责任险+旅游意外险</li>
+                            <li>签证代办（出境游）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- 私家团 -->
+            <div class="tab-panel" id="t-private">
+                <div class="type-detail">
+                    <div class="type-detail-left">
+                        <h3>私家团</h3>
+                        <span class="type-code">1人成团 专车专导</span>
+                        <p>1人即可成团，专车专导，灵活定制。路线可调整，配备独立导游与专车，均价高于普通团但体验更优，私密性强。</p>
+                        <p><strong style="color:var(--c3);">适合人群：</strong>亲子游、银发族、情侣、预算较高追求个性化的旅行者，有特殊饮食或行程需求的人群。</p>
+                    </div>
+                    <div class="type-detail-right">
+                        <h4>包含内容</h4>
+                        <ul>
+                            <li>往返交通（机票/高铁）</li>
+                            <li>全程高星酒店住宿</li>
+                            <li>专属司机+独立导游</li>
+                            <li>专车接送（SUV/商务车）</li>
+                            <li>行程内景点VIP通道</li>
+                            <li>定制餐饮安排</li>
+                            <li>旅行保险+高原保险（如适用）</li>
+                            <li>24小时专属管家服务</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- 半自助游 -->
+            <div class="tab-panel" id="t-semi">
+                <div class="type-detail">
+                    <div class="type-detail-left">
+                        <h3>半自助游</h3>
+                        <span class="type-code">团队+自由 兼顾省心与随心</span>
+                        <p>既包含囊括经典景点的精选团队行程，又为客人预留自由支配的充足活动时间。携程会员独立成团，专享服务更有保障。</p>
+                        <p><strong style="color:var(--c3);">产品特色：</strong>一半跟团省心，一半自由随心。经典景点有导游陪同讲解，自由时间可自行探索或加购玩乐项目。</p>
+                    </div>
+                    <div class="type-detail-right">
+                        <h4>包含内容</h4>
+                        <ul>
+                            <li>往返交通+全程酒店</li>
+                            <li>部分行程跟团（含导游/大巴）</li>
+                            <li>部分行程自由活动</li>
+                            <li>可选加购当地游项目</li>
+                            <li>行程内指定景点门票</li>
+                            <li>部分餐饮包含</li>
+                            <li>旅游保险</li>
+                            <li>客服支持</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- 邮轮 -->
+            <div class="tab-panel" id="t-cruise">
+                <div class="type-detail">
+                    <div class="type-detail-left">
+                        <h3>邮轮度假</h3>
+                        <span class="type-code">海上移动度假村</span>
+                        <p>与皇家加勒比、歌诗达、丽星等近10个邮轮公司强强联手，打造时尚新潮的邮轮旅游方式，提供近30条邮轮产品。</p>
+                        <p><strong style="color:var(--c3);">产品特色：</strong>一票全含，吃住行游购娱全覆盖。船上有多家餐厅、泳池、剧院、赌场，靠岸可参加岸上观光。</p>
+                    </div>
+                    <div class="type-detail-right">
+                        <h4>包含内容</h4>
+                        <ul>
+                            <li>邮轮船票（所选舱房）</li>
+                            <li>船上一日三餐+夜宵</li>
+                            <li>船上娱乐设施（泳池/剧院等）</li>
+                            <li>部分岸上观光（视套餐）</li>
+                            <li>出发港接送（可选）</li>
+                            <li>邮轮旅游保险</li>
+                            <li>24小时船上服务</li>
+                            <li>中文管家服务（部分航线）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- 定制游 -->
+            <div class="tab-panel" id="t-custom">
+                <div class="type-detail">
+                    <div class="type-detail-left">
+                        <h3>定制游</h3>
+                        <span class="type-code">专属行程 量身打造</span>
+                        <p>专业旅行顾问1对1服务，根据客户需求量身定制行程路线。从目的地选择、酒店标准、餐饮偏好到活动安排，全程个性化设计。</p>
+                        <p><strong style="color:var(--c3);">服务优势：</strong>行程可随时调整、专属司机导游、私密性强、品质有保障，适合蜜月、家庭、商务等高端出行需求。</p>
+                    </div>
+                    <div class="type-detail-right">
+                        <h4>包含内容</h4>
+                        <ul>
+                            <li>1对1旅行顾问咨询</li>
+                            <li>定制行程规划</li>
+                            <li>往返交通+全程酒店</li>
+                            <li>专属司机+导游</li>
+                            <li>所有景点门票预约</li>
+                            <li>特色餐饮安排</li>
+                            <li>全程旅行保险</li>
+                            <li>7×24小时管家服务</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA 横幅 ===== -->
+    <section class="section" style="padding-top:0; background:var(--c7);">
+        <div class="cta-banner sa">
+            <h3>🎁 新人专享 · 首单立减500元</h3>
+            <p>注册即送旅行基金，自由行/跟团游/私家团全场可用<br>叠加限时满减优惠，最高省2000元</p>
+            <a href="register.html" class="hbtn p" style="text-decoration:none;">立即注册领券 →</a>
+        </div>
+    </section>
+
+    <!-- ===== 热门套餐 ===== -->
+    <section class="section hot" id="hot">
+        <div class="sec-head sa"><h2>热门度假套餐</h2><p>精选全球人气目的地，限时特惠抢购</p><div class="deco"></div></div>
+        <div class="hot-grid">
+            <div class="pkg-card sa">
+                <div class="pkg-img-wrap"><span class="pkg-badge">🔥 爆款</span><img class="pkg-img" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=bali%20indonesia%20rice%20terraces%20temple%20sunset%20tropical&image_size=landscape_4_3" alt="巴厘岛"></div>
+                <div class="pkg-body">
+                    <div class="pkg-title">巴厘岛6日5晚自由行</div>
+                    <div class="pkg-desc">含往返机票+5晚泳池别墅，蓝梦岛+海神庙+乌布皇宫</div>
+                    <div class="pkg-tags"><span class="pkg-tag">自由行</span><span class="pkg-tag">蜜月推荐</span><span class="pkg-tag">含早餐</span></div>
+                    <div class="pkg-bottom">
+                        <div class="pkg-price">¥4,299<span class="unit">/人</span><span class="old">¥6,800</span></div>
+                        <button class="pkg-btn">立即预订</button>
+                    </div>
+                </div>
+            </div>
+            <div class="pkg-card sa">
+                <div class="pkg-img-wrap"><span class="pkg-badge">⭐ 推荐</span><img class="pkg-img" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=hokkaido%20japan%20lavender%20farm%20furano%20summer%20mountains&image_size=landscape_4_3" alt="北海道"></div>
+                <div class="pkg-body">
+                    <div class="pkg-title">日本北海道7日跟团游</div>
+                    <div class="pkg-desc">札幌+小樽+富良野+登别温泉，全程4星酒店无购物</div>
+                    <div class="pkg-tags"><span class="pkg-tag">跟团游</span><span class="pkg-tag">纯玩团</span><span class="pkg-tag">含签证</span></div>
+                    <div class="pkg-bottom">
+                        <div class="pkg-price">¥6,599<span class="unit">/人</span><span class="old">¥8,999</span></div>
+                        <button class="pkg-btn">立即预订</button>
+                    </div>
+                </div>
+            </div>
+            <div class="pkg-card sa">
+                <div class="pkg-img-wrap"><span class="pkg-badge">👑 私家团</span><img class="pkg-img" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tibet%20lhasa%20potala%20palace%20mountains%20blue%20sky&image_size=landscape_4_3" alt="西藏"></div>
+                <div class="pkg-body">
+                    <div class="pkg-title">西藏林芝+拉萨6日私家团</div>
+                    <div class="pkg-desc">1人成团专车专导，含高原保险+制氧机，布达拉宫VIP通道</div>
+                    <div class="pkg-tags"><span class="pkg-tag">私家团</span><span class="pkg-tag">含氧服务</span><span class="pkg-tag">专车专导</span></div>
+                    <div class="pkg-bottom">
+                        <div class="pkg-price">¥6,200<span class="unit">/人</span><span class="old">¥8,500</span></div>
+                        <button class="pkg-btn">立即预订</button>
+                    </div>
+                </div>
+            </div>
+            <div class="pkg-card sa">
+                <div class="pkg-img-wrap"><span class="pkg-badge">🔥 爆款</span><img class="pkg-img" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=thailand%20phuket%20beach%20long%20tail%20boat%20turquoise%20water&image_size=landscape_4_3" alt="普吉岛"></div>
+                <div class="pkg-body">
+                    <div class="pkg-title">泰国普吉岛5日半自助游</div>
+                    <div class="pkg-desc">含机票+4晚海景酒店，皮皮岛+皇帝岛一日游，2天自由活动</div>
+                    <div class="pkg-tags"><span class="pkg-tag">半自助</span><span class="pkg-tag">海岛度假</span><span class="pkg-tag">含签证</span></div>
+                    <div class="pkg-bottom">
+                        <div class="pkg-price">¥3,800<span class="unit">/人</span><span class="old">¥5,200</span></div>
+                        <button class="pkg-btn">立即预订</button>
+                    </div>
+                </div>
+            </div>
+            <div class="pkg-card sa">
+                <div class="pkg-img-wrap"><span class="pkg-badge">⭐ 推荐</span><img class="pkg-img" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=yunnan%20lijiang%20old%20town%20jade%20dragon%20snow%20mountain&image_size=landscape_4_3" alt="云南"></div>
+                <div class="pkg-body">
+                    <div class="pkg-title">云南丽江+大理6日自由行</div>
+                    <div class="pkg-desc">含机票+5晚精品客栈，玉龙雪山+洱海骑行+古城漫游</div>
+                    <div class="pkg-tags"><span class="pkg-tag">自由行</span><span class="pkg-tag">文艺旅行</span><span class="pkg-tag">含门票</span></div>
+                    <div class="pkg-bottom">
+                        <div class="pkg-price">¥3,299<span class="unit">/人</span><span class="old">¥4,800</span></div>
+                        <button class="pkg-btn">立即预订</button>
+                    </div>
+                </div>
+            </div>
+            <div class="pkg-card sa">
+                <div class="pkg-img-wrap"><span class="pkg-badge">🚢 邮轮</span><img class="pkg-img" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20cruise%20ship%20ocean%20sunset%20balcony%20cabin&image_size=landscape_4_3" alt="邮轮"></div>
+                <div class="pkg-body">
+                    <div class="pkg-title">日本冲绳+宫古岛6日邮轮</div>
+                    <div class="pkg-desc">皇家加勒比海洋光谱号，阳台房4晚+冲绳岸上观光</div>
+                    <div class="pkg-tags"><span class="pkg-tag">邮轮</span><span class="pkg-tag">一价全含</span><span class="pkg-tag">免签证</span></div>
+                    <div class="pkg-bottom">
+                        <div class="pkg-price">¥4,599<span class="unit">/人</span><span class="old">¥6,999</span></div>
+                        <button class="pkg-btn">立即预订</button>
+                    </div>
+                </div>
+            </div>
+            <div class="pkg-card sa">
+                <div class="pkg-img-wrap"><span class="pkg-badge">🔥 爆款</span><img class="pkg-img" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=santorini%20greece%20white%20buildings%20blue%20domes%20aegean%20sea&image_size=landscape_4_3" alt="希腊"></div>
+                <div class="pkg-body">
+                    <div class="pkg-title">希腊圣托里尼10日定制游</div>
+                    <div class="pkg-desc">雅典+圣托里尼+米克诺斯，悬崖酒店+私人游艇日落巡航</div>
+                    <div class="pkg-tags"><span class="pkg-tag">定制游</span><span class="pkg-tag">蜜月首选</span><span class="pkg-tag">含签证</span></div>
+                    <div class="pkg-bottom">
+                        <div class="pkg-price">¥18,800<span class="unit">/人</span><span class="old">¥25,000</span></div>
+                        <button class="pkg-btn">立即预订</button>
+                    </div>
+                </div>
+            </div>
+            <div class="pkg-card sa">
+                <div class="pkg-img-wrap"><span class="pkg-badge">⭐ 推荐</span><img class="pkg-img" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=hainan%20sanya%20beach%20palm%20trees%20resort%20pool&image_size=landscape_4_3" alt="三亚"></div>
+                <div class="pkg-body">
+                    <div class="pkg-title">海南三亚5日自由行</div>
+                    <div class="pkg-desc">含机票+4晚五星海景房，蜈支洲岛+亚龙湾+天涯海角</div>
+                    <div class="pkg-tags"><span class="pkg-tag">自由行</span><span class="pkg-tag">亲子游</span><span class="pkg-tag">含早餐</span></div>
+                    <div class="pkg-bottom">
+                        <div class="pkg-price">¥2,899<span class="unit">/人</span><span class="old">¥4,200</span></div>
+                        <button class="pkg-btn">立即预订</button>
+                    </div>
+                </div>
+            </div>
+            <div class="pkg-card sa">
+                <div class="pkg-img-wrap"><span class="pkg-badge">👑 私家团</span><img class="pkg-img" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=norway%20fjord%20bergen%20mountains%20waterfall%20scenic&image_size=landscape_4_3" alt="挪威"></div>
+                <div class="pkg-body">
+                    <div class="pkg-title">北欧四国12日私家团</div>
+                    <div class="pkg-desc">挪威+瑞典+丹麦+芬兰，峡湾游船+极光观测+圣诞老人村</div>
+                    <div class="pkg-tags"><span class="pkg-tag">私家团</span><span class="pkg-tag">极光</span><span class="pkg-tag">专车专导</span></div>
+                    <div class="pkg-bottom">
+                        <div class="pkg-price">¥28,800<span class="unit">/人</span><span class="old">¥38,000</span></div>
+                        <button class="pkg-btn">立即预订</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 主题旅行 ===== -->
+    <section class="section themes" id="themes">
+        <div class="sec-head sa"><h2>主题旅行</h2><p>按场景精选，总有一款适合你</p><div class="deco"></div></div>
+        <div class="theme-grid">
+            <div class="theme-card sa">
+                <div class="theme-icon">👨‍👩‍👧‍👦</div>
+                <h3>亲子出游</h3>
+                <p>迪士尼/环球影城/海洋世界，含儿童餐椅、亲子房型、定制活动，适合3-12岁家庭。</p>
+            </div>
+            <div class="theme-card sa">
+                <div class="theme-icon">💑</div>
+                <h3>蜜月浪漫</h3>
+                <p>马尔代夫/圣托里尼/巴厘岛，水上屋+烛光晚餐+花瓣浴+私人游艇，蜜月专属礼遇。</p>
+            </div>
+            <div class="theme-card sa">
+                <div class="theme-icon">🏔️</div>
+                <h3>户外探险</h3>
+                <p>西藏/新疆/尼泊尔，徒步/登山/露营/潜水，含专业装备+向导+高原保险。</p>
+            </div>
+            <div class="theme-card sa">
+                <div class="theme-icon">👵</div>
+                <h3>银发慢游</h3>
+                <p>华东五市/桂林/厦门，无购物无自费，医护随行+慢节奏行程+适老酒店。</p>
+            </div>
+            <div class="theme-card sa">
+                <div class="theme-icon">🏖️</div>
+                <h3>海岛度假</h3>
+                <p>普吉/巴厘/大溪地/塞班，一岛一酒店，浮潜+SPA+日落游船，纯粹放松。</p>
+            </div>
+            <div class="theme-card sa">
+                <div class="theme-icon">🏰</div>
+                <h3>文化古迹</h3>
+                <p>欧洲/埃及/印度/秘鲁，博物馆+古城+遗址+世界遗产，深度文化讲解。</p>
+            </div>
+            <div class="theme-card sa">
+                <div class="theme-icon">⛷️</div>
+                <h3>滑雪温泉</h3>
+                <p>北海道/长白山/阿尔卑斯，雪场票+温泉酒店+装备租赁+教练教学。</p>
+            </div>
+            <div class="theme-card sa">
+                <div class="theme-icon">🌊</div>
+                <h3>邮轮航海</h3>
+                <p>加勒比海/地中海/日韩航线，一票全含吃住行游，海上移动度假村。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 私家团 vs 拼团 对比 ===== -->
+    <section class="section compare" id="compare">
+        <div class="sec-head sa"><h2>私家团 vs 拼团对比</h2><p>了解不同出行方式的优势差异</p><div class="deco"></div></div>
+        <div class="cmp-table sa">
+            <div class="cmp-row header">
+                <div>对比维度</div>
+                <div>私家团</div>
+                <div>拼团</div>
+            </div>
+            <div class="cmp-row">
+                <div class="cmp-label">起订人数</div>
+                <div class="cmp-private">1人成团</div>
+                <div>6-8人成团</div>
+            </div>
+            <div class="cmp-row">
+                <div class="cmp-label">导游服务</div>
+                <div class="cmp-private">专车专导</div>
+                <div>共享导游</div>
+            </div>
+            <div class="cmp-row">
+                <div class="cmp-label">行程灵活度</div>
+                <div class="cmp-private">可随时定制调整</div>
+                <div>固定行程</div>
+            </div>
+            <div class="cmp-row">
+                <div class="cmp-label">人均价格</div>
+                <div class="cmp-private">较高（+20%-30%）</div>
+                <div>较低</div>
+            </div>
+            <div class="cmp-row">
+                <div class="cmp-label">私密性</div>
+                <div class="cmp-private">极高，仅同行人</div>
+                <div>与陌生人拼团</div>
+            </div>
+            <div class="cmp-row">
+                <div class="cmp-label">适合人群</div>
+                <div class="cmp-private">亲子/银发/情侣/高端</div>
+                <div>学生/上班族/预算有限</div>
+            </div>
+            <div class="cmp-row">
+                <div class="cmp-label">餐饮安排</div>
+                <div class="cmp-private">定制餐食可选</div>
+                <div>团队统一餐</div>
+            </div>
+            <div class="cmp-row">
+                <div class="cmp-label">退改政策</div>
+                <div class="cmp-private">灵活退改</div>
+                <div>按标准退改</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 预订流程 ===== -->
+    <section class="section booking" id="booking">
+        <div class="sec-head sa"><h2>预订流程</h2><p>四步轻松预订，说走就走</p><div class="deco"></div></div>
+        <div class="steps-wrap sa">
+            <div class="step-line"></div>
+            <div class="step-grid">
+                <div class="step-item">
+                    <div class="step-circle"><span class="step-num">1</span></div>
+                    <h3>选择目的地</h3>
+                    <p>浏览200+全球目的地，筛选出行日期、预算、产品类型</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-circle"><span class="step-num">2</span></div>
+                    <h3>对比套餐</h3>
+                    <p>查看套餐详情、费用包含、用户评价，选择心仪产品</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-circle"><span class="step-num">3</span></div>
+                    <h3>填写信息</h3>
+                    <p>填写出行人信息、选择附加服务、使用优惠券</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-circle"><span class="step-num">4</span></div>
+                    <h3>支付出行</h3>
+                    <p>在线支付（支持花呗分期），收到电子行程单即可出行</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 用户评价 ===== -->
+    <section class="section reviews">
+        <div class="sec-head sa"><h2>真实用户评价</h2><p>来自GoGlobe旅行者的度假体验分享</p><div class="deco"></div></div>
+        <div class="rev-grid">
+            <div class="rev-card sa">
+                <div class="rev-stars">★★★★★</div>
+                <div class="rev-text">"巴厘岛自由行体验超棒！酒店比预期好很多，泳池别墅私密性极佳。客服全程在线，行程安排合理，性价比远超预期。"</div>
+                <div class="rev-user"><div class="rev-avatar">林</div><div><div class="rev-name">林小姐</div><div class="rev-trip">巴厘岛6日自由行</div></div></div>
+            </div>
+            <div class="rev-card sa">
+                <div class="rev-stars">★★★★★</div>
+                <div class="rev-text">"带父母去西藏选择了私家团，专车专导体验感满分。导游非常专业，高原反应也有制氧机保障，父母玩得很开心。"</div>
+                <div class="rev-user"><div class="rev-avatar">张</div><div><div class="rev-name">张先生</div><div class="rev-trip">西藏6日私家团</div></div></div>
+            </div>
+            <div class="rev-card sa">
+                <div class="rev-stars">★★★★★</div>
+                <div class="rev-text">"北海道跟团游纯玩无购物，行程安排很合理。小樽运河和富良野花海太美了！酒店都是4星以上，导游服务热情。"</div>
+                <div class="rev-user"><div class="rev-avatar">王</div><div><div class="rev-name">王女士</div><div class="rev-trip">北海道7日跟团游</div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section faq" id="faq">
+        <div class="sec-head sa"><h2>常见问题</h2><p>度假套餐预订中最常遇到的问题</p><div class="deco"></div></div>
+        <div class="faq-wrap">
+            <div class="faq-item sa"><div class="faq-q">自由行和跟团游有什么区别？<span class="faq-ico">+</span></div><div class="faq-a">自由行只解决"机票+酒店"的基本需求，到达目的地后行程完全自由安排，适合喜欢自主探索的旅行者。跟团游则包含全程交通、酒店、门票、导游、餐饮等全套服务，有专业导游陪同，行程安排紧凑，适合初次出境、不想操心行程细节或带老人孩子出行的旅客。半自助游则是两者的结合——部分行程跟团，部分时间自由活动。</div></div>
+            <div class="faq-item sa"><div class="faq-q">私家团适合哪些人？<span class="faq-ico">+</span></div><div class="faq-a">私家团适合以下人群：① 亲子家庭游——需要灵活安排儿童餐、儿童座椅、定制活动；② 银发父母游——需要慢节奏行程、医疗保障、专车接送；③ 情侣蜜月游——追求私密性和浪漫体验；④ 预算较高的高端旅客——希望有独立导游和专车服务；⑤ 有特殊饮食或行程需求的人群。私家团1人即可成团，专车专导，行程可随时调整，均价比普通团高20%-30%但体验感显著提升。</div></div>
+            <div class="faq-item sa"><div class="faq-q">套餐价格包含哪些费用？<span class="faq-ico">+</span></div><div class="faq-a">不同产品类型包含内容不同：自由行通常含往返机票+酒店+可选接送机；跟团游含交通+酒店+门票+导游+餐饮+保险；私家团含机票+高星酒店+专车+导游+定制餐饮+保险。所有套餐页面都会明确列出"费用包含"和"费用不含"明细，下单前请仔细阅读。部分自费项目可在行程中自愿选择购买，无强制消费。</div></div>
+            <div class="faq-item sa"><div class="faq-q">可以免费退改吗？<span class="faq-ico">+</span></div><div class="faq-a">退改政策因产品而异：大部分自由行产品支持出发前30天免费改期；跟团游通常按出发天数阶梯退改（如出发前15天退90%，7天退50%）；私家团支持灵活退改；特价/秒杀产品可能不支持退改。具体退改规则请在预订页面查看"退改政策"栏目，或联系客服咨询。建议购买旅行保险以覆盖突发情况损失。</div></div>
+            <div class="faq-item sa"><div class="faq-q">出境游需要自己办签证吗？<span class="faq-ico">+</span></div><div class="faq-a">大部分出境跟团游产品已包含签证代办服务，由专业人员提供材料审核、送签、配送等全流程服务。自由行产品可选择加购签证增值项目。部分国家（如泰国、马来西亚、日本等）对中国公民实施免签或落地签政策，无需提前办理签证。预订时请查看套餐详情页的"签证说明"，或咨询客服了解目的地签证政策。</div></div>
+            <div class="faq-item sa"><div class="faq-q">如何使用优惠券？<span class="faq-ico">+</span></div><div class="faq-a">优惠券获取方式：① 每日App签到领取旅行基金；② 新用户注册即送500元首单券；③ 节假日大促活动（如暑期大促、双11）；④ 银行合作满减活动；⑤ 会员等级礼包。使用时在订单确认页勾选可用优惠券即可抵扣，部分优惠券可叠加使用。注意查看优惠券使用门槛、有效期和适用产品范围。</div></div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="boats-rental.html">船只租赁</a></li><li><a href="car-rental.html">汽车租赁</a></li><li><a href="shipping.html">海上航行</a></li><li><a href="motorcycle-rental.html">摩托租赁</a></li></ul></div>
+            <div class="foot-sec"><h5>度假</h5><ul><li><a href="vacation.html">度假套餐</a></li><li><a href="#types">自由行</a></li><li><a href="#types">跟团游</a></li><li><a href="#types">私家团</a></li><li><a href="#types">邮轮</a></li><li><a href="#types">定制游</a></li></ul></div>
+            <div class="foot-sec"><h5>企业</h5><ul><li><a href="shenzhen-shipping.html">深圳航运集团</a></li><li><a href="chinatrans.html">华运国际物流</a></li><li><a href="longsailing.html">长帆国际物流</a></li><li><a href="visa.html">中国签证服务</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助</h5><ul><li><a href="login.html">登录</a></li><li><a href="register.html">注册</a></li><li><a href="membership.html">会员权益</a></li><li><a href="#faq">常见问题</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe · 云栖原境 · 度假套餐 Vacation Packages</div>
+    </footer>
+
+    <script>
+        // 导航栏滚动透明渐变
+        window.addEventListener('scroll', () => document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 60));
+
+        // 滚动入场动画 + 数字递增
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('on');
+                    e.target.querySelectorAll('.stat-num').forEach(n => {
+                        if (n.dataset.counted) return;
+                        n.dataset.counted = '1';
+                        const target = parseInt(n.dataset.c);
+                        const steps = 60; const step = target / steps;
+                        let i = 0;
+                        const run = () => {
+                            i++;
+                            n.textContent = Math.round(i * step).toLocaleString();
+                            if (i < steps) requestAnimationFrame(run);
+                            else n.textContent = target.toLocaleString();
+                        };
+                        run();
+                    });
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+
+        // 产品类型 Tab 切换
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('on'));
+                btn.classList.add('on');
+                document.getElementById(btn.dataset.tab).classList.add('on');
+            });
+        });
+
+        // FAQ 折叠手风琴
+        document.querySelectorAll('.faq-item').forEach(it => {
+            it.querySelector('.faq-q').addEventListener('click', () => {
+                const was = it.classList.contains('on');
+                document.querySelectorAll('.faq-item').forEach(x => x.classList.remove('on'));
+                if (!was) it.classList.add('on');
+            });
+        });
+
+        // 限时特惠倒计时
+        function updateCountdown() {
+            const now = new Date();
+            const end = new Date(now);
+            end.setDate(end.getDate() + 3);
+            end.setHours(23, 59, 59, 0);
+            const diff = end - now;
+            const d = Math.floor(diff / 86400000);
+            const h = Math.floor((diff % 86400000) / 3600000);
+            const m = Math.floor((diff % 3600000) / 60000);
+            const s = Math.floor((diff % 60000) / 1000);
+            document.getElementById('cd-d').textContent = String(d).padStart(2, '0');
+            document.getElementById('cd-h').textContent = String(h).padStart(2, '0');
+            document.getElementById('cd-m').textContent = String(m).padStart(2, '0');
+            document.getElementById('cd-s').textContent = String(s).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // 套餐卡片点击
+        document.querySelectorAll('.pkg-btn').forEach(b => {
+            b.addEventListener('click', e => {
+                e.stopPropagation();
+                const card = b.closest('.pkg-card');
+                const title = card.querySelector('.pkg-title').textContent;
+                alert('（演示页面）预订：' + title + '\n\n预订流程：\n1. 填写出行人信息\n2. 选择出行日期\n3. 使用优惠券\n4. 在线支付\n\n即将跳转登录页面...');
+                window.location.href = 'login.html';
+            });
+        });
+    </script>
+</body>
+</html>

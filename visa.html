@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国签证服务 · China Visa Service | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #C8102E; /* 中国红 */
+            --c2: #D4AF37; /* 古典金 */
+            --c3: #F4E4BC; /* 浅金 */
+            --c4: #FFF8F0; /* 米白 */
+            --c5: #0F0F1A; /* 墨黑 */
+            --c6: #8B0000; /* 深红 */
+            --c7: #1A1A2E; /* 深蓝黑 */
+            --c8: #E8D5B0; /* 沙金 */
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Georgia', 'Noto Serif SC', 'SimSun', serif; background: var(--c5); color: var(--c4); overflow-x: hidden; }
+
+        /* ===== 导航栏 ===== */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+            padding: 18px 48px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(15, 15, 26, 0.5); backdrop-filter: blur(14px); transition: all 0.4s ease;
+        }
+        .header.scrolled { background: rgba(15, 15, 26, 0.95); padding: 12px 48px; box-shadow: 0 4px 24px rgba(200,16,46,0.15); }
+        .logo { font-size: 1.35rem; font-weight: 800; background: linear-gradient(135deg, var(--c1), var(--c2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 18px; }
+        .nav a {
+            color: rgba(255,248,240,0.85); text-decoration: none; font-size: 0.85rem;
+            padding: 8px 16px; background: rgba(244,228,188,0.05);
+            border: 1px solid rgba(212,175,55,0.15); border-radius: 22px;
+            backdrop-filter: blur(10px); transition: all 0.3s;
+        }
+        .nav a:hover { background: rgba(200,16,46,0.12); color: var(--c2); border-color: rgba(212,175,55,0.4); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; display: inline-block; }
+        .btn-primary { background: linear-gradient(135deg, var(--c1), var(--c6)); color: var(--c4); border: 1px solid rgba(212,175,55,0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(200,16,46,0.45); }
+        .btn-secondary { background: transparent; color: var(--c4); border: 2px solid var(--c2); }
+        .btn-secondary:hover { background: var(--c2); color: var(--c5); }
+        .back {
+            position: fixed; top: 84px; left: 30px; z-index: 998;
+            padding: 10px 22px; background: rgba(15, 15, 26, 0.7); backdrop-filter: blur(14px);
+            border: 1px solid rgba(212,175,55,0.22); border-radius: 28px;
+            color: var(--c4); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: all 0.3s;
+        }
+        .back:hover { background: rgba(200,16,46,0.2); border-color: var(--c1); transform: translateX(-5px); }
+
+        /* ===== Hero ===== */
+        .hero {
+            min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center;
+            background: linear-gradient(rgba(15,15,26,0.5), rgba(15,15,26,0.82)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=great%20wall%20of%20china%20badaling%20sunrise%20golden%20light%20autumn%20mountains&image_size=landscape_16_9');
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+        .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, transparent 0%, rgba(15,15,26,0.5) 100%); }
+        .hero-inner { position: relative; z-index: 2; max-width: 950px; padding: 0 28px; animation: fadeUp 1.1s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag { display: inline-block; padding: 8px 24px; margin-bottom: 22px; background: rgba(212,175,55,0.12); border: 1px solid rgba(212,175,55,0.35); border-radius: 28px; color: var(--c2); font-size: 0.85rem; letter-spacing: 3px; }
+        .hero h1 { font-size: 4.5rem; margin-bottom: 14px; font-weight: 700; line-height: 1.1; }
+        .hero h1 span { background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero p { font-size: 1.18rem; margin-bottom: 32px; color: rgba(255,248,240,0.82); }
+        .hero-btns { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+        .hbtn { padding: 15px 38px; font-size: 1rem; border-radius: 32px; font-weight: 600; border: none; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block; }
+        .hbtn.p { background: linear-gradient(135deg, var(--c1), var(--c6)); color: var(--c4); border: 1px solid rgba(212,175,55,0.4); }
+        .hbtn.p:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(200,16,46,0.5); }
+        .hbtn.s { background: rgba(255,248,240,0.08); backdrop-filter: blur(12px); color: var(--c4); border: 1px solid rgba(212,175,55,0.3); }
+        .hbtn.s:hover { border-color: var(--c2); background: rgba(212,175,55,0.1); }
+        .scroll { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); color: var(--c2); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0);} 50%{transform: translateX(-50%) translateY(15px);} }
+
+        /* ===== 通用 Section ===== */
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 { font-size: 2.4rem; margin-bottom: 12px; background: linear-gradient(135deg, var(--c1), var(--c2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .sec-head p { color: rgba(255,248,240,0.65); font-size: 1rem; }
+        .sec-head .deco { width: 60px; height: 3px; margin: 16px auto 0; background: linear-gradient(90deg, var(--c1), var(--c2)); border-radius: 2px; }
+
+        /* ===== 统计 ===== */
+        .stats { background: linear-gradient(180deg, var(--c5) 0%, var(--c7) 100%); }
+        .stat-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+        .stat-card { padding: 36px 24px; text-align: center; background: rgba(244,228,188,0.03); border: 1px solid rgba(212,175,55,0.1); border-radius: 22px; transition: all 0.4s; }
+        .stat-card:hover { transform: translateY(-6px); border-color: rgba(200,16,46,0.35); background: rgba(200,16,46,0.04); }
+        .stat-num { font-size: 2.8rem; font-weight: 800; color: var(--c2); margin-bottom: 8px; }
+        .stat-label { color: rgba(255,248,240,0.65); font-size: 0.88rem; }
+
+        /* ===== 申请流程 Steps ===== */
+        .process { background: var(--c7); }
+        .steps-wrap { max-width: 1200px; margin: 0 auto; position: relative; }
+        .step-line { position: absolute; top: 40px; left: 10%; right: 10%; height: 3px; background: linear-gradient(90deg, var(--c1), var(--c2), var(--c1)); border-radius: 2px; opacity: 0.3; }
+        .step-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 16px; position: relative; }
+        .step-item { text-align: center; cursor: pointer; transition: all 0.4s; }
+        .step-item:hover { transform: translateY(-8px); }
+        .step-circle { width: 80px; height: 80px; margin: 0 auto 18px; border-radius: 50%; background: rgba(244,228,188,0.05); border: 2px solid rgba(212,175,55,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; transition: all 0.4s; position: relative; z-index: 2; }
+        .step-item:hover .step-circle { background: linear-gradient(135deg, var(--c1), var(--c6)); border-color: var(--c2); box-shadow: 0 8px 28px rgba(200,16,46,0.4); transform: scale(1.1); }
+        .step-item:hover .step-circle .step-num { color: var(--c3); }
+        .step-num { font-size: 1.6rem; font-weight: 800; color: var(--c2); transition: color 0.3s; }
+        .step-item h3 { font-size: 1rem; color: var(--c3); margin-bottom: 8px; }
+        .step-item p { font-size: 0.78rem; color: rgba(255,248,240,0.55); line-height: 1.6; padding: 0 8px; }
+
+        /* ===== 签证类型 Tabs ===== */
+        .visa-types { background: var(--c5); }
+        .tab-bar { display: flex; justify-content: center; gap: 8px; margin-bottom: 40px; flex-wrap: wrap; }
+        .tab-btn { padding: 10px 20px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: 1px solid rgba(212,175,55,0.2); background: rgba(244,228,188,0.04); color: rgba(255,248,240,0.6); transition: all 0.3s; }
+        .tab-btn:hover { color: var(--c2); border-color: rgba(212,175,55,0.4); }
+        .tab-btn.on { background: linear-gradient(135deg, var(--c1), var(--c6)); color: var(--c3); border-color: var(--c2); box-shadow: 0 4px 18px rgba(200,16,46,0.35); }
+        .tab-panel { display: none; max-width: 1000px; margin: 0 auto; animation: fadeIn 0.5s ease; }
+        .tab-panel.on { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .visa-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 36px; background: rgba(244,228,188,0.03); border: 1px solid rgba(212,175,55,0.12); border-radius: 24px; }
+        .visa-detail:hover { border-color: rgba(200,16,46,0.3); }
+        .visa-detail-left h3 { font-size: 1.8rem; color: var(--c2); margin-bottom: 6px; }
+        .visa-detail-left .visa-code { display: inline-block; padding: 4px 14px; background: rgba(200,16,46,0.15); border: 1px solid rgba(200,16,46,0.3); border-radius: 16px; color: var(--c1); font-size: 0.8rem; font-weight: 600; margin-bottom: 16px; }
+        .visa-detail-left p { font-size: 0.9rem; color: rgba(255,248,240,0.7); line-height: 1.8; margin-bottom: 14px; }
+        .visa-detail-right h4 { font-size: 1.05rem; color: var(--c3); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(212,175,55,0.15); }
+        .visa-detail-right ul { list-style: none; }
+        .visa-detail-right li { font-size: 0.85rem; color: rgba(255,248,240,0.65); line-height: 2; padding-left: 20px; position: relative; }
+        .visa-detail-right li::before { content: '◆'; position: absolute; left: 0; color: var(--c2); font-size: 0.7rem; top: 2px; }
+
+        /* ===== 材料 ===== */
+        .materials { background: var(--c7); }
+        .mat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+        .mat-card { padding: 32px 28px; background: rgba(244,228,188,0.03); border: 1px solid rgba(212,175,55,0.12); border-radius: 22px; transition: all 0.4s; }
+        .mat-card:hover { transform: translateY(-6px); border-color: rgba(200,16,46,0.35); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+        .mat-icon { font-size: 2.5rem; margin-bottom: 16px; }
+        .mat-card h3 { font-size: 1.15rem; color: var(--c2); margin-bottom: 12px; }
+        .mat-card ul { list-style: none; }
+        .mat-card li { font-size: 0.83rem; color: rgba(255,248,240,0.6); line-height: 1.9; padding-left: 16px; position: relative; }
+        .mat-card li::before { content: '·'; position: absolute; left: 0; color: var(--c1); font-weight: 700; font-size: 1.2rem; }
+
+        /* ===== 费用表 ===== */
+        .fees { background: var(--c5); }
+        .fee-table { max-width: 900px; margin: 0 auto; border-radius: 20px; overflow: hidden; border: 1px solid rgba(212,175,55,0.15); }
+        .fee-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; padding: 18px 28px; align-items: center; transition: all 0.3s; border-bottom: 1px solid rgba(212,175,55,0.06); }
+        .fee-row.header { background: linear-gradient(135deg, var(--c1), var(--c6)); font-weight: 700; color: var(--c3); font-size: 0.9rem; }
+        .fee-row:not(.header):hover { background: rgba(212,175,55,0.05); }
+        .fee-row div { font-size: 0.85rem; color: rgba(255,248,240,0.7); }
+        .fee-row.header div { color: var(--c3); }
+        .fee-row .fee-type { font-weight: 600; color: var(--c2); }
+
+        /* ===== VIP 服务 ===== */
+        .vip { background: linear-gradient(180deg, var(--c7) 0%, var(--c5) 100%); }
+        .vip-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1250px; margin: 0 auto; }
+        .vip-card { padding: 36px 26px; background: linear-gradient(180deg, rgba(212,175,55,0.06), rgba(244,228,188,0.02)); border: 1px solid rgba(212,175,55,0.15); border-radius: 24px; transition: all 0.4s; text-align: center; position: relative; overflow: hidden; }
+        .vip-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--c1), var(--c2)); transform: scaleX(0); transition: transform 0.4s; }
+        .vip-card:hover { transform: translateY(-8px); border-color: rgba(212,175,55,0.4); box-shadow: 0 18px 44px rgba(0,0,0,0.35); }
+        .vip-card:hover::before { transform: scaleX(1); }
+        .vip-icon { font-size: 2.5rem; margin-bottom: 16px; }
+        .vip-card h3 { font-size: 1.15rem; color: var(--c2); margin-bottom: 8px; }
+        .vip-price { font-size: 1.6rem; font-weight: 800; color: var(--c1); margin-bottom: 14px; }
+        .vip-card p { font-size: 0.82rem; color: rgba(255,248,240,0.6); line-height: 1.7; }
+
+        /* ===== 免签政策 ===== */
+        .free-visa { background: var(--c5); }
+        .fv-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 28px; max-width: 1200px; margin: 0 auto; }
+        .fv-card { display: flex; gap: 24px; padding: 32px; background: rgba(244,228,188,0.04); border: 1px solid rgba(212,175,55,0.12); border-radius: 24px; transition: all 0.4s; }
+        .fv-card:hover { border-color: rgba(200,16,46,0.4); transform: translateX(8px); }
+        .fv-badge { flex-shrink: 0; width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, var(--c1), var(--c6)); display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid var(--c2); }
+        .fv-badge .num { font-size: 1.6rem; font-weight: 800; color: var(--c3); line-height: 1; }
+        .fv-badge .unit { font-size: 0.65rem; color: var(--c3); margin-top: 2px; }
+        .fv-content h3 { font-size: 1.2rem; color: var(--c2); margin-bottom: 8px; }
+        .fv-content p { font-size: 0.85rem; color: rgba(255,248,240,0.65); line-height: 1.75; }
+        .fv-content .fv-tags { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+        .tag { padding: 5px 12px; font-size: 0.75rem; background: rgba(212,175,55,0.12); border: 1px solid rgba(212,175,55,0.25); border-radius: 16px; color: var(--c2); }
+
+        /* ===== 通知公告 ===== */
+        .notices { background: var(--c7); }
+        .notice-list { max-width: 850px; margin: 0 auto; }
+        .notice-item { display: flex; gap: 20px; align-items: center; padding: 20px 28px; background: rgba(244,228,188,0.03); border: 1px solid rgba(212,175,55,0.1); border-radius: 16px; margin-bottom: 12px; transition: all 0.3s; cursor: pointer; }
+        .notice-item:hover { border-color: rgba(200,16,46,0.3); background: rgba(200,16,46,0.04); transform: translateX(6px); }
+        .notice-date { flex-shrink: 0; padding: 8px 16px; background: rgba(200,16,46,0.15); border: 1px solid rgba(200,16,46,0.25); border-radius: 14px; text-align: center; }
+        .notice-date .d { font-size: 1.1rem; font-weight: 700; color: var(--c1); }
+        .notice-date .m { font-size: 0.7rem; color: rgba(255,248,240,0.5); }
+        .notice-title { font-size: 0.9rem; color: rgba(255,248,240,0.75); flex: 1; }
+        .notice-new { padding: 3px 8px; font-size: 0.65rem; background: var(--c1); color: var(--c3); border-radius: 8px; font-weight: 600; }
+
+        /* ===== FAQ ===== */
+        .faq { background: var(--c5); padding-bottom: 120px; }
+        .faq-wrap { max-width: 850px; margin: 0 auto; }
+        .faq-item { background: rgba(244,228,188,0.03); border: 1px solid rgba(212,175,55,0.1); border-radius: 16px; margin-bottom: 12px; overflow: hidden; transition: all 0.3s; }
+        .faq-item:hover { border-color: rgba(212,175,55,0.3); }
+        .faq-item.on { border-color: var(--c1); }
+        .faq-q { padding: 20px 26px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 0.95rem; }
+        .faq-item.on .faq-q { color: var(--c2); }
+        .faq-ico { font-size: 1.2rem; transition: transform 0.4s; color: var(--c1); }
+        .faq-item.on .faq-ico { transform: rotate(45deg); }
+        .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.5s, padding 0.3s; padding: 0 26px; font-size: 0.88rem; color: rgba(255,248,240,0.6); line-height: 1.85; }
+        .faq-item.on .faq-a { max-height: 400px; padding: 0 26px 22px; }
+
+        /* ===== Footer ===== */
+        .foot { padding: 60px 56px 40px; border-top: 1px solid rgba(212,175,55,0.1); background: var(--c5); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 32px; }
+        .foot-sec h5 { color: var(--c2); margin-bottom: 16px; font-size: 0.95rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 10px; }
+        .foot-sec a { color: rgba(255,248,240,0.55); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c1); }
+        .foot-bot { max-width: 1200px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,248,240,0.08); text-align: center; font-size: 0.8rem; color: rgba(255,248,240,0.35); }
+
+        /* ===== 动画 ===== */
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.9s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        /* ===== 在线申请横幅 ===== */
+        .cta-banner { max-width: 1100px; margin: 0 auto 60px; padding: 48px; text-align: center; background: linear-gradient(135deg, rgba(200,16,46,0.12), rgba(212,175,55,0.08)); border: 1px solid rgba(212,175,55,0.2); border-radius: 28px; position: relative; overflow: hidden; }
+        .cta-banner::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(212,175,55,0.05) 0%, transparent 60%); animation: pulse 6s ease-in-out infinite; }
+        @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .cta-banner h3 { font-size: 1.8rem; color: var(--c2); margin-bottom: 12px; position: relative; z-index: 1; }
+        .cta-banner p { font-size: 0.95rem; color: rgba(255,248,240,0.6); margin-bottom: 24px; position: relative; z-index: 1; }
+        .cta-banner .hbtn { position: relative; z-index: 1; }
+
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .stat-grid { grid-template-columns: repeat(2,1fr); }
+            .step-grid { grid-template-columns: repeat(2,1fr); gap: 24px; }
+            .step-line { display: none; }
+            .mat-grid { grid-template-columns: 1fr; }
+            .visa-detail { grid-template-columns: 1fr; }
+            .vip-grid { grid-template-columns: repeat(2,1fr); }
+            .fv-grid { grid-template-columns: 1fr; }
+            .fee-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .fee-row .fee-col-hide { display: none; }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .hero h1 { font-size: 3rem; }
+            .section { padding: 70px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe</div>
+        <nav><ul class="nav">
+            <li><a href="#process">申请流程</a></li>
+            <li><a href="#visa-types">签证类型</a></li>
+            <li><a href="#materials">申请材料</a></li>
+            <li><a href="#fees">费用标准</a></li>
+            <li><a href="#free-visa">免签政策</a></li>
+            <li><a href="#faq">常见问题</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="index.html" class="back">← 返回首页</a>
+
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+        <div class="hero-inner">
+            <span class="hero-tag">CHINA VISA · 中国签证服务</span>
+            <h1>中国签证 <span>一站式服务</span></h1>
+            <p>外国人来华签证 · 在线填表 · 生物信息采集 · 加急办理 · VIP贵宾通道</p>
+            <div class="hero-btns">
+                <a href="https://consular.mfa.gov.cn/VISA/" target="_blank" class="hbtn p">📋 在线申请签证</a>
+                <a href="#process" class="hbtn s" style="text-decoration:none;">🔍 查看办理流程</a>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <!-- ===== 统计 ===== -->
+    <section class="section stats">
+        <div class="stat-grid">
+            <div class="stat-card sa"><div class="stat-num" data-c="16">0</div><div class="stat-label">签证种类</div></div>
+            <div class="stat-card sa"><div class="stat-num" data-c="300">0</div><div class="stat-label">全球签证中心+</div></div>
+            <div class="stat-card sa"><div class="stat-num" data-c="4">0</div><div class="stat-label">工作日出签</div></div>
+            <div class="stat-card sa"><div class="stat-num" data-c="72">0</div><div class="stat-label">小时过境免签</div></div>
+        </div>
+    </section>
+
+    <!-- ===== 申请流程 ===== -->
+    <section class="section process" id="process">
+        <div class="sec-head sa"><h2>签证申请流程</h2><p>五步完成中国签证申请，在线办理无需预约</p><div class="deco"></div></div>
+        <div class="steps-wrap sa">
+            <div class="step-line"></div>
+            <div class="step-grid">
+                <div class="step-item">
+                    <div class="step-circle"><span class="step-num">1</span></div>
+                    <h3>准备材料</h3>
+                    <p>护照（6个月以上有效期）、证件照、邀请函等支持性文件</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-circle"><span class="step-num">2</span></div>
+                    <h3>在线填表</h3>
+                    <p>登录 consular.mfa.gov.cn/VISA 注册并填写《签证申请表》，上传材料</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-circle"><span class="step-num">3</span></div>
+                    <h3>等待审核</h3>
+                    <p>1-2个工作日初审，通过「申请进度查询」及时关注状态变更</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-circle"><span class="step-num">4</span></div>
+                    <h3>递交护照</h3>
+                    <p>初审通过后到馆递交护照原件、采集十指指纹（无需预约）</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-circle"><span class="step-num">5</span></div>
+                    <h3>缴费取证</h3>
+                    <p>凭取证单在标注时间到馆缴费（仅刷卡）、领取签证证件</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 在线申请横幅 ===== -->
+    <section class="section" style="padding-top:0; background:var(--c7);">
+        <div class="cta-banner sa">
+            <h3>🇨🇳 中国签证在线办理系统</h3>
+            <p>2025年6月起全面启用线上系统，所有申请人（含外交公务护照）须在线注册填表<br>网址：https://consular.mfa.gov.cn/VISA/</p>
+            <a href="https://consular.mfa.gov.cn/VISA/" target="_blank" class="hbtn p">进入在线申请系统 →</a>
+        </div>
+    </section>
+
+    <!-- ===== 签证类型 ===== -->
+    <section class="section visa-types" id="visa-types">
+        <div class="sec-head sa"><h2>签证类型与材料</h2><p>16类签证，覆盖旅游、商务、工作、学习、探亲等全部场景</p><div class="deco"></div></div>
+        <div class="sa" style="text-align:center; margin-bottom:30px;">
+            <div class="tab-bar">
+                <button class="tab-btn on" data-tab="t-l">L字 旅游</button>
+                <button class="tab-btn" data-tab="t-m">M/F字 商务</button>
+                <button class="tab-btn" data-tab="t-z">Z字 工作</button>
+                <button class="tab-btn" data-tab="t-x">X1/X2 学习</button>
+                <button class="tab-btn" data-tab="t-q">Q1/Q2 探亲</button>
+                <button class="tab-btn" data-tab="t-s">S1/S2 私人</button>
+                <button class="tab-btn" data-tab="t-r">R字 人才</button>
+                <button class="tab-btn" data-tab="t-g">G字 过境</button>
+            </div>
+        </div>
+
+        <div class="sa">
+            <!-- L字 -->
+            <div class="tab-panel on" id="t-l">
+                <div class="visa-detail">
+                    <div class="visa-detail-left">
+                        <h3>旅游签证</h3>
+                        <span class="visa-code">L字签证</span>
+                        <p>赴华旅游人员，停留期一般不超过30日。分为团体签证和个人签证两种形式。</p>
+                        <p><strong style="color:var(--c3);">适用人群：</strong>前往中国旅游观光的外国公民，可申请单次、双次或多次入境。</p>
+                    </div>
+                    <div class="visa-detail-right">
+                        <h4>所需材料</h4>
+                        <ul>
+                            <li>护照原件（6个月以上有效期、有空白签证页）</li>
+                            <li>在线填写《签证申请表》并上传证件照</li>
+                            <li>团体签证：被授权旅游单位出具的《旅游邀请函》</li>
+                            <li>个人签证：银行存款证明（不少于3000美元/人）</li>
+                            <li>在华期间医疗保险证明</li>
+                            <li>往返机票和酒店订单</li>
+                            <li>中国境内有资质旅行社出具的邀请函</li>
+                            <li>同行人亲属关系证明（如适用）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- M/F -->
+            <div class="tab-panel" id="t-m">
+                <div class="visa-detail">
+                    <div class="visa-detail-left">
+                        <h3>商务/访问签证</h3>
+                        <span class="visa-code">M字 / F字签证</span>
+                        <p>M字：赴华从事贸易活动人员。F字：赴华从事交流、访问、考察等活动人员。</p>
+                        <p><strong style="color:var(--c3);">核心材料：</strong>《TE邀请函》《PU邀请函》《邀请核实单》或《外国专家来华邀请函》等系统邀请函。</p>
+                    </div>
+                    <div class="visa-detail-right">
+                        <h4>所需材料</h4>
+                        <ul>
+                            <li>护照原件及证件照</li>
+                            <li>《TE/PU邀请函》或《邀请核实单》（复印件）</li>
+                            <li>如无系统邀请函，需提供：
+                                <br>① 个人资产证明（不少于2万美元）</li>
+                            <li>② 工作证明</li>
+                            <li>③ 公司近6个月纳税流水</li>
+                            <li>④ 中国境内单位/个人出具的邀请函</li>
+                            <li>⑤ 与国内邀请方商贸往来文件（如有）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Z字 -->
+            <div class="tab-panel" id="t-z">
+                <div class="visa-detail">
+                    <div class="visa-detail-left">
+                        <h3>工作签证</h3>
+                        <span class="visa-code">Z字签证</span>
+                        <p>赴华工作人员，入境后30日内须办理居留许可。需先取得《外国人工作许可通知》。</p>
+                        <p><strong style="color:var(--c3);">适用人群：</strong>被中国境内用人单位聘雇的外国人，包括外国专家、外籍教师、企业高管等。</p>
+                    </div>
+                    <div class="visa-detail-right">
+                        <h4>所需材料</h4>
+                        <ul>
+                            <li>护照原件及证件照</li>
+                            <li>《外国人工作许可通知》或《外国人工作许可证》</li>
+                            <li>中国境内单位出具的聘用合同</li>
+                            <li>最高学历证书（须经认证）</li>
+                            <li>无犯罪记录证明（须经认证）</li>
+                            <li>体检证明（入境后指定医院体检）</li>
+                            <li>专业资格证书（如适用）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- X1/X2 -->
+            <div class="tab-panel" id="t-x">
+                <div class="visa-detail">
+                    <div class="visa-detail-left">
+                        <h3>学习签证</h3>
+                        <span class="visa-code">X1字 / X2字签证</span>
+                        <p>X1字：赴华长期学习（停留期超过180日）。X2字：赴华短期学习（停留期不超过180日）。</p>
+                        <p><strong style="color:var(--c3);">适用人群：</strong>被中国境内院校录取的外国留学生。</p>
+                    </div>
+                    <div class="visa-detail-right">
+                        <h4>所需材料</h4>
+                        <ul>
+                            <li>护照原件及证件照</li>
+                            <li>X1字：中国院校录取通知书原件+复印件</li>
+                            <li>X1字：《外国留学人员来华签证申请表》(JW201/202表)</li>
+                            <li>X1字：资金证明（不少于2500美元/学年）或奖学金证明</li>
+                            <li>X2字：中国招收单位录取通知书</li>
+                            <li>X2字：《短期来华留学生信息表》(DQ表)</li>
+                            <li>X2字：资金证明（不少于1500美元）或奖学金证明</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Q1/Q2 -->
+            <div class="tab-panel" id="t-q">
+                <div class="visa-detail">
+                    <div class="visa-detail-left">
+                        <h3>探亲签证</h3>
+                        <span class="visa-code">Q1字 / Q2字签证</span>
+                        <p>中国公民的外籍家庭成员、在华永久居留外国人的外籍家庭成员。Q1长期居留，Q2短期探亲。</p>
+                        <p><strong style="color:var(--c3);">家庭成员范围：</strong>配偶、父母、配偶的父母、子女、子女的配偶、兄弟姐妹、祖父母、外祖父母、孙子女、外孙子女。</p>
+                    </div>
+                    <div class="visa-detail-right">
+                        <h4>所需材料</h4>
+                        <ul>
+                            <li>护照原件及证件照</li>
+                            <li>中国籍邀请人身份证 / 外籍邀请人护照+永居证</li>
+                            <li>申请人与邀请人家庭成员关系证明
+                                <br>（结婚证、出生证、亲属关系公证书等）</li>
+                            <li>邀请人出具的邀请函</li>
+                            <li>Q1字：入境后30日内办理居留许可</li>
+                            <li>Q2字：停留期不超过180日</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- S1/S2 -->
+            <div class="tab-panel" id="t-s">
+                <div class="visa-detail">
+                    <div class="visa-detail-left">
+                        <h3>私人事务签证</h3>
+                        <span class="visa-code">S1字 / S2字签证</span>
+                        <p>因工作、学习等事由在华居留外国人的外籍家庭成员。S1长期（>180日），S2短期（≤180日）。</p>
+                        <p><strong style="color:var(--c3);">家庭成员范围：</strong>配偶、父母、未满18周岁子女、配偶的父母。</p>
+                    </div>
+                    <div class="visa-detail-right">
+                        <h4>所需材料</h4>
+                        <ul>
+                            <li>护照原件及证件照</li>
+                            <li>亲属关系证明（须经认证）</li>
+                            <li>在华居留外国人的护照、居留许可或签证</li>
+                            <li>在华居留外国人出具的邀请函</li>
+                            <li>S1字：入境后30日内办理居留许可</li>
+                            <li>S2字：停留期不超过180日</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- R字 -->
+            <div class="tab-panel" id="t-r">
+                <div class="visa-detail">
+                    <div class="visa-detail-left">
+                        <h3>高端人才签证</h3>
+                        <span class="visa-code">R字签证</span>
+                        <p>中国经济社会发展急需的外国高端人才。可申请5-10年多次入境签证，每次停留180日。</p>
+                        <p><strong style="color:var(--c3);">适用人群：</strong>科学家、科技领军人才、国际企业家、特殊人才等符合外国高端人才标准（A类）的人员。</p>
+                    </div>
+                    <div class="visa-detail-right">
+                        <h4>所需材料</h4>
+                        <ul>
+                            <li>护照原件及证件照</li>
+                            <li>《外国高端人才确认函》</li>
+                            <li>中国境内单位出具的邀请函</li>
+                            <li>个人简历及成就证明</li>
+                            <li>最高学历/专业资质证书</li>
+                            <li>可享受加急办理、绿色通道服务</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- G字 -->
+            <div class="tab-panel" id="t-g">
+                <div class="visa-detail">
+                    <div class="visa-detail-left">
+                        <h3>过境签证</h3>
+                        <span class="visa-code">G字签证</span>
+                        <p>经中国过境前往第三国的人员。停留期一般不超过10日。部分城市可享72/144小时过境免签。</p>
+                        <p><strong style="color:var(--c3);">提示：</strong>符合条件的过境旅客可申请免签过境，详见下方免签政策板块。</p>
+                    </div>
+                    <div class="visa-detail-right">
+                        <h4>所需材料</h4>
+                        <ul>
+                            <li>护照原件及证件照</li>
+                            <li>前往第三国有效签证或居留证明</li>
+                            <li>联程机票（已确认座位）</li>
+                            <li>过境不超过24小时且不出机场免办签证</li>
+                            <li>72/144小时过境免签需符合指定口岸入境</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 基本材料 ===== -->
+    <section class="section materials" id="materials">
+        <div class="sec-head sa"><h2>基本申请材料</h2><p>所有签证类型均需提供以下基础材料</p><div class="deco"></div></div>
+        <div class="mat-grid">
+            <div class="mat-card sa">
+                <div class="mat-icon">📘</div>
+                <h3>护照</h3>
+                <ul>
+                    <li>有效期6个月以上的护照原件</li>
+                    <li>至少有2页空白签证页</li>
+                    <li>护照照片资料页复印件</li>
+                    <li>曾有中国国籍者：原中国护照原件及复印件</li>
+                </ul>
+            </div>
+            <div class="mat-card sa">
+                <div class="mat-icon">📷</div>
+                <h3>证件照</h3>
+                <ul>
+                    <li>近期（6个月内）正面彩色照片</li>
+                    <li>白色背景、免冠</li>
+                    <li>尺寸：48mm×33mm（小2寸）</li>
+                    <li>在线申请时上传电子版</li>
+                </ul>
+            </div>
+            <div class="mat-card sa">
+                <div class="mat-icon">📝</div>
+                <h3>申请表</h3>
+                <ul>
+                    <li>在线填写《签证申请表》</li>
+                    <li>确认并提交后视为申请成功</li>
+                    <li>打印首页及最后一页并签字</li>
+                    <li>未成年人须单独填写</li>
+                </ul>
+            </div>
+            <div class="mat-card sa">
+                <div class="mat-icon">✋</div>
+                <h3>生物信息</h3>
+                <ul>
+                    <li>到馆采集十指指纹</li>
+                    <li>免采：未满14周岁/超过70周岁</li>
+                    <li>免采：持外交公务护照人员</li>
+                    <li>5年内同护照申办并留指纹者免采</li>
+                </ul>
+            </div>
+            <div class="mat-card sa">
+                <div class="mat-icon">✉️</div>
+                <h3>邀请函</h3>
+                <ul>
+                    <li>中国境内单位或个人出具</li>
+                    <li>包含被邀请人信息、事由、停留期</li>
+                    <li>邀请人身份证复印件</li>
+                    <li>部分类型需系统邀请函（TE/PU等）</li>
+                </ul>
+            </div>
+            <div class="mat-card sa">
+                <div class="mat-icon">🛂</div>
+                <h3>居留证明</h3>
+                <ul>
+                    <li>不在国籍国申请者需提供</li>
+                    <li>合法停留或居留证明</li>
+                    <li>第三国长期居留许可</li>
+                    <li>有效签证复印件</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 费用标准 ===== -->
+    <section class="section fees" id="fees">
+        <div class="sec-head sa"><h2>签证费用标准</h2><p>参考费用，实际以使领馆公布为准</p><div class="deco"></div></div>
+        <div class="fee-table sa">
+            <div class="fee-row header">
+                <div>签证类型</div>
+                <div>单次入境</div>
+                <div>双次入境</div>
+                <div>半年多次</div>
+            </div>
+            <div class="fee-row">
+                <div class="fee-type">普通签证（L/M/F/X/Q/S等）</div>
+                <div>¥140 / $30</div>
+                <div>¥210 / $45</div>
+                <div>¥280 / $60</div>
+            </div>
+            <div class="fee-row">
+                <div class="fee-type">团体签证（L字）</div>
+                <div>¥80 / $18</div>
+                <div>—</div>
+                <div>—</div>
+            </div>
+            <div class="fee-row">
+                <div class="fee-type">加急服务（2-3个工作日）</div>
+                <div>+$20</div>
+                <div>+$20</div>
+                <div>+$20</div>
+            </div>
+            <div class="fee-row">
+                <div class="fee-type">特急服务（1个工作日）</div>
+                <div>+$30</div>
+                <div>+$30</div>
+                <div>+$30</div>
+            </div>
+            <div class="fee-row">
+                <div class="fee-type">VIP贵宾服务（含专享通道）</div>
+                <div>+$55起</div>
+                <div>+$55起</div>
+                <div>+$55起</div>
+            </div>
+            <div class="fee-row">
+                <div class="fee-type">邮寄服务（送件到家）</div>
+                <div>+$15</div>
+                <div>+$15</div>
+                <div>+$15</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VIP 服务 ===== -->
+    <section class="section vip">
+        <div class="sec-head sa"><h2>签证中心贵宾服务</h2><p>Premium Lounge · 专属通道 · 节省时间</p><div class="deco"></div></div>
+        <div class="vip-grid">
+            <div class="vip-card sa">
+                <div class="vip-icon">🛋️</div>
+                <h3>VIP贵宾室</h3>
+                <div class="vip-price">+$55</div>
+                <p>无需排队、独享舒适空间，延长接收申请时间至15:30，电话回执服务，VIP专属预约通道。</p>
+            </div>
+            <div class="vip-card sa">
+                <div class="vip-icon">📦</div>
+                <h3>邮寄服务</h3>
+                <div class="vip-price">+$15</div>
+                <p>在家中"坐"等签证。适用于离签证中心较远或没时间亲自取件的申请人，填写同意书即可。</p>
+            </div>
+            <div class="vip-card sa">
+                <div class="vip-icon">⏰</div>
+                <h3>延时服务</h3>
+                <div class="vip-price">+$30起</div>
+                <p>让您的时间更自由。提交材料延时$30，取证延时$15，适合上班族和时间宝贵的商务人士。</p>
+            </div>
+            <div class="vip-card sa">
+                <div class="vip-icon">🏠</div>
+                <h3>上门服务</h3>
+                <div class="vip-price">+$90起</div>
+                <p>家中坐"享"签证服务。专人为您检查材料、代填线上申请、取送护照，适合高端商务人士。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 免签政策 ===== -->
+    <section class="section free-visa" id="free-visa">
+        <div class="sec-head sa"><h2>免签与过境政策</h2><p>多项便利政策，轻松入境中国</p><div class="deco"></div></div>
+        <div class="fv-grid">
+            <div class="fv-card sa">
+                <div class="fv-badge"><span class="num">144</span><span class="unit">小时</span></div>
+                <div class="fv-content">
+                    <h3>144小时过境免签</h3>
+                    <p>53国公民从指定口岸入境，可在北京、上海、广州、成都、西安等20+城市行政区域内免签停留144小时（6天）。需持有效联程机票和第三国签证。</p>
+                    <div class="fv-tags"><span class="tag">53国适用</span><span class="tag">20+城市</span><span class="tag">6天停留</span></div>
+                </div>
+            </div>
+            <div class="fv-card sa">
+                <div class="fv-badge"><span class="num">72</span><span class="unit">小时</span></div>
+                <div class="fv-content">
+                    <h3>72小时过境免签</h3>
+                    <p>53国公民从北京、上海、广州、成都、重庆、西安、昆明等18个口岸城市入境，过境前往第三国可免签停留72小时（3天）。</p>
+                    <div class="fv-tags"><span class="tag">18个城市</span><span class="tag">3天停留</span><span class="tag">需联程机票</span></div>
+                </div>
+            </div>
+            <div class="fv-card sa">
+                <div class="fv-badge"><span class="num">30</span><span class="unit">天</span></div>
+                <div class="fv-content">
+                    <h3>30天单方免签</h3>
+                    <p>中国对法国、德国、意大利、西班牙、马来西亚、瑞士、爱尔兰、匈牙利、奥地利、比利时、日本等多国持普通护照公民实施30天免签入境政策。</p>
+                    <div class="fv-tags"><span class="tag">多国适用</span><span class="tag">30天停留</span><span class="tag">商务旅游</span></div>
+                </div>
+            </div>
+            <div class="fv-card sa">
+                <div class="fv-badge"><span class="num">24</span><span class="unit">小时</span></div>
+                <div class="fv-content">
+                    <h3>24小时直接过境</h3>
+                    <p>所有国籍旅客乘国际航班在中国口岸过境，不出机场口岸限定区域、停留不超过24小时的，免办签证。需持有联程机票。</p>
+                    <div class="fv-tags"><span class="tag">全球适用</span><span class="tag">不出机场</span><span class="tag">24小时</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 通知公告 ===== -->
+    <section class="section notices">
+        <div class="sec-head sa"><h2>通知公告</h2><p>来自中国签证申请中心的最新政策通知</p><div class="deco"></div></div>
+        <div class="notice-list sa">
+            <div class="notice-item">
+                <div class="notice-date"><div class="d">06</div><div class="m">2026.07</div></div>
+                <div class="notice-title">关于为外国人在华支付提供更多便利的通知</div>
+                <span class="notice-new">NEW</span>
+            </div>
+            <div class="notice-item">
+                <div class="notice-date"><div class="d">12</div><div class="m">2025.09</div></div>
+                <div class="notice-title">中国签证在线办理系统流程 - 申请必读</div>
+            </div>
+            <div class="notice-item">
+                <div class="notice-date"><div class="d">08</div><div class="m">2025.08</div></div>
+                <div class="notice-title">领事服务中心海外上线外籍人员来华咨询服务</div>
+            </div>
+            <div class="notice-item">
+                <div class="notice-date"><div class="d">11</div><div class="m">2025.07</div></div>
+                <div class="notice-title">关于停办领事认证业务的通知</div>
+            </div>
+            <div class="notice-item">
+                <div class="notice-date"><div class="d">24</div><div class="m">2025.06</div></div>
+                <div class="notice-title">中国签证在线办理流程全面启用</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section faq" id="faq">
+        <div class="sec-head sa"><h2>常见问题</h2><p>签证申请中最常遇到的问题解答</p><div class="deco"></div></div>
+        <div class="faq-wrap">
+            <div class="faq-item sa"><div class="faq-q">什么人可以免采指纹？<span class="faq-ico">+</span></div><div class="faq-a">以下人员可免采指纹：① 未满14周岁或超过70周岁人员；② 持外交护照或符合外交、公务、礼遇签证审发条件人员（有对等需求除外）；③ 五年内持同一本护照在中国使领馆申办签证并留存过指纹的人员；④ 十指手指均残缺或十指指纹均无法留存人员；⑤ 2026年12月31日之前所有短期签证申请人（停留180日以内）免采指纹。</div></div>
+            <div class="faq-item sa"><div class="faq-q">签证办理需要多长时间？<span class="faq-ico">+</span></div><div class="faq-a">网上提交申请后约1-2个工作日进行初步审核。到馆递交护照等材料后，签证办理时间一般为第3或第4个工作日。如需加急，可申请2-3个工作日的加急服务或1个工作日的特急服务，但须经领事官员批准。因材料不全或需核实事项的，办理时间另行通知。</div></div>
+            <div class="faq-item sa"><div class="faq-q">在哪里在线填写签证申请表？<span class="faq-ico">+</span></div><div class="faq-a">请登录"中国签证在线办理"系统：https://consular.mfa.gov.cn/VISA/ ，注册后登录，根据提示在线填写《签证申请表》、上传申请材料并提交。所有申请人（不含中国香港、中国澳门签证申请人）均须使用该网站在线填写。提交后可在"申请进度查询"中查看办理进度，状态显示"待递交护照"时打印申请表并签字。</div></div>
+            <div class="faq-item sa"><div class="faq-q">可以委托他人代办签证吗？<span class="faq-ico">+</span></div><div class="faq-a">递交护照和采集指纹须本人亲自到馆（免采指纹人员可委托他人递交）。领取证件可委托他人代办，受托人须持有申请人取证单和受托人证件，并缴纳相关费用。签证中心也提供上门服务，专人上门检查材料、代填申请、取送护照，适合高端商务人士和行动不便的特殊申请人。</div></div>
+            <div class="faq-item sa"><div class="faq-q">144小时过境免签需要什么条件？<span class="faq-ico">+</span></div><div class="faq-a">需满足以下条件：① 属于53个适用国家公民；② 从指定口岸入境（北京、上海、广州等20+城市口岸）；③ 持有有效联程客票（已确认座位）前往第三国；④ 在规定城市行政区域内停留不超过144小时；⑤ 入境时向边检提交《临时入境外国人出入境登记表》。注意：出发地和目的地不能属于同一国家。</div></div>
+            <div class="faq-item sa"><div class="faq-q">签证费用如何缴纳？<span class="faq-ico">+</span></div><div class="faq-a">大部分使领馆和签证中心仅接受刷卡支付，不接受现金和线上缴费。申请人在领取护照时缴纳签证费。部分签证中心接受邮寄缴费或线上支付，具体以当地签证中心公告为准。加急费、VIP服务费等增值服务费与签证费一并缴纳。</div></div>
+            <div class="faq-item sa"><div class="faq-q">哪些国家享受30天免签政策？<span class="faq-ico">+</span></div><div class="faq-a">截至2026年，中国对以下国家持普通护照公民实施30天免签：法国、德国、意大利、西班牙、马来西亚、瑞士、爱尔兰、匈牙利、奥地利、比利时、卢森堡、荷兰、日本、波兰、葡萄牙、希腊、塞浦路斯、斯洛文尼亚、斯洛伐克、挪威、芬兰、丹麦、冰岛、安道尔、摩纳哥、列支敦士登、韩国、保加利亚、罗马尼亚、克罗地亚、黑山、北马其顿、马耳他、爱沙尼亚、拉脱维亚、日本等。政策适用商务、旅游、探亲、过境事由，不可从事工作、学习或新闻报道。</div></div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="boats-rental.html">船只租赁</a></li><li><a href="car-rental.html">汽车租赁</a></li><li><a href="shipping.html">海上航行</a></li><li><a href="motorcycle-rental.html">摩托租赁</a></li></ul></div>
+            <div class="foot-sec"><h5>企业</h5><ul><li><a href="shenzhen-shipping.html">深圳航运集团</a></li><li><a href="chinatrans.html">华运国际物流</a></li><li><a href="longsailing.html">长帆国际物流</a></li></ul></div>
+            <div class="foot-sec"><h5>签证</h5><ul><li><a href="visa.html">中国签证服务</a></li><li><a href="https://consular.mfa.gov.cn/VISA/" target="_blank">在线申请系统</a></li><li><a href="#visa-types">签证类型</a></li><li><a href="#fees">费用标准</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助</h5><ul><li><a href="login.html">登录</a></li><li><a href="register.html">注册</a></li><li><a href="membership.html">会员权益</a></li><li><a href="#faq">常见问题</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe · 云栖原境 · 中国签证服务 China Visa Service</div>
+    </footer>
+
+    <script>
+        // 导航栏滚动透明渐变
+        window.addEventListener('scroll', () => document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 60));
+
+        // 滚动入场动画 + 数字递增
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('on');
+                    e.target.querySelectorAll('.stat-num').forEach(n => {
+                        if (n.dataset.counted) return;
+                        n.dataset.counted = '1';
+                        const target = parseInt(n.dataset.c);
+                        const steps = 60; const step = target / steps;
+                        let i = 0;
+                        const run = () => {
+                            i++;
+                            n.textContent = Math.round(i * step).toLocaleString();
+                            if (i < steps) requestAnimationFrame(run);
+                            else n.textContent = target.toLocaleString();
+                        };
+                        run();
+                    });
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+
+        // 签证类型 Tab 切换
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('on'));
+                btn.classList.add('on');
+                document.getElementById(btn.dataset.tab).classList.add('on');
+            });
+        });
+
+        // FAQ 折叠手风琴
+        document.querySelectorAll('.faq-item').forEach(it => {
+            it.querySelector('.faq-q').addEventListener('click', () => {
+                const was = it.classList.contains('on');
+                document.querySelectorAll('.faq-item').forEach(x => x.classList.remove('on'));
+                if (!was) it.classList.add('on');
+            });
+        });
+
+        // 通知公告点击
+        document.querySelectorAll('.notice-item').forEach(n => {
+            n.addEventListener('click', () => {
+                alert('（演示页面）通知详情页面正在建设中...\n标题：' + n.querySelector('.notice-title').textContent.trim());
+            });
+        });
+    </script>
+</body>
+</html>
