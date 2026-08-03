@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>隐私政策 · Privacy Policy | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #003366; --c2: #D4AF37; --c3: #F8F9FA; --c4: #E8ECEF;
+            --c5: #1a1a2e; --c6: #16213e; --c7: #0f3460; --c8: #E94560;
+            --c9: #2ECC71; --c10: #F39C12;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Georgia','Noto Sans SC','Microsoft YaHei',sans-serif; background: var(--c5); color: var(--c3); overflow-x: hidden; }
+
+        /* 导航栏 */
+        .header { position: fixed; top: 0; left: 0; right: 0; z-index: 999; padding: 18px 48px; display: flex; justify-content: space-between; align-items: center; background: rgba(15,52,96,0.5); backdrop-filter: blur(14px); transition: all 0.4s; }
+        .header.scrolled { background: rgba(15,52,96,0.95); padding: 12px 48px; box-shadow: 0 4px 24px rgba(0,51,102,0.3); }
+        .logo { font-size: 1.35rem; font-weight: 800; color: var(--c2); }
+        .logo span { color: var(--c3); font-size: 0.9rem; font-weight: 400; margin-left: 8px; }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 10px; }
+        .nav a { color: rgba(248,249,250,0.85); text-decoration: none; font-size: 0.82rem; padding: 8px 14px; background: rgba(212,175,55,0.05); border: 1px solid rgba(212,175,55,0.15); border-radius: 22px; transition: all 0.3s; }
+        .nav a:hover { background: rgba(212,175,55,0.15); color: var(--c2); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; display: inline-block; }
+        .btn-primary { background: linear-gradient(135deg, var(--c2), #B8860B); color: var(--c5); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(212,175,55,0.4); }
+        .btn-secondary { background: transparent; color: var(--c3); border: 2px solid var(--c7); }
+        .btn-secondary:hover { background: var(--c7); }
+        .back { position: fixed; top: 84px; left: 30px; z-index: 998; padding: 10px 22px; background: rgba(15,52,96,0.7); backdrop-filter: blur(14px); border: 1px solid rgba(212,175,55,0.22); border-radius: 28px; color: var(--c3); text-decoration: none; font-size: 0.85rem; transition: all 0.3s; }
+        .back:hover { background: rgba(212,175,55,0.15); border-color: var(--c2); transform: translateX(-5px); }
+
+        /* 侧边目录 */
+        .toc { position: fixed; top: 140px; left: 30px; z-index: 997; width: 230px; max-height: calc(100vh - 180px); overflow-y: auto; padding: 20px 16px; background: rgba(22,33,62,0.85); backdrop-filter: blur(14px); border: 1px solid rgba(212,175,55,0.15); border-radius: 16px; }
+        .toc::-webkit-scrollbar { width: 4px; }
+        .toc::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.3); border-radius: 2px; }
+        .toc h4 { font-size: 0.78rem; color: var(--c2); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 2px; }
+        .toc ul { list-style: none; }
+        .toc li { margin-bottom: 6px; }
+        .toc a { display: block; padding: 7px 12px; color: rgba(248,249,250,0.55); text-decoration: none; font-size: 0.78rem; border-radius: 8px; border-left: 2px solid transparent; transition: all 0.3s; line-height: 1.4; }
+        .toc a:hover { color: var(--c2); background: rgba(212,175,55,0.06); border-left-color: rgba(212,175,55,0.3); }
+        .toc a.active { color: var(--c2); background: rgba(212,175,55,0.1); border-left-color: var(--c2); font-weight: 600; }
+
+        /* Hero */
+        .hero { min-height: 65vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center;
+            background: linear-gradient(rgba(15,52,96,0.6), rgba(26,26,46,0.9)), url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=security%20privacy%20protection%20concept%20digital%20lock%20shield%20blue%20golden%20light%20data%20encryption%20cinematic%20professional&image_size=landscape_16_9');
+            background-size: cover; background-position: center; background-attachment: fixed; }
+        .hero-inner { position: relative; z-index: 2; max-width: 850px; padding: 0 28px; animation: fadeUp 1s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag { display: inline-block; padding: 8px 24px; margin-bottom: 22px; background: rgba(212,175,55,0.12); border: 1px solid rgba(212,175,55,0.35); border-radius: 28px; color: var(--c2); font-size: 0.82rem; letter-spacing: 3px; }
+        .hero h1 { font-size: 3rem; margin-bottom: 14px; font-weight: 700; }
+        .hero h1 span { background: linear-gradient(135deg, var(--c2), #F0E68C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-dates { display: flex; gap: 32px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+        .hero-date { padding: 10px 24px; background: rgba(248,249,250,0.05); border: 1px solid rgba(212,175,55,0.15); border-radius: 12px; }
+        .hero-date .lbl { font-size: 0.72rem; color: rgba(248,249,250,0.5); }
+        .hero-date .val { font-size: 0.9rem; color: var(--c2); font-weight: 600; margin-top: 3px; }
+
+        /* 主内容 */
+        .main { max-width: 900px; margin: 0 auto; padding: 80px 56px 80px 310px; }
+        .intro { padding: 32px; background: rgba(212,175,55,0.03); border: 1px solid rgba(212,175,55,0.12); border-radius: 20px; margin-bottom: 48px; }
+        .intro p { font-size: 0.86rem; color: rgba(248,249,250,0.65); line-height: 2; margin-bottom: 12px; }
+        .intro p:last-child { margin-bottom: 0; }
+        .intro strong { color: var(--c2); }
+        .intro .warn { margin-top: 16px; padding: 14px 18px; background: rgba(243,156,18,0.08); border-left: 3px solid var(--c10); border-radius: 6px; font-size: 0.82rem; color: rgba(248,249,250,0.6); }
+
+        .article { margin-bottom: 48px; }
+        .art-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+        .art-num { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--c7), var(--c1)); border: 1px solid rgba(212,175,55,0.3); border-radius: 50%; font-size: 1rem; font-weight: 700; color: var(--c2); flex-shrink: 0; }
+        .art-head h2 { font-size: 1.3rem; color: var(--c2); }
+        .art-body { padding-left: 56px; }
+        .art-body h3 { font-size: 0.92rem; color: rgba(212,175,55,0.85); margin: 20px 0 10px; padding-left: 14px; border-left: 2px solid rgba(212,175,55,0.2); }
+        .art-body p { font-size: 0.84rem; color: rgba(248,249,250,0.62); line-height: 2; margin-bottom: 10px; }
+        .art-body strong { color: rgba(248,249,250,0.85); }
+        .art-body ul { list-style: none; margin-bottom: 12px; }
+        .art-body ul li { font-size: 0.82rem; color: rgba(248,249,250,0.6); line-height: 1.9; padding-left: 20px; position: relative; }
+        .art-body ul li::before { content: '▸'; position: absolute; left: 0; color: var(--c2); }
+        .art-body .highlight-box { margin: 16px 0; padding: 16px 20px; background: rgba(46,204,113,0.06); border: 1px solid rgba(46,204,113,0.15); border-radius: 12px; }
+        .art-body .highlight-box.warn { background: rgba(233,69,96,0.06); border-color: rgba(233,69,96,0.15); }
+        .art-body .highlight-box p { margin: 0; color: rgba(248,249,250,0.7); }
+        .art-body .highlight-box strong { color: var(--c9); }
+        .highlight-box.warn strong { color: var(--c8); }
+
+        /* 关键权利卡片 */
+        .rights-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin: 20px 0; }
+        .right-card { padding: 18px 14px; text-align: center; background: rgba(212,175,55,0.03); border: 1px solid rgba(212,175,55,0.12); border-radius: 14px; transition: all 0.3s; }
+        .right-card:hover { transform: translateY(-4px); border-color: rgba(212,175,55,0.3); }
+        .right-icon { font-size: 1.6rem; margin-bottom: 8px; }
+        .right-card h4 { font-size: 0.8rem; color: var(--c2); margin-bottom: 4px; }
+        .right-card p { font-size: 0.72rem; color: rgba(248,249,250,0.5); line-height: 1.5; }
+
+        /* CTA */
+        .cta-banner { max-width: 780px; margin: 48px auto 0; padding: 40px; text-align: center; background: linear-gradient(135deg, rgba(0,51,102,0.15), rgba(212,175,55,0.06)); border: 1px solid rgba(212,175,55,0.2); border-radius: 28px; position: relative; overflow: hidden; }
+        .cta-banner::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(212,175,55,0.04) 0%, transparent 60%); animation: pulse 6s ease-in-out infinite; }
+        @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .cta-banner h3 { font-size: 1.4rem; color: var(--c2); margin-bottom: 10px; position: relative; z-index: 1; }
+        .cta-banner p { font-size: 0.85rem; color: rgba(248,249,250,0.6); position: relative; z-index: 1; line-height: 1.8; }
+        .cta-contact { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 18px; position: relative; z-index: 1; }
+        .cta-item { display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(248,249,250,0.05); border: 1px solid rgba(212,175,55,0.15); border-radius: 20px; font-size: 0.8rem; color: rgba(248,249,250,0.65); }
+
+        /* Footer */
+        .foot { padding: 50px 56px 36px; border-top: 1px solid rgba(212,175,55,0.1); background: var(--c5); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 28px; }
+        .foot-sec h5 { color: var(--c2); margin-bottom: 14px; font-size: 0.9rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 8px; }
+        .foot-sec a { color: rgba(248,249,250,0.5); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c2); }
+        .foot-bot { max-width: 1200px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(248,249,250,0.06); text-align: center; font-size: 0.78rem; color: rgba(248,249,250,0.3); }
+
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 1100px) { .toc { display: none; } .main { padding-left: 56px; } }
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .rights-grid { grid-template-columns: repeat(2,1fr); }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .hero h1 { font-size: 2.2rem; }
+            .main { padding: 60px 24px; }
+            .art-body { padding-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">🔒<span>隐私政策</span></div>
+        <nav><ul class="nav">
+            <li><a href="#sec1">定义范围</a></li>
+            <li><a href="#sec2">信息收集</a></li>
+            <li><a href="#sec3">信息使用</a></li>
+            <li><a href="#sec4">存储保护</a></li>
+            <li><a href="#sec5">共享披露</a></li>
+            <li><a href="#sec6">用户权利</a></li>
+            <li><a href="#sec11">联系方式</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="index.html" class="back">← 返回首页</a>
+
+    <!-- 侧边目录 -->
+    <div class="toc" id="toc">
+        <h4>📑 快速导航</h4>
+        <ul>
+            <li><a href="#sec1" class="toc-link">一、定义与适用范围</a></li>
+            <li><a href="#sec2" class="toc-link">二、信息收集规则</a></li>
+            <li><a href="#sec3" class="toc-link">三、信息使用规则</a></li>
+            <li><a href="#sec4" class="toc-link">四、存储与保护</a></li>
+            <li><a href="#sec5" class="toc-link">五、共享传输披露</a></li>
+            <li><a href="#sec6" class="toc-link">六、用户信息权利</a></li>
+            <li><a href="#sec7" class="toc-link">七、未成年人保护</a></li>
+            <li><a href="#sec8" class="toc-link">八、Cookie规则</a></li>
+            <li><a href="#sec9" class="toc-link">九、政策更新</a></li>
+            <li><a href="#sec10" class="toc-link">十、免责声明</a></li>
+            <li><a href="#sec11" class="toc-link">十一、争议与联系</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-inner">
+            <span class="hero-tag">PRIVACY POLICY · 隐私政策</span>
+            <h1>隐私 <span>政策</span></h1>
+            <p style="font-size:0.92rem;color:rgba(248,249,250,0.6);">尊重并保护所有用户的个人信息隐私权</p>
+            <div class="hero-dates">
+                <div class="hero-date"><div class="lbl">生效日期</div><div class="val">2026年8月1日</div></div>
+                <div class="hero-date"><div class="lbl">更新日期</div><div class="val">2026年8月1日</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主内容 -->
+    <div class="main">
+        <!-- 引言 -->
+        <div class="intro sa">
+            <p>本隐私政策适用于<strong>云栖原境旅行平台</strong>（以下简称"我们"）官方网站、移动端网页、官方小程序及关联旅游服务渠道（以下统称"本平台"）所有用户。</p>
+            <p>我们严格遵循《中华人民共和国个人信息保护法》《中华人民共和国网络安全法》《电子商务法》《电信和互联网用户个人信息保护规定》等相关法律法规，尊重并保护所有用户的个人信息隐私权。本政策明确告知用户本平台个人信息收集、使用、存储、传输、共享、披露及保护规则，以及用户享有的各项合法权利。</p>
+            <p>您注册、登录、浏览本平台，或使用本平台旅游咨询、线路预订、门票预约、酒店住宿、出行攻略、社群互动等服务，即表示您已充分阅读、理解并自愿接受本隐私政策全部条款，同意我们按照本政策约定处理您的个人信息。</p>
+            <div class="warn">⚠️ 若您为未满18周岁的未成年人，请在监护人陪同、知晓并同意本政策的前提下使用本平台服务；我们将严格保护未成年人个人信息，未经监护人同意，不主动收集未成年人敏感个人信息。</div>
+        </div>
+
+        <!-- 一、定义与适用范围 -->
+        <div class="article sa" id="sec1">
+            <div class="art-head"><div class="art-num">1</div><h2>定义与适用范围</h2></div>
+            <div class="art-body">
+                <h3>1.1 核心定义</h3>
+                <p><strong>个人信息</strong>：指以电子或者其他方式记录的、能够单独或者与其他信息结合识别特定自然人身份或者反映特定自然人活动情况的各种信息，包括姓名、手机号码、身份证号码、住址、出行信息、消费记录、位置信息、账号信息等。</p>
+                <p><strong>敏感个人信息</strong>：指一旦泄露、非法提供或者滥用，极易危害人身、财产安全或者侵害个人名誉、隐私的个人信息，包括身份证件号码、银行卡信息、精准地理位置、出行轨迹、生物识别信息、未成年人个人信息等。</p>
+                <p><strong>用户</strong>：所有注册、登录、浏览、使用本平台全部或部分服务的自然人用户。</p>
+                <h3>1.2 适用范围</h3>
+                <p>本政策适用于本平台提供的全部旅游相关服务，包括但不限于旅游资讯浏览、旅游产品预订、门票预约、酒店民宿预订、出行套餐购买、用户评价、客服咨询、活动报名、会员权益服务等。本政策不适用于第三方独立平台、外部链接网站的信息处理行为，第三方平台的信息处理规则由其自身隐私政策约束。</p>
+            </div>
+        </div>
+
+        <!-- 二、信息收集 -->
+        <div class="article sa" id="sec2">
+            <div class="art-head"><div class="art-num">2</div><h2>个人信息收集规则</h2></div>
+            <div class="art-body">
+                <p>我们秉持<strong>合法、正当、必要、诚信</strong>原则，仅收集提供服务所必需的个人信息，不收集无关信息，不强制索要非必要信息。您有权选择是否提供非必要信息，若拒绝提供必要信息，可能导致无法正常使用对应服务。</p>
+                <h3>2.1 主动收集的用户信息</h3>
+                <ul>
+                    <li><strong>账号注册与认证信息</strong>：手机号、用户名、登录密码、邮箱（选填）；实名认证时收集真实姓名、身份证号码，用于核验用户身份、保障交易安全、落实文旅服务实名制要求。</li>
+                    <li><strong>服务交易与预订信息</strong>：出行人信息（姓名、证件号、联系方式）、收货/入住地址、预订记录、支付凭证、消费记录、出行时间、行程信息，用于完成订单履约、服务对接、票务核验、售后保障。</li>
+                    <li><strong>客服与互动信息</strong>：咨询内容、反馈信息、联系方式、沟通记录，用于对接需求、处理问题、优化服务。</li>
+                    <li><strong>会员与权益信息</strong>：会员等级、积分记录、权益使用记录、活动参与信息，用于提供会员专属服务、权益兑现、活动统计。</li>
+                </ul>
+                <h3>2.2 自动采集的设备与行为信息</h3>
+                <p>设备信息（设备型号、操作系统、设备唯一标识、MAC地址）、网络信息（IP地址、访问时间、访问时长、网络运营商）、浏览行为（浏览页面、点击记录、搜索关键词、停留时长）、故障日志、异常访问记录等。</p>
+                <h3>2.3 Cookie及同类技术使用规则</h3>
+                <p>本平台使用Cookie、Web Beacon、日志文件等同类技术，用于记住用户登录状态、保存浏览偏好、简化操作流程、统计平台访问数据、推送适配的旅游资讯与服务。您可通过浏览器设置拒绝或清除Cookie，但可能导致部分功能无法正常使用。</p>
+                <div class="highlight-box"><p>✅ <strong>信息收集限制</strong>：我们不会在未获得您明确同意的情况下，收集生物识别信息、精准位置信息、银行卡完整信息等敏感个人信息；不会收集法律法规禁止收集的个人信息；不会以胁迫、诱导、隐瞒等方式收集用户信息。</p></div>
+            </div>
+        </div>
+
+        <!-- 三、信息使用 -->
+        <div class="article sa" id="sec3">
+            <div class="art-head"><div class="art-num">3</div><h2>个人信息使用规则</h2></div>
+            <div class="art-body">
+                <p>我们仅将收集的个人信息用于本政策载明的用途，不得超出授权范围使用，未经用户单独同意，不擅自变更使用场景与用途。</p>
+                <h3>3.1 核心使用用途</h3>
+                <ul>
+                    <li><strong>提供与履约服务</strong>：完成账号注册、登录、身份核验，处理旅游产品预订、订单管理、票务核验、入住出行服务，完成交易结算、售后咨询、退换改单、投诉处理等履约行为。</li>
+                    <li><strong>优化平台服务</strong>：统计平台使用数据、分析用户浏览与消费偏好、修复系统故障、优化页面功能、升级服务体验，迭代旅游产品与资讯内容。</li>
+                    <li><strong>安全保障管理</strong>：防范账号盗用、恶意刷单、网络攻击、诈骗等风险，核查异常访问行为，保障平台、用户账号及交易安全。</li>
+                    <li><strong>用户沟通与通知</strong>：通过短信、站内信、邮件等方式发送订单通知、服务提醒、出行须知、售后进展、系统更新、安全公告等必要信息。</li>
+                    <li><strong>合规运营与统计</strong>：遵守文旅、网信、公安、市场监管等监管部门的合规要求，完成数据报备、统计分析、合规自查。</li>
+                    <li><strong>个性化服务推送（需用户授权）</strong>：在获得您单独同意后，为您推送个性化旅游攻略、线路推荐、优惠活动、新品服务等资讯，您可随时关闭该授权。</li>
+                </ul>
+                <h3>3.2 禁止使用情形</h3>
+                <div class="highlight-box warn"><p>🚫 <strong>未经您明确书面同意</strong>，我们不会将您的个人信息用于广告营销、商业推广等无关用途，不会超出服务必要范围滥用用户信息，不会篡改、伪造用户个人信息。</p></div>
+            </div>
+        </div>
+
+        <!-- 四、存储与保护 -->
+        <div class="article sa" id="sec4">
+            <div class="art-head"><div class="art-num">4</div><h2>个人信息存储与保护</h2></div>
+            <div class="art-body">
+                <h3>4.1 存储规则</h3>
+                <ul>
+                    <li><strong>存储地域</strong>：我们在中华人民共和国境内存储用户个人信息，不擅自向境外传输。如需跨境传输将严格遵守法律法规，履行合规备案与用户授权流程。</li>
+                    <li><strong>存储期限</strong>：仅在服务存续期间及法律法规要求的最短留存期限内保存。账号注销后，除法律法规要求留存的交易记录、合规凭证外，我们将在<strong>15个工作日</strong>内清理用户非必要信息。法定留存期限届满后，立即彻底销毁或匿名化处理。</li>
+                    <li><strong>存储方式</strong>：用户信息均以加密形式存储，区分普通信息与敏感信息分级防护，敏感个人信息采用高强度加密算法单独存储。</li>
+                </ul>
+                <h3>4.2 安全保护措施</h3>
+                <p>我们建立了完善的技术、管理、人员三重安全防护体系：</p>
+                <ul>
+                    <li><strong>技术防护</strong>：部署防火墙、入侵检测系统、数据加密、访问权限管控、日志审计、数据备份等技术措施，防范信息泄露、篡改、丢失、非法访问。</li>
+                    <li><strong>管理防护</strong>：建立个人信息安全管理制度、分级权限制度、操作审计制度，严禁内部人员私自查阅、复制、泄露、篡改用户信息。</li>
+                    <li><strong>人员管控</strong>：对内部员工、外包运维人员开展隐私安全培训与合规考核，签订保密协议，对违规操作严肃追责。</li>
+                    <li><strong>应急处置</strong>：建立信息安全突发事件应急预案，若发生安全事件，立即启动应急机制，采取止损、补救措施，及时告知用户并向监管部门报备。</li>
+                </ul>
+                <h3>4.3 安全风险提示</h3>
+                <div class="highlight-box warn"><p>⚠️ 互联网环境存在固有安全风险，我们将尽全力保障平台安全，但无法绝对杜绝网络攻击、黑客入侵、第三方违规操作等不可抗力导致的安全风险。请用户妥善保管账号密码、验证码、设备权限，若发现账号异常，及时联系我们处理。</p></div>
+            </div>
+        </div>
+
+        <!-- 五、共享披露 -->
+        <div class="article sa" id="sec5">
+            <div class="art-head"><div class="art-num">5</div><h2>个人信息共享、传输与披露</h2></div>
+            <div class="art-body">
+                <div class="highlight-box warn"><p>🚫 <strong>未经用户单独明确同意，绝不向无关第三方共享、出售、出租、非法披露用户个人信息。</strong></p></div>
+                <h3>5.1 合法共享场景</h3>
+                <ul>
+                    <li><strong>履约必要共享</strong>：向合作的酒店、景区、旅行社、交通服务商、票务机构、支付机构共享必要的用户出行信息、身份信息、订单信息，用于完成票务核验、入住登记、出行服务、交易结算。</li>
+                    <li><strong>合规服务合作</strong>：向合规的技术服务商、运维服务商、客服外包服务商、数据统计服务商共享脱敏后的平台数据，服务商仅可用于为我们提供服务。</li>
+                    <li><strong>用户主动授权</strong>：获得您单独、明确的书面或弹窗授权后，按照授权范围向指定第三方共享您的个人信息。</li>
+                </ul>
+                <h3>5.2 法定披露场景</h3>
+                <ul>
+                    <li>依据司法机关、行政监管部门的合法生效文书、调查指令、行政处罚决定，配合执法调查披露信息；</li>
+                    <li>为维护国家利益、公共安全、重大公共利益，在法定范围内披露信息；</li>
+                    <li>为保障用户或第三方人身、财产重大安全权益，紧急情况下必要的信息披露。</li>
+                </ul>
+                <h3>5.3 企业变更场景处理</h3>
+                <p>若我们发生企业合并、分立、收购、资产转让、破产清算等变更情形，涉及个人信息转移的，我们将提前告知用户，要求受让方继续遵守本隐私政策约定；若受让方变更信息处理规则，需重新获得用户授权。</p>
+                <h3>5.4 第三方责任约束</h3>
+                <p>我们对合作第三方建立严格的资质审核与合规管控机制，签订数据保密协议。因第三方违规操作导致用户信息泄露、滥用的，我们将依法追责，并协助用户维护合法权益。</p>
+            </div>
+        </div>
+
+        <!-- 六、用户权利 -->
+        <div class="article sa" id="sec6">
+            <div class="art-head"><div class="art-num">6</div><h2>用户个人信息权利</h2></div>
+            <div class="art-body">
+                <p>依据《个人信息保护法》，您对自身个人信息享有以下全部合法权利：</p>
+                <div class="rights-grid">
+                    <div class="right-card"><div class="right-icon">📖</div><h4>知情权</h4><p>知晓信息收集使用规则</p></div>
+                    <div class="right-card"><div class="right-icon">✏️</div><h4>更正权</h4><p>修改错误遗漏信息</p></div>
+                    <div class="right-card"><div class="right-icon">🗑️</div><h4>删除权</h4><p>申请删除个人信息</p></div>
+                    <div class="right-card"><div class="right-icon">↩️</div><h4>撤回授权</h4><p>随时撤回信息处理授权</p></div>
+                    <div class="right-card"><div class="right-icon">🚪</div><h4>账号注销</h4><p>随时申请注销账号</p></div>
+                    <div class="right-card"><div class="right-icon">📦</div><h4>数据携带</h4><p>获取信息副本转移</p></div>
+                    <div class="right-card"><div class="right-icon">⚖️</div><h4>申诉投诉</h4><p>向监管部门投诉举报</p></div>
+                    <div class="right-card"><div class="right-icon">🔍</div><h4>获取权</h4><p>查询留存个人信息</p></div>
+                </div>
+                <h3>6.8 行权方式与时效</h3>
+                <p>您可通过平台站内客服、官方客服电话、官方邮箱提交行权申请，我们将核验您的用户身份，在法定时限内完成处理并反馈结果。对于合理的行权申请，我们不收取任何费用；对于重复、恶意、无正当理由的申请，我们可依法拒绝。更正申请<strong>3个工作日</strong>内处理，删除申请<strong>7个工作日</strong>内完成。</p>
+            </div>
+        </div>
+
+        <!-- 七、未成年人 -->
+        <div class="article sa" id="sec7">
+            <div class="art-head"><div class="art-num">7</div><h2>未成年人信息保护</h2></div>
+            <div class="art-body">
+                <p>我们高度重视未成年人个人信息保护，严格遵守未成年人网络保护相关法律法规。本平台面向全年龄段用户开放，不会主动收集、使用未成年人敏感个人信息。</p>
+                <div class="highlight-box"><p>👶 若您是未满18周岁的未成年人，请在监护人指导下使用本平台服务，请勿自行提交个人敏感信息。若监护人发现未成年人未经同意向我们提交个人信息，可联系我们申请删除、更正相关信息，我们将第一时间处理。</p></div>
+                <p>我们仅在获得未成年人监护人明确同意后，才可收集、使用未成年人必要信息，且仅用于服务未成年人的旅游服务需求，不用于营销推广、信息共享等其他用途。</p>
+            </div>
+        </div>
+
+        <!-- 八、Cookie -->
+        <div class="article sa" id="sec8">
+            <div class="art-head"><div class="art-num">8</div><h2>Cookie及追踪技术专项规则</h2></div>
+            <div class="art-body">
+                <ul>
+                    <li>本平台使用的Cookie分为<strong>必要Cookie</strong>与<strong>非必要Cookie</strong>：必要Cookie用于保障平台基础功能运行、登录状态留存，无法关闭；非必要Cookie用于优化体验、个性化推送，您可自主选择关闭。</li>
+                    <li>我们不会通过Cookie追踪用户跨平台网络行为，不会收集用户隐私敏感信息。</li>
+                    <li>您可通过浏览器设置批量管理、删除、拒绝Cookie，关闭后部分个性化服务、快捷功能可能失效，但不影响基础浏览、预订核心服务的正常使用。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 九、政策更新 -->
+        <div class="article sa" id="sec9">
+            <div class="art-head"><div class="art-num">9</div><h2>隐私政策更新与告知</h2></div>
+            <div class="art-body">
+                <p>我们可根据法律法规更新、业务调整、服务优化、监管要求，适时修订本隐私政策。政策更新后，我们将通过官网首页公告、站内通知、弹窗提示等方式公示，不再单独逐一通知用户。</p>
+                <div class="highlight-box"><p>📢 更新后的政策自公示之日起生效，若您在政策更新后继续使用本平台服务，即视为您认可并接受更新后的政策条款。若您不认可更新条款，应立即停止使用本平台全部服务。</p></div>
+            </div>
+        </div>
+
+        <!-- 十、免责 -->
+        <div class="article sa" id="sec10">
+            <div class="art-head"><div class="art-num">10</div><h2>免责声明</h2></div>
+            <div class="art-body">
+                <ul>
+                    <li>因用户自身泄露账号密码、验证码、个人信息导致的信息泄露、财产损失，由用户自行承担责任，我们不承担赔偿责任。</li>
+                    <li>因第三方平台、第三方链接、第三方合作服务商的违规操作导致用户信息受损的，由第三方承担相应责任，我们将协助用户维权。</li>
+                    <li>因网络攻击、黑客入侵、自然灾害、政策调整、监管行为等不可抗力因素导致的信息安全问题，我们已尽合理安全防护义务的，免于承担相关责任。</li>
+                    <li>用户因虚假填报信息、恶意操作、违规使用平台服务导致自身或第三方权益受损的，责任由用户自行承担。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 十一、争议与联系 -->
+        <div class="article sa" id="sec11">
+            <div class="art-head"><div class="art-num">11</div><h2>争议解决与联系方式</h2></div>
+            <div class="art-body">
+                <h3>11.1 争议解决</h3>
+                <p>因本隐私政策引发的一切争议，双方应首先友好协商解决；协商不成的，任何一方均有权向<strong>本平台运营主体所在地</strong>人民法院提起诉讼。</p>
+                <h3>11.2 客服与维权联系方式</h3>
+                <div class="cta-banner">
+                    <h3>📬 联系我们</h3>
+                    <p>用户如需咨询、申诉、申请信息查询、更正、删除、注销等服务，可通过以下方式联系我们：<br>我们将在收到您的申请后，依法依规及时响应处理。</p>
+                    <div class="cta-contact">
+                        <div class="cta-item">📞 客服电话：010-84360000</div>
+                        <div class="cta-item">📧 官方邮箱：info@shenglonggaoke.com</div>
+                        <div class="cta-item">📍 地址：北京市门头沟区石龙经济开发区永安路20号</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="vacation.html">度假套餐</a></li><li><a href="insurance.html">旅行保险</a></li><li><a href="visa.html">签证服务</a></li></ul></div>
+            <div class="foot-sec"><h5>企业</h5><ul><li><a href="about.html">公司介绍</a></li><li><a href="shenzhen-shipping.html">深圳航运集团</a></li><li><a href="chinatrans.html">华运国际物流</a></li><li><a href="longsailing.html">长帆国际物流</a></li></ul></div>
+            <div class="foot-sec"><h5>会员</h5><ul><li><a href="login.html">登录</a></li><li><a href="register.html">注册</a></li><li><a href="membership.html">会员权益</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助</h5><ul><li><a href="#sec6">用户权利</a></li><li><a href="mailto:info@shenglonggaoke.com">邮件咨询</a></li><li><a href="tel:010-84360000">客服热线</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe · 云栖原境 · 北京圣龙高科科技有限公司 Beijing Shenglong Gaoke Technology Co., Ltd.</div>
+    </footer>
+
+    <script>
+        // 导航栏滚动
+        window.addEventListener('scroll', () => document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 60));
+
+        // 滚动入场动画
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+
+        // 侧边目录高亮当前章节
+        const sections = document.querySelectorAll('.article[id]');
+        const tocLinks = document.querySelectorAll('.toc-link');
+        const tocObserver = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    const id = e.target.id;
+                    tocLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '-100px 0px -60% 0px' });
+        sections.forEach(s => tocObserver.observe(s));
+    </script>
+</body>
+</html>

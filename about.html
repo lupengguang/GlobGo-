@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公司介绍 · About Us | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #0066FF; /* 科技蓝 */
+            --c2: #00D4FF; /* 青色 */
+            --c3: #E8F4FD; /* 冰蓝白 */
+            --c4: #F5F9FC; /* 雾白 */
+            --c5: #0A0E27; /* 深夜蓝 */
+            --c6: #001845; /* 深蓝 */
+            --c7: #0D1B3E; /* 午夜蓝 */
+            --c8: #6EC1E4; /* 浅青 */
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Georgia', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; background: var(--c5); color: var(--c3); overflow-x: hidden; }
+
+        /* ===== 导航栏 ===== */
+        .header { position: fixed; top: 0; left: 0; right: 0; z-index: 999; padding: 18px 48px; display: flex; justify-content: space-between; align-items: center; background: rgba(10,14,39,0.5); backdrop-filter: blur(14px); transition: all 0.4s ease; }
+        .header.scrolled { background: rgba(10,14,39,0.95); padding: 12px 48px; box-shadow: 0 4px 24px rgba(0,102,255,0.15); }
+        .logo { font-size: 1.35rem; font-weight: 800; background: linear-gradient(135deg, var(--c2), var(--c1)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 16px; }
+        .nav a { color: rgba(232,244,253,0.85); text-decoration: none; font-size: 0.85rem; padding: 8px 16px; background: rgba(0,212,255,0.05); border: 1px solid rgba(0,212,255,0.15); border-radius: 22px; backdrop-filter: blur(10px); transition: all 0.3s; }
+        .nav a:hover { background: rgba(0,102,255,0.15); color: var(--c2); border-color: rgba(0,212,255,0.4); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; display: inline-block; }
+        .btn-primary { background: linear-gradient(135deg, var(--c1), var(--c6)); color: var(--c3); border: 1px solid rgba(0,212,255,0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,102,255,0.45); }
+        .btn-secondary { background: transparent; color: var(--c3); border: 2px solid var(--c8); }
+        .btn-secondary:hover { background: var(--c8); color: var(--c5); }
+        .back { position: fixed; top: 84px; left: 30px; z-index: 998; padding: 10px 22px; background: rgba(10,14,39,0.7); backdrop-filter: blur(14px); border: 1px solid rgba(0,212,255,0.22); border-radius: 28px; color: var(--c3); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: all 0.3s; }
+        .back:hover { background: rgba(0,102,255,0.2); border-color: var(--c2); transform: translateX(-5px); }
+
+        /* ===== Hero ===== */
+        .hero { min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center;
+            background: linear-gradient(rgba(10,14,39,0.5), rgba(10,14,39,0.82)), url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20technology%20office%20building%20beijing%20skyline%20blue%20glass%20facade%20sunset&image_size=landscape_16_9');
+            background-size: cover; background-position: center; background-attachment: fixed; }
+        .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, transparent 0%, rgba(10,14,39,0.4) 100%); }
+        .hero-inner { position: relative; z-index: 2; max-width: 950px; padding: 0 28px; animation: fadeUp 1.1s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag { display: inline-block; padding: 8px 24px; margin-bottom: 22px; background: rgba(0,212,255,0.12); border: 1px solid rgba(0,212,255,0.35); border-radius: 28px; color: var(--c2); font-size: 0.85rem; letter-spacing: 3px; }
+        .hero h1 { font-size: 4.2rem; margin-bottom: 14px; font-weight: 700; line-height: 1.1; }
+        .hero h1 span { background: linear-gradient(135deg, var(--c2), var(--c1), var(--c8)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero p { font-size: 1.18rem; margin-bottom: 32px; color: rgba(232,244,253,0.82); }
+        .hero-btns { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+        .hbtn { padding: 15px 38px; font-size: 1rem; border-radius: 32px; font-weight: 600; border: none; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block; }
+        .hbtn.p { background: linear-gradient(135deg, var(--c1), var(--c6)); color: var(--c3); border: 1px solid rgba(0,212,255,0.4); }
+        .hbtn.p:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(0,102,255,0.5); }
+        .hbtn.s { background: rgba(232,244,253,0.08); backdrop-filter: blur(12px); color: var(--c3); border: 1px solid rgba(0,212,255,0.3); }
+        .hbtn.s:hover { border-color: var(--c2); background: rgba(0,212,255,0.1); }
+        .scroll { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); color: var(--c2); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0);} 50%{transform: translateX(-50%) translateY(15px);} }
+
+        /* ===== 通用 Section ===== */
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 { font-size: 2.4rem; margin-bottom: 12px; background: linear-gradient(135deg, var(--c2), var(--c1)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .sec-head p { color: rgba(232,244,253,0.65); font-size: 1rem; }
+        .sec-head .deco { width: 60px; height: 3px; margin: 16px auto 0; background: linear-gradient(90deg, var(--c1), var(--c2)); border-radius: 2px; }
+
+        /* ===== 统计 ===== */
+        .stats { background: linear-gradient(180deg, var(--c5) 0%, var(--c7) 100%); }
+        .stat-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+        .stat-card { padding: 36px 24px; text-align: center; background: rgba(0,212,255,0.03); border: 1px solid rgba(0,212,255,0.1); border-radius: 22px; transition: all 0.4s; }
+        .stat-card:hover { transform: translateY(-6px); border-color: rgba(0,102,255,0.35); background: rgba(0,102,255,0.04); }
+        .stat-num { font-size: 2.8rem; font-weight: 800; color: var(--c2); margin-bottom: 8px; }
+        .stat-suffix { font-size: 1.2rem; color: var(--c8); }
+        .stat-label { color: rgba(232,244,253,0.65); font-size: 0.88rem; }
+
+        /* ===== 公司简介 ===== */
+        .intro { background: var(--c7); }
+        .intro-wrap { max-width: 1000px; margin: 0 auto; }
+        .intro-card { padding: 48px; background: rgba(0,212,255,0.03); border: 1px solid rgba(0,212,255,0.12); border-radius: 28px; transition: all 0.4s; }
+        .intro-card:hover { border-color: rgba(0,102,255,0.3); }
+        .intro-card h3 { font-size: 1.5rem; color: var(--c2); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(0,212,255,0.15); }
+        .intro-card p { font-size: 0.95rem; color: rgba(232,244,253,0.7); line-height: 2; margin-bottom: 16px; text-indent: 2em; }
+        .intro-card p strong { color: var(--c3); }
+        .intro-card .quote { font-size: 1.1rem; color: var(--c8); font-style: italic; text-align: center; padding: 20px 0; border-top: 1px solid rgba(0,212,255,0.1); border-bottom: 1px solid rgba(0,212,255,0.1); margin: 24px 0; }
+
+        /* ===== 发展历程 ===== */
+        .timeline { background: var(--c5); }
+        .tl-wrap { max-width: 900px; margin: 0 auto; position: relative; }
+        .tl-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--c1), var(--c2), var(--c8)); border-radius: 2px; opacity: 0.3; }
+        .tl-item { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; margin-bottom: 40px; align-items: center; }
+        .tl-item:nth-child(odd) .tl-content { text-align: right; }
+        .tl-item:nth-child(even) .tl-content { grid-column: 3; }
+        .tl-item:nth-child(even) .tl-spacer { grid-column: 1; }
+        .tl-dot { width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, var(--c1), var(--c2)); border: 3px solid var(--c5); box-shadow: 0 0 20px rgba(0,212,255,0.5); z-index: 2; }
+        .tl-content { padding: 24px; background: rgba(0,212,255,0.03); border: 1px solid rgba(0,212,255,0.12); border-radius: 18px; transition: all 0.4s; }
+        .tl-content:hover { border-color: rgba(0,102,255,0.3); transform: scale(1.02); }
+        .tl-year { font-size: 1.4rem; font-weight: 800; color: var(--c2); margin-bottom: 6px; }
+        .tl-title { font-size: 1rem; color: var(--c3); margin-bottom: 8px; }
+        .tl-desc { font-size: 0.82rem; color: rgba(232,244,253,0.55); line-height: 1.7; }
+
+        /* ===== 业务范围 ===== */
+        .business { background: var(--c7); }
+        .biz-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+        .biz-card { padding: 36px 28px; background: rgba(0,212,255,0.03); border: 1px solid rgba(0,212,255,0.12); border-radius: 22px; transition: all 0.4s; position: relative; overflow: hidden; }
+        .biz-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--c1), var(--c2)); transform: scaleX(0); transition: transform 0.4s; }
+        .biz-card:hover { transform: translateY(-8px); border-color: rgba(0,212,255,0.35); box-shadow: 0 18px 44px rgba(0,0,0,0.35); }
+        .biz-card:hover::before { transform: scaleX(1); }
+        .biz-icon { font-size: 2.5rem; margin-bottom: 16px; }
+        .biz-card h3 { font-size: 1.15rem; color: var(--c2); margin-bottom: 12px; }
+        .biz-card p { font-size: 0.85rem; color: rgba(232,244,253,0.6); line-height: 1.8; }
+        .biz-tags { margin-top: 14px; display: flex; gap: 6px; flex-wrap: wrap; }
+        .biz-tag { padding: 4px 10px; font-size: 0.72rem; background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2); border-radius: 12px; color: var(--c8); }
+
+        /* ===== 企业文化 ===== */
+        .culture { background: var(--c5); }
+        .cul-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 28px; max-width: 1100px; margin: 0 auto; }
+        .cul-card { display: flex; gap: 24px; padding: 32px; background: rgba(0,212,255,0.03); border: 1px solid rgba(0,212,255,0.12); border-radius: 24px; transition: all 0.4s; }
+        .cul-card:hover { border-color: rgba(0,102,255,0.3); transform: translateX(8px); }
+        .cul-badge { flex-shrink: 0; width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--c1), var(--c6)); display: flex; align-items: center; justify-content: center; font-size: 2rem; border: 2px solid var(--c2); }
+        .cul-content h3 { font-size: 1.2rem; color: var(--c2); margin-bottom: 8px; }
+        .cul-content p { font-size: 0.85rem; color: rgba(232,244,253,0.65); line-height: 1.8; }
+
+        /* ===== 办公地点 ===== */
+        .offices { background: var(--c7); }
+        .office-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+        .office-card { padding: 32px 28px; background: rgba(0,212,255,0.03); border: 1px solid rgba(0,212,255,0.12); border-radius: 22px; transition: all 0.4s; text-align: center; }
+        .office-card:hover { transform: translateY(-6px); border-color: rgba(0,102,255,0.3); }
+        .office-icon { font-size: 2.5rem; margin-bottom: 14px; }
+        .office-card h3 { font-size: 1.2rem; color: var(--c2); margin-bottom: 8px; }
+        .office-card .addr { font-size: 0.85rem; color: rgba(232,244,253,0.65); line-height: 1.7; margin-bottom: 10px; }
+        .office-card .tel { font-size: 0.8rem; color: var(--c8); font-weight: 600; }
+
+        /* ===== 团队风采 ===== */
+        .team { background: var(--c5); }
+        .team-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1200px; margin: 0 auto; }
+        .team-card { text-align: center; padding: 32px 22px; background: rgba(0,212,255,0.03); border: 1px solid rgba(0,212,255,0.1); border-radius: 22px; transition: all 0.4s; }
+        .team-card:hover { transform: translateY(-8px); border-color: rgba(0,212,255,0.35); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+        .team-avatar { width: 90px; height: 90px; margin: 0 auto 16px; border-radius: 50%; background: linear-gradient(135deg, var(--c1), var(--c2)); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; color: var(--c3); border: 3px solid rgba(0,212,255,0.3); }
+        .team-card h3 { font-size: 1.05rem; color: var(--c3); margin-bottom: 4px; }
+        .team-role { font-size: 0.8rem; color: var(--c2); margin-bottom: 8px; }
+        .team-desc { font-size: 0.78rem; color: rgba(232,244,253,0.5); line-height: 1.6; }
+
+        /* ===== CTA横幅 ===== */
+        .cta-banner { max-width: 1100px; margin: 0 auto 60px; padding: 48px; text-align: center; background: linear-gradient(135deg, rgba(0,102,255,0.12), rgba(0,212,255,0.08)); border: 1px solid rgba(0,212,255,0.2); border-radius: 28px; position: relative; overflow: hidden; }
+        .cta-banner::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(0,212,255,0.05) 0%, transparent 60%); animation: pulse 6s ease-in-out infinite; }
+        @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .cta-banner h3 { font-size: 1.8rem; color: var(--c2); margin-bottom: 12px; position: relative; z-index: 1; }
+        .cta-banner p { font-size: 0.95rem; color: rgba(232,244,253,0.6); margin-bottom: 24px; position: relative; z-index: 1; }
+        .cta-banner .hbtn { position: relative; z-index: 1; }
+
+        /* ===== FAQ ===== */
+        .faq { background: var(--c5); padding-bottom: 120px; }
+        .faq-wrap { max-width: 850px; margin: 0 auto; }
+        .faq-item { background: rgba(0,212,255,0.03); border: 1px solid rgba(0,212,255,0.1); border-radius: 16px; margin-bottom: 12px; overflow: hidden; transition: all 0.3s; }
+        .faq-item:hover { border-color: rgba(0,212,255,0.3); }
+        .faq-item.on { border-color: var(--c1); }
+        .faq-q { padding: 20px 26px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 0.95rem; }
+        .faq-item.on .faq-q { color: var(--c2); }
+        .faq-ico { font-size: 1.2rem; transition: transform 0.4s; color: var(--c1); }
+        .faq-item.on .faq-ico { transform: rotate(45deg); }
+        .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.5s, padding 0.3s; padding: 0 26px; font-size: 0.88rem; color: rgba(232,244,253,0.6); line-height: 1.85; }
+        .faq-item.on .faq-a { max-height: 400px; padding: 0 26px 22px; }
+
+        /* ===== Footer ===== */
+        .foot { padding: 60px 56px 40px; border-top: 1px solid rgba(0,212,255,0.1); background: var(--c5); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 32px; }
+        .foot-sec h5 { color: var(--c8); margin-bottom: 16px; font-size: 0.95rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 10px; }
+        .foot-sec a { color: rgba(232,244,253,0.55); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c1); }
+        .foot-bot { max-width: 1200px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid rgba(232,244,253,0.08); text-align: center; font-size: 0.8rem; color: rgba(232,244,253,0.35); }
+
+        /* ===== 动画 ===== */
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.9s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .stat-grid { grid-template-columns: repeat(2,1fr); }
+            .biz-grid { grid-template-columns: 1fr; }
+            .cul-grid { grid-template-columns: 1fr; }
+            .office-grid { grid-template-columns: 1fr; }
+            .team-grid { grid-template-columns: repeat(2,1fr); }
+            .tl-line { left: 20px; }
+            .tl-item { grid-template-columns: 50px 1fr; }
+            .tl-item:nth-child(odd) .tl-content, .tl-item:nth-child(even) .tl-content { grid-column: 2; text-align: left; }
+            .tl-item:nth-child(even) .tl-spacer { display: none; }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .hero h1 { font-size: 2.8rem; }
+            .section { padding: 70px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe</div>
+        <nav><ul class="nav">
+            <li><a href="#intro">公司简介</a></li>
+            <li><a href="#timeline">发展历程</a></li>
+            <li><a href="#business">业务范围</a></li>
+            <li><a href="#culture">企业文化</a></li>
+            <li><a href="#offices">办公地点</a></li>
+            <li><a href="#faq">常见问题</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="index.html" class="back">← 返回首页</a>
+
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+        <div class="hero-inner">
+            <span class="hero-tag">ABOUT US · 公司介绍</span>
+            <h1>圣龙高科<span>科技赋能未来</span></h1>
+            <p>北京圣龙高科科技有限公司 · 自2013年扬帆起航 · 专注科技推广与贸易服务</p>
+            <div class="hero-btns">
+                <a href="#intro" class="hbtn p" style="text-decoration:none;">🏢 了解公司</a>
+                <a href="#business" class="hbtn s" style="text-decoration:none;">💡 业务范围</a>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <!-- ===== 统计 ===== -->
+    <section class="section stats">
+        <div class="stat-grid">
+            <div class="stat-card sa"><div class="stat-num" data-c="2013">0</div><div class="stat-label">成立年份</div></div>
+            <div class="stat-card sa"><div class="stat-num" data-c="5000">0</div><div class="stat-label">注册资本（万元）</div></div>
+            <div class="stat-card sa"><div class="stat-num" data-c="20">0</div><div class="stat-label">团队规模</div></div>
+            <div class="stat-card sa"><div class="stat-num" data-c="13">0</div><div class="stat-label">深耕年限</div></div>
+        </div>
+    </section>
+
+    <!-- ===== 公司简介 ===== -->
+    <section class="section intro" id="intro">
+        <div class="sec-head sa"><h2>公司简介</h2><p>扎根中国，放眼世界，始终以高质量服务标准赢得广泛赞誉</p><div class="deco"></div></div>
+        <div class="intro-wrap sa">
+            <div class="intro-card">
+                <h3>启航 · 2013年</h3>
+                <p>北京圣龙高科科技有限公司（曾用名：北京圣龙高科国际贸易有限公司），自2013年4月19日扬帆起航以来，始终秉持着开拓进取的企业精神，专注于科技推广与应用服务领域，致力于成为连接技术与市场的坚实桥梁。作为一家深具活力的有限责任公司（自然人投资或控股），我们坚持走<strong>品质优先、技术创新</strong>之路，在竞争激烈的市场环境中稳健前行。</p>
+                <p>公司注册地址位于<strong>北京市门头沟区石龙经济开发区永安路20号1号楼13层4单元1302</strong>，所属行业为科技推广和应用服务业，注册资本5000万元人民币（实缴资本5000万元），法定代表人刘祯。统一社会信用代码为9111010506731993X4，营业期限自2013年4月19日至2033年4月18日。</p>
+                <div class="quote">"以技术推广为核心，以贸易服务为翼展，以品质信誉为基石。"</div>
+                <h3 style="margin-top:28px;">成长 · 凝聚的力量</h3>
+                <p>公司汇聚了一批才华横溢的专业人才，他们不仅是技术领域的佼佼者，更是推动公司持续发展的中坚力量。通过不懈努力，我们构建了一个充满活力、协作共赢的团队，共同致力于提升企业核心竞争力，塑造卓越的社会形象。公司规模1-20人，企业性质为小微企业，但以高效精干的团队创造了不凡的业绩。</p>
+                <h3 style="margin-top:28px;">战略 · 市场定位与发展</h3>
+                <p>面对复杂多变的行业趋势，北京圣龙高科科技有限公司坚持以客户为中心，以市场需求为导向，通过精准的市场分析与产品创新，深耕于技术推广与贸易服务领域。公司注册资本达<strong>5000万元人民币</strong>，实缴资本5000万元，拥有行政许可2项，参与招投标项目1次，业务覆盖技术推广、建材贸易、广告策划、进出口代理等多元领域。</p>
+                <h3 style="margin-top:28px;">未来 · 展望无限可能</h3>
+                <p>立足当下，展望未来，北京圣龙高科科技有限公司将继续深化内部改革，优化管理体系，强化技术研发能力，探索更加多元化的合作模式，力求在新的历史机遇下实现全面突破。我们诚邀各界精英加入，共享发展成果；同时，欢迎各方合作伙伴莅临我司进行实地考察，共同探讨合作前景，携手开创更辉煌的明天。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 发展历程 ===== -->
+    <section class="section timeline" id="timeline">
+        <div class="sec-head sa"><h2>发展历程</h2><p>从初创到成长，每一步都踏实前行</p><div class="deco"></div></div>
+        <div class="tl-wrap sa">
+            <div class="tl-line"></div>
+            <div class="tl-item">
+                <div class="tl-content">
+                    <div class="tl-year">2013</div>
+                    <div class="tl-title">公司成立</div>
+                    <div class="tl-desc">北京圣龙高科国际贸易有限公司正式注册成立，注册资本5000万元，扎根北京市朝阳区，开启科技贸易之路。</div>
+                </div>
+                <div class="tl-dot"></div>
+                <div class="tl-spacer"></div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-spacer"></div>
+                <div class="tl-dot"></div>
+                <div class="tl-content">
+                    <div class="tl-year">2015</div>
+                    <div class="tl-title">地址迁址</div>
+                    <div class="tl-desc">办公地址迁至北京市朝阳区望京园609号楼11层1221，营业范围持续优化调整。</div>
+                </div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-content">
+                    <div class="tl-year">2018</div>
+                    <div class="tl-title">名称变更</div>
+                    <div class="tl-desc">公司由"北京圣龙高科国际贸易有限公司"正式更名为"北京圣龙高科科技有限公司"，战略聚焦科技推广与服务。</div>
+                </div>
+                <div class="tl-dot"></div>
+                <div class="tl-spacer"></div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-spacer"></div>
+                <div class="tl-dot"></div>
+                <div class="tl-content">
+                    <div class="tl-year">2020</div>
+                    <div class="tl-title">迁址门头沟</div>
+                    <div class="tl-desc">办公地址迁至北京市门头沟区石龙经济开发区永安路20号1号楼13层，入驻石龙经济开发区。</div>
+                </div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-content">
+                    <div class="tl-year">2023</div>
+                    <div class="tl-title">法人变更</div>
+                    <div class="tl-desc">法定代表人由常瑞娟变更为刘祯，公司治理结构优化，持续深化技术推广与贸易服务。</div>
+                </div>
+                <div class="tl-dot"></div>
+                <div class="tl-spacer"></div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-spacer"></div>
+                <div class="tl-dot"></div>
+                <div class="tl-content">
+                    <div class="tl-year">2026</div>
+                    <div class="tl-title">展望未来</div>
+                    <div class="tl-desc">拥有行政许可2项，参与招投标1次，持续深化技术推广服务，探索多元合作模式。</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 业务范围 ===== -->
+    <section class="section business" id="business">
+        <div class="sec-head sa"><h2>业务范围</h2><p>六大核心业务板块，全方位科技服务</p><div class="deco"></div></div>
+        <div class="biz-grid">
+            <div class="biz-card sa">
+                <div class="biz-icon">🔬</div>
+                <h3>技术推广与服务</h3>
+                <p>提供技术推广、技术服务等全方位科技推广服务，助力企业技术升级与数字化转型。</p>
+                <div class="biz-tags"><span class="biz-tag">技术推广</span><span class="biz-tag">技术服务</span></div>
+            </div>
+            <div class="biz-card sa">
+                <div class="biz-icon">🏗️</div>
+                <h3>建材与金属材料</h3>
+                <p>销售建材、金属材料、矿产品（不含煤炭及石油制品）、水泥制品、焦炭等工业原材料。</p>
+                <div class="biz-tags"><span class="biz-tag">建材</span><span class="biz-tag">金属材料</span><span class="biz-tag">矿产品</span></div>
+            </div>
+            <div class="biz-card sa">
+                <div class="biz-icon">🖥️</div>
+                <h3>电子产品与通讯设备</h3>
+                <p>销售机械设备、电子产品、通讯设备、五金交电（不含电动自行车）、汽车配件等全线硬件产品。</p>
+                <div class="biz-tags"><span class="biz-tag">机械设备</span><span class="biz-tag">电子产品</span><span class="biz-tag">通讯设备</span></div>
+            </div>
+            <div class="biz-card sa">
+                <div class="biz-icon">📋</div>
+                <h3>广告设计与企业策划</h3>
+                <p>设计、制作、代理、发布广告，提供企业策划服务，助力企业品牌建设与市场推广。</p>
+                <div class="biz-tags"><span class="biz-tag">广告设计</span><span class="biz-tag">企业策划</span></div>
+            </div>
+            <div class="biz-card sa">
+                <div class="biz-icon">�</div>
+                <h3>经济贸易咨询</h3>
+                <p>提供专业的经济贸易咨询服务，包括销售工艺品、日用品、文化用品、服装鞋帽、医疗器械（Ⅰ类）等。</p>
+                <div class="biz-tags"><span class="biz-tag">贸易咨询</span><span class="biz-tag">工艺品</span><span class="biz-tag">日用品</span></div>
+            </div>
+            <div class="biz-card sa">
+                <div class="biz-icon">�</div>
+                <h3>技术进出口与代理</h3>
+                <p>提供技术进出口、代理进出口服务，连接国内外市场，助力企业拓展全球业务版图。</p>
+                <div class="biz-tags"><span class="biz-tag">技术进出口</span><span class="biz-tag">代理进出口</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 企业文化 ===== -->
+    <section class="section culture" id="culture">
+        <div class="sec-head sa"><h2>企业文化</h2><p>以价值观驱动发展，以使命凝聚团队</p><div class="deco"></div></div>
+        <div class="cul-grid">
+            <div class="cul-card sa">
+                <div class="cul-badge">🎯</div>
+                <div class="cul-content">
+                    <h3>企业使命</h3>
+                    <p>专注服务广大中小企业，连接大陆、港澳台地区市场，成为两岸三地经济交流的坚实桥梁，以科技赋能企业发展。</p>
+                </div>
+            </div>
+            <div class="cul-card sa">
+                <div class="cul-badge">🌟</div>
+                <div class="cul-content">
+                    <h3>企业愿景</h3>
+                    <p>立足中国，放眼世界，深化内部改革，优化管理体系，强化技术研发能力，在新的历史机遇下实现全面突破。</p>
+                </div>
+            </div>
+            <div class="cul-card sa">
+                <div class="cul-badge">💎</div>
+                <div class="cul-content">
+                    <h3>核心价值观</h3>
+                    <p>品质优先、技术创新、质量信誉至上。坚信质量信誉至上的经营哲学是立企之本，更是赢得客户信任的关键所在。</p>
+                </div>
+            </div>
+            <div class="cul-card sa">
+                <div class="cul-badge">🤝</div>
+                <div class="cul-content">
+                    <h3>团队精神</h3>
+                    <p>充满活力、协作共赢。精干高效的专业团队是技术领域的佼佼者，更是推动公司持续发展的中坚力量。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 办公地点 ===== -->
+    <section class="section offices" id="offices">
+        <div class="sec-head sa"><h2>办公地点</h2><p>扎根北京，辐射全国，深耕科技推广服务</p><div class="deco"></div></div>
+        <div class="office-grid">
+            <div class="office-card sa">
+                <div class="office-icon">🏙️</div>
+                <h3>北京总部</h3>
+                <div class="addr">北京市门头沟区石龙经济开发区<br>永安路20号1号楼13层4单元1302</div>
+                <div class="tel">📞 010-8436****</div>
+            </div>
+            <div class="office-card sa">
+                <div class="office-icon">�</div>
+                <h3>原办公地址</h3>
+                <div class="addr">北京市朝阳区望京园<br>609号楼11层1221</div>
+                <div class="tel">� 已于2020年迁址</div>
+            </div>
+            <div class="office-card sa">
+                <div class="office-icon">📑</div>
+                <h3>企业资质</h3>
+                <div class="addr">统一社会信用代码<br>9111010506731993X4</div>
+                <div class="tel">� 营业期限：2013-2033</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 团队风采 ===== -->
+    <section class="section team">
+        <div class="sec-head sa"><h2>圣龙高科核心团队</h2><p>精干高效，以专业驱动企业持续发展</p><div class="deco"></div></div>
+        <div class="team-grid">
+            <div class="team-card sa">
+                <div class="team-avatar">刘</div>
+                <h3>刘祯</h3>
+                <div class="team-role">执行董事 · 经理</div>
+                <div class="team-desc">公司法定代表人，关联企业3家，深耕科技推广与贸易服务行业十余年。</div>
+            </div>
+            <div class="team-card sa">
+                <div class="team-avatar">高</div>
+                <h3>高清峰</h3>
+                <div class="team-role">大股东 · 监事</div>
+                <div class="team-desc">持股98%，公司最大股东及实际控制人，关联企业8家，战略决策核心。</div>
+            </div>
+            <div class="team-card sa">
+                <div class="team-avatar">常</div>
+                <h3>常瑞娟</h3>
+                <div class="team-role">股东 · 前法定代表人</div>
+                <div class="team-desc">持股2%，关联企业5家，曾任公司法定代表人，参与公司早期建设。</div>
+            </div>
+            <div class="team-card sa">
+                <div class="team-avatar">陆</div>
+                <h3>CTO-陆鹏光</h3>
+                <div class="team-role">核心技术首席执行官</div>
+                <div class="team-desc">技术领域的佼佼者，充满活力、协作共赢，共同致力于提升企业核心竞争力。</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA 横幅 ===== -->
+    <section class="section" style="padding-top:0; background:var(--c7);">
+        <div class="cta-banner sa">
+            <h3>🤝 诚邀合作，共创未来</h3>
+            <p>北京圣龙高科科技有限公司，一个值得信赖的选择<br>欢迎各方合作伙伴莅临实地考察，共同探讨合作前景</p>
+            <a href="mailto:info@shenglonggaoke.com" class="hbtn p" style="text-decoration:none;">📧 联系我们 →</a>
+        </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section faq" id="faq">
+        <div class="sec-head sa"><h2>常见问题</h2><p>关于北京圣龙高科科技有限公司的常见疑问</p><div class="deco"></div></div>
+        <div class="faq-wrap">
+            <div class="faq-item sa"><div class="faq-q">北京圣龙高科科技有限公司是什么时候成立的？<span class="faq-ico">+</span></div><div class="faq-a">北京圣龙高科科技有限公司（曾用名：北京圣龙高科国际贸易有限公司）成立于2013年4月19日，注册地址位于北京市门头沟区石龙经济开发区永安路20号1号楼13层4单元1302，所属行业为科技推广和应用服务业。公司自成立以来一直专注于技术推广服务与贸易领域，至今已有十余年发展历程。营业期限自2013年4月19日至2033年4月18日。</div></div>
+            <div class="faq-item sa"><div class="faq-q">公司的注册资本是多少？<span class="faq-ico">+</span></div><div class="faq-a">公司注册资本为5000万元人民币（实缴资本5000万元），企业类型为有限责任公司（自然人投资或控股）。统一社会信用代码为9111010506731993X4，工商注册号为11010501580884。公司曾用名为"北京圣龙高科国际贸易有限公司"，后更名为"北京圣龙高科科技有限公司"，战略聚焦科技推广与服务。</div></div>
+            <div class="faq-item sa"><div class="faq-q">公司的主要业务范围有哪些？<span class="faq-ico">+</span></div><div class="faq-a">公司经营范围涵盖：技术推广、服务；销售建材、工艺品、日用品、文化用品、服装、鞋帽、通讯设备、化工产品（不含危险化学品及一类易制毒化学品）、五金交电（不含电动自行车）、金属材料、机械设备、电子产品、汽车配件、焦炭、医疗器械（Ⅰ类）、矿产品（不含煤炭及石油制品）、水泥制品；设计、制作、代理、发布广告；企业策划；经济贸易咨询；技术进出口；代理进出口。</div></div>
+            <div class="faq-item sa"><div class="faq-q">公司的办公地址在哪里？<span class="faq-ico">+</span></div><div class="faq-a">公司注册地址位于北京市门头沟区石龙经济开发区永安路20号1号楼13层4单元1302。此前公司曾先后在北京市朝阳区望京园609号楼11层1221及门头沟区石龙经济开发区永安路20号1号楼13层5单元1301办公，后迁至现址。公司扎根北京，深耕科技推广服务领域。</div></div>
+            <div class="faq-item sa"><div class="faq-q">公司的股东和管理层是谁？<span class="faq-ico">+</span></div><div class="faq-a">公司法定代表人为刘祯先生（执行董事兼经理），关联企业3家。大股东为高清峰先生（持股98%，任监事，关联企业8家，实际控制人），常瑞娟女士持股2%（关联企业5家，曾任法定代表人）。公司企业规模为小微企业，人员规模1-20人，拥有行政许可2项，参与招投标项目1次。</div></div>
+            <div class="faq-item sa"><div class="faq-q">公司的发展历程中有哪些重要变更？<span class="faq-ico">+</span></div><div class="faq-a">公司自2013年成立以来经历了多项重要变更：① 公司名称从"北京圣龙高科国际贸易有限公司"变更为"北京圣龙高科科技有限公司"；② 法定代表人从"常瑞娟"变更为"刘祯"；③ 办公地址从朝阳区望京园迁至门头沟区石龙经济开发区；④ 经营范围多次优化调整，新增技术推广、广告设计、进出口代理等业务领域。公司现有行政许可2项，信用评分816分（优秀）。</div></div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="vacation.html">度假套餐</a></li><li><a href="visa.html">签证服务</a></li><li><a href="car-rental.html">汽车租赁</a></li></ul></div>
+            <div class="foot-sec"><h5>企业</h5><ul><li><a href="about.html">公司介绍</a></li><li><a href="shenzhen-shipping.html">深圳航运集团</a></li><li><a href="chinatrans.html">华运国际物流</a></li><li><a href="longsailing.html">长帆国际物流</a></li></ul></div>
+            <div class="foot-sec"><h5>会员</h5><ul><li><a href="login.html">登录</a></li><li><a href="register.html">注册</a></li><li><a href="membership.html">会员权益</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助</h5><ul><li><a href="#faq">常见问题</a></li><li><a href="mailto:info@shenglonggaoke.com">邮件咨询</a></li><li><a href="tel:010-84360000">客服热线</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe · 云栖原境 · 北京圣龙高科科技有限公司 Beijing Shenglong Gaoke Technology Co., Ltd.</div>
+    </footer>
+
+    <script>
+        // 导航栏滚动透明渐变
+        window.addEventListener('scroll', () => document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 60));
+
+        // 滚动入场动画 + 数字递增
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('on');
+                    e.target.querySelectorAll('.stat-num').forEach(n => {
+                        if (n.dataset.counted) return;
+                        n.dataset.counted = '1';
+                        const target = parseInt(n.dataset.c);
+                        const steps = 60; const step = target / steps;
+                        let i = 0;
+                        const run = () => {
+                            i++;
+                            n.textContent = Math.round(i * step).toLocaleString();
+                            if (i < steps) requestAnimationFrame(run);
+                            else n.textContent = target.toLocaleString();
+                        };
+                        run();
+                    });
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+
+        // FAQ 折叠手风琴
+        document.querySelectorAll('.faq-item').forEach(it => {
+            it.querySelector('.faq-q').addEventListener('click', () => {
+                const was = it.classList.contains('on');
+                document.querySelectorAll('.faq-item').forEach(x => x.classList.remove('on'));
+                if (!was) it.classList.add('on');
+            });
+        });
+    </script>
+</body>
+</html>
