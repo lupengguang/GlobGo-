@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>昆士兰州 QLD · 澳大利亚 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #006994; /* 深海蓝 */
+            --c2: #F26B3A; /* 珊瑚橙 */
+            --c3: #4CAF50; /* 棕榈绿 */
+            --c4: #FDF6E3; /* 暖沙色 */
+            --c5: #0B1D2A; /* 深海夜 */
+            --c6: #16425B; /* 海洋青 */
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Georgia', 'Noto Serif SC', serif;
+            background: var(--c5);
+            color: var(--c4);
+            overflow-x: hidden;
+        }
+
+        /* 导航栏 */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+            padding: 18px 48px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(11, 29, 42, 0.45); backdrop-filter: blur(14px);
+            transition: all 0.4s ease;
+        }
+        .header.scrolled { background: rgba(11, 29, 42, 0.92); padding: 12px 48px; }
+        .logo {
+            font-size: 1.35rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 22px; }
+        .nav a {
+            color: rgba(253,246,227,0.85); text-decoration: none; font-size: 0.88rem;
+            padding: 8px 18px; background: rgba(253,246,227,0.06);
+            border: 1px solid rgba(242,107,58,0.15); border-radius: 22px;
+            backdrop-filter: blur(10px); transition: all 0.3s;
+        }
+        .nav a:hover { background: rgba(242,107,58,0.12); color: var(--c2); border-color: rgba(242,107,58,0.4); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, var(--c1), var(--c2)); color: var(--c4); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,105,148,0.4); }
+        .btn-secondary { background: transparent; color: var(--c4); border: 2px solid var(--c2); }
+        .btn-secondary:hover { background: var(--c2); color: var(--c5); }
+        .back {
+            position: fixed; top: 84px; left: 30px; z-index: 998;
+            padding: 10px 22px; background: rgba(11,29,42,0.65); backdrop-filter: blur(14px);
+            border: 1px solid rgba(242,107,58,0.22); border-radius: 28px;
+            color: var(--c4); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+            transition: all 0.3s;
+        }
+        .back:hover { background: rgba(0,105,148,0.15); border-color: var(--c1); transform: translateX(-5px); }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(rgba(11,29,42,0.35), rgba(11,29,42,0.8)),
+                        url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Great%20Barrier%20Reef%20Australia%20coral%20reef%20underwater%20tropical%20fish%20turquoise%20water%20sunlight%20aerial%20drone%20ultra%20HD&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+        }
+        .hero-inner { position: relative; z-index: 2; max-width: 900px; padding: 0 40px; text-align: center; animation: fadeUp 1.2s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 26px; margin-bottom: 22px;
+            background: rgba(242,107,58,0.12); border: 1px solid rgba(242,107,58,0.35);
+            border-radius: 28px; color: var(--c2); font-size: 0.82rem; letter-spacing: 4px;
+        }
+        .hero h1 { font-size: 3.6rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+        .hero h1 .zh { background: linear-gradient(135deg, var(--c4), var(--c2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero h1 .en { font-size: 1.8rem; font-style: italic; color: rgba(253,246,227,0.65); display: block; margin-top: 8px; font-weight: 400; letter-spacing: 6px; }
+        .hero-desc { font-size: 1rem; color: rgba(253,246,227,0.7); line-height: 2; margin: 18px auto 0; max-width: 650px; }
+        .hero-stats { display: flex; gap: 36px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+        .hero-stat {
+            padding: 14px 28px; background: rgba(11,29,42,0.5); backdrop-filter: blur(10px);
+            border: 1px solid rgba(242,107,58,0.2); border-radius: 14px;
+        }
+        .hero-stat .num { font-size: 1.6rem; font-weight: 800; color: var(--c2); }
+        .hero-stat .lbl { font-size: 0.78rem; color: rgba(253,246,227,0.5); margin-top: 2px; }
+
+        /* 滚动提示 */
+        .scroll { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: var(--c2); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        /* 板块通用 */
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 {
+            font-size: 2.4rem; font-weight: 800; margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .sec-head p { font-size: 0.9rem; color: rgba(253,246,227,0.55); }
+
+        /* === 1. 游玩信息 === */
+        .info { background: linear-gradient(180deg, var(--c6) 0%, var(--c5) 100%); }
+        .info-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1300px; margin: 0 auto; }
+        .info-card {
+            background: rgba(253,246,227,0.03); border: 1px solid rgba(242,107,58,0.12);
+            border-radius: 18px; padding: 30px 26px; transition: all 0.4s; position: relative; overflow: hidden;
+        }
+        .info-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--c1), var(--c2), transparent); opacity: 0; transition: opacity 0.4s;
+        }
+        .info-card:hover { transform: translateY(-6px); border-color: rgba(242,107,58,0.32); box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
+        .info-card:hover::before { opacity: 1; }
+        .info-ico {
+            width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(0,105,148,0.2), rgba(242,107,58,0.12));
+            border: 1px solid rgba(242,107,58,0.22); border-radius: 16px; font-size: 1.7rem; margin-bottom: 18px;
+        }
+        .info-card h3 { font-size: 1.08rem; color: var(--c2); margin-bottom: 10px; }
+        .info-card p { font-size: 0.84rem; color: rgba(253,246,227,0.65); line-height: 1.9; }
+        .info-card .meta { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(242,107,58,0.08); }
+        .info-card .meta div { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 6px; }
+        .info-card .meta .k { color: rgba(253,246,227,0.45); }
+        .info-card .meta .v { color: rgba(253,246,227,0.8); font-weight: 600; }
+
+        /* 小提示卡片 */
+        .tips-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; max-width: 1300px; margin: 36px auto 0; }
+        .tip-card {
+            padding: 20px 24px; border-radius: 14px; border-left: 4px solid; display: flex; gap: 16px; align-items: flex-start;
+        }
+        .tip-card.warn { background: rgba(242,107,58,0.08); border-color: var(--c2); }
+        .tip-card.ok { background: rgba(76,175,80,0.06); border-color: var(--c3); }
+        .tip-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+        .tip-card h4 { font-size: 0.9rem; color: var(--c2); margin-bottom: 6px; }
+        .tip-card p { font-size: 0.8rem; color: rgba(253,246,227,0.62); line-height: 1.8; }
+
+        /* === 2. 美食信息 === */
+        .food { background: var(--c5); }
+        .food-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1300px; margin: 0 auto; }
+        .food-card {
+            background: rgba(253,246,227,0.03); border: 1px solid rgba(242,107,58,0.1);
+            border-radius: 18px; overflow: hidden; transition: all 0.4s; cursor: pointer;
+        }
+        .food-card:hover { transform: translateY(-8px); border-color: rgba(242,107,58,0.35); box-shadow: 0 20px 56px rgba(0,0,0,0.35); }
+        .food-img { height: 200px; position: relative; overflow: hidden; }
+        .food-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .food-card:hover .food-img img { transform: scale(1.12); }
+        .food-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(11,29,42,0.9)); }
+        .food-body { padding: 20px 22px 24px; }
+        .food-body h3 { font-size: 1.02rem; color: var(--c2); margin-bottom: 6px; }
+        .food-body .en { font-size: 0.74rem; color: rgba(253,246,227,0.4); font-style: italic; margin-bottom: 10px; }
+        .food-body p { font-size: 0.8rem; color: rgba(253,246,227,0.62); line-height: 1.8; margin-bottom: 12px; }
+        .food-price { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid rgba(242,107,58,0.08); }
+        .food-price .p { color: var(--c2); font-weight: 800; font-size: 1.05rem; }
+        .food-price .r { color: var(--c3); font-size: 0.78rem; }
+
+        /* === 3. 风景画廊 === */
+        .scenery { background: linear-gradient(180deg, var(--c5) 0%, var(--c6) 100%); }
+        .scenery-masonry {
+            display: grid; grid-template-columns: repeat(4,1fr); grid-auto-rows: 200px; gap: 16px; max-width: 1400px; margin: 0 auto;
+        }
+        .s-item { position: relative; overflow: hidden; border-radius: 14px; cursor: pointer; transition: all 0.4s; }
+        .s-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
+        .s-item:hover { z-index: 2; transform: scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+        .s-item:hover img { transform: scale(1.08); }
+        .s-item::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(11,29,42,0.92));
+            opacity: 0.8; transition: opacity 0.4s;
+        }
+        .s-item:hover::after { opacity: 0.95; }
+        .s-cap {
+            position: absolute; bottom: 14px; left: 18px; right: 18px; z-index: 2;
+            transform: translateY(8px); opacity: 0.7; transition: all 0.4s;
+        }
+        .s-item:hover .s-cap { transform: translateY(0); opacity: 1; }
+        .s-cap h4 { font-size: 0.92rem; color: var(--c2); margin-bottom: 2px; }
+        .s-cap p { font-size: 0.74rem; color: rgba(253,246,227,0.65); }
+        .s-tall { grid-row: span 2; }
+        .s-wide { grid-column: span 2; }
+
+        /* === 4. 打卡圣地 === */
+        .spots { background: var(--c5); }
+        .spots-list { display: flex; flex-direction: column; gap: 22px; max-width: 1100px; margin: 0 auto; }
+        .spot-card {
+            display: grid; grid-template-columns: 340px 1fr; gap: 0;
+            background: rgba(253,246,227,0.03); border: 1px solid rgba(242,107,58,0.1);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s;
+        }
+        .spot-card:hover { border-color: rgba(242,107,58,0.35); transform: translateX(8px); box-shadow: -12px 12px 48px rgba(0,0,0,0.3); }
+        .spot-img { position: relative; min-height: 240px; }
+        .spot-img img { width: 100%; height: 100%; object-fit: cover; }
+        .spot-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, transparent, rgba(11,29,42,0.6)); }
+        .spot-num {
+            position: absolute; top: 16px; left: 16px; z-index: 2;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; font-weight: 800; color: var(--c4);
+        }
+        .spot-body { padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; }
+        .spot-body h3 { font-size: 1.25rem; color: var(--c2); margin-bottom: 6px; }
+        .spot-body .en { font-size: 0.78rem; color: rgba(253,246,227,0.4); font-style: italic; margin-bottom: 14px; }
+        .spot-body p { font-size: 0.85rem; color: rgba(253,246,227,0.63); line-height: 1.9; margin-bottom: 16px; }
+        .spot-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .spot-tag {
+            padding: 5px 14px; background: rgba(242,107,58,0.07); border: 1px solid rgba(242,107,58,0.15);
+            border-radius: 16px; font-size: 0.72rem; color: rgba(242,107,58,0.85);
+        }
+        .spot-tag.hot { background: rgba(0,105,148,0.1); border-color: rgba(0,105,148,0.25); color: rgba(0,105,148,0.9); }
+
+        /* Footer */
+        .foot { padding: 50px 56px 36px; border-top: 1px solid rgba(242,107,58,0.08); background: var(--c6); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 28px; }
+        .foot-sec h5 { color: var(--c2); margin-bottom: 14px; font-size: 0.9rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 8px; }
+        .foot-sec a { color: rgba(253,246,227,0.5); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c2); }
+        .foot-bot { max-width: 1200px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(253,246,227,0.06); text-align: center; font-size: 0.78rem; color: rgba(253,246,227,0.3); }
+
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero h1 .en { font-size: 1.1rem; }
+            .info-grid, .food-grid { grid-template-columns: repeat(2,1fr); }
+            .scenery-masonry { grid-template-columns: repeat(2,1fr); grid-auto-rows: 180px; }
+            .s-wide { grid-column: span 2; }
+            .spot-card { grid-template-columns: 1fr; }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .section { padding: 70px 28px; }
+            .tips-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .food-grid { grid-template-columns: 1fr; }
+            .scenery-masonry { grid-template-columns: 1fr; }
+            .s-wide, .s-tall { grid-column: span 1; grid-row: span 1; }
+            .hero-stats { gap: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe · 澳大利亚</div>
+        <nav><ul class="nav">
+            <li><a href="#info">游玩信息</a></li>
+            <li><a href="#food">美食</a></li>
+            <li><a href="#scenery">风景画廊</a></li>
+            <li><a href="#spots">打卡圣地</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="australia.html" class="back">← 返回澳大利亚</a>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-tag">QLD · AUSTRALIA</div>
+            <h1><span class="zh">昆士兰州</span><span class="en">QUEENSLAND</span></h1>
+            <p class="hero-desc">被誉为"阳光之州"，拥有世界上最大的珊瑚礁系统——大堡礁，地球上最古老的热带雨林——戴恩树雨林，以及阳光海岸、黄金海岸等绵延数千公里的绝美海滩。热带水果、海鲜美食与土著文化在此交汇。</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="num">530万</div><div class="lbl">人口数量</div></div>
+                <div class="hero-stat"><div class="num">布里斯班</div><div class="lbl">州府城市</div></div>
+                <div class="hero-stat"><div class="num">2300km</div><div class="lbl">大堡礁长度</div></div>
+                <div class="hero-stat"><div class="num">1200+</div><div class="lbl">公里海岸线</div></div>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <!-- 1. 游玩信息 -->
+    <section class="section info" id="info">
+        <div class="sec-head sa">
+            <h2>游玩信息</h2>
+            <p>交通住宿 · 最佳时节 · 实用攻略，让你不虚此行</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card sa">
+                <div class="info-ico">✈️</div>
+                <h3>交通与到达</h3>
+                <p>布里斯班机场（BNE）和凯恩斯机场（CNS）是主要门户。布里斯班有 Airtrain 到市中心，车费约 AUD 18。市区内有完善的巴士、铁路和渡轮网络。建议购买 Go Card 乘坐公共交通。</p>
+                <div class="meta">
+                    <div><span class="k">主要机场</span><span class="v">BNE 布里斯班 / CNS 凯恩斯</span></div>
+                    <div><span class="k">机场到市区</span><span class="v">Airtrain 20分钟</span></div>
+                    <div><span class="k">Go Card</span><span class="v">充值使用</span></div>
+                    <div><span class="k">租车费用</span><span class="v">AUD 80-150/天</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">🏨</div>
+                <h3>住宿推荐</h3>
+                <p>昆士兰州住宿丰富：布里斯班 CBD 酒店、黄金海岸海景公寓、凯恩斯度假酒店、圣灵群岛水上屋、内陆乡村民宿。推荐区域：布里斯班 South Bank、黄金海岸 Surfers Paradise、凯恩斯 City。</p>
+                <div class="meta">
+                    <div><span class="k">布里斯班五星</span><span class="v">AUD 280-550/晚</span></div>
+                    <div><span class="k">黄金海岸公寓</span><span class="v">AUD 150-280/晚</span></div>
+                    <div><span class="k">凯恩斯度假村</span><span class="v">AUD 180-350/晚</span></div>
+                    <div><span class="k">青旅床位</span><span class="v">AUD 25-50/晚</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">📅</div>
+                <h3>最佳游玩时节</h3>
+                <p>昆士兰州全年温暖。冬季（6-8月）是最舒适季节，20-25°C 适合潜水和海滩。夏季（12-2月）炎热多雨，有台风季。春季（9-11月）花开遍野。大堡礁潜水建议 6-10 月。</p>
+                <div class="meta">
+                    <div><span class="k">冬季</span><span class="v">6月-8月 最舒适</span></div>
+                    <div><span class="k">春季</span><span class="v">9月-11月 花海</span></div>
+                    <div><span class="k">夏季</span><span class="v">12月-2月 炎热多雨</span></div>
+                    <div><span class="k">潜水最佳</span><span class="v">6月-10月 大堡礁</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-card warn sa"><div class="tip-icon">⚠️</div><div><h4>重要注意事项</h4><p>昆士兰州紫外线指数极高，务必使用 SPF50+ 防晒霜；注意水母（尤其 Irukandji 小水母），海滩查看警示旗；大堡礁潜水需持证，建议参加认证课程；热带地区注意防蚊虫。</p></div></div>
+            <div class="tip-card ok sa"><div class="tip-icon">💡</div><div><h4>摄影师小贴士</h4><p>大堡礁水下摄影需防水壳；黄金海岸冲浪最佳清晨或傍晚；戴恩树雨林建议早间有阳光光束；布里斯班南岸夜景最美；圣灵群岛心形礁需坐直升机航拍。</p></div></div>
+        </div>
+    </section>
+
+    <!-- 2. 美食信息 -->
+    <section class="section food" id="food">
+        <div class="sec-head sa">
+            <h2>昆士兰美食</h2>
+            <p>从热带海鲜到土著美食，8 道招牌菜一网打尽</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=barramundi%20fish%20grilled%20lemon%20herbs%20plat%20australian%20seafood%20gourmet&image_size=square" alt=Barramundi">
+                </div>
+                <div class="food-body">
+                    <h3>澳洲肺鱼 Barramundi</h3>
+                    <div class="en">Queensland Signature Fish</div>
+                    <p>昆士兰州标志性鱼类，肉质细嫩洁白，烤制后配柠檬黄油酱。在布里斯班、黄金海岸的海鲜餐厅均可品尝，或前往 Moreton Bay 直接垂钓。</p>
+                    <div class="food-price"><span class="p">AUD 38</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Moreton%20Bay%20bugs%20seafood%20shellfish%20grilled%20butter%20garlic%20australian%20delicacy&image_size=square" alt="Moreton Bay Bugs">
+                </div>
+                <div class="food-body">
+                    <h3>摩顿湾虫</h3>
+                    <div class="en">Moreton Bay Bugs</div>
+                    <p>昆士兰独有的海鲜珍品，类似小个头的龙虾。烤香后配蒜蓉黄油，肉质甜美。推荐在布里斯班的 Oyster Bar 或黄金海岸餐厅享用。</p>
+                    <div class="food-price"><span class="p">AUD 45</span><span class="r">⭐ 4.9 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=kangaroo%20steak%20grilled%20rosemary%20red%20wine%20sauce%20gourmet%20australian&image_size=square" alt=Kangaroo">
+                </div>
+                <div class="food-body">
+                    <h3>袋鼠肉排</h3>
+                    <div class="en">Kangaroo Steak</div>
+                    <p>昆士兰州特色：低脂肪高蛋白的袋鼠肉，grilled 后配迷迭香和红酒酱汁，口感类似牛肉但更细嫩。推荐尝试 Outback 风格的烹制方式。</p>
+                    <div class="food-price"><span class="p">AUD 35</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=damper%20bread%20australian%20bush%20bread%20campfire%20traditional%20aboriginal&image_size=square" alt=Damper">
+                </div>
+                <div class="food-body">
+                    <h3>丹珀面包</h3>
+                    <div class="en">Damper · Bush Bread</div>
+                    <p>澳大利亚丛林传统面包，由面粉、水和盐制成，在篝火或烤箱中烘烤。昆士兰州内陆偏远地区的经典食物，配牛油和蜜糖最地道。</p>
+                    <div class="food-price"><span class="p">AUD 8</span><span class="r">⭐ 4.5 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tropical%20fruit%20salad%20mango%20pineapple%20passionfruit%20papaya%20fresh%20summer&image_size=square" alt="Tropical Fruit">
+                </div>
+                <div class="food-body">
+                    <h3>热带水果拼盘</h3>
+                    <div class="en">Tropical Fruit Platter</div>
+                    <p>昆士兰州以热带水果闻名：芒果、菠萝、百香果、木瓜、澳洲坚果。黄金海岸和布里斯班的农贸市场可品尝最新鲜的热带水果。</p>
+                    <div class="food-price"><span class="p">AUD 15</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=oysters%20Sydney%20rock%20fresh%20raw%20seafood%20plate%20lemon%20gourmet&image_size=square" alt=Oysters">
+                </div>
+                <div class="food-body">
+                    <h3>悉尼岩生蚝</h3>
+                    <div class="en">Sydney Rock Oysters</div>
+                    <p>昆士兰州也产优质生蚝，Moreton Bay 出产的生蚝矿物质丰富，口感清爽。推荐在布里斯班的 Fish Market 或高端餐厅享用。</p>
+                    <div class="food-price"><span class="p">AUD 30</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=coffee%20flat%20white%20latte%20art%20specialty%20cafe%20brisbane%20modern&image_size=square" alt=Coffee">
+                </div>
+                <div class="food-body">
+                    <h3>布里斯班精品咖啡</h3>
+                    <div class="en">Brisbane Coffee Scene</div>
+                    <p>布里斯班精品咖啡文化繁荣，推荐 Single O、Milton 地区的咖啡馆。Flat White 依然是首选，配合昆士兰自产的热带水果蛋糕是悠闲下午茶的完美选择。</p>
+                    <div class="food-price"><span class="p">AUD 4.5</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=seafood%20platter%20prawns%20lobster%20crab%20fish%20chips%20golden%20fried&image_size=square" alt=Seafood Platter">
+                </div>
+                <div class="food-body">
+                    <h3>昆士兰海鲜拼盘</h3>
+                    <div class="en">QLD Seafood Platter</div>
+                    <p>大堡礁周边小镇提供最新鲜的海鲜：大虾、龙虾、蟹肉、烤鱼排。推荐在 Cairns 的海边餐厅或 Airlie Beach 码头享用，配一杯昆士兰啤酒。</p>
+                    <div class="food-price"><span class="p">AUD 75</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 风景画廊 -->
+    <section class="section scenery" id="scenery">
+        <div class="sec-head sa">
+            <h2>风景画廊</h2>
+            <p>用镜头捕捉 QLD 的每个精彩瞬间</p>
+        </div>
+        <div class="scenery-masonry">
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Great%20Barrier%20Reef%20Australia%20coral%20underwater%20fish%20snorkeling%20turquoise%20blue%20ocean%20sunlight&image_size=portrait_4_3" alt="大堡礁">
+                <div class="s-cap"><h4>🐠 大堡礁</h4><p>世界最大珊瑚礁系统</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Daintree%20Rainforest%20Australia%20ancient%20jungle%20green%20foliage%20mist%20tree%20tropical&image_size=square_hd" alt="戴恩树雨林">
+                <div class="s-cap"><h4>🌿 戴恩树雨林</h4><p>1.8 亿年古老雨林</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Gold%20Coast%20Australia%20beach%20surf%20paradise%20skyline%20Q1%20tower%20sunset&image_size=landscape_16_9" alt="黄金海岸">
+                <div class="s-cap"><h4>🏖️ 黄金海岸</h4><p>澳洲最著名的冲浪度假胜地</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Brisbane%20city%20skyline%20river%20Story%20Bridge%20Southbank%20sunset%20aerial&image_size=square_hd" alt="布里斯班">
+                <div class="s-cap"><h4>🏙️ 布里斯班</h4><p>昆士兰州首府</p></div>
+            </div>
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Whitsunday%20Islands%20Australia%20Whitehaven%20Beach%20turquoise%20water%20palm%20trees&image_size=portrait_4_3" alt="圣灵群岛">
+                <div class="s-cap"><h4>⛵ 圣灵群岛</h4><p>世界最美海滩聚集地</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sunshine%20Coast%20Australia%20Noosa%20beach%20palm%20trees%20sunset%20ocean%20waves&image_size=landscape_16_9" alt="阳光海岸">
+                <div class="s-cap"><h4>🌴 阳光海岸</h4><p>Noosa 国家公园与热带海滩</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Cairns%20Australia%20tropical%20city%20reef%20marina%20sunset%20port&image_size=square_hd" alt="凯恩斯">
+                <div class="s-cap"><h4>🌺 凯恩斯</h4><p>大堡礁门户城市</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mount%20Isa%20or%20outback%20Queensland%20red%20desert%20rocks%20sunset%20australian%20outback&image_size=square_hd" alt="昆士兰内陆">
+                <div class="s-cap"><h4>🌅 昆士兰内陆</h4><p>红色荒原与矿业小镇</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 打卡圣地 -->
+    <section class="section spots" id="spots">
+        <div class="sec-head sa">
+            <h2>昆士兰州打卡圣地</h2>
+            <p>QLD 必访 5 处顶级景点，一次玩个够</p>
+        </div>
+        <div class="spots-list">
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">1</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Great%20Barrier%20Reef%20Australia%20heart%20reef%20whitsunday%20islands%20aerial%20helicopter%20coral&image_size=landscape_4_3" alt="大堡礁">
+                </div>
+                <div class="spot-body">
+                    <h3>大堡礁 Great Barrier Reef</h3>
+                    <div class="en">World Heritage · 昆士兰东北海岸</div>
+                    <p>地球上最大的珊瑚礁系统，绵延 2300 公里，由近 3000 个独立珊瑚礁组成。可从凯恩斯、艾尔利海滩、道格拉斯港出发，参加浮潜、深潜、玻璃船等多种体验。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 必打卡 Top1</span><span class="spot-tag">UNESCO 遗产</span><span class="spot-tag">潜水胜地</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">2</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Daintree%20Rainforest%20Australia%20ancient%20jungle%20Cape%20Tribulation%20tropical%20vegetation&image_size=landscape_4_3" alt="戴恩树雨林">
+                </div>
+                <div class="spot-body">
+                    <h3>戴恩树雨林</h3>
+                    <div class="en">Daintree Rainforest · 距凯恩斯约 2 小时</div>
+                    <p>地球上最古老的热带雨林，已有 1.8 亿年历史。可乘坐库兰达观光火车穿越雨林，或徒步 Mossman Gorge 峡谷。这里是袋鼠、考拉和鳄鱼的栖息地。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 自然奇观</span><span class="spot-tag">世界遗产</span><span class="spot-tag">原始雨林</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">3</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Gold%20Coast%20Australia%20Surfers%20Paradise%20beach%20ocean%20skyline%20Q1%20tower&image_size=landscape_4_3" alt="黄金海岸">
+                </div>
+                <div class="spot-body">
+                    <h3>黄金海岸 Gold Coast</h3>
+                    <div class="en">Queensland Southeast · 距布里斯班 1 小时</div>
+                    <p>澳洲最著名的冲浪度假城市，拥有 70 公里海滩。可攀登 Q1 大厦观景台俯瞰全景，感受冲浪文化，或前往 Warner Bros Movie World 主题公园。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 冲浪天堂</span><span class="spot-tag">Q1 观景台</span><span class="spot-tag">主题乐园</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">4</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Whitsunday%20Islands%20Whitehaven%20Beach%20palm%20trees%20turquoise%20water%20helicopter%20aerial&image_size=landscape_4_3" alt="圣灵群岛">
+                </div>
+                <div class="spot-body">
+                    <h3>圣灵群岛 Whitsundays</h3>
+                    <div class="en">Whitsunday Islands · 距艾尔利海滩 30 分钟船程</div>
+                    <p>由 74 个岛屿组成的群岛，拥有全球最美海滩 Whitehaven Beach。心形礁是大堡礁的明星景点，需坐直升机俯瞰。适合帆船度假和海岛露营。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 浪漫海岛</span><span class="spot-tag">心形礁</span><span class="spot-tag">白沙滩</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">5</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Brisbane%20Southbank%20Parklands%20river%20story%20bridge%20wheel%20sunset%20cityscape&image_size=landscape_4_3" alt="布里斯班">
+                </div>
+                <div class="spot-body">
+                    <h3>布里斯班 Brisbane</h3>
+                    <div class="en">Brisbane City · 昆士兰州府</div>
+                    <p>昆士兰州首府，以河边步道和 Story Bridge 闻名。南岸公园、Wheel of Brisbane 摩天轮、Lone Pine 考拉保护区、以及郊外的 Moreton Island 都是必游之地。</p>
+                    <div class="spot-tags"><span class="spot-tag">🏙️ 城市漫步</span><span class="spot-tag">南岸公园</span><span class="spot-tag">考拉保护区</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>我们的服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="vacation.html">度假套餐</a></li><li><a href="insurance.html">旅行保险</a></li><li><a href="visa.html">签证服务</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助中心</h5><ul><li><a href="faq.html">常见问题</a></li><li><a href="#">联系我们</a></li><li><a href="privacy.html">隐私政策</a></li><li><a href="terms.html">服务条款</a></li><li><a href="#">退款政策</a></li></ul></div>
+            <div class="foot-sec"><h5>关于我们</h5><ul><li><a href="about.html">公司介绍</a></li><li><a href="#">加入我们</a></li><li><a href="partners.html">合作伙伴</a></li><li><a href="#">新闻动态</a></li><li><a href="#">博客</a></li></ul></div>
+            <div class="foot-sec"><h5>联系我们</h5><ul><li><a href="#">客服热线</a></li><li><a href="#">邮件咨询</a></li><li><a href="#">在线聊天</a></li><li><a href="#">社交媒体</a></li><li><a href="#">办公室地址</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe. 保留所有权利。</div>
+    </footer>
+
+    <script>
+        const hdr = document.getElementById('hdr');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) hdr.classList.add('scrolled');
+            else hdr.classList.remove('scrolled');
+        });
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+                if (en.isIntersecting) en.target.classList.add('on');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+    </script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常见问题 · FAQ | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #003366; --c2: #D4AF37; --c3: #F8F9FA; --c4: #E8ECEF;
+            --c5: #1a1a2e; --c6: #16213e; --c7: #0f3460; --c8: #E94560;
+            --c9: #2ECC71; --c10: #F39C12;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Georgia','Noto Sans SC','Microsoft YaHei',sans-serif; background: var(--c5); color: var(--c3); overflow-x: hidden; }
+
+        /* 导航栏 */
+        .header { position: fixed; top: 0; left: 0; right: 0; z-index: 999; padding: 18px 48px; display: flex; justify-content: space-between; align-items: center; background: rgba(15,52,96,0.5); backdrop-filter: blur(14px); transition: all 0.4s; }
+        .header.scrolled { background: rgba(15,52,96,0.95); padding: 12px 48px; box-shadow: 0 4px 24px rgba(0,51,102,0.3); }
+        .logo { font-size: 1.35rem; font-weight: 800; color: var(--c2); }
+        .logo span { color: var(--c3); font-size: 0.9rem; font-weight: 400; margin-left: 8px; }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 10px; }
+        .nav a { color: rgba(248,249,250,0.85); text-decoration: none; font-size: 0.82rem; padding: 8px 14px; background: rgba(212,175,55,0.05); border: 1px solid rgba(212,175,55,0.15); border-radius: 22px; transition: all 0.3s; }
+        .nav a:hover { background: rgba(212,175,55,0.15); color: var(--c2); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; display: inline-block; }
+        .btn-primary { background: linear-gradient(135deg, var(--c2), #B8860B); color: var(--c5); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(212,175,55,0.4); }
+        .btn-secondary { background: transparent; color: var(--c3); border: 2px solid var(--c7); }
+        .btn-secondary:hover { background: var(--c7); }
+        .back { position: fixed; top: 84px; left: 30px; z-index: 998; padding: 10px 22px; background: rgba(15,52,96,0.7); backdrop-filter: blur(14px); border: 1px solid rgba(212,175,55,0.22); border-radius: 28px; color: var(--c3); text-decoration: none; font-size: 0.85rem; transition: all 0.3s; }
+        .back:hover { background: rgba(212,175,55,0.15); border-color: var(--c2); transform: translateX(-5px); }
+
+        /* 侧边目录 */
+        .toc { position: fixed; top: 140px; left: 30px; z-index: 997; width: 230px; max-height: calc(100vh - 180px); overflow-y: auto; padding: 20px 16px; background: rgba(22,33,62,0.85); backdrop-filter: blur(14px); border: 1px solid rgba(212,175,55,0.15); border-radius: 16px; }
+        .toc::-webkit-scrollbar { width: 4px; }
+        .toc::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.3); border-radius: 2px; }
+        .toc h4 { font-size: 0.78rem; color: var(--c2); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 2px; }
+        .toc ul { list-style: none; }
+        .toc li { margin-bottom: 6px; }
+        .toc a { display: block; padding: 7px 12px; color: rgba(248,249,250,0.55); text-decoration: none; font-size: 0.78rem; border-radius: 8px; border-left: 2px solid transparent; transition: all 0.3s; line-height: 1.4; }
+        .toc a:hover { color: var(--c2); background: rgba(212,175,55,0.06); border-left-color: rgba(212,175,55,0.3); }
+        .toc a.active { color: var(--c2); background: rgba(212,175,55,0.1); border-left-color: var(--c2); font-weight: 600; }
+
+        /* Hero */
+        .hero { min-height: 60vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center;
+            background: linear-gradient(rgba(15,52,96,0.6), rgba(26,26,46,0.9)), url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=customer%20service%20help%20desk%20support%20concept%20blue%20golden%20light%20question%20mark%20cinematic%20professional&image_size=landscape_16_9');
+            background-size: cover; background-position: center; background-attachment: fixed; }
+        .hero-inner { position: relative; z-index: 2; max-width: 850px; padding: 0 28px; animation: fadeUp 1s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag { display: inline-block; padding: 8px 24px; margin-bottom: 22px; background: rgba(212,175,55,0.12); border: 1px solid rgba(212,175,55,0.35); border-radius: 28px; color: var(--c2); font-size: 0.82rem; letter-spacing: 3px; }
+        .hero h1 { font-size: 3rem; margin-bottom: 14px; font-weight: 700; }
+        .hero h1 span { background: linear-gradient(135deg, var(--c2), #F0E68C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-stats { display: flex; gap: 32px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+        .hero-stat { padding: 10px 24px; background: rgba(248,249,250,0.05); border: 1px solid rgba(212,175,55,0.15); border-radius: 12px; }
+        .hero-stat .lbl { font-size: 0.72rem; color: rgba(248,249,250,0.5); }
+        .hero-stat .val { font-size: 0.9rem; color: var(--c2); font-weight: 600; margin-top: 3px; }
+
+        /* 搜索栏 */
+        .search-bar { max-width: 600px; margin: -30px auto 0; position: relative; z-index: 10; padding: 0 28px; }
+        .search-input { width: 100%; padding: 16px 24px 16px 52px; background: rgba(22,33,62,0.95); backdrop-filter: blur(14px); border: 1px solid rgba(212,175,55,0.2); border-radius: 28px; color: var(--c3); font-size: 0.9rem; outline: none; transition: all 0.3s; }
+        .search-input:focus { border-color: var(--c2); box-shadow: 0 0 24px rgba(212,175,55,0.15); }
+        .search-input::placeholder { color: rgba(248,249,250,0.4); }
+        .search-icon { position: absolute; left: 48px; top: 50%; transform: translateY(-50%); font-size: 1.1rem; color: rgba(212,175,55,0.5); }
+
+        /* 主内容 */
+        .main { max-width: 900px; margin: 0 auto; padding: 60px 56px 80px 310px; }
+        .intro { padding: 32px; background: rgba(212,175,55,0.03); border: 1px solid rgba(212,175,55,0.12); border-radius: 20px; margin-bottom: 48px; }
+        .intro p { font-size: 0.86rem; color: rgba(248,249,250,0.65); line-height: 2; }
+        .intro strong { color: var(--c2); }
+
+        /* FAQ分类 */
+        .faq-cat { margin-bottom: 48px; }
+        .cat-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+        .cat-num { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--c7), var(--c1)); border: 1px solid rgba(212,175,55,0.3); border-radius: 50%; font-size: 1rem; font-weight: 700; color: var(--c2); flex-shrink: 0; }
+        .cat-head h2 { font-size: 1.3rem; color: var(--c2); }
+
+        /* 折叠面板 */
+        .faq-item { margin-bottom: 12px; background: rgba(22,33,62,0.6); border: 1px solid rgba(212,175,55,0.1); border-radius: 14px; overflow: hidden; transition: all 0.3s; }
+        .faq-item:hover { border-color: rgba(212,175,55,0.25); }
+        .faq-item.open { border-color: rgba(212,175,55,0.35); box-shadow: 0 4px 24px rgba(212,175,55,0.06); }
+        .faq-q { display: flex; align-items: center; gap: 14px; padding: 18px 22px; cursor: pointer; transition: all 0.3s; }
+        .faq-q:hover { background: rgba(212,175,55,0.04); }
+        .faq-q-icon { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; background: rgba(212,175,55,0.1); border-radius: 50%; font-size: 0.78rem; color: var(--c2); flex-shrink: 0; font-weight: 700; }
+        .faq-q-text { flex: 1; font-size: 0.88rem; color: rgba(248,249,250,0.85); font-weight: 500; line-height: 1.5; }
+        .faq-q-arrow { font-size: 0.8rem; color: rgba(212,175,55,0.5); transition: transform 0.3s; flex-shrink: 0; }
+        .faq-item.open .faq-q-arrow { transform: rotate(180deg); color: var(--c2); }
+        .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease; padding: 0 22px; }
+        .faq-item.open .faq-a { max-height: 600px; padding: 0 22px 20px 64px; }
+        .faq-a p { font-size: 0.84rem; color: rgba(248,249,250,0.62); line-height: 2; }
+        .faq-a strong { color: rgba(248,249,250,0.85); }
+        .faq-a .tip { margin-top: 10px; padding: 12px 16px; background: rgba(46,204,113,0.06); border: 1px solid rgba(46,204,113,0.12); border-radius: 10px; font-size: 0.8rem; color: rgba(248,249,250,0.6); }
+        .faq-a .tip strong { color: var(--c9); }
+        .faq-a .tip.warn { background: rgba(233,69,96,0.06); border-color: rgba(233,69,96,0.12); }
+        .faq-a .tip.warn strong { color: var(--c8); }
+
+        /* 快速分类卡片 */
+        .quick-cats { display: grid; grid-template-columns: repeat(5,1fr); gap: 14px; margin-bottom: 48px; }
+        .quick-cat { padding: 18px 10px; text-align: center; background: rgba(212,175,55,0.03); border: 1px solid rgba(212,175,55,0.12); border-radius: 14px; transition: all 0.3s; text-decoration: none; }
+        .quick-cat:hover { transform: translateY(-4px); border-color: rgba(212,175,55,0.3); box-shadow: 0 8px 24px rgba(212,175,55,0.08); }
+        .quick-cat-icon { font-size: 1.5rem; margin-bottom: 6px; }
+        .quick-cat span { display: block; font-size: 0.76rem; color: rgba(248,249,250,0.65); }
+
+        /* CTA */
+        .cta-banner { max-width: 780px; margin: 48px auto 0; padding: 40px; text-align: center; background: linear-gradient(135deg, rgba(0,51,102,0.15), rgba(212,175,55,0.06)); border: 1px solid rgba(212,175,55,0.2); border-radius: 28px; position: relative; overflow: hidden; }
+        .cta-banner::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(212,175,55,0.04) 0%, transparent 60%); animation: pulse 6s ease-in-out infinite; }
+        @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .cta-banner h3 { font-size: 1.4rem; color: var(--c2); margin-bottom: 10px; position: relative; z-index: 1; }
+        .cta-banner p { font-size: 0.85rem; color: rgba(248,249,250,0.6); position: relative; z-index: 1; line-height: 1.8; }
+        .cta-contact { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 18px; position: relative; z-index: 1; }
+        .cta-item { display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(248,249,250,0.05); border: 1px solid rgba(212,175,55,0.15); border-radius: 20px; font-size: 0.8rem; color: rgba(248,249,250,0.65); }
+
+        /* Footer */
+        .foot { padding: 50px 56px 36px; border-top: 1px solid rgba(212,175,55,0.1); background: var(--c5); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 28px; }
+        .foot-sec h5 { color: var(--c2); margin-bottom: 14px; font-size: 0.9rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 8px; }
+        .foot-sec a { color: rgba(248,249,250,0.5); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c2); }
+        .foot-bot { max-width: 1200px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(248,249,250,0.06); text-align: center; font-size: 0.78rem; color: rgba(248,249,250,0.3); }
+
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 1100px) { .toc { display: none; } .main { padding-left: 56px; } .quick-cats { grid-template-columns: repeat(3,1fr); } }
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .quick-cats { grid-template-columns: repeat(2,1fr); }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .hero h1 { font-size: 2.2rem; }
+            .main { padding: 60px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">❓<span>常见问题</span></div>
+        <nav><ul class="nav">
+            <li><a href="#cat1">账号登录</a></li>
+            <li><a href="#cat2">产品预订</a></li>
+            <li><a href="#cat3">核销出行</a></li>
+            <li><a href="#cat4">退款退改</a></li>
+            <li><a href="#cat6">隐私安全</a></li>
+            <li><a href="#cat8">售后维权</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="index.html" class="back">← 返回首页</a>
+
+    <!-- 侧边目录 -->
+    <div class="toc" id="toc">
+        <h4>问题分类</h4>
+        <ul>
+            <li><a href="#cat1">一、账号注册与登录</a></li>
+            <li><a href="#cat2">二、产品预订与下单</a></li>
+            <li><a href="#cat3">三、核销、入园与出行</a></li>
+            <li><a href="#cat4">四、退款、退改与手续费</a></li>
+            <li><a href="#cat5">五、会员、优惠券与活动</a></li>
+            <li><a href="#cat6">六、个人信息与隐私安全</a></li>
+            <li><a href="#cat7">七、内容发布与知识产权</a></li>
+            <li><a href="#cat8">八、售后维权与争议解决</a></li>
+            <li><a href="#cat9">九、平台规则与服务更新</a></li>
+            <li><a href="#cat10">十、不可抗力免责说明</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-tag">FAQ · 常见问题</div>
+            <h1>常见<span>问题解答</span></h1>
+            <p style="font-size:0.92rem;color:rgba(248,249,250,0.6);max-width:600px;margin:0 auto;line-height:1.8;">解答账号使用、产品预订、出行核销、退款退改、售后维权等高频问题</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="lbl">问题分类</div><div class="val">10 大类</div></div>
+                <div class="hero-stat"><div class="lbl">解答数量</div><div class="val">40+ 条</div></div>
+                <div class="hero-stat"><div class="lbl">更新日期</div><div class="val">2026年8月</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 搜索栏 -->
+    <div class="search-bar sa">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="faqSearch" placeholder="搜索问题关键词，如：退款、预约、账号...">
+    </div>
+
+    <!-- 主内容 -->
+    <div class="main">
+        <!-- 引言 -->
+        <div class="intro sa">
+            <p>平台配套《用户服务条款》《隐私政策》的官方常见问题说明，用于解答用户在<strong>账号使用、产品预订、出行核销、退款退改、售后维权、个人信息保护、平台规则</strong>等场景的高频问题。本文档内容与平台公示的协议条款保持一致，可作为用户使用服务的合规参考依据，未尽事宜以正式服务条款及产品详情页规则为准。</p>
+        </div>
+
+        <!-- 快速分类 -->
+        <div class="quick-cats sa">
+            <a href="#cat1" class="quick-cat"><div class="quick-cat-icon">🔐</div><span>账号登录</span></a>
+            <a href="#cat2" class="quick-cat"><div class="quick-cat-icon">🛒</div><span>产品预订</span></a>
+            <a href="#cat3" class="quick-cat"><div class="quick-cat-icon">🎫</div><span>核销出行</span></a>
+            <a href="#cat4" class="quick-cat"><div class="quick-cat-icon">💰</div><span>退款退改</span></a>
+            <a href="#cat6" class="quick-cat"><div class="quick-cat-icon">🔒</div><span>隐私安全</span></a>
+        </div>
+
+        <!-- 一、账号注册与登录 -->
+        <div class="faq-cat sa" id="cat1">
+            <div class="cat-head"><div class="cat-num">1</div><h2>账号注册与登录相关问题</h2></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">是否必须注册账号才能浏览平台内容？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>平台公开的旅游资讯、攻略介绍、景区简介、产品展示内容支持<strong>游客模式免费浏览</strong>，无需注册登录。如需使用产品预订、门票预约、下单支付、订单查询、会员权益、活动报名、留言评价等功能，必须完成账号注册与登录，部分实名制产品需完成实名认证后方可操作。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">注册账号需要提供哪些信息，是否为必填项？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>基础注册仅需绑定<strong>手机号码</strong>，完成短信验证码核验即可，为平台必填基础信息；用户名、邮箱为选填信息。涉及旅游产品预订、实名制出行场景，需补充真实姓名、有效身份证件信息，用于满足文旅行业实名制合规要求，属于履约必要信息。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">账号可以多人共用、租借或转让吗？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p><strong>不可以。</strong>根据平台服务规则，用户账号仅限本人使用，严禁租借、转让、售卖、多人共用商用。共用账号导致的订单异常、出行失败、账号封禁、信息泄露等全部风险与损失，由账号持有人自行承担，平台不承担任何责任。</p><div class="tip warn"><strong>⚠️ 风险提示：</strong>违规共用账号可能导致账号被永久封禁，且不予退款。</div></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">账号出现异常登录、被盗怎么办？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>用户发现账号异常登录、陌生订单、非本人操作记录时，需第一时间<strong>修改登录密码、退出全部登录设备</strong>，必要时可联系平台客服申请账号临时冻结，杜绝风险扩大。平台会根据风控规则核查异常操作，对风险订单进行拦截或冻结，协助用户止损。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">如何注销账号？注销后数据与权益如何处理？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>用户可在账号设置页面自主申请注销，或联系客服协助注销。账号注销前需结清全部订单、款项、纠纷、售后问题，注销后账号永久失效，无法恢复。账号内<strong>积分、优惠券、会员等级、活动权益、未使用福利全部自动作废</strong>，个人信息将按照《隐私政策》约定完成清理与脱敏处理。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">未成年人是否可以独立注册下单？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p><strong>不可以。</strong>未满18周岁未成年人、限制民事行为能力人、无民事行为能力人，不得独立注册账号、独立支付下单、独立预约出行，需在监护人知情、同意并全程操作或陪同使用的前提下使用平台服务。</p></div></div>
+        </div>
+
+        <!-- 二、产品预订与下单 -->
+        <div class="faq-cat sa" id="cat2">
+            <div class="cat-head"><div class="cat-num">2</div><h2>产品预订与下单相关问题</h2></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">平台展示的产品信息是否百分百准确？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>平台会实时审核、更新景区门票、酒店、旅游线路、套餐产品的价格、行程、服务内容、使用规则、预约要求等信息，尽力保障内容真实准确。但受景区政策调整、商家临时改价、季节变动、不可抗力、系统同步延迟等因素影响，无法绝对保证无偏差，最终服务标准、使用规则、退改政策均以<strong>产品详情页实时公示</strong>及商家官方执行标准为准。产品图片、宣传文案仅作展示参考，不构成合同要约。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">下单后价格发生浮动，是否可以退差价？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>平台产品价格随库存、节假日、淡旺季、活动力度实时动态调整，<strong>常规订单不支持下单后补差、退差价</strong>。仅平台官方专项补差活动、公示保价规则的产品，可按照活动规则申请差价补偿。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">为什么下单需要填写真实出行人信息？可以填写虚假信息吗？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>文旅景区、酒店、跟团线路、交通票务均执行国家实名制管理规定，出行人姓名、证件号码、联系方式必须真实、有效、与本人一致。<strong>禁止填写虚假信息、冒用他人信息</strong>，若信息错误、不符，将导致无法入园、无法入住、核销失败、出行作废，且无法退款改期，全部损失由用户自行承担。</p><div class="tip warn"><strong>⚠️ 注意：</strong>冒用他人身份信息可能面临行政处罚，请务必如实填写。</div></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">下单后是否可以修改出行人信息？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>部分产品支持在预约、核销、出行截止前修改出行人信息，具体以产品详情页规则为准；多数实名制特价门票、限时套餐、不可退产品，<strong>一旦下单成功不支持修改出行人</strong>，请用户下单前仔细核对信息。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">订单提交成功但未支付，订单会保留多久？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>未支付订单保留时效以产品页面提示为准，一般为<strong>15分钟—2小时</strong>不等，超时未支付系统将自动关闭订单、释放库存。超时关闭的订单不保留原价、库存及优惠权益，用户需重新下单抢购。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">如何确认订单是否预订成功？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>用户支付成功后，平台将实时生成有效订单，同步发送<strong>站内信、短信通知</strong>，订单状态显示"已支付/预订成功"即为履约凭证。若支付成功但订单异常、无订单记录，可保留支付凭证联系客服核查处理。</p></div></div>
+        </div>
+
+        <!-- 三、核销、入园、入住与出行 -->
+        <div class="faq-cat sa" id="cat3">
+            <div class="cat-head"><div class="cat-num">3</div><h2>核销、入园、入住与出行问题</h2></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">所有产品都需要提前预约吗？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p><strong>不是。</strong>常规酒店住宿、部分通用套餐无需提前预约；多数热门景区门票、分时预约景点、特色体验项目、小众限定产品，均需要提前在线预约、选择出行时段。用户需自行查看产品详情页预约规则，按时完成预约，未预约导致无法出行的，不予退款。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">入园/入住需要携带什么凭证？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>一般需携带<strong>出行人本人有效身份证件原件、平台核销二维码/验证码、订单短信凭证</strong>，具体以景区、酒店官方核验要求为准。部分景区支持电子证件核销，部分必须出示实体证件，用户需提前自查。</p><div class="tip"><strong>✅ 建议：</strong>出行前将身份证原件、电子凭证截图、短信通知全部备齐，避免现场核验受阻。</div></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">错过预约时间、逾期未出行怎么办？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>用户个人原因逾期未核销、未入园、未入住、未出行的，视为<strong>主动放弃服务权益</strong>，默认不予退款、不予延期、不予补用，产品详情页明确支持改期、补差延期的特殊产品除外。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">景区临时闭园、酒店临时停业可以退款吗？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>因景区官方闭园、政策管控、酒店停业、商家停服等不可归责于用户的原因导致无法出行的，平台将协助用户<strong>全额退款或免费改期</strong>，无手续费、无违约金，保障用户合法权益。</p><div class="tip"><strong>✅ 保障：</strong>非用户过错导致的无法出行，平台保障全额退款权益。</div></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">出行当天天气不好，可以免费退改吗？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>普通阴雨、常规天气变化不属于不可抗力免责范畴，<strong>不支持无理由免费退改</strong>。仅官方发布极端天气预警、景区紧急关停、交通全面管制等官方管控情形，可按照规则申请退改。</p></div></div>
+        </div>
+
+        <!-- 四、退款、退改、手续费 -->
+        <div class="faq-cat sa" id="cat4">
+            <div class="cat-head"><div class="cat-num">4</div><h2>退款、退改、手续费相关问题</h2></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">通用退改规则优先级如何界定？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>产品详情页公示的<strong>专属退改规则优先级最高</strong>，本文档及平台通用退改规则为兜底规则，若二者存在差异，以单品专属规则为准。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">哪些情况绝对无法退款？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>产品已核销、已使用、已入园、已入住、已部分履约；产品过期失效；用户个人原因临时取消行程、迟到误期；页面标注"不退不改"的特价、秒杀、尾单产品；信息填写错误导致无法出行；积分兑换、免费赠送、活动福利类产品，<strong>均不支持退款、补偿、折现</strong>。</p><div class="tip warn"><strong>⚠️ 不可退款情形：</strong>请下单前务必确认行程安排，避免因个人原因导致无法退款。</div></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">退款多久可以到账？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>平台审核通过退款申请后，资金将按原支付路径原路退回，常规到账时效为<strong>1-7个工作日</strong>。最终到账时间受支付机构、银行清算规则影响，平台无法干预，不承担延迟到账责任。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">退改手续费如何计算？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>手续费比例根据<strong>距离出行日期时长、产品类型、商家规则</strong>设定，临近出行日期退改手续费比例更高，部分临近出行时段订单将不予退款。具体收费标准统一展示在产品详情页及退改提交页面，提交前可清晰查看。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">订单部分使用，可以退剩余费用吗？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>套餐类、组合类、多日游类产品一旦部分履约、部分使用，<strong>整体视为已使用</strong>，不支持部分退款，产品单独标注支持部分退改的除外。</p></div></div>
+        </div>
+
+        <!-- 五、会员、优惠券、活动权益 -->
+        <div class="faq-cat sa" id="cat5">
+            <div class="cat-head"><div class="cat-num">5</div><h2>会员、优惠券、活动权益问题</h2></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">优惠券、积分是否可以折现、转让、补差？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>所有平台优惠券、积分、会员权益、活动福利均为平台专属服务权益，<strong>禁止折现、转让、售卖、跨账户合并使用</strong>，过期自动失效，不补、不退、不累计。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">下单后退款，优惠券会退回吗？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>普通优惠券在有效期内全额正常退款，可原路退回继续使用；<strong>限时秒杀券、专属活动券、满减补贴券、过期券、部分退款订单</strong>使用的优惠券，不予退回、不予补发，具体以券面规则为准。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">恶意套券、刷单会有什么处罚？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>平台严禁批量注册、套取优惠券、恶意刷单、虚假下单、恶意占库存、套利倒票等违规行为。一经核查，平台有权<strong>直接取消订单、作废权益、冻结或封禁账号、不予退款</strong>，并保留依法追责、上报监管的权利。</p><div class="tip warn"><strong>⚠️ 违规后果：</strong>恶意刷单套券可能导致账号永久封禁，并依法追偿损失。</div></div></div>
+        </div>
+
+        <!-- 六、个人信息与隐私安全 -->
+        <div class="faq-cat sa" id="cat6">
+            <div class="cat-head"><div class="cat-num">6</div><h2>个人信息与隐私安全问题</h2></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">平台会随意泄露我的个人信息、出行信息吗？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p><strong>不会。</strong>平台严格遵循《个人信息保护法》及平台《隐私政策》，绝不私自出售、出租、泄露、滥用用户个人信息及出行数据。仅为完成订单履约，向对应景区、酒店、服务商提供必要的核验信息，且全程要求合作方履行保密义务。</p><div class="tip"><strong>✅ 承诺：</strong>平台承诺保护用户隐私安全，仅在履约必要范围内共享信息。</div></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">如何查询、修改、删除我的个人信息？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>用户可在个人中心自主查看、编辑基础个人信息；如需查询全部留存数据、申请信息删除、撤回授权，可联系官方客服提交申请，平台将在<strong>法定工作日内</strong>完成审核与处理。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">平台Cookie是否可以关闭？关闭后有什么影响？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>用户可通过浏览器设置自主关闭、清除Cookie。关闭非必要Cookie不会影响基础浏览、下单、核销等核心服务，但可能导致<strong>登录状态失效、个性化推荐关闭、页面适配体验下降</strong>，必要Cookie为平台运行基础，无法单独关闭。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">注销账号后个人信息会彻底删除吗？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>账号注销后，平台将按照隐私政策约定，清理用户非必要隐私数据；仅<strong>法律法规要求留存的交易记录、合规凭证</strong>会做脱敏归档留存，用于合规备查，不会用于其他用途。</p></div></div>
+        </div>
+
+        <!-- 七、内容发布与知识产权 -->
+        <div class="faq-cat sa" id="cat7">
+            <div class="cat-head"><div class="cat-num">7</div><h2>内容发布、评论与知识产权问题</h2></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">用户发布的游记、评价、图片归谁所有？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>用户原创内容的<strong>著作权归用户本人所有</strong>，用户授予平台永久、免费、非独占、可转授权的展示与传播权限，用于平台内容展示、服务优化、产品宣传，平台不会私自商用牟利。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">哪些评论、内容会被平台删除？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>涉政、色情、暴力、辱骂、造谣、虚假抹黑、广告引流、侵权、泄露他人隐私、恶意刷屏、违法违规内容，以及违反平台用户行为规范的内容，平台将<strong>直接删除、屏蔽</strong>，并视情节封禁账号、报送监管部门。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">是否可以爬虫、复制、搬运平台内容？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p><strong>未经平台书面正式授权，任何单位、个人不得</strong>批量爬虫、抓取数据、复制文案、盗用图片、镜像网站、逆向程序，违规者平台将依法追究民事、行政及刑事责任。</p></div></div>
+        </div>
+
+        <!-- 八、售后维权与争议解决 -->
+        <div class="faq-cat sa" id="cat8">
+            <div class="cat-head"><div class="cat-num">8</div><h2>售后维权与争议解决问题</h2></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">遇到服务问题如何联系平台维权？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>用户可通过<strong>平台站内客服、官方客服电话、官方邮箱</strong>提交咨询、投诉、售后申请，平台将在工作时间内及时响应、核实、处理。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">第三方商家产品出现问题，平台负责吗？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>第三方商家提供的产品与服务，由<strong>商家承担直接履约责任</strong>，平台承担协助沟通、协调售后、核查纠纷的义务。若商家违规、失信、拒不履约，平台将依规对商家处罚，并协助用户维权、申请退款补偿，法律规定平台承担连带责任的除外。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">对平台处理结果不满意如何进一步维权？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>双方优先友好协商解决；协商无法达成一致的，可向平台属地<strong>市场监管、文旅监管、网信部门</strong>投诉，或向平台运营主体所在地人民法院提起诉讼。</p></div></div>
+        </div>
+
+        <!-- 九、平台规则与服务更新 -->
+        <div class="faq-cat sa" id="cat9">
+            <div class="cat-head"><div class="cat-num">9</div><h2>平台规则与服务更新问题</h2></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">平台条款、规则更新后是否需要用户重新同意？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>平台会通过官网公告、站内通知、弹窗公示等方式更新服务条款、隐私政策、FAQ规则，<strong>公示后立即生效</strong>，无需单独逐一通知用户。用户继续使用平台服务即视为认可更新后的全部规则。</p></div></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">平台为何会临时下架产品、调整功能？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>为符合监管合规要求、优化服务体验、整改违规内容、升级系统功能，平台有权随时<strong>下架不合规产品、暂停部分功能、优化页面与服务体系</strong>，属于正常运营调整，平台无需对用户承担违约赔偿责任。</p></div></div>
+        </div>
+
+        <!-- 十、不可抗力免责 -->
+        <div class="faq-cat sa" id="cat10">
+            <div class="cat-head"><div class="cat-num">10</div><h2>不可抗力免责常见场景说明</h2></div>
+            <div class="faq-item"><div class="faq-q"><div class="faq-q-icon">Q</div><div class="faq-q-text">哪些情况属于不可抗力？平台如何处理？</div><div class="faq-q-arrow">▼</div></div><div class="faq-a"><p>因<strong>自然灾害、极端天气、政府临时管控、景区紧急闭园、交通管制、公共卫生事件、承运方停运整改、网络故障、黑客攻击</strong>等不可预见、不可避免、不可控制的不可抗力因素，导致订单无法履约、行程变更、服务中断的，平台免于承担违约责任，将全力协助用户办理退改、善后事宜。</p><div class="tip"><strong>✅ 平台协助：</strong>不可抗力情形下，平台将积极协助用户办理退改、协调商家善后，保障用户合理权益。</div></div></div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-banner sa">
+            <h3>📞 没有找到答案？</h3>
+            <p>如果以上常见问题未能解决您的疑问，请随时联系我们的客服团队，我们将为您提供一对一专属服务。</p>
+            <div class="cta-contact">
+                <div class="cta-item">☎️ 客服热线：400-888-XXXX</div>
+                <div class="cta-item">✉️ 官方邮箱：service@goglobe.com</div>
+                <div class="cta-item">💬 在线客服：工作日 9:00-21:00</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>我们的服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="vacation.html">度假套餐</a></li><li><a href="insurance.html">旅行保险</a></li><li><a href="visa.html">签证服务</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助中心</h5><ul><li><a href="faq.html">常见问题</a></li><li><a href="#">联系我们</a></li><li><a href="privacy.html">隐私政策</a></li><li><a href="terms.html">服务条款</a></li><li><a href="#">退款政策</a></li></ul></div>
+            <div class="foot-sec"><h5>关于我们</h5><ul><li><a href="about.html">公司介绍</a></li><li><a href="#">加入我们</a></li><li><a href="#">合作伙伴</a></li><li><a href="#">新闻动态</a></li><li><a href="#">博客</a></li></ul></div>
+            <div class="foot-sec"><h5>联系我们</h5><ul><li><a href="#">客服热线</a></li><li><a href="#">邮件咨询</a></li><li><a href="#">在线聊天</a></li><li><a href="#">社交媒体</a></li><li><a href="#">办公室地址</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe. 保留所有权利。</div>
+    </footer>
+
+    <script>
+        // 导航栏滚动效果
+        const hdr = document.getElementById('hdr');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) hdr.classList.add('scrolled');
+            else hdr.classList.remove('scrolled');
+        });
+
+        // 折叠面板
+        document.querySelectorAll('.faq-q').forEach(q => {
+            q.addEventListener('click', () => {
+                const item = q.parentElement;
+                const wasOpen = item.classList.contains('open');
+                // 关闭同分类下其他面板
+                const siblings = item.parentElement.querySelectorAll('.faq-item.open');
+                siblings.forEach(s => { if (s !== item) s.classList.remove('open'); });
+                item.classList.toggle('open');
+            });
+        });
+
+        // 侧边目录滚动高亮
+        const sections = document.querySelectorAll('.faq-cat[id]');
+        const tocLinks = document.querySelectorAll('.toc a');
+        const tocEl = document.getElementById('toc');
+
+        function updateToc() {
+            let current = '';
+            const scrollY = window.scrollY + 200;
+            sections.forEach(sec => {
+                if (scrollY >= sec.offsetTop) current = sec.id;
+            });
+            tocLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                    if (tocEl) {
+                        const tocRect = tocEl.getBoundingClientRect();
+                        const linkRect = link.getBoundingClientRect();
+                        if (linkRect.top < tocRect.top || linkRect.bottom > tocRect.bottom) {
+                            link.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                        }
+                    }
+                }
+            });
+        }
+        window.addEventListener('scroll', updateToc);
+
+        // 入场动画
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('on');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => observer.observe(el));
+
+        // 搜索功能
+        const searchInput = document.getElementById('faqSearch');
+        searchInput.addEventListener('input', (e) => {
+            const keyword = e.target.value.trim().toLowerCase();
+            document.querySelectorAll('.faq-item').forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (keyword === '' || text.includes(keyword)) {
+                    item.style.display = '';
+                    if (keyword !== '') item.classList.add('open');
+                } else {
+                    item.style.display = 'none';
+                    item.classList.remove('open');
+                }
+            });
+            // 隐藏没有匹配项的分类
+            document.querySelectorAll('.faq-cat').forEach(cat => {
+                const visible = cat.querySelectorAll('.faq-item:not([style*="display: none"])').length;
+                cat.style.display = visible > 0 ? '' : 'none';
+            });
+        });
+
+        updateToc();
+    </script>
+</body>
+</html>

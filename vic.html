@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>维多利亚州 VIC · 澳大利亚 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #2E7D5F; /* 尤加利绿 */
+            --c2: #D4A84B; /* 金麦黄 */
+            --c3: #C85A3A; /* 赤陶橙 */
+            --c4: #F5F0E6; /* 奶油白 */
+            --c5: #1A2B25; /* 森林深 */
+            --c6: #1F4A3D; /* 松木绿 */
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Georgia', 'Noto Serif SC', serif;
+            background: var(--c5);
+            color: var(--c4);
+            overflow-x: hidden;
+        }
+
+        /* 导航栏 */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+            padding: 18px 48px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(26, 43, 37, 0.45); backdrop-filter: blur(14px);
+            transition: all 0.4s ease;
+        }
+        .header.scrolled { background: rgba(26, 43, 37, 0.92); padding: 12px 48px; }
+        .logo {
+            font-size: 1.35rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 22px; }
+        .nav a {
+            color: rgba(245,240,230,0.85); text-decoration: none; font-size: 0.88rem;
+            padding: 8px 18px; background: rgba(245,240,230,0.06);
+            border: 1px solid rgba(212,168,75,0.15); border-radius: 22px;
+            backdrop-filter: blur(10px); transition: all 0.3s;
+        }
+        .nav a:hover { background: rgba(212,168,75,0.12); color: var(--c2); border-color: rgba(212,168,75,0.4); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, var(--c1), var(--c2)); color: var(--c4); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(46,125,95,0.4); }
+        .btn-secondary { background: transparent; color: var(--c4); border: 2px solid var(--c2); }
+        .btn-secondary:hover { background: var(--c2); color: var(--c5); }
+        .back {
+            position: fixed; top: 84px; left: 30px; z-index: 998;
+            padding: 10px 22px; background: rgba(26,43,37,0.65); backdrop-filter: blur(14px);
+            border: 1px solid rgba(212,168,75,0.22); border-radius: 28px;
+            color: var(--c4); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+            transition: all 0.3s;
+        }
+        .back:hover { background: rgba(46,125,95,0.15); border-color: var(--c1); transform: translateX(-5px); }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(rgba(26,43,37,0.35), rgba(26,43,37,0.8)),
+                        url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Great%20Ocean%20Road%20Victoria%20Australia%20Twelve%20Apostles%20sunset%20limestone%20stacks%20ocean%20waves%20aerial%20drone%20ultra%20HD&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+        }
+        .hero-inner { position: relative; z-index: 2; max-width: 900px; padding: 0 40px; text-align: center; animation: fadeUp 1.2s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 26px; margin-bottom: 22px;
+            background: rgba(212,168,75,0.12); border: 1px solid rgba(212,168,75,0.35);
+            border-radius: 28px; color: var(--c2); font-size: 0.82rem; letter-spacing: 4px;
+        }
+        .hero h1 { font-size: 3.6rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+        .hero h1 .zh { background: linear-gradient(135deg, var(--c4), var(--c2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero h1 .en { font-size: 1.8rem; font-style: italic; color: rgba(245,240,230,0.65); display: block; margin-top: 8px; font-weight: 400; letter-spacing: 6px; }
+        .hero-desc { font-size: 1rem; color: rgba(245,240,230,0.7); line-height: 2; margin: 18px auto 0; max-width: 650px; }
+        .hero-stats { display: flex; gap: 36px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+        .hero-stat {
+            padding: 14px 28px; background: rgba(26,43,37,0.5); backdrop-filter: blur(10px);
+            border: 1px solid rgba(212,168,75,0.2); border-radius: 14px;
+        }
+        .hero-stat .num { font-size: 1.6rem; font-weight: 800; color: var(--c2); }
+        .hero-stat .lbl { font-size: 0.78rem; color: rgba(245,240,230,0.5); margin-top: 2px; }
+
+        /* 滚动提示 */
+        .scroll { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: var(--c2); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        /* 板块通用 */
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 {
+            font-size: 2.4rem; font-weight: 800; margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .sec-head p { font-size: 0.9rem; color: rgba(245,240,230,0.55); }
+
+        /* === 1. 游玩信息 === */
+        .info { background: linear-gradient(180deg, var(--c6) 0%, var(--c5) 100%); }
+        .info-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1300px; margin: 0 auto; }
+        .info-card {
+            background: rgba(245,240,230,0.03); border: 1px solid rgba(212,168,75,0.12);
+            border-radius: 18px; padding: 30px 26px; transition: all 0.4s; position: relative; overflow: hidden;
+        }
+        .info-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--c1), var(--c2), transparent); opacity: 0; transition: opacity 0.4s;
+        }
+        .info-card:hover { transform: translateY(-6px); border-color: rgba(212,168,75,0.32); box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
+        .info-card:hover::before { opacity: 1; }
+        .info-ico {
+            width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(46,125,95,0.2), rgba(212,168,75,0.12));
+            border: 1px solid rgba(212,168,75,0.22); border-radius: 16px; font-size: 1.7rem; margin-bottom: 18px;
+        }
+        .info-card h3 { font-size: 1.08rem; color: var(--c2); margin-bottom: 10px; }
+        .info-card p { font-size: 0.84rem; color: rgba(245,240,230,0.65); line-height: 1.9; }
+        .info-card .meta { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(212,168,75,0.08); }
+        .info-card .meta div { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 6px; }
+        .info-card .meta .k { color: rgba(245,240,230,0.45); }
+        .info-card .meta .v { color: rgba(245,240,230,0.8); font-weight: 600; }
+
+        /* 小提示卡片 */
+        .tips-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; max-width: 1300px; margin: 36px auto 0; }
+        .tip-card {
+            padding: 20px 24px; border-radius: 14px; border-left: 4px solid; display: flex; gap: 16px; align-items: flex-start;
+        }
+        .tip-card.warn { background: rgba(200,90,58,0.08); border-color: var(--c3); }
+        .tip-card.ok { background: rgba(212,168,75,0.06); border-color: var(--c2); }
+        .tip-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+        .tip-card h4 { font-size: 0.9rem; color: var(--c2); margin-bottom: 6px; }
+        .tip-card p { font-size: 0.8rem; color: rgba(245,240,230,0.62); line-height: 1.8; }
+
+        /* === 2. 美食信息 === */
+        .food { background: var(--c5); }
+        .food-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1300px; margin: 0 auto; }
+        .food-card {
+            background: rgba(245,240,230,0.03); border: 1px solid rgba(212,168,75,0.1);
+            border-radius: 18px; overflow: hidden; transition: all 0.4s; cursor: pointer;
+        }
+        .food-card:hover { transform: translateY(-8px); border-color: rgba(212,168,75,0.35); box-shadow: 0 20px 56px rgba(0,0,0,0.35); }
+        .food-img { height: 200px; position: relative; overflow: hidden; }
+        .food-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .food-card:hover .food-img img { transform: scale(1.12); }
+        .food-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(26,43,37,0.9)); }
+        .food-body { padding: 20px 22px 24px; }
+        .food-body h3 { font-size: 1.02rem; color: var(--c2); margin-bottom: 6px; }
+        .food-body .en { font-size: 0.74rem; color: rgba(245,240,230,0.4); font-style: italic; margin-bottom: 10px; }
+        .food-body p { font-size: 0.8rem; color: rgba(245,240,230,0.62); line-height: 1.8; margin-bottom: 12px; }
+        .food-price { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid rgba(212,168,75,0.08); }
+        .food-price .p { color: var(--c2); font-weight: 800; font-size: 1.05rem; }
+        .food-price .r { color: var(--c1); font-size: 0.78rem; }
+
+        /* === 3. 风景画廊 === */
+        .scenery { background: linear-gradient(180deg, var(--c5) 0%, var(--c6) 100%); }
+        .scenery-masonry {
+            display: grid; grid-template-columns: repeat(4,1fr); grid-auto-rows: 200px; gap: 16px; max-width: 1400px; margin: 0 auto;
+        }
+        .s-item { position: relative; overflow: hidden; border-radius: 14px; cursor: pointer; transition: all 0.4s; }
+        .s-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
+        .s-item:hover { z-index: 2; transform: scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+        .s-item:hover img { transform: scale(1.08); }
+        .s-item::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(26,43,37,0.92));
+            opacity: 0.8; transition: opacity 0.4s;
+        }
+        .s-item:hover::after { opacity: 0.95; }
+        .s-cap {
+            position: absolute; bottom: 14px; left: 18px; right: 18px; z-index: 2;
+            transform: translateY(8px); opacity: 0.7; transition: all 0.4s;
+        }
+        .s-item:hover .s-cap { transform: translateY(0); opacity: 1; }
+        .s-cap h4 { font-size: 0.92rem; color: var(--c2); margin-bottom: 2px; }
+        .s-cap p { font-size: 0.74rem; color: rgba(245,240,230,0.65); }
+        .s-tall { grid-row: span 2; }
+        .s-wide { grid-column: span 2; }
+
+        /* === 4. 打卡圣地 === */
+        .spots { background: var(--c5); }
+        .spots-list { display: flex; flex-direction: column; gap: 22px; max-width: 1100px; margin: 0 auto; }
+        .spot-card {
+            display: grid; grid-template-columns: 340px 1fr; gap: 0;
+            background: rgba(245,240,230,0.03); border: 1px solid rgba(212,168,75,0.1);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s;
+        }
+        .spot-card:hover { border-color: rgba(212,168,75,0.35); transform: translateX(8px); box-shadow: -12px 12px 48px rgba(0,0,0,0.3); }
+        .spot-img { position: relative; min-height: 240px; }
+        .spot-img img { width: 100%; height: 100%; object-fit: cover; }
+        .spot-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, transparent, rgba(26,43,37,0.6)); }
+        .spot-num {
+            position: absolute; top: 16px; left: 16px; z-index: 2;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; font-weight: 800; color: var(--c4);
+        }
+        .spot-body { padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; }
+        .spot-body h3 { font-size: 1.25rem; color: var(--c2); margin-bottom: 6px; }
+        .spot-body .en { font-size: 0.78rem; color: rgba(245,240,230,0.4); font-style: italic; margin-bottom: 14px; }
+        .spot-body p { font-size: 0.85rem; color: rgba(245,240,230,0.63); line-height: 1.9; margin-bottom: 16px; }
+        .spot-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .spot-tag {
+            padding: 5px 14px; background: rgba(212,168,75,0.07); border: 1px solid rgba(212,168,75,0.15);
+            border-radius: 16px; font-size: 0.72rem; color: rgba(212,168,75,0.85);
+        }
+        .spot-tag.hot { background: rgba(200,90,58,0.1); border-color: rgba(200,90,58,0.25); color: rgba(200,90,58,0.9); }
+
+        /* Footer */
+        .foot { padding: 50px 56px 36px; border-top: 1px solid rgba(212,168,75,0.08); background: var(--c6); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 28px; }
+        .foot-sec h5 { color: var(--c2); margin-bottom: 14px; font-size: 0.9rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 8px; }
+        .foot-sec a { color: rgba(245,240,230,0.5); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c2); }
+        .foot-bot { max-width: 1200px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(245,240,230,0.06); text-align: center; font-size: 0.78rem; color: rgba(245,240,230,0.3); }
+
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero h1 .en { font-size: 1.1rem; }
+            .info-grid, .food-grid { grid-template-columns: repeat(2,1fr); }
+            .scenery-masonry { grid-template-columns: repeat(2,1fr); grid-auto-rows: 180px; }
+            .s-wide { grid-column: span 2; }
+            .spot-card { grid-template-columns: 1fr; }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .section { padding: 70px 28px; }
+            .tips-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .food-grid { grid-template-columns: 1fr; }
+            .scenery-masonry { grid-template-columns: 1fr; }
+            .s-wide, .s-tall { grid-column: span 1; grid-row: span 1; }
+            .hero-stats { gap: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe · 澳大利亚</div>
+        <nav><ul class="nav">
+            <li><a href="#info">游玩信息</a></li>
+            <li><a href="#food">美食</a></li>
+            <li><a href="#scenery">风景画廊</a></li>
+            <li><a href="#spots">打卡圣地</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="australia.html" class="back">← 返回澳大利亚</a>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-tag">VIC · AUSTRALIA</div>
+            <h1><span class="zh">维多利亚州</span><span class="en">VICTORIA</span></h1>
+            <p class="hero-desc">澳大利亚的文化之都，咖啡巷弄与街头艺术的圣地，大洋路（Great Ocean Road）的起点。从墨尔本的咖啡文化到十二门徒岩的壮丽海景，从格兰扁山脉的徒步小径到菲利普岛的企鹅归巢，每一处都充满故事与惊喜。</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="num">660万</div><div class="lbl">人口数量</div></div>
+                <div class="hero-stat"><div class="num">墨尔本</div><div class="lbl">州府城市</div></div>
+                <div class="hero-stat"><div class="num">243km</div><div class="lbl">大洋路长度</div></div>
+                <div class="hero-stat"><div class="num">UNESCO</div><div class="lbl">自然遗产</div></div>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <!-- 1. 游玩信息 -->
+    <section class="section info" id="info">
+        <div class="sec-head sa">
+            <h2>游玩信息</h2>
+            <p>交通住宿 · 最佳时节 · 实用攻略，让你不虚此行</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card sa">
+                <div class="info-ico">✈️</div>
+                <h3>交通与到达</h3>
+                <p>墨尔本国际机场（MEL）是主要门户。SkyBus 机场大巴直达市中心，车费约 AUD 30。市区内有完善的电车、地铁（CityLoop）和巴士网络。建议购买 Myki 卡乘坐公共交通。</p>
+                <div class="meta">
+                    <div><span class="k">国际机场</span><span class="v">MEL 墨尔本</span></div>
+                    <div><span class="k">SkyBus 机场大巴</span><span class="v">AUD 30/单程</span></div>
+                    <div><span class="k">市区电车</span><span class="v">免费中心区</span></div>
+                    <div><span class="k">租车费用</span><span class="v">AUD 70-130/天</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">🏨</div>
+                <h3>住宿推荐</h3>
+                <p>墨尔本住宿选择丰富：CBD 商务酒店、Southbank 河景公寓、Fitzroy 精品旅舍、大洋路沿岸度假村。推荐住宿区域：CBD、Southbank、Fitzroy、St Kilda。</p>
+                <div class="meta">
+                    <div><span class="k">CBD 五星酒店</span><span class="v">AUD 250-500/晚</span></div>
+                    <div><span class="k">Fitzroy 精品住宿</span><span class="v">AUD 120-200/晚</span></div>
+                    <div><span class="k">青旅床位</span><span class="v">AUD 25-50/晚</span></div>
+                    <div><span class="k">大洋路度假村</span><span class="v">AUD 180-350/晚</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">📅</div>
+                <h3>最佳游玩时节</h3>
+                <p>维多利亚州四季分明。春季（9-11月）花开满城，夏季（12-2月）海滩与节庆，秋季（3-5月）气候温和枫叶飘红，冬季（6-8月）可去 Mount Buller 滑雪。大洋路建议秋季前往。</p>
+                <div class="meta">
+                    <div><span class="k">夏季</span><span class="v">12月-2月 节庆季</span></div>
+                    <div><span class="k">秋季</span><span class="v">3月-5月 大洋路</span></div>
+                    <div><span class="k">冬季</span><span class="v">6月-8月 滑雪季</span></div>
+                    <div><span class="k">春季</span><span class="v">9月-11月 花开</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-card warn sa"><div class="tip-icon">⚠️</div><div><h4>重要注意事项</h4><p>墨尔本冬季气温可低至 5°C，需带保暖衣物；大洋路部分路段弯道多，自驾需小心；菲利普岛企鹅归巢建议提前官网预订；墨尔本时区 UTC+10（夏令时 UTC+11）。</p></div></div>
+            <div class="tip-card ok sa"><div class="tip-icon">💡</div><div><h4>摄影师小贴士</h4><p>十二门徒岩最佳光线：日出或日落；Loch Ard Gorge 建议下午光线；布莱顿彩色浴箱适合清晨无人群；墨尔本涂鸦巷 Hosier Lane 傍晚灯光最美；大洋路广角镜头必备。</p></div></div>
+        </div>
+    </section>
+
+    <!-- 2. 美食信息 -->
+    <section class="section food" id="food">
+        <div class="sec-head sa">
+            <h2>维多利亚美食</h2>
+            <p>从精品咖啡到大洋路海鲜，8 道招牌菜一网打尽</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=melbourne%20flat%20white%20coffee%20latte%20art%20specialty%20cafe%20brick%20wall%20espresso&image_size=square" alt="Flat White">
+                </div>
+                <div class="food-body">
+                    <h3>墨尔本 Flat White</h3>
+                    <div class="en">Melbourne Coffee Culture</div>
+                    <p>墨尔本被誉为世界咖啡之都。精品咖啡馆遍布全市，Brother Baba Budan、Proud Mary、Seven Seeds 是必访之地。Flat White 更是澳式文化标志。</p>
+                    <div class="food-price"><span class="p">AUD 4.5</span><span class="r">⭐ 4.9 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=meat%20pie%20beef%20gravy%20flaky%20pastry%20golden%20baked%20australian%20takeaway&image_size=square" alt="肉派">
+                </div>
+                <div class="food-body">
+                    <h3>经典澳式肉派</h3>
+                    <div class="en">Australian Meat Pie</div>
+                    <p>澳洲国民美食：酥皮包裹香浓牛肉馅和肉汁。墨尔本推荐 Harry's Cafe de Wheels 和 Pie Face。配上番茄酱，一顿地道的维多利亚午餐。</p>
+                    <div class="food-price"><span class="p">AUD 10</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=yarra%20valley%20wine%20tasting%20vineyard%20rows%20grapes%20red%20white%20glass%20sunset&image_size=square" alt="亚拉河谷葡萄酒">
+                </div>
+                <div class="food-body">
+                    <h3>亚拉河谷葡萄酒</h3>
+                    <div class="en">Yarra Valley Wines</div>
+                    <p>距墨尔本仅 1 小时车程的精品葡萄酒产区，以 Pinot Noir 和 Chardonnay 闻名。可参加酒庄品鉴 Tour，或在 Domaine Chandon 欣赏田园风光。</p>
+                    <div class="food-price"><span class="p">AUD 25品鉴</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=potato%20cake%20australian%20fried%20crispy%20golden%20square%20snack%20pub%20food&image_size=square" alt="土豆蛋糕">
+                </div>
+                <div class="food-body">
+                    <h3>维多利亚土豆蛋糕</h3>
+                    <div class="en">Potato Cake VIC Style</div>
+                    <p>维多利亚州特色小吃：薄脆土豆饼配酸奶油和鱼子酱，是高档餐厅的常见前菜，也是酒吧下酒的好选择。</p>
+                    <div class="food-price"><span class="p">AUD 18</span><span class="r">⭐ 4.5 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=pea%20and%20ham%20soup%20split%20pea%20hearty%20winter%20bowl%20crusty%20bread&image_size=square" alt="豌豆火腿汤">
+                </div>
+                <div class="food-body">
+                    <h3>豌豆火腿汤</h3>
+                    <div class="en">Pea & Ham Soup</div>
+                    <p>墨尔本经典冬季暖汤：干豌豆配火腿慢炖数小时，浓郁香醇。常在面包店和咖啡馆供应，搭配新鲜酸种面包是完美的冬日午餐。</p>
+                    <div class="food-price"><span class="p">AUD 12</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dim%20sim%20melbourne%20footscray%20market%20asian%20food%20steamed%20fried&image_size=square" alt="点心">
+                </div>
+                <div class="food-body">
+                    <h3>墨尔本特色点心</h3>
+                    <div class="en">Melbourne Dim Sim</div>
+                    <p>墨尔本有全澳最多元的亚洲美食。Footscray 和 Richmond 区可找到顶级点心和亚洲小吃。蒸、炸两吃，搭配甜辣酱，是本地人和游客的最爱。</p>
+                    <div class="food-price"><span class="p">AUD 8</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=great%20ocean%20road%20seafood%20platter%20oysters%20prawns%20crab%20lobster%20fresh&image_size=square" alt="大洋路海鲜">
+                </div>
+                <div class="food-body">
+                    <h3>大洋路海鲜拼盘</h3>
+                    <div class="en">Great Ocean Road Seafood</div>
+                    <p>大洋路沿岸小镇提供新鲜海鲜拼盘：生蚝、大虾、龙虾、鱿鱼圈。推荐在 Apollo Bay 或 Port Campbell 的海滨餐厅享用，配一杯白葡萄酒。</p>
+                    <div class="food-price"><span class="p">AUD 58</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chicken%20parma%20australian%20pub%20classic%20parmigiana%20ham%20napoli%20cheese&image_size=square" alt="鸡肉帕尔马">
+                </div>
+                <div class="food-body">
+                    <h3>鸡肉帕尔马</h3>
+                    <div class="en">Chicken Parma</div>
+                    <p>澳洲酒吧经典：面包糠鸡胸配火腿、那不勒斯酱和马苏里拉芝士焗烤。在墨尔本各大 pub 都能找到，分量十足是澳洲人的最爱。</p>
+                    <div class="food-price"><span class="p">AUD 28</span><span class="r">⭐ 4.5 / 5</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 风景画廊 -->
+    <section class="section scenery" id="scenery">
+        <div class="sec-head sa">
+            <h2>风景画廊</h2>
+            <p>用镜头捕捉 VIC 的每个精彩瞬间</p>
+        </div>
+        <div class="scenery-masonry">
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Great%20Ocean%20Road%20Twelve%20Apostles%20limestone%20stacks%20sunset%20ocean%20waves%20aerial%20drone&image_size=portrait_4_3" alt="十二门徒岩">
+                <div class="s-cap"><h4>🪨 十二门徒岩</h4><p>大洋路标志性地标</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Melbourne%20city%20skyline%20Yarra%20River%20Southbank%20Federation%20Square%20sunset&image_size=square_hd" alt="墨尔本天际线">
+                <div class="s-cap"><h4>🏙️ 墨尔本天际线</h4><p>南半球文化之都</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Brighton%20beach%20bathing%20boxes%20colorful%20wooden%20huts%20sand%20beach%20ocean%20waves&image_size=landscape_16_9" alt="布莱顿浴箱">
+                <div class="s-cap"><h4>🟦 布莱顿彩色浴箱</h4><p>墨尔本最上镜的海滩</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Grampians%20National%20Park%20Victoria%20mountain%20rock%20formation%20forest%20waterfall%20hiking&image_size=square_hd" alt="格兰扁山脉">
+                <div class="s-cap"><h4>⛰️ 格兰扁山脉</h4><p>徒步天堂与原住民文化</p></div>
+            </div>
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Philip%20Island%20little%20penguins%20night%20parade%20beach%20sand%20wildlife%20reserve&image_size=portrait_4_3" alt="菲利普岛企鹅">
+                <div class="s-cap"><h4>🐧 菲利普岛企鹅</h4><p>世界最小企鹅归巢奇景</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Yarra%20Valley%20vineyard%20Australia%20wine%20rows%20grapes%20sunset%20rural%20landscape&image_size=landscape_16_9" alt="亚拉河谷">
+                <div class="s-cap"><h4>🍇 亚拉河谷</h4><p>澳洲精品葡萄酒产区</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Melbourne%20laneway%20Hosier%20Lane%20street%20art%20graffiti%20colorful%20cafe&image_size=square_hd" alt="墨尔本涂鸦巷">
+                <div class="s-cap"><h4>🎨 墨尔本涂鸦巷</h4><p>街头艺术与咖啡文化</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Loch%20Ard%20Gorge%20Great%20Ocean%20Road%20cliff%20ocean%20waves%20sunset&image_size=square_hd" alt="洛克阿德峡谷">
+                <div class="s-cap"><h4>🌊 洛克阿德峡谷</h4><p>大洋路最壮丽的峡谷景观</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 打卡圣地 -->
+    <section class="section spots" id="spots">
+        <div class="sec-head sa">
+            <h2>维多利亚州打卡圣地</h2>
+            <p>VIC 必访 5 处顶级景点，一次玩个够</p>
+        </div>
+        <div class="spots-list">
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">1</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Great%20Ocean%20Road%20Australia%20Twelve%20Apostles%20limestone%20rocks%20ocean%20cliff%20sunset%20aerial&image_size=landscape_4_3" alt="大洋路">
+                </div>
+                <div class="spot-body">
+                    <h3>大洋路 Great Ocean Road</h3>
+                    <div class="en">World's Most Scenic Drive · 墨尔本西南</div>
+                    <p>世界上最壮丽的海滨公路，全长 243 公里，蜿蜒于悬崖与海岸之间。始建于 1919 年，由一战老兵修建。沿途可游十二门徒岩、洛克阿德峡谷、伦敦断桥。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 必打卡 Top1</span><span class="spot-tag">UNESCO 候选</span><span class="spot-tag">公路自驾</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">2</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Melbourne%20Federation%20Square%20modern%20architecture%20Yarra%20River%20arts%20centre&image_size=landscape_4_3" alt="墨尔本中心">
+                </div>
+                <div class="spot-body">
+                    <h3>墨尔本市中心</h3>
+                    <div class="en">Melbourne CBD · 联邦广场</div>
+                    <p>联邦广场、弗林德斯街火车站、涂鸦巷 Hosier Lane、圣保罗大教堂。漫步南岸艺术区，体验南半球最具活力的文化之都。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 文化体验</span><span class="spot-tag">联邦广场</span><span class="spot-tag">涂鸦巷</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">3</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Philip%20Island%20penguins%20parade%20beach%20night%20little%20fairy%20penguins%20wildlife&image_size=landscape_4_3" alt="菲利普岛">
+                </div>
+                <div class="spot-body">
+                    <h3>菲利普岛自然公园</h3>
+                    <div class="en">Philip Island · 距墨尔本约 1.5 小时</div>
+                    <p>世界上最小的蓝企鹅（Little Penguin）栖息地，傍晚归巢时数百只企鹅从海浪中走上沙滩，场面壮观。还可看考拉、袋鼠和海豹。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 亲子必去</span><span class="spot-tag">企鹅归巢</span><span class="spot-tag">野生动物</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">4</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Grampians%20National%20Park%20Victoria%20Mountain%20rock%20formation%20gorge%20hiking%20aerial&image_size=landscape_4_3" alt="格兰扁国家公园">
+                </div>
+                <div class="spot-body">
+                    <h3>格兰扁国家公园</h3>
+                    <div class="en">Grampians National Park · 距墨尔本约 3 小时</div>
+                    <p>维多利亚州最大的国家公园之一，以崎岖山脉、瀑布和原住民岩画闻名。推荐 Mackenzie Falls 瀑布徒步和 The Pinnacle 山脊徒步。春季野花盛开。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 徒步圣地</span><span class="spot-tag">原住民岩画</span><span class="spot-tag">瀑布徒步</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">5</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Yarra%20Valley%20vineyard%20Australia%20wine%20tasting%20estate%20grapes%20cellar%20door&image_size=landscape_4_3" alt="亚拉河谷">
+                </div>
+                <div class="spot-body">
+                    <h3>亚拉河谷葡萄酒庄</h3>
+                    <div class="en">Yarra Valley · 距墨尔本约 1 小时</div>
+                    <p>澳洲最著名的精品葡萄酒产区之一，以 Pinot Noir 和 Chardonnay 闻名。超过 160 家酒庄开放品鉴，可热气球观光、骑马游览，或在酒庄餐厅享用美食。</p>
+                    <div class="spot-tags"><span class="spot-tag">🍷 葡萄酒庄</span><span class="spot-tag">Pinot Noir</span><span class="spot-tag">热气球</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>我们的服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="vacation.html">度假套餐</a></li><li><a href="insurance.html">旅行保险</a></li><li><a href="visa.html">签证服务</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助中心</h5><ul><li><a href="faq.html">常见问题</a></li><li><a href="#">联系我们</a></li><li><a href="privacy.html">隐私政策</a></li><li><a href="terms.html">服务条款</a></li><li><a href="#">退款政策</a></li></ul></div>
+            <div class="foot-sec"><h5>关于我们</h5><ul><li><a href="about.html">公司介绍</a></li><li><a href="#">加入我们</a></li><li><a href="partners.html">合作伙伴</a></li><li><a href="#">新闻动态</a></li><li><a href="#">博客</a></li></ul></div>
+            <div class="foot-sec"><h5>联系我们</h5><ul><li><a href="#">客服热线</a></li><li><a href="#">邮件咨询</a></li><li><a href="#">在线聊天</a></li><li><a href="#">社交媒体</a></li><li><a href="#">办公室地址</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe. 保留所有权利。</div>
+    </footer>
+
+    <script>
+        const hdr = document.getElementById('hdr');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) hdr.classList.add('scrolled');
+            else hdr.classList.remove('scrolled');
+        });
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+                if (en.isIntersecting) en.target.classList.add('on');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+    </script>
+</body>
+</html>

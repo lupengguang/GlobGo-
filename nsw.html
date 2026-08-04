@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新南威尔士州 NSW · 澳大利亚 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #0A6EBD; /* 海港蓝 */
+            --c2: #F4A60B; /* 日落金 */
+            --c3: #00A896; /* 珊瑚青 */
+            --c4: #FAF6EE; /* 米白 */
+            --c5: #041B2D; /* 深海 */
+            --c6: #0E4D64; /* 湖蓝 */
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Georgia', 'Noto Serif SC', serif;
+            background: var(--c5);
+            color: var(--c4);
+            overflow-x: hidden;
+        }
+
+        /* 导航栏 */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+            padding: 18px 48px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(4, 27, 45, 0.45); backdrop-filter: blur(14px);
+            transition: all 0.4s ease;
+        }
+        .header.scrolled { background: rgba(4, 27, 45, 0.92); padding: 12px 48px; }
+        .logo {
+            font-size: 1.35rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 22px; }
+        .nav a {
+            color: rgba(250,246,238,0.85); text-decoration: none; font-size: 0.88rem;
+            padding: 8px 18px; background: rgba(250,246,238,0.06);
+            border: 1px solid rgba(244,166,11,0.15); border-radius: 22px;
+            backdrop-filter: blur(10px); transition: all 0.3s;
+        }
+        .nav a:hover { background: rgba(244,166,11,0.12); color: var(--c2); border-color: rgba(244,166,11,0.4); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, var(--c1), var(--c2)); color: var(--c4); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(10,110,189,0.4); }
+        .btn-secondary { background: transparent; color: var(--c4); border: 2px solid var(--c2); }
+        .btn-secondary:hover { background: var(--c2); color: var(--c5); }
+        .back {
+            position: fixed; top: 84px; left: 30px; z-index: 998;
+            padding: 10px 22px; background: rgba(4,27,45,0.65); backdrop-filter: blur(14px);
+            border: 1px solid rgba(244,166,11,0.22); border-radius: 28px;
+            color: var(--c4); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+            transition: all 0.3s;
+        }
+        .back:hover { background: rgba(10,110,189,0.15); border-color: var(--c1); transform: translateX(-5px); }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(rgba(4,27,45,0.35), rgba(4,27,45,0.8)),
+                        url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sydney%20Opera%20House%20and%20Harbour%20Bridge%20sunset%20golden%20hour%20cityscape%20drone%20aerial%20ultra%20HD&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+        }
+        .hero-inner { position: relative; z-index: 2; max-width: 900px; padding: 0 40px; text-align: center; animation: fadeUp 1.2s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 26px; margin-bottom: 22px;
+            background: rgba(244,166,11,0.12); border: 1px solid rgba(244,166,11,0.35);
+            border-radius: 28px; color: var(--c2); font-size: 0.82rem; letter-spacing: 4px;
+        }
+        .hero h1 { font-size: 3.6rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+        .hero h1 .zh { background: linear-gradient(135deg, var(--c4), var(--c2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero h1 .en { font-size: 1.8rem; font-style: italic; color: rgba(250,246,238,0.65); display: block; margin-top: 8px; font-weight: 400; letter-spacing: 6px; }
+        .hero-desc { font-size: 1rem; color: rgba(250,246,238,0.7); line-height: 2; margin: 18px auto 0; max-width: 650px; }
+        .hero-stats { display: flex; gap: 36px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+        .hero-stat {
+            padding: 14px 28px; background: rgba(4,27,45,0.5); backdrop-filter: blur(10px);
+            border: 1px solid rgba(244,166,11,0.2); border-radius: 14px;
+        }
+        .hero-stat .num { font-size: 1.6rem; font-weight: 800; color: var(--c2); }
+        .hero-stat .lbl { font-size: 0.78rem; color: rgba(250,246,238,0.5); margin-top: 2px; }
+
+        /* 滚动提示 */
+        .scroll { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: var(--c2); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        /* 板块通用 */
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 {
+            font-size: 2.4rem; font-weight: 800; margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .sec-head p { font-size: 0.9rem; color: rgba(250,246,238,0.55); }
+
+        /* === 1. 游玩信息 === */
+        .info { background: linear-gradient(180deg, #0E4D64 0%, #041B2D 100%); }
+        .info-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1300px; margin: 0 auto; }
+        .info-card {
+            background: rgba(250,246,238,0.03); border: 1px solid rgba(244,166,11,0.12);
+            border-radius: 18px; padding: 30px 26px; transition: all 0.4s; position: relative; overflow: hidden;
+        }
+        .info-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--c1), var(--c2), transparent); opacity: 0; transition: opacity 0.4s;
+        }
+        .info-card:hover { transform: translateY(-6px); border-color: rgba(244,166,11,0.32); box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
+        .info-card:hover::before { opacity: 1; }
+        .info-ico {
+            width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(10,110,189,0.2), rgba(244,166,11,0.12));
+            border: 1px solid rgba(244,166,11,0.22); border-radius: 16px; font-size: 1.7rem; margin-bottom: 18px;
+        }
+        .info-card h3 { font-size: 1.08rem; color: var(--c2); margin-bottom: 10px; }
+        .info-card p { font-size: 0.84rem; color: rgba(250,246,238,0.65); line-height: 1.9; }
+        .info-card .meta { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(244,166,11,0.08); }
+        .info-card .meta div { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 6px; }
+        .info-card .meta .k { color: rgba(250,246,238,0.45); }
+        .info-card .meta .v { color: rgba(250,246,238,0.8); font-weight: 600; }
+
+        /* 小提示卡片 */
+        .tips-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; max-width: 1300px; margin: 36px auto 0; }
+        .tip-card {
+            padding: 20px 24px; border-radius: 14px; border-left: 4px solid; display: flex; gap: 16px; align-items: flex-start;
+        }
+        .tip-card.warn { background: rgba(0,168,150,0.08); border-color: var(--c3); }
+        .tip-card.ok { background: rgba(244,166,11,0.06); border-color: var(--c2); }
+        .tip-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+        .tip-card h4 { font-size: 0.9rem; color: var(--c2); margin-bottom: 6px; }
+        .tip-card p { font-size: 0.8rem; color: rgba(250,246,238,0.62); line-height: 1.8; }
+
+        /* === 2. 美食信息 === */
+        .food { background: #041B2D; }
+        .food-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1300px; margin: 0 auto; }
+        .food-card {
+            background: rgba(250,246,238,0.03); border: 1px solid rgba(244,166,11,0.1);
+            border-radius: 18px; overflow: hidden; transition: all 0.4s; cursor: pointer;
+        }
+        .food-card:hover { transform: translateY(-8px); border-color: rgba(244,166,11,0.35); box-shadow: 0 20px 56px rgba(0,0,0,0.35); }
+        .food-img { height: 200px; position: relative; overflow: hidden; }
+        .food-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .food-card:hover .food-img img { transform: scale(1.12); }
+        .food-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(4,27,45,0.9)); }
+        .food-body { padding: 20px 22px 24px; }
+        .food-body h3 { font-size: 1.02rem; color: var(--c2); margin-bottom: 6px; }
+        .food-body .en { font-size: 0.74rem; color: rgba(250,246,238,0.4); font-style: italic; margin-bottom: 10px; }
+        .food-body p { font-size: 0.8rem; color: rgba(250,246,238,0.62); line-height: 1.8; margin-bottom: 12px; }
+        .food-price { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid rgba(244,166,11,0.08); }
+        .food-price .p { color: var(--c2); font-weight: 800; font-size: 1.05rem; }
+        .food-price .r { color: var(--c3); font-size: 0.78rem; }
+
+        /* === 3. 风景画廊 === */
+        .scenery { background: linear-gradient(180deg, #041B2D 0%, #0E4D64 100%); }
+        .scenery-masonry {
+            display: grid; grid-template-columns: repeat(4,1fr); grid-auto-rows: 200px; gap: 16px; max-width: 1400px; margin: 0 auto;
+        }
+        .s-item { position: relative; overflow: hidden; border-radius: 14px; cursor: pointer; transition: all 0.4s; }
+        .s-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
+        .s-item:hover { z-index: 2; transform: scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+        .s-item:hover img { transform: scale(1.08); }
+        .s-item::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(4,27,45,0.92));
+            opacity: 0.8; transition: opacity 0.4s;
+        }
+        .s-item:hover::after { opacity: 0.95; }
+        .s-cap {
+            position: absolute; bottom: 14px; left: 18px; right: 18px; z-index: 2;
+            transform: translateY(8px); opacity: 0.7; transition: all 0.4s;
+        }
+        .s-item:hover .s-cap { transform: translateY(0); opacity: 1; }
+        .s-cap h4 { font-size: 0.92rem; color: var(--c2); margin-bottom: 2px; }
+        .s-cap p { font-size: 0.74rem; color: rgba(250,246,238,0.65); }
+        .s-tall { grid-row: span 2; }
+        .s-wide { grid-column: span 2; }
+
+        /* === 4. 打卡圣地 === */
+        .spots { background: #041B2D; }
+        .spots-list { display: flex; flex-direction: column; gap: 22px; max-width: 1100px; margin: 0 auto; }
+        .spot-card {
+            display: grid; grid-template-columns: 340px 1fr; gap: 0;
+            background: rgba(250,246,238,0.03); border: 1px solid rgba(244,166,11,0.1);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s;
+        }
+        .spot-card:hover { border-color: rgba(244,166,11,0.35); transform: translateX(8px); box-shadow: -12px 12px 48px rgba(0,0,0,0.3); }
+        .spot-img { position: relative; min-height: 240px; }
+        .spot-img img { width: 100%; height: 100%; object-fit: cover; }
+        .spot-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, transparent, rgba(4,27,45,0.6)); }
+        .spot-num {
+            position: absolute; top: 16px; left: 16px; z-index: 2;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; font-weight: 800; color: var(--c4);
+        }
+        .spot-body { padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; }
+        .spot-body h3 { font-size: 1.25rem; color: var(--c2); margin-bottom: 6px; }
+        .spot-body .en { font-size: 0.78rem; color: rgba(250,246,238,0.4); font-style: italic; margin-bottom: 14px; }
+        .spot-body p { font-size: 0.85rem; color: rgba(250,246,238,0.63); line-height: 1.9; margin-bottom: 16px; }
+        .spot-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .spot-tag {
+            padding: 5px 14px; background: rgba(244,166,11,0.07); border: 1px solid rgba(244,166,11,0.15);
+            border-radius: 16px; font-size: 0.72rem; color: rgba(244,166,11,0.85);
+        }
+        .spot-tag.hot { background: rgba(0,168,150,0.1); border-color: rgba(0,168,150,0.25); color: rgba(0,168,150,0.9); }
+
+        /* Footer */
+        .foot { padding: 50px 56px 36px; border-top: 1px solid rgba(244,166,11,0.08); background: #0E4D64; }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 28px; }
+        .foot-sec h5 { color: var(--c2); margin-bottom: 14px; font-size: 0.9rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 8px; }
+        .foot-sec a { color: rgba(250,246,238,0.5); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c2); }
+        .foot-bot { max-width: 1200px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(250,246,238,0.06); text-align: center; font-size: 0.78rem; color: rgba(250,246,238,0.3); }
+
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero h1 .en { font-size: 1.1rem; }
+            .info-grid, .food-grid { grid-template-columns: repeat(2,1fr); }
+            .scenery-masonry { grid-template-columns: repeat(2,1fr); grid-auto-rows: 180px; }
+            .s-wide { grid-column: span 2; }
+            .spot-card { grid-template-columns: 1fr; }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .section { padding: 70px 28px; }
+            .tips-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .food-grid { grid-template-columns: 1fr; }
+            .scenery-masonry { grid-template-columns: 1fr; }
+            .s-wide, .s-tall { grid-column: span 1; grid-row: span 1; }
+            .hero-stats { gap: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe · 澳大利亚</div>
+        <nav><ul class="nav">
+            <li><a href="#info">游玩信息</a></li>
+            <li><a href="#food">美食</a></li>
+            <li><a href="#scenery">风景画廊</a></li>
+            <li><a href="#spots">打卡圣地</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="australia.html" class="back">← 返回澳大利亚</a>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-tag">NSW · AUSTRALIA</div>
+            <h1><span class="zh">新南威尔士州</span><span class="en">NEW SOUTH WALES</span></h1>
+            <p class="hero-desc">澳大利亚最古老、最人口密集的州，悉尼歌剧院与海港大桥的故乡。从邦迪海滩的金色沙滩到蓝山的壮丽峡谷，从悉尼塔的城市全景到亨特谷的葡萄酒庄，每一处都充满活力与惊喜。</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="num">810万</div><div class="lbl">人口数量</div></div>
+                <div class="hero-stat"><div class="num">悉尼</div><div class="lbl">州府城市</div></div>
+                <div class="hero-stat"><div class="num">1000+</div><div class="lbl">公里海岸线</div></div>
+                <div class="hero-stat"><div class="num">AUD</div><div class="lbl">使用货币</div></div>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <!-- 1. 游玩信息 -->
+    <section class="section info" id="info">
+        <div class="sec-head sa">
+            <h2>游玩信息</h2>
+            <p>交通住宿 · 最佳时节 · 实用攻略，让你不虚此行</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card sa">
+                <div class="info-ico">✈️</div>
+                <h3>交通与到达</h3>
+                <p>悉尼金斯福德·史密斯国际机场是主要门户。市区内有完善的地铁、巴士和渡轮网络。建议购买 Opal 卡乘坐公共交通，或租车自驾探索周边。</p>
+                <div class="meta">
+                    <div><span class="k">国际机场</span><span class="v">SYD 金斯福德·史密斯</span></div>
+                    <div><span class="k">机场到市区</span><span class="v">约 15 公里</span></div>
+                    <div><span class="k">地铁 Opal 卡</span><span class="v">充值使用</span></div>
+                    <div><span class="k">租车费用</span><span class="v">AUD 80-150/天</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">🏨</div>
+                <h3>住宿推荐</h3>
+                <p>悉尼住宿选择丰富：CBD 商务酒店、Darling Harbour 海景公寓、Bondi 精品旅舍、Blue Mountains 山间小屋。建议提前预订，旺季价格较高。</p>
+                <div class="meta">
+                    <div><span class="k">CBD 五星酒店</span><span class="v">AUD 300-600/晚</span></div>
+                    <div><span class="k">Bondi 精品住宿</span><span class="v">AUD 150-250/晚</span></div>
+                    <div><span class="k">青旅床位</span><span class="v">AUD 30-60/晚</span></div>
+                    <div><span class="k">推荐区域</span><span class="v">CBD / Bondi / Balmain</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">📅</div>
+                <h3>最佳游玩时节</h3>
+                <p>新南威尔士州四季分明。春季（9-11月）花开满园，夏季（12-2月）海滩热闹，秋季（3-5月）气候温和，冬季（6-8月）蓝山可赏雪。建议 10-11 月或 3-4 月前往。</p>
+                <div class="meta">
+                    <div><span class="k">夏季</span><span class="v">12月-2月 海滩季</span></div>
+                    <div><span class="k">秋季</span><span class="v">3月-5月 温和</span></div>
+                    <div><span class="k">冬季</span><span class="v">6月-8月 蓝山雪</span></div>
+                    <div><span class="k">春季</span><span class="v">9月-11月 花海</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-card warn sa"><div class="tip-icon">⚠️</div><div><h4>重要注意事项</h4><p>澳大利亚时区为 UTC+10（夏令时 UTC+11）；电压 230V，三角插头；需办理澳大利亚签证（ETA 或 Subclass 600）；注意防晒，紫外线指数高；海边注意水母和鲨鱼警示旗。</p></div></div>
+            <div class="tip-card ok sa"><div class="tip-icon">💡</div><div><h4>摄影师小贴士</h4><p>海港大桥最佳拍摄点：Milsons Point 或 Pyrmont Bridge；Bondi 日出建议 5:30 到达；蓝山三姐妹峰建议上午光线；歌剧院夜景需用三脚架；16-35mm 广角必备。</p></div></div>
+        </div>
+    </section>
+
+    <!-- 2. 美食信息 -->
+    <section class="section food" id="food">
+        <div class="sec-head sa">
+            <h2>新南威尔士美食</h2>
+            <p>从经典澳式早餐到顶级海鲜，8道招牌菜一网打尽</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Australian%20meat%20pie%20beef%20gravy%20flaky%20pastry%20golden%20baked&image_size=square" alt="肉派">
+                </div>
+                <div class="food-body">
+                    <h3>经典澳式肉派</h3>
+                    <div class="en">Australian Meat Pie</div>
+                    <p>澳洲国民美食：酥皮包裹牛肉馅和肉汁，配上番茄酱，是最地道的澳洲味道。推荐尝试 Harry's Cafe de Wheels 的版本。</p>
+                    <div class="food-price"><span class="p">AUD 12</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=sydney%20fish%20and%20chips%20barramundi%20flathead%20golden%20fried%20chips&image_size=square" alt="炸鱼薯条">
+                </div>
+                <div class="food-body">
+                    <h3>海港炸鱼薯条</h3>
+                    <div class="en">Fish and Chips Sydney</div>
+                    <p>海港边新鲜炸制的 Barramundi 或 Flathead 鱼配薯条和塔塔酱，坐在海边长椅上享用，最经典的悉尼午餐。</p>
+                    <div class="food-price"><span class="p">AUD 28</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=aussie%20breakfast%20bacon%20eggs%20sausage%20mushroom%20tomato%20beans%20sourdough&image_size=square" alt="澳式早餐">
+                </div>
+                <div class="food-body">
+                    <h3>全澳式早餐</h3>
+                    <div class="en">Big Aussie Breakfast</div>
+                    <p>培根、香肠、煎蛋、蘑菇、烤番茄、焗豆、薯饼配酸种面包，一杯 Flat White 咖啡开启美好的一天。</p>
+                    <div class="food-price"><span class="p">AUD 22</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=pavlova%20dessert%20meringue%20berry%20fruit%20cream%20kiwi%20passionfruit&image_size=square" alt="帕芙洛娃">
+                </div>
+                <div class="food-body">
+                    <h3>帕芙洛娃蛋糕</h3>
+                    <div class="en">Pavlova</div>
+                    <p>澳新两国争夺原产地的蛋白酥皮甜点，外脆内软，上面堆满鲜奶油和新鲜浆果（草莓、奇异果、百香果）。</p>
+                    <div class="food-price"><span class="p">AUD 16</span><span class="r">⭐ 4.5 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=barbecue%20kangaroo%20steak%20grilled%20herb%20butter%20rosemary%20gourmet&image_size=square" alt="袋鼠肉排">
+                </div>
+                <div class="food-body">
+                    <h3>袋鼠肉排</h3>
+                    <div class="en">Kangaroo Steak</div>
+                    <p>澳洲特色：低脂肪高蛋白的袋鼠肉， grilled 后配迷迭香和红酒酱汁，口感类似牛肉但更细嫩，值得尝试。</p>
+                    <div class="food-price"><span class="p">AUD 38</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=flat%20white%20coffee%20latte%20cappuccino%20art%20barista%20cafe%20sydney&image_size=square" alt="Flat White">
+                </div>
+                <div class="food-body">
+                    <h3>Flat White 咖啡</h3>
+                    <div class="en">Australian Coffee Style</div>
+                    <p>澳式咖啡文化全球闻名，Flat White（馥芮白）起源于澳洲。精品咖啡馆遍布全市，Bourke Street Bakery 是必访之地。</p>
+                    <div class="food-price"><span class="p">AUD 4.5</span><span class="r">⭐ 4.9 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=hunter%20valley%20wine%20tasting%20vineyard%20red%20white%20grapes%20glass&image_size=square" alt="猎人谷葡萄酒">
+                </div>
+                <div class="food-body">
+                    <h3>猎人谷葡萄酒</h3>
+                    <div class="en">Hunter Valley Wines</div>
+                    <p>澳洲最古老的葡萄酒产区之一，以 Shiraz 和 Semillon 闻名。可参加酒庄品鉴 Tour，在优美田园风光中品味佳酿。</p>
+                    <div class="food-price"><span class="p">AUD 15品鉴</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=sydney%20seafood%20platter%20oysters%20prawns%20lobster%20crab%20fish%20market&image_size=square" alt="海鲜拼盘">
+                </div>
+                <div class="food-body">
+                    <h3>悉尼海鲜拼盘</h3>
+                    <div class="en">Sydney Seafood Platter</div>
+                    <p>著名的 Sydney Fish Market 可买到新鲜生蚝、大虾、龙虾、蟹和各种鱼类，可在市场熟食区即买即吃，性价比极高。</p>
+                    <div class="food-price"><span class="p">AUD 68</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 风景画廊 -->
+    <section class="section scenery" id="scenery">
+        <div class="sec-head sa">
+            <h2>风景画廊</h2>
+            <p>用镜头捕捉 NSW 的每个精彩瞬间</p>
+        </div>
+        <div class="scenery-masonry">
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sydney%20Opera%20House%20Bennelong%20sail%20shaped%20roof%20Harbour%20Bridge%20sunset%20aerial%20drone&image_size=portrait_4_3" alt="悉尼歌剧院">
+                <div class="s-cap"><h4>🎭 悉尼歌剧院</h4><p>UNESCO 世界遗产地标</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sydney%20Harbour%20Bridge%20iron%20arch%20bridge%20sunset%20cityscape%20drone%20aerial&image_size=square_hd" alt="海港大桥">
+                <div class="s-cap"><h4>🌉 海港大桥</h4><p>攀登体验或游船观赏</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Bondi%20Beach%20Sydney%20golden%20sand%20waves%20surfers%20boardwalk%20sunrise&image_size=landscape_16_9" alt="邦迪海滩">
+                <div class="s-cap"><h4>🏖️ 邦迪海滩</h4><p>悉尼最著名的冲浪海滩</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Blue%20Mountains%20Australia%20three%20sisters%20rock%20formation%20mist%20jungle%20waterfall&image_size=square_hd" alt="蓝山">
+                <div class="s-cap"><h4>🏔️ 蓝山三姐妹</h4><p>世界自然遗产大峡谷</p></div>
+            </div>
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Hyde%20Park%20Sydney%20green%20grass%20trees%20fountain%20city%20centre%20sunny&image_size=portrait_4_3" alt="海德公园">
+                <div class="s-cap"><h4>🌳 海德公园</h4><p>市中心的城市绿洲</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Hunter%20Valley%20vineyard%20Australia%20wine%20region%20grapes%20rows%20sunset%20rural&image_size=landscape_16_9" alt="猎人谷">
+                <div class="s-cap"><h4>🍇 猎人谷</h4><p>澳洲历史最悠久的葡萄酒产区</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sydney%20Harbour%20cruise%20ferry%20opera%20house%20bridge%20view%20blue%20sky&image_size=square_hd" alt="悉尼港游船">
+                <div class="s-cap"><h4>⛵ 港湾游船</h4><p>独特角度欣赏城市地标</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Glebe%20Rozelle%20Sydney%20street%20art%20graffiti%20suburban%20cafe%20culture&image_size=square_hd" alt="Glebe 街区">
+                <div class="s-cap"><h4>🎨 Glebe 街区</h4><p>街头艺术与精品咖啡馆</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 打卡圣地 -->
+    <section class="section spots" id="spots">
+        <div class="sec-head sa">
+            <h2>新南威尔士州打卡圣地</h2>
+            <p>NSW 必访 5 处顶级景点，一次玩个够</p>
+        </div>
+        <div class="spots-list">
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">1</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sydney%20Opera%20House%20Bennelong%20sail%20roof%20Harbour%20Bridge%20sunset%20aerial&image_size=landscape_4_3" alt="悉尼歌剧院">
+                </div>
+                <div class="spot-body">
+                    <h3>悉尼歌剧院</h3>
+                    <div class="en">Sydney Opera House · CBD Bennelong Point</div>
+                    <p>20世纪最具特色的建筑之一，UNESCO 世界遗产。设计师约恩·乌松的帆船形屋顶已成澳洲象征。可参加导览 Tour 或观看一场演出。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 必打卡 Top1</span><span class="spot-tag">UNESCO 遗产</span><span class="spot-tag">建筑地标</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">2</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sydney%20Harbour%20Bridge%20climb%20experience%20iron%20arch%20city%20view%20sunset&image_size=landscape_4_3" alt="海港大桥">
+                </div>
+                <div class="spot-body">
+                    <h3>悉尼海港大桥</h3>
+                    <div class="en">Sydney Harbour Bridge · 北悉尼</div>
+                    <p>1932年建成的单拱铁桥，被誉为"大衣架"。可参加 BridgeClimb 攀登体验（约3小时），在134米高处俯瞰整个悉尼港。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 极限体验</span><span class="spot-tag">BridgeClimb</span><span class="spot-tag">全景视野</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">3</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Bondi%20Beach%20Sydney%20surf%20boardwalk%20palm%20trees%20sandy%20beach%20sunrise&image_size=landscape_4_3" alt="邦迪海滩">
+                </div>
+                <div class="spot-body">
+                    <h3>邦迪海滩</h3>
+                    <div class="en">Bondi Beach · 东区 Bondi</div>
+                    <p>悉尼最著名的冲浪海滩，金色沙滩绵延1公里。邦迪至库吉海岸步道（Bondi to Coogee Walk）全长6公里，途经多个绝美海滩和观景点。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 冲浪胜地</span><span class="spot-tag">海岸步道</span><span class="spot-tag">日落观景点</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">4</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Blue%20Mountains%20Australia%20Three%20Sisters%20Katoomba%20Scenic%20World%20cableway%20jungle&image_size=landscape_4_3" alt="蓝山">
+                </div>
+                <div class="spot-body">
+                    <h3>蓝山国家公园</h3>
+                    <div class="en">Blue Mountains · 距悉尼约 1.5 小时</div>
+                    <p>UNESCO 世界自然遗产，以三姐妹峰和卡特巴峡谷闻名。可乘坐 Scenic Railway（世界最陡铁路）、Scenic Cableway 和 Scenic Skyway 体验。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 自然奇观</span><span class="spot-tag">UNESCO 遗产</span><span class="spot-tag">Scenic World</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">5</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Hunter%20Valley%20Australia%20wine%20tasting%20vineyard%20rows%20grapes%20cellar%20door&image_size=landscape_4_3" alt="猎人谷">
+                </div>
+                <div class="spot-body">
+                    <h3>猎人谷葡萄酒庄</h3>
+                    <div class="en">Hunter Valley · 距悉尼约 2 小时</div>
+                    <p>澳洲最古老的葡萄酒产区（1828年开始酿酒），以 Shiraz 和 Semillon 闻名。超过 150 家酒庄开放品鉴，沿途可骑马、坐热气球。</p>
+                    <div class="spot-tags"><span class="spot-tag">🍷 葡萄酒庄</span><span class="spot-tag">猎人谷</span><span class="spot-tag">热气球</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>我们的服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="vacation.html">度假套餐</a></li><li><a href="insurance.html">旅行保险</a></li><li><a href="visa.html">签证服务</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助中心</h5><ul><li><a href="faq.html">常见问题</a></li><li><a href="#">联系我们</a></li><li><a href="privacy.html">隐私政策</a></li><li><a href="terms.html">服务条款</a></li><li><a href="#">退款政策</a></li></ul></div>
+            <div class="foot-sec"><h5>关于我们</h5><ul><li><a href="about.html">公司介绍</a></li><li><a href="#">加入我们</a></li><li><a href="partners.html">合作伙伴</a></li><li><a href="#">新闻动态</a></li><li><a href="#">博客</a></li></ul></div>
+            <div class="foot-sec"><h5>联系我们</h5><ul><li><a href="#">客服热线</a></li><li><a href="#">邮件咨询</a></li><li><a href="#">在线聊天</a></li><li><a href="#">社交媒体</a></li><li><a href="#">办公室地址</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe. 保留所有权利。</div>
+    </footer>
+
+    <script>
+        const hdr = document.getElementById('hdr');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) hdr.classList.add('scrolled');
+            else hdr.classList.remove('scrolled');
+        });
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+                if (en.isIntersecting) en.target.classList.add('on');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+    </script>
+</body>
+</html>

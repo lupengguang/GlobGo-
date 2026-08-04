@@ -439,38 +439,42 @@
             <p>每一个州，都是一段截然不同的旅程</p>
         </div>
         <div class="states-grid">
-            <div class="state-card scroll-animation">
-                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sydney%20Opera%20House&image_size=landscape_4_3" alt="新南威尔士州">
+            <a href="nsw.html" class="state-card scroll-animation" style="display:block;text-decoration:none;color:inherit;">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sydney%20Opera%20House%20and%20Harbour%20Bridge%20sunset&image_size=landscape_4_3" alt="新南威尔士州">
                 <div class="state-overlay">
                     <span class="state-tag">NSW</span>
                     <h3>新南威尔士州</h3>
                     <p>悉尼歌剧院与海港大桥的故乡，都市活力与自然海岸的完美融合</p>
+                    <span class="state-link" style="margin-top:12px;display:inline-block;padding:8px 20px;background:linear-gradient(135deg,#FF6B35,#FF8C42);color:#FAF6EE;border-radius:20px;font-size:0.8rem;font-weight:600;text-decoration:none;transition:all 0.3s;width:fit-content;">查看详情 →</span>
                 </div>
-            </div>
-            <div class="state-card scroll-animation">
-                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20building&image_size=landscape_4_3" alt="维多利亚州">
+            </a>
+            <a href="vic.html" class="state-card scroll-animation" style="display:block;text-decoration:none;color:inherit;">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Great%20Ocean%20Road%20Victoria%20Twelve%20Apostles%20limestone%20sea%20stack%20sunset&image_size=landscape_4_3" alt="维多利亚州">
                 <div class="state-overlay">
                     <span class="state-tag">VIC</span>
                     <h3>维多利亚州</h3>
                     <p>澳洲文化之都，咖啡巷弄、街头艺术与大洋路的起点</p>
+                    <span class="state-link" style="margin-top:12px;display:inline-block;padding:8px 20px;background:linear-gradient(135deg,#2E7D5F,#D4A84B);color:#F5F0E6;border-radius:20px;font-size:0.8rem;font-weight:600;text-decoration:none;transition:all 0.3s;width:fit-content;">查看详情 →</span>
                 </div>
-            </div>
-            <div class="state-card scroll-animation">
-                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Great%20Barrier%20Reef&image_size=landscape_4_3" alt="昆士兰州">
+            </a>
+            <a href="qld.html" class="state-card scroll-animation" style="display:block;text-decoration:none;color:inherit;">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Great%20Barrier%20Reef%20Queensland%20coral%20reef%20underwater%20fish%20turquoise%20water&image_size=landscape_4_3" alt="昆士兰州">
                 <div class="state-overlay">
                     <span class="state-tag">QLD</span>
                     <h3>昆士兰州</h3>
                     <p>阳光之州，大堡礁、热带雨林与黄金海岸的度假天堂</p>
+                    <span class="state-link" style="margin-top:12px;display:inline-block;padding:8px 20px;background:linear-gradient(135deg,#006994,#F26B3A);color:#FDF6E3;border-radius:20px;font-size:0.8rem;font-weight:600;text-decoration:none;transition:all 0.3s;width:fit-content;">查看详情 →</span>
                 </div>
-            </div>
-            <div class="state-card scroll-animation">
-                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tropical%20beach&image_size=landscape_4_3" alt="西澳大利亚州">
+            </a>
+            <a href="wa.html" class="state-card scroll-animation" style="display:block;text-decoration:none;color:inherit;">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Pinnacles%20Desert%20Western%20Australia%20limestone%20spires%20rock%20formations%20sunset&image_size=landscape_4_3" alt="西澳大利亚州">
                 <div class="state-overlay">
                     <span class="state-tag">WA</span>
                     <h3>西澳大利亚州</h3>
                     <p>广袤大地上的野花、酒庄与尖峰石阵，原始粗犷之美</p>
+                    <span class="state-link" style="margin-top:12px;display:inline-block;padding:8px 20px;background:linear-gradient(135deg,#B8492A,#D4A84B);color:#F5E6D3;border-radius:20px;font-size:0.8rem;font-weight:600;text-decoration:none;transition:all 0.3s;width:fit-content;">查看详情 →</span>
                 </div>
-            </div>
+            </a>
             <div class="state-card scroll-animation">
                 <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=crocodile&image_size=landscape_4_3" alt="南澳大利亚州">
                 <div class="state-overlay">
@@ -1009,6 +1013,17 @@
                 if (this.classList.contains('cta-btn') || this.classList.contains('primary') || this.classList.contains('hero-btn')) {
                     e.preventDefault();
                     alert('行程预订功能即将上线，敬请期待！');
+                }
+            });
+        });
+
+        // 州卡片点击跳转（适用于 <a> 标签包裹的卡片）
+        document.querySelectorAll('a.state-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href && href !== '#' && href !== '') {
+                    e.preventDefault();
+                    window.location.href = href;
                 }
             });
         });

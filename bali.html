@@ -411,7 +411,7 @@
                     <div class="culture-category">SACRED TEMPLE</div>
                     <h3 class="culture-name">海神庙 Tanah Lot</h3>
                     <p class="culture-desc">巴厘岛最标志性的神庙，矗立在海岸礁石上，涨潮时与陆地隔绝，日落时分景色绝美。</p>
-                    <a href="#" class="culture-link">了解更多 →</a>
+                    <a href="bali-tanahlot.html" class="culture-link">了解更多 →</a>
                 </div>
             </div>
             <div class="culture-card scroll-animation">
@@ -423,7 +423,7 @@
                     <div class="culture-category">CLIFF TEMPLE</div>
                     <h3 class="culture-name">乌鲁瓦图寺 Uluwatu</h3>
                     <p class="culture-desc">建于70米悬崖之上的古老神庙，可俯瞰印度洋壮丽海景，傍晚有传统Kecak火舞表演。</p>
-                    <a href="#" class="culture-link">了解更多 →</a>
+                    <a href="bali-uluwatu.html" class="culture-link">了解更多 →</a>
                 </div>
             </div>
             <div class="culture-card scroll-animation">
@@ -435,7 +435,7 @@
                     <div class="culture-category">MOTHER TEMPLE</div>
                     <h3 class="culture-name">百沙基母庙 Besakih</h3>
                     <p class="culture-desc">巴厘岛最大、最神圣的寺庙群，被誉为"母庙"，坐落在阿贡火山山坡上，由23座独立寺庙组成。</p>
-                    <a href="#" class="culture-link">了解更多 →</a>
+                    <a href="bali-besakih.html" class="culture-link">了解更多 →</a>
                 </div>
             </div>
         </div>
@@ -820,6 +820,45 @@
                     alert('行程预订功能即将上线，敬请期待！');
                 }
             });
+        });
+
+        // 海神庙卡片点击跳转
+        document.querySelectorAll('.culture-card').forEach(card => {
+            const link = card.querySelector('.culture-link');
+            if (link && link.getAttribute('href') === 'bali-tanahlot.html') {
+                card.style.cursor = 'pointer';
+                card.addEventListener('click', function(e) {
+                    if (!e.target.closest('.culture-link')) {
+                        window.location.href = 'bali-tanahlot.html';
+                    }
+                });
+            }
+        });
+
+        // 乌鲁瓦图寺卡片点击跳转
+        document.querySelectorAll('.culture-card').forEach(card => {
+            const link = card.querySelector('.culture-link');
+            if (link && link.getAttribute('href') === 'bali-uluwatu.html') {
+                card.style.cursor = 'pointer';
+                card.addEventListener('click', function(e) {
+                    if (!e.target.closest('.culture-link')) {
+                        window.location.href = 'bali-uluwatu.html';
+                    }
+                });
+            }
+        });
+
+        // 百沙基母庙卡片点击跳转
+        document.querySelectorAll('.culture-card').forEach(card => {
+            const link = card.querySelector('.culture-link');
+            if (link && link.getAttribute('href') === 'bali-besakih.html') {
+                card.style.cursor = 'pointer';
+                card.addEventListener('click', function(e) {
+                    if (!e.target.closest('.culture-link')) {
+                        window.location.href = 'bali-besakih.html';
+                    }
+                });
+            }
         });
     </script>
 </body>

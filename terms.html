@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户服务条款 · Terms of Service | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #003366; --c2: #D4AF37; --c3: #F8F9FA; --c4: #E8ECEF;
+            --c5: #1a1a2e; --c6: #16213e; --c7: #0f3460; --c8: #E94560;
+            --c9: #2ECC71; --c10: #F39C12;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Georgia','Noto Sans SC','Microsoft YaHei',sans-serif; background: var(--c5); color: var(--c3); overflow-x: hidden; }
+
+        /* 导航栏 */
+        .header { position: fixed; top: 0; left: 0; right: 0; z-index: 999; padding: 18px 48px; display: flex; justify-content: space-between; align-items: center; background: rgba(15,52,96,0.5); backdrop-filter: blur(14px); transition: all 0.4s; }
+        .header.scrolled { background: rgba(15,52,96,0.95); padding: 12px 48px; box-shadow: 0 4px 24px rgba(0,51,102,0.3); }
+        .logo { font-size: 1.35rem; font-weight: 800; color: var(--c2); }
+        .logo span { color: var(--c3); font-size: 0.9rem; font-weight: 400; margin-left: 8px; }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 10px; }
+        .nav a { color: rgba(248,249,250,0.85); text-decoration: none; font-size: 0.82rem; padding: 8px 14px; background: rgba(212,175,55,0.05); border: 1px solid rgba(212,175,55,0.15); border-radius: 22px; transition: all 0.3s; }
+        .nav a:hover { background: rgba(212,175,55,0.15); color: var(--c2); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; display: inline-block; }
+        .btn-primary { background: linear-gradient(135deg, var(--c2), #B8860B); color: var(--c5); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(212,175,55,0.4); }
+        .btn-secondary { background: transparent; color: var(--c3); border: 2px solid var(--c7); }
+        .btn-secondary:hover { background: var(--c7); }
+        .back { position: fixed; top: 84px; left: 30px; z-index: 998; padding: 10px 22px; background: rgba(15,52,96,0.7); backdrop-filter: blur(14px); border: 1px solid rgba(212,175,55,0.22); border-radius: 28px; color: var(--c3); text-decoration: none; font-size: 0.85rem; transition: all 0.3s; }
+        .back:hover { background: rgba(212,175,55,0.15); border-color: var(--c2); transform: translateX(-5px); }
+
+        /* 侧边目录 */
+        .toc { position: fixed; top: 140px; left: 30px; z-index: 997; width: 230px; max-height: calc(100vh - 180px); overflow-y: auto; padding: 20px 16px; background: rgba(22,33,62,0.85); backdrop-filter: blur(14px); border: 1px solid rgba(212,175,55,0.15); border-radius: 16px; }
+        .toc::-webkit-scrollbar { width: 4px; }
+        .toc::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.3); border-radius: 2px; }
+        .toc h4 { font-size: 0.78rem; color: var(--c2); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 2px; }
+        .toc ul { list-style: none; }
+        .toc li { margin-bottom: 6px; }
+        .toc a { display: block; padding: 7px 12px; color: rgba(248,249,250,0.55); text-decoration: none; font-size: 0.78rem; border-radius: 8px; border-left: 2px solid transparent; transition: all 0.3s; line-height: 1.4; }
+        .toc a:hover { color: var(--c2); background: rgba(212,175,55,0.06); border-left-color: rgba(212,175,55,0.3); }
+        .toc a.active { color: var(--c2); background: rgba(212,175,55,0.1); border-left-color: var(--c2); font-weight: 600; }
+
+        /* Hero */
+        .hero { min-height: 65vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center;
+            background: linear-gradient(rgba(15,52,96,0.6), rgba(26,26,46,0.9)), url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=legal%20document%20contract%20agreement%20professional%20blue%20golden%20light%20justice%20scale%20cinematic%20professional&image_size=landscape_16_9');
+            background-size: cover; background-position: center; background-attachment: fixed; }
+        .hero-inner { position: relative; z-index: 2; max-width: 850px; padding: 0 28px; animation: fadeUp 1s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag { display: inline-block; padding: 8px 24px; margin-bottom: 22px; background: rgba(212,175,55,0.12); border: 1px solid rgba(212,175,55,0.35); border-radius: 28px; color: var(--c2); font-size: 0.82rem; letter-spacing: 3px; }
+        .hero h1 { font-size: 3rem; margin-bottom: 14px; font-weight: 700; }
+        .hero h1 span { background: linear-gradient(135deg, var(--c2), #F0E68C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-dates { display: flex; gap: 32px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+        .hero-date { padding: 10px 24px; background: rgba(248,249,250,0.05); border: 1px solid rgba(212,175,55,0.15); border-radius: 12px; }
+        .hero-date .lbl { font-size: 0.72rem; color: rgba(248,249,250,0.5); }
+        .hero-date .val { font-size: 0.9rem; color: var(--c2); font-weight: 600; margin-top: 3px; }
+
+        /* 主内容 */
+        .main { max-width: 900px; margin: 0 auto; padding: 80px 56px 80px 310px; }
+        .intro { padding: 32px; background: rgba(212,175,55,0.03); border: 1px solid rgba(212,175,55,0.12); border-radius: 20px; margin-bottom: 48px; }
+        .intro p { font-size: 0.86rem; color: rgba(248,249,250,0.65); line-height: 2; margin-bottom: 12px; }
+        .intro p:last-child { margin-bottom: 0; }
+        .intro strong { color: var(--c2); }
+        .intro .warn { margin-top: 16px; padding: 14px 18px; background: rgba(243,156,18,0.08); border-left: 3px solid var(--c10); border-radius: 6px; font-size: 0.82rem; color: rgba(248,249,250,0.6); }
+
+        .article { margin-bottom: 48px; }
+        .art-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+        .art-num { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--c7), var(--c1)); border: 1px solid rgba(212,175,55,0.3); border-radius: 50%; font-size: 1rem; font-weight: 700; color: var(--c2); flex-shrink: 0; }
+        .art-head h2 { font-size: 1.3rem; color: var(--c2); }
+        .art-body { padding-left: 56px; }
+        .art-body h3 { font-size: 0.92rem; color: rgba(212,175,55,0.85); margin: 20px 0 10px; padding-left: 14px; border-left: 2px solid rgba(212,175,55,0.2); }
+        .art-body p { font-size: 0.84rem; color: rgba(248,249,250,0.62); line-height: 2; margin-bottom: 10px; }
+        .art-body strong { color: rgba(248,249,250,0.85); }
+        .art-body ul { list-style: none; margin-bottom: 12px; }
+        .art-body ul li { font-size: 0.82rem; color: rgba(248,249,250,0.6); line-height: 1.9; padding-left: 20px; position: relative; }
+        .art-body ul li::before { content: '▸'; position: absolute; left: 0; color: var(--c2); }
+        .art-body .highlight-box { margin: 16px 0; padding: 16px 20px; background: rgba(46,204,113,0.06); border: 1px solid rgba(46,204,113,0.15); border-radius: 12px; }
+        .art-body .highlight-box.warn { background: rgba(233,69,96,0.06); border-color: rgba(233,69,96,0.15); }
+        .art-body .highlight-box p { margin: 0; color: rgba(248,249,250,0.7); }
+        .art-body .highlight-box strong { color: var(--c9); }
+        .highlight-box.warn strong { color: var(--c8); }
+
+        /* 关键义务卡片 */
+        .rights-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin: 20px 0; }
+        .right-card { padding: 18px 14px; text-align: center; background: rgba(212,175,55,0.03); border: 1px solid rgba(212,175,55,0.12); border-radius: 14px; transition: all 0.3s; }
+        .right-card:hover { transform: translateY(-4px); border-color: rgba(212,175,55,0.3); box-shadow: 0 8px 24px rgba(212,175,55,0.08); }
+        .right-icon { font-size: 1.6rem; margin-bottom: 8px; }
+        .right-card h4 { font-size: 0.8rem; color: var(--c2); margin-bottom: 4px; }
+        .right-card p { font-size: 0.72rem; color: rgba(248,249,250,0.5); line-height: 1.5; }
+
+        /* CTA */
+        .cta-banner { max-width: 780px; margin: 48px auto 0; padding: 40px; text-align: center; background: linear-gradient(135deg, rgba(0,51,102,0.15), rgba(212,175,55,0.06)); border: 1px solid rgba(212,175,55,0.2); border-radius: 28px; position: relative; overflow: hidden; }
+        .cta-banner::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(212,175,55,0.04) 0%, transparent 60%); animation: pulse 6s ease-in-out infinite; }
+        @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .cta-banner h3 { font-size: 1.4rem; color: var(--c2); margin-bottom: 10px; position: relative; z-index: 1; }
+        .cta-banner p { font-size: 0.85rem; color: rgba(248,249,250,0.6); position: relative; z-index: 1; line-height: 1.8; }
+        .cta-contact { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 18px; position: relative; z-index: 1; }
+        .cta-item { display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(248,249,250,0.05); border: 1px solid rgba(212,175,55,0.15); border-radius: 20px; font-size: 0.8rem; color: rgba(248,249,250,0.65); }
+
+        /* Footer */
+        .foot { padding: 50px 56px 36px; border-top: 1px solid rgba(212,175,55,0.1); background: var(--c5); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 28px; }
+        .foot-sec h5 { color: var(--c2); margin-bottom: 14px; font-size: 0.9rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 8px; }
+        .foot-sec a { color: rgba(248,249,250,0.5); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c2); }
+        .foot-bot { max-width: 1200px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(248,249,250,0.06); text-align: center; font-size: 0.78rem; color: rgba(248,249,250,0.3); }
+
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 1100px) { .toc { display: none; } .main { padding-left: 56px; } }
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .rights-grid { grid-template-columns: repeat(2,1fr); }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .hero h1 { font-size: 2.2rem; }
+            .main { padding: 60px 24px; }
+            .art-body { padding-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">📜<span>用户服务条款</span></div>
+        <nav><ul class="nav">
+            <li><a href="#sec1">服务主体</a></li>
+            <li><a href="#sec2">账号规则</a></li>
+            <li><a href="#sec3">交易规则</a></li>
+            <li><a href="#sec4">退款退改</a></li>
+            <li><a href="#sec5">行为规范</a></li>
+            <li><a href="#sec6">平台权利</a></li>
+            <li><a href="#sec11">附则</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="index.html" class="back">← 返回首页</a>
+
+    <!-- 侧边目录 -->
+    <div class="toc" id="toc">
+        <h4>条款目录</h4>
+        <ul>
+            <li><a href="#sec1">一、服务主体与服务说明</a></li>
+            <li><a href="#sec2">二、账号注册与使用规则</a></li>
+            <li><a href="#sec3">三、平台产品与交易规则</a></li>
+            <li><a href="#sec4">四、退款、退改、售后规则</a></li>
+            <li><a href="#sec5">五、用户行为规范</a></li>
+            <li><a href="#sec6">六、平台权利与义务</a></li>
+            <li><a href="#sec7">七、知识产权保护</a></li>
+            <li><a href="#sec8">八、不可抗力与免责</a></li>
+            <li><a href="#sec9">九、条款更新与公示</a></li>
+            <li><a href="#sec10">十、争议解决</a></li>
+            <li><a href="#sec11">十一、附则</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-tag">TERMS OF SERVICE</div>
+            <h1>用户<span>服务条款</span></h1>
+            <p style="font-size:0.92rem;color:rgba(248,249,250,0.6);max-width:600px;margin:0 auto;line-height:1.8;">规范平台服务使用秩序，明确平台与用户之间的权利与义务</p>
+            <div class="hero-dates">
+                <div class="hero-date">
+                    <div class="lbl">生效日期</div>
+                    <div class="val">2026年8月3日</div>
+                </div>
+                <div class="hero-date">
+                    <div class="lbl">更新日期</div>
+                    <div class="val">2026年8月3日</div>
+                </div>
+                <div class="hero-date">
+                    <div class="lbl">法律依据</div>
+                    <div class="val">民法典·电商法·旅游法</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主内容 -->
+    <div class="main">
+        <!-- 引言 -->
+        <div class="intro sa">
+            <p>为规范<strong>GoGlobe旅行平台</strong>（以下简称"我方""平台"）服务使用秩序，明确平台与注册/浏览/交易用户（以下简称"用户"）之间的权利与义务，依据《中华人民共和国民法典》《中华人民共和国电子商务法》《中华人民共和国消费者权益保护法》《旅游法》《网络交易监督管理办法》等法律法规，制定本《用户服务条款》（以下简称"本条款"）。</p>
+            <p>所有用户在访问、注册、登录、使用本网站、移动端网页、官方小程序及全部关联服务渠道的旅游资讯、产品预订、票务预约、酒店住宿、旅游套餐、出行服务、活动报名、用户互动等服务前，均需认真阅读并完全理解本条款全部内容。用户使用平台服务即视为<strong>自愿、无保留地同意并接受</strong>本条款全部约定，愿意受本条款法律约束。</p>
+            <p>如用户不认可本条款任意内容，请立即停止使用本平台全部服务。未成年人应当在监护人陪同、知情并同意本条款的前提下使用本服务。</p>
+            <p>本条款与《隐私政策》《退款退改规则》《平台活动规则》《用户行为规范》共同构成用户与平台之间的完整服务协议体系，具有同等法律效力。</p>
+            <div class="warn">⚠️ 重要提示：使用本平台服务前，请务必仔细阅读全部条款内容，特别是以加粗、下划线等形式标注的免除或限制责任条款。</div>
+        </div>
+
+        <!-- 用户核心义务卡片 -->
+        <div class="rights-grid sa" style="margin-bottom:48px;">
+            <div class="right-card"><div class="right-icon">🔐</div><h4>信息真实</h4><p>注册及下单须提供真实有效信息</p></div>
+            <div class="right-card"><div class="right-icon">🛡️</div><h4>账号安全</h4><p>妥善保管账号密码，自行承担风险</p></div>
+            <div class="right-card"><div class="right-icon">📋</div><h4>遵守规则</h4><p>遵守产品规则与交易秩序</p></div>
+            <div class="right-card"><div class="right-icon">⚖️</div><h4>合法使用</h4><p>不得从事违法违规行为</p></div>
+        </div>
+
+        <!-- 第一章 -->
+        <div class="article sa" id="sec1">
+            <div class="art-head"><div class="art-num">1</div><h2>服务主体与服务说明</h2></div>
+            <div class="art-body">
+                <h3>1.1 服务主体信息</h3>
+                <p>本平台运营主体：<strong>北京圣龙高科科技有限公司</strong></p>
+                <p>统一社会信用代码：【91110108MAXXXXXXXX】</p>
+                <p>经营地址：北京市海淀区中关村科技园</p>
+                <p>客服联系方式：400-888-XXXX / service@goglobe.com</p>
+                <p>文旅经营资质：【旅行社业务经营许可证编号，如有】</p>
+
+                <h3>1.2 服务内容</h3>
+                <p>平台为用户提供线上旅游信息展示、旅游攻略资讯、景区门票预约、酒店民宿预订、旅游线路产品、出行套餐、本地玩乐、旅游活动报名、旅游产品咨询、订单管理、售后协助、会员服务等综合旅游信息与交易中介服务。</p>
+                <div class="highlight-box warn">
+                    <p><strong>特别说明：</strong>平台部分服务由我方自营提供，部分服务由入驻商家、合作旅行社、景区、酒店、交通服务商等第三方主体提供。用户明确知晓并同意：第三方产品与服务由第三方独立承担主体责任，平台仅提供信息展示、订单对接与技术服务。</p>
+                </div>
+
+                <h3>1.3 服务适用范围</h3>
+                <p>本条款适用于本平台全部终端，包括但不限于官方网站、移动端触屏版、官方小程序、官方公众号服务入口及后续新增官方服务渠道。</p>
+            </div>
+        </div>
+
+        <!-- 第二章 -->
+        <div class="article sa" id="sec2">
+            <div class="art-head"><div class="art-num">2</div><h2>用户账号注册、登录与使用规则</h2></div>
+            <div class="art-body">
+                <h3>2.1 注册资格</h3>
+                <p>用户保证其为具备完全民事行为能力的自然人、合法经营的企业或其他组织。未满18周岁未成年人、无民事行为能力人、限制民事行为能力人，不得独立注册账号及独立下单交易，如需使用必须由监护人操作或陪同使用。</p>
+
+                <h3>2.2 账号信息真实性义务</h3>
+                <p>用户在注册、实名认证、下单出行、预约登记时，必须提供<strong>真实、准确、合法、有效</strong>的个人信息及出行人信息。用户不得冒用他人身份、虚假身份、伪造信息注册及下单。因信息虚假、错误、失效导致的无法入园、无法入住、出行失败、订单作废、无法退款、行政处罚等全部后果，由用户自行承担。</p>
+
+                <h3>2.3 账号安全与保管义务</h3>
+                <p>用户账号、密码、验证码、登录设备、支付权限均由用户自行负责保管。用户对账号下一切操作行为承担全部法律责任，包括但不限于浏览、下单、支付、退改、评价、发帖、留言、参与活动等。</p>
+                <p>如发生账号被盗、异常登录、异常订单，用户应立即修改密码、冻结账号并联系平台客服报备。平台可根据异常风险对账号采取临时冻结、限制下单、限制发言等风控措施。</p>
+
+                <h3>2.4 账号使用限制</h3>
+                <div class="highlight-box warn">
+                    <p><strong>禁止行为：</strong>用户不得转让、租借、售卖、共享账号用于商业牟利；不得批量注册账号、恶意养号、刷单、薅取活动权益。平台有权对违规账号采取警告、限制功能、冻结、封禁、注销、清零权益等处置。</p>
+                </div>
+
+                <h3>2.5 账号注销</h3>
+                <p>用户可依照平台规则申请账号注销。账号注销前用户须自行结清全部订单、款项、权益、纠纷；注销后账号数据将按《隐私政策》进行清理，账号记录、积分、优惠券、会员权益等全部作废且不可恢复。</p>
+            </div>
+        </div>
+
+        <!-- 第三章 -->
+        <div class="article sa" id="sec3">
+            <div class="art-head"><div class="art-num">3</div><h2>平台产品与交易规则</h2></div>
+            <div class="art-body">
+                <h3>3.1 产品信息说明</h3>
+                <p>平台展示的景区门票、酒店房型、旅游线路、套餐产品、价格、行程、服务包含项目、使用规则、有效期、退改政策、预约规则等内容，均以产品详情页公示内容为准。平台尽力确保信息真实准确，如遇第三方商家临时调整、景区政策变动、不可抗力调整，平台将尽力同步更新，但不承诺绝对无差异。</p>
+                <p>产品图片、宣传文案、攻略内容仅为风格展示，不构成实物承诺与合同要约，具体服务标准以订单协议、产品使用须知及商家公示为准。</p>
+
+                <h3>3.2 订单提交与合同成立</h3>
+                <p>用户点击提交订单并成功支付对应款项后，用户与服务提供方（平台自营或第三方商家）之间的<strong>服务合同成立并生效</strong>。订单记录、支付凭证、产品规则、本服务条款共同作为双方履约依据。</p>
+
+                <h3>3.3 价格与结算规则</h3>
+                <p>平台商品价格实时变动，受节假日、旺季淡季、库存、活动优惠影响调整。价格以用户下单支付时页面展示价格为准，不支持下单后因价格波动补差、退差价，平台特殊公示的补差活动除外。</p>
+                <p>用户确认：优惠、积分、券、活动权益均有适用范围与有效期，过期自动失效，不折现、不退还、不累计补差。</p>
+
+                <h3>3.4 出行人与实名制规则</h3>
+                <p>国内景区、酒店、旅游线路普遍执行实名制。用户下单时填写的出行人姓名、证件号码、联系方式必须真实有效，且必须与出行人本人一致。如需修改出行人信息，须在产品规则允许的时间内操作，过期不可更改。因信息不符导致无法使用服务的，损失由用户自行承担。</p>
+
+                <h3>3.5 预约、入园、入住规则</h3>
+                <p>部分景区、酒店、套餐产品需要提前预约、核验、分时入园/入住。用户有义务提前阅读产品详情页预约规则、使用时间、入园通道、入住凭证、所需证件。</p>
+                <div class="highlight-box warn">
+                    <p><strong>逾期后果：</strong>未按时预约、未携带证件、逾期未使用，视为用户主动放弃服务权益，不予退款、不予延期，产品规则明确支持的除外。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第四章 -->
+        <div class="article sa" id="sec4">
+            <div class="art-head"><div class="art-num">4</div><h2>退款、退改、售后规则</h2></div>
+            <div class="art-body">
+                <p style="margin-bottom:16px;color:rgba(212,175,55,0.85);font-size:0.86rem;">本章节为平台通用退改规则，具体产品以对应详情页公示的【退改政策】为准，详情页规则优先级高于通用规则。</p>
+
+                <h3>4.1 可退改基本原则</h3>
+                <p>用户在产品有效期内、且未核销、未使用、未过期的前提下，可按产品规则申请退款或改期。平台及商家有权根据临近出行日期、资源占用情况收取对应比例手续费、违约金或不予退款。</p>
+
+                <h3>4.2 不可退款情形</h3>
+                <div class="highlight-box warn">
+                    <p><strong>出现以下情形，用户不得申请退款、退费、补偿：</strong></p>
+                </div>
+                <ul>
+                    <li>产品已核销、已入园、已入住、已出行、已部分使用；</li>
+                    <li>产品已过期、已失效、预约成功后未按时出行；</li>
+                    <li>用户个人原因临时取消行程、临时变更计划、迟到、误车、误园；</li>
+                    <li>特价、秒杀、尾单、特惠套餐、不可退标类特殊产品（页面明确标注"不退不改"）；</li>
+                    <li>用户提供信息错误导致无法出行；</li>
+                    <li>活动赠送权益、积分兑换、免费产品无现金退款。</li>
+                </ul>
+
+                <h3>4.3 退款时效</h3>
+                <p>平台审核通过退款后，将按原支付路径退回资金。常规退款时效为<strong>1–7个工作日</strong>，具体以支付机构、银行清算时效为准，平台不承担银行延迟到账责任。</p>
+
+                <h3>4.4 售后协助责任边界</h3>
+                <div class="highlight-box">
+                    <p><strong>自营产品：</strong>由平台直接负责售后履约、退改、赔付对接。</p>
+                    <p><strong>第三方产品：</strong>由平台协助用户与商家沟通处理，平台仅承担合理协助义务，不承担第三方服务本身的直接履约赔付责任，法律法规明确规定平台承担责任的除外。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第五章 -->
+        <div class="article sa" id="sec5">
+            <div class="art-head"><div class="art-num">5</div><h2>用户行为规范与禁止行为</h2></div>
+            <div class="art-body">
+                <p>用户在使用本平台服务过程中必须遵守国家法律法规及平台规范，不得从事任何损害平台、商家、其他用户合法权益的行为。</p>
+
+                <h3>5.1 严禁违规交易行为</h3>
+                <div class="highlight-box warn">
+                    <p><strong>禁止以下行为：</strong>刷单、套券、恶意退改、恶意占库存、批量下单、倒卖门票/套餐/机位/床位、商业倒票、灰色套利等。一经发现，平台有权取消订单、作废权益、冻结账号、不予退款、追偿损失，并保留上报监管、移交司法的权利。</p>
+                </div>
+
+                <h3>5.2 严禁违法违规内容发布</h3>
+                <p>用户在评论、留言、问答、发帖、评价、社群内容中，不得发布涉政、色情、暴力、虚假、诈骗、侵权、辱骂、造谣、诋毁、恶意刷屏、广告引流、第三方外链、隐私泄露、违法营销等内容。平台有权随时删除违规内容、封禁账号，并报送相关部门处理。</p>
+
+                <h3>5.3 严禁技术攻击与爬虫行为</h3>
+                <p>未经平台书面授权，任何人不得对本平台进行批量爬虫、抓取数据、批量解析、逆向工程、恶意访问、DDOS攻击、接口劫持、漏洞利用等行为。一经发现，平台将立即封禁IP、账号，并依法追究民事、行政乃至刑事责任。</p>
+
+                <h3>5.4 严禁侵权行为</h3>
+                <p>用户保证其上传、发布的图片、视频、文字、游记、评论内容均为原创或已获得合法授权，不得侵犯第三方著作权、肖像权、名誉权、隐私权等合法权益。用户发布内容造成侵权纠纷的，由用户自行承担全部责任；如给平台造成损失的，用户需全额赔偿。</p>
+            </div>
+        </div>
+
+        <!-- 第六章 -->
+        <div class="article sa" id="sec6">
+            <div class="art-head"><div class="art-num">6</div><h2>平台权利与义务</h2></div>
+            <div class="art-body">
+                <h3>6.1 平台服务义务</h3>
+                <ul>
+                    <li>按照公示规则为用户提供稳定的旅游展示、预订、订单管理、售后协助服务；</li>
+                    <li>依法保护用户个人信息与交易数据安全；</li>
+                    <li>公示清晰的产品规则、价格、退改政策、活动规则；</li>
+                    <li>对用户合理咨询、售后诉求依法依规及时响应处理。</li>
+                </ul>
+
+                <h3>6.2 平台运营权利</h3>
+                <ul>
+                    <li>平台有权根据业务需要优化、升级、调整网站功能、页面布局、产品体系、服务规则；</li>
+                    <li>有权对违规订单、违规账号、违规内容进行处置；</li>
+                    <li>有权对异常交易、风险订单、可疑行为进行风控拦截、冻结审核；</li>
+                    <li>有权根据法律法规、监管要求随时下架违规、不合规产品与内容。</li>
+                </ul>
+
+                <h3>6.3 服务中断与暂停说明</h3>
+                <p>因系统升级、维护、网络故障、服务器异常、自然灾害、疫情管控、政策管制、运营商故障等原因导致服务临时中断、延迟、部分功能暂时不可用的，平台在合理范围内免责，并将尽快恢复服务。</p>
+            </div>
+        </div>
+
+        <!-- 第七章 -->
+        <div class="article sa" id="sec7">
+            <div class="art-head"><div class="art-num">7</div><h2>知识产权保护</h2></div>
+            <div class="art-body">
+                <p>本平台全部网站界面、版式、文字、图片、视频、图标、攻略文案、程序代码、商标、LOGO、软件系统、内容编排均为我方或合作方合法拥有知识产权。未经我方书面授权，任何单位及个人不得复制、转载、篡改、传播、商用、镜像、搬运、二次分发。</p>
+                <div class="highlight-box">
+                    <p><strong>用户内容授权：</strong>用户合法合规发布的游记、评价内容，授予平台永久、免费、非独占、可转授权的展示、传播、使用权限，用于平台内容展示、用户服务、产品宣传，用户保留署名权。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第八章 -->
+        <div class="article sa" id="sec8">
+            <div class="art-head"><div class="art-num">8</div><h2>不可抗力与特殊免责</h2></div>
+            <div class="art-body">
+                <p>因以下不可抗力及不可归责于平台的原因导致履约延迟、服务无法使用、行程变更、用户损失的，平台不承担违约及赔偿责任，但将尽力协助用户善后：</p>
+                <ul>
+                    <li>地震、洪水、台风、雨雪极端天气、自然灾害；</li>
+                    <li>疫情防控、政府临时管控、景区临时闭园、交通管制、政策突变；</li>
+                    <li>航班、高铁、交通承运方临时变动、停运、晚点、取消；</li>
+                    <li>第三方商家临时调价、停售、整改、闭店、服务终止；</li>
+                    <li>黑客攻击、网络拥堵、系统故障、运营商问题等非平台可控网络风险。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 第九章 -->
+        <div class="article sa" id="sec9">
+            <div class="art-head"><div class="art-num">9</div><h2>条款更新与公示效力</h2></div>
+            <div class="art-body">
+                <p>我方有权根据法律法规更新、业务调整、监管要求不定期修订本《用户服务条款》。修订后的条款将通过官网首页公告、站内通知、弹窗公示等方式发布，<strong>公示即生效</strong>，无需单独逐一通知。</p>
+                <div class="highlight-box warn">
+                    <p><strong>继续使用即接受：</strong>用户在条款更新后继续使用平台服务，即视为接受更新后的全部条款。如不同意更新内容，用户应立即停止使用本平台所有服务。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第十章 -->
+        <div class="article sa" id="sec10">
+            <div class="art-head"><div class="art-num">10</div><h2>争议解决、法律适用</h2></div>
+            <div class="art-body">
+                <p>本条款的成立、生效、履行、解释及争议解决均适用<strong>中华人民共和国法律</strong>（不含港澳台地区法律）。</p>
+                <p>用户与平台发生争议，双方优先友好协商解决；协商不成的，任何一方均应向<strong>本平台运营主体所在地人民法院</strong>提起诉讼。</p>
+            </div>
+        </div>
+
+        <!-- 第十一章 -->
+        <div class="article sa" id="sec11">
+            <div class="art-head"><div class="art-num">11</div><h2>附则</h2></div>
+            <div class="art-body">
+                <ul>
+                    <li>本服务条款为平台公开合规协议，与《隐私政策》《活动规则》《产品退改细则》互为补充，整体构成完整用户服务协议。</li>
+                    <li>本条款任一内容被有权机关认定无效或不可执行，不影响其余条款的合法有效与执行。</li>
+                    <li>本条款未尽事宜，依照国家现行法律法规执行。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-banner sa">
+            <h3>📞 有疑问？联系我们</h3>
+            <p>如您对本服务条款有任何疑问，或需要咨询相关服务事宜，请通过以下方式与我们联系，我们将竭诚为您服务。</p>
+            <div class="cta-contact">
+                <div class="cta-item">☎️ 客服热线：400-888-XXXX</div>
+                <div class="cta-item">✉️ 官方邮箱：service@goglobe.com</div>
+                <div class="cta-item">📍 办公地址：北京市海淀区中关村科技园</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec">
+                <h5>目的地</h5>
+                <ul>
+                    <li><a href="asia.html">亚洲</a></li>
+                    <li><a href="europe.html">欧洲</a></li>
+                    <li><a href="americas.html">美洲</a></li>
+                    <li><a href="oceania.html">大洋洲</a></li>
+                    <li><a href="africa.html">非洲</a></li>
+                </ul>
+            </div>
+            <div class="foot-sec">
+                <h5>我们的服务</h5>
+                <ul>
+                    <li><a href="flights.html">航班预订</a></li>
+                    <li><a href="hotels.html">酒店预订</a></li>
+                    <li><a href="vacation.html">度假套餐</a></li>
+                    <li><a href="insurance.html">旅行保险</a></li>
+                    <li><a href="visa.html">签证服务</a></li>
+                </ul>
+            </div>
+            <div class="foot-sec">
+                <h5>帮助中心</h5>
+                <ul>
+                    <li><a href="#">常见问题</a></li>
+                    <li><a href="#">联系我们</a></li>
+                    <li><a href="privacy.html">隐私政策</a></li>
+                    <li><a href="terms.html">服务条款</a></li>
+                    <li><a href="#">退款政策</a></li>
+                </ul>
+            </div>
+            <div class="foot-sec">
+                <h5>关于我们</h5>
+                <ul>
+                    <li><a href="about.html">公司介绍</a></li>
+                    <li><a href="#">加入我们</a></li>
+                    <li><a href="#">合作伙伴</a></li>
+                    <li><a href="#">新闻动态</a></li>
+                    <li><a href="#">博客</a></li>
+                </ul>
+            </div>
+            <div class="foot-sec">
+                <h5>联系我们</h5>
+                <ul>
+                    <li><a href="#">客服热线</a></li>
+                    <li><a href="#">邮件咨询</a></li>
+                    <li><a href="#">在线聊天</a></li>
+                    <li><a href="#">社交媒体</a></li>
+                    <li><a href="#">办公室地址</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe. 保留所有权利。</div>
+    </footer>
+
+    <script>
+        // 导航栏滚动效果
+        const hdr = document.getElementById('hdr');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) hdr.classList.add('scrolled');
+            else hdr.classList.remove('scrolled');
+        });
+
+        // 侧边目录滚动高亮
+        const sections = document.querySelectorAll('.article[id]');
+        const tocLinks = document.querySelectorAll('.toc a');
+        const tocEl = document.getElementById('toc');
+
+        function updateToc() {
+            let current = '';
+            const scrollY = window.scrollY + 200;
+            sections.forEach(sec => {
+                if (scrollY >= sec.offsetTop) current = sec.id;
+            });
+            tocLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                    // 自动滚动TOC到可见位置
+                    if (tocEl) {
+                        const linkEl = link;
+                        const tocRect = tocEl.getBoundingClientRect();
+                        const linkRect = linkEl.getBoundingClientRect();
+                        if (linkRect.top < tocRect.top || linkRect.bottom > tocRect.bottom) {
+                            linkEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                        }
+                    }
+                }
+            });
+        }
+        window.addEventListener('scroll', updateToc);
+
+        // 入场动画
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('on');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.sa').forEach(el => observer.observe(el));
+
+        // 初始触发一次
+        updateToc();
+    </script>
+</body>
+</html>

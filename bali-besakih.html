@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>百沙基母庙 Besakih · 巴厘岛 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #1B4332; /* 墨绿 */
+            --c2: #D4A574; /* 金砂 */
+            --c3: #B85C38; /* 陶土 */
+            --c4: #FDF2E9; /* 米白 */
+            --c5: #0D2818; /* 森林 */
+            --c6: #2D6A4F; /* 翠绿 */
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Georgia', 'Noto Serif SC', serif;
+            background: var(--c5);
+            color: var(--c4);
+            overflow-x: hidden;
+        }
+
+        /* 导航栏 */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+            padding: 18px 48px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(13, 40, 24, 0.45); backdrop-filter: blur(14px);
+            transition: all 0.4s ease;
+        }
+        .header.scrolled { background: rgba(13, 40, 24, 0.92); padding: 12px 48px; }
+        .logo {
+            font-size: 1.35rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 22px; }
+        .nav a {
+            color: rgba(253, 242, 233, 0.85); text-decoration: none; font-size: 0.88rem;
+            padding: 8px 18px; background: rgba(253,242,233,0.06);
+            border: 1px solid rgba(212,165,116,0.15); border-radius: 22px;
+            backdrop-filter: blur(10px); transition: all 0.3s;
+        }
+        .nav a:hover { background: rgba(212,165,116,0.12); color: var(--c2); border-color: rgba(212,165,116,0.4); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, var(--c1), var(--c2)); color: var(--c4); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(27,67,50,0.4); }
+        .btn-secondary { background: transparent; color: var(--c4); border: 2px solid var(--c2); }
+        .btn-secondary:hover { background: var(--c2); color: var(--c5); }
+        .back {
+            position: fixed; top: 84px; left: 30px; z-index: 998;
+            padding: 10px 22px; background: rgba(13,40,24,0.65); backdrop-filter: blur(14px);
+            border: 1px solid rgba(212,165,116,0.22); border-radius: 28px;
+            color: var(--c4); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+            transition: all 0.3s;
+        }
+        .back:hover { background: rgba(27,67,50,0.15); border-color: var(--c1); transform: translateX(-5px); }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(rgba(13,40,24,0.35), rgba(13,40,24,0.8)),
+                        url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Besakih%20mother%20temple%20Bali%20Mount%20Agung%2023%20temples%20staircase%20meru%20towers%20jungle%20sunrise%20cinematic%20ultra%20HD&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+        }
+        .hero-inner { position: relative; z-index: 2; max-width: 900px; padding: 0 40px; text-align: center; animation: fadeUp 1.2s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 26px; margin-bottom: 22px;
+            background: rgba(212,165,116,0.12); border: 1px solid rgba(212,165,116,0.35);
+            border-radius: 28px; color: var(--c2); font-size: 0.82rem; letter-spacing: 4px;
+        }
+        .hero h1 { font-size: 3.6rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+        .hero h1 .zh { background: linear-gradient(135deg, var(--c4), var(--c2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero h1 .en { font-size: 1.8rem; font-style: italic; color: rgba(253,242,233,0.65); display: block; margin-top: 8px; font-weight: 400; letter-spacing: 6px; }
+        .hero-desc { font-size: 1rem; color: rgba(253,242,233,0.7); line-height: 2; margin: 18px auto 0; max-width: 650px; }
+        .hero-stats { display: flex; gap: 36px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+        .hero-stat {
+            padding: 14px 28px; background: rgba(13,40,24,0.5); backdrop-filter: blur(10px);
+            border: 1px solid rgba(212,165,116,0.2); border-radius: 14px;
+        }
+        .hero-stat .num { font-size: 1.6rem; font-weight: 800; color: var(--c2); }
+        .hero-stat .lbl { font-size: 0.78rem; color: rgba(253,242,233,0.5); margin-top: 2px; }
+
+        /* 滚动提示 */
+        .scroll { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: var(--c2); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        /* 板块通用 */
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 {
+            font-size: 2.4rem; font-weight: 800; margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .sec-head p { font-size: 0.9rem; color: rgba(253,242,233,0.55); }
+
+        /* === 1. 游玩信息 === */
+        .info { background: linear-gradient(180deg, #1B4332 0%, #0D2818 100%); }
+        .info-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1300px; margin: 0 auto; }
+        .info-card {
+            background: rgba(253,242,233,0.03); border: 1px solid rgba(212,165,116,0.12);
+            border-radius: 18px; padding: 30px 26px; transition: all 0.4s; position: relative; overflow: hidden;
+        }
+        .info-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--c1), var(--c2), transparent); opacity: 0; transition: opacity 0.4s;
+        }
+        .info-card:hover { transform: translateY(-6px); border-color: rgba(212,165,116,0.32); box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
+        .info-card:hover::before { opacity: 1; }
+        .info-ico {
+            width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(27,67,50,0.2), rgba(212,165,116,0.12));
+            border: 1px solid rgba(212,165,116,0.22); border-radius: 16px; font-size: 1.7rem; margin-bottom: 18px;
+        }
+        .info-card h3 { font-size: 1.08rem; color: var(--c2); margin-bottom: 10px; }
+        .info-card p { font-size: 0.84rem; color: rgba(253,242,233,0.65); line-height: 1.9; }
+        .info-card .meta { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(212,165,116,0.08); }
+        .info-card .meta div { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 6px; }
+        .info-card .meta .k { color: rgba(253,242,233,0.45); }
+        .info-card .meta .v { color: rgba(253,242,233,0.8); font-weight: 600; }
+
+        /* 小提示卡片 */
+        .tips-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; max-width: 1300px; margin: 36px auto 0; }
+        .tip-card {
+            padding: 20px 24px; border-radius: 14px; border-left: 4px solid; display: flex; gap: 16px; align-items: flex-start;
+        }
+        .tip-card.warn { background: rgba(184,92,56,0.08); border-color: var(--c3); }
+        .tip-card.ok { background: rgba(212,165,116,0.06); border-color: var(--c2); }
+        .tip-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+        .tip-card h4 { font-size: 0.9rem; color: var(--c2); margin-bottom: 6px; }
+        .tip-card p { font-size: 0.8rem; color: rgba(253,242,233,0.62); line-height: 1.8; }
+
+        /* === 2. 美食信息 === */
+        .food { background: #0D2818; }
+        .food-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1300px; margin: 0 auto; }
+        .food-card {
+            background: rgba(253,242,233,0.03); border: 1px solid rgba(212,165,116,0.1);
+            border-radius: 18px; overflow: hidden; transition: all 0.4s; cursor: pointer;
+        }
+        .food-card:hover { transform: translateY(-8px); border-color: rgba(212,165,116,0.35); box-shadow: 0 20px 56px rgba(0,0,0,0.35); }
+        .food-img { height: 200px; position: relative; overflow: hidden; }
+        .food-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .food-card:hover .food-img img { transform: scale(1.12); }
+        .food-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(13,40,24,0.9)); }
+        .food-body { padding: 20px 22px 24px; }
+        .food-body h3 { font-size: 1.02rem; color: var(--c2); margin-bottom: 6px; }
+        .food-body .en { font-size: 0.74rem; color: rgba(253,242,233,0.4); font-style: italic; margin-bottom: 10px; }
+        .food-body p { font-size: 0.8rem; color: rgba(253,242,233,0.62); line-height: 1.8; margin-bottom: 12px; }
+        .food-price { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid rgba(212,165,116,0.08); }
+        .food-price .p { color: var(--c2); font-weight: 800; font-size: 1.05rem; }
+        .food-price .r { color: var(--c3); font-size: 0.78rem; }
+
+        /* === 3. 风景画廊 === */
+        .scenery { background: linear-gradient(180deg, #0D2818 0%, #1B4332 100%); }
+        .scenery-masonry {
+            display: grid; grid-template-columns: repeat(4,1fr); grid-auto-rows: 200px; gap: 16px; max-width: 1400px; margin: 0 auto;
+        }
+        .s-item { position: relative; overflow: hidden; border-radius: 14px; cursor: pointer; transition: all 0.4s; }
+        .s-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
+        .s-item:hover { z-index: 2; transform: scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+        .s-item:hover img { transform: scale(1.08); }
+        .s-item::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(13,40,24,0.92));
+            opacity: 0.8; transition: opacity 0.4s;
+        }
+        .s-item:hover::after { opacity: 0.95; }
+        .s-cap {
+            position: absolute; bottom: 14px; left: 18px; right: 18px; z-index: 2;
+            transform: translateY(8px); opacity: 0.7; transition: all 0.4s;
+        }
+        .s-item:hover .s-cap { transform: translateY(0); opacity: 1; }
+        .s-cap h4 { font-size: 0.92rem; color: var(--c2); margin-bottom: 2px; }
+        .s-cap p { font-size: 0.74rem; color: rgba(253,242,233,0.65); }
+        .s-tall { grid-row: span 2; }
+        .s-wide { grid-column: span 2; }
+
+        /* === 4. 打卡圣地 === */
+        .spots { background: #0D2818; }
+        .spots-list { display: flex; flex-direction: column; gap: 22px; max-width: 1100px; margin: 0 auto; }
+        .spot-card {
+            display: grid; grid-template-columns: 340px 1fr; gap: 0;
+            background: rgba(253,242,233,0.03); border: 1px solid rgba(212,165,116,0.1);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s;
+        }
+        .spot-card:hover { border-color: rgba(212,165,116,0.35); transform: translateX(8px); box-shadow: -12px 12px 48px rgba(0,0,0,0.3); }
+        .spot-img { position: relative; min-height: 240px; }
+        .spot-img img { width: 100%; height: 100%; object-fit: cover; }
+        .spot-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, transparent, rgba(13,40,24,0.6)); }
+        .spot-num {
+            position: absolute; top: 16px; left: 16px; z-index: 2;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; font-weight: 800; color: var(--c4);
+        }
+        .spot-body { padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; }
+        .spot-body h3 { font-size: 1.25rem; color: var(--c2); margin-bottom: 6px; }
+        .spot-body .en { font-size: 0.78rem; color: rgba(253,242,233,0.4); font-style: italic; margin-bottom: 14px; }
+        .spot-body p { font-size: 0.85rem; color: rgba(253,242,233,0.63); line-height: 1.9; margin-bottom: 16px; }
+        .spot-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .spot-tag {
+            padding: 5px 14px; background: rgba(212,165,116,0.07); border: 1px solid rgba(212,165,116,0.15);
+            border-radius: 16px; font-size: 0.72rem; color: rgba(212,165,116,0.85);
+        }
+        .spot-tag.hot { background: rgba(184,92,56,0.1); border-color: rgba(184,92,56,0.25); color: rgba(184,92,56,0.9); }
+
+        /* Footer */
+        .foot { padding: 50px 56px 36px; border-top: 1px solid rgba(212,165,116,0.08); background: #1B4332; }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 28px; }
+        .foot-sec h5 { color: var(--c2); margin-bottom: 14px; font-size: 0.9rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 8px; }
+        .foot-sec a { color: rgba(253,242,233,0.5); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c2); }
+        .foot-bot { max-width: 1200px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(253,242,233,0.06); text-align: center; font-size: 0.78rem; color: rgba(253,242,233,0.3); }
+
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero h1 .en { font-size: 1.1rem; }
+            .info-grid, .food-grid { grid-template-columns: repeat(2,1fr); }
+            .scenery-masonry { grid-template-columns: repeat(2,1fr); grid-auto-rows: 180px; }
+            .s-wide { grid-column: span 2; }
+            .spot-card { grid-template-columns: 1fr; }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .section { padding: 70px 28px; }
+            .tips-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .food-grid { grid-template-columns: 1fr; }
+            .scenery-masonry { grid-template-columns: 1fr; }
+            .s-wide, .s-tall { grid-column: span 1; grid-row: span 1; }
+            .hero-stats { gap: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe · 巴厘岛</div>
+        <nav><ul class="nav">
+            <li><a href="#info">游玩信息</a></li>
+            <li><a href="#food">美食</a></li>
+            <li><a href="#scenery">风景画廊</a></li>
+            <li><a href="#spots">打卡圣地</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="asia.html" class="back">← 返回亚洲</a>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-tag">BESAKIH · BALI</div>
+            <h1><span class="zh">百沙基母庙</span><span class="en">PURA BESAKIH</span></h1>
+            <p class="hero-desc">巴厘岛最大、最神圣的印度教寺庙群，被誉为"母庙"。坐落在阿贡火山西坡海拔1000米处，由23座独立寺庙组成，是巴厘岛所有印度教寺庙的精神源头，也是全岛最重要的宗教圣地。</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="num">23座</div><div class="lbl">独立寺庙群</div></div>
+                <div class="hero-stat"><div class="num">1000m</div><div class="lbl">海拔高度</div></div>
+                <div class="hero-stat"><div class="num">母庙</div><div class="lbl">巴厘岛宗教中心</div></div>
+                <div class="hero-stat"><div class="num">Rp40k</div><div class="lbl">门票约合 ¥18</div></div>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <!-- 1. 游玩信息 -->
+    <section class="section info" id="info">
+        <div class="sec-head sa">
+            <h2>游玩信息</h2>
+            <p>开放时间 · 门票交通 · 实用攻略，让你不虚此行</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card sa">
+                <div class="info-ico">🎫</div>
+                <h3>门票与时间</h3>
+                <p>百沙基母庙全天开放，建议上午前往，天气晴朗可远眺阿贡火山。主庙区域仅允许印度教徒进入，游客可参观外围所有寺庙和观景台。</p>
+                <div class="meta">
+                    <div><span class="k">开放时间</span><span class="v">07:00 - 18:00</span></div>
+                    <div><span class="k">成人票价</span><span class="v">Rp 40,000</span></div>
+                    <div><span class="k">儿童票价</span><span class="v">Rp 20,000</span></div>
+                    <div><span class="k">停车费</span><span class="v">Rp 5,000</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">🚗</div>
+                <h3>交通方式</h3>
+                <p>距登巴萨约60分钟车程，距乌布约45分钟，距库塔约90分钟。建议包车一日游，串联克隆孔（Klungkung）、德格拉朗梯田等景点。山路弯多，注意晕车。</p>
+                <div class="meta">
+                    <div><span class="k">登巴萨出发</span><span class="v">约60分钟</span></div>
+                    <div><span class="k">乌布出发</span><span class="v">约45分钟</span></div>
+                    <div><span class="k">包车费用</span><span class="v">Rp 500k/天</span></div>
+                    <div><span class="k">Grab打车</span><span class="v">Rp 150k-250k</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">🕒</div>
+                <h3>最佳游玩路线</h3>
+                <p>推荐上午8点到达，先参观外围23座寺庙（约需2小时），然后到主观景区看全景，中午在山脚餐厅用餐，下午可前往克隆孔参观皇家宫殿。</p>
+                <div class="meta">
+                    <div><span class="k">建议时长</span><span class="v">3-4小时</span></div>
+                    <div><span class="k">最佳月份</span><span class="v">4-10月干季</span></div>
+                    <div><span class="k">观日出</span><span class="v">05:30出发</span></div>
+                    <div><span class="k">避开人流</span><span class="v">工作日上午</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-card warn sa"><div class="tip-icon">⚠️</div><div><h4>重要注意事项</h4><p>进入寺庙必须穿纱笼（可免费租借）；禁止穿短裤、背心；孕妇、经期女性禁止进入主庙区域；保持安静，禁止喧哗和拍摄宗教仪式；尊重当地习俗，不要触碰祭祀用品。</p></div></div>
+            <div class="tip-card ok sa"><div class="tip-icon">💡</div><div><h4>摄影师小贴士</h4><p>主入口大台阶是经典构图；23座meru塔层叠有序，用16-35mm广角拍全景；上午逆光拍摄需用ND滤镜；远处阿贡火山作为背景，建议长曝光拍云雾；三脚架必备。</p></div></div>
+        </div>
+    </section>
+
+    <!-- 2. 美食信息 -->
+    <section class="section food" id="food">
+        <div class="sec-head sa">
+            <h2>百沙基美食</h2>
+            <p>山脚本地特色 + 山间素食，8道招牌菜一网打尽</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=balinese%20vegan%20nasi%20campur%20rice%20tempeh%20tofu%20vegetable%20curry%20temple%20food&image_size=square" alt="寺庙素食">
+                </div>
+                <div class="food-body">
+                    <h3>寺庙素食套餐</h3>
+                    <div class="en">Nasi Campur Vegetarian</div>
+                    <p>山脚寺庙供应的传统素食套餐：米饭配天贝、豆腐、蔬菜咖喱、参巴蛋、花生脆片，清淡健康，价格实惠。</p>
+                    <div class="food-price"><span class="p">¥ 20</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=balinese%20babi%20guling%20suckling%20pig%20crispy%20golden%20roasted%20sambal%20spicy&image_size=square" alt="烤乳猪">
+                </div>
+                <div class="food-body">
+                    <h3>巴厘岛烤乳猪</h3>
+                    <div class="en">Babi Guling</div>
+                    <p>山脚村庄的节庆美食，乳猪香料腌制后炭火慢烤，皮脆如玻璃，配姜黄饭、木薯和叁巴辣椒。</p>
+                    <div class="food-price"><span class="p">¥ 88</span><span class="r">⭐ 4.9 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=indonesian%20rendang%20beef%20coconut%20curry%20slow%20cooked%20spicy%20rich%20gravy&image_size=square" alt="仁当牛肉">
+                </div>
+                <div class="food-body">
+                    <h3>仁当牛肉咖喱</h3>
+                    <div class="en">Rendang Daging Bali</div>
+                    <p>世界50大美食之一，椰浆咖喱慢炖8小时，牛肉酥烂入味，香料层层渗透，配白米饭最佳。</p>
+                    <div class="food-price"><span class="p">¥ 68</span><span class="r">⭐ 4.9 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=balinese%20lawar%20minced%20meat%20coconut%20herbs%20spices%20traditional%20dish&image_size=square" alt="拉瓦尔">
+                </div>
+                <div class="food-body">
+                    <h3>拉瓦尔肉碎菜</h3>
+                    <div class="en">Lawar Bali</div>
+                    <p>巴厘岛传统家庭菜：猪肉/鸡肉碎 + 椰丝 + 10余种新鲜香料剁碎拌匀，辛辣鲜香，包生菜叶一口闷。</p>
+                    <div class="food-price"><span class="p">¥ 38</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=indonesian%20gado%20gado%20vegetable%20salad%20peanut%20sauce%20egg%20tofu%20healthy&image_size=square" alt="加多加多">
+                </div>
+                <div class="food-body">
+                    <h3>加多加多沙拉</h3>
+                    <div class="en">Gado-Gado</div>
+                    <p>水煮蔬菜拼盘（土豆、豆角、豆芽、包菜）+ 炸豆腐天贝 + 水煮蛋，淋香浓花生酱，清爽解腻。</p>
+                    <div class="food-price"><span class="p">¥ 22</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=balinese%20satay%20lilit%20seafood%20lemongrass%20grilled%20skewers%20peanut%20sauce&image_size=square" alt="沙嗲">
+                </div>
+                <div class="food-body">
+                    <h3>鸡肉沙嗲串</h3>
+                    <div class="en">Sate Ayam</div>
+                    <p>鸡肉串炭火慢烤，配甜酱油和花生酱，撒烤花生碎和叁巴辣酱，是巴厘岛最经典的街头小吃。</p>
+                    <div class="food-price"><span class="p">¥ 25</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=balinese%20es%20campur%20shaved%20ice%20dessert%20fruit%20coconut%20syrup%20colorful&image_size=square" alt="刨冰">
+                </div>
+                <div class="food-body">
+                    <h3>印尼彩虹刨冰</h3>
+                    <div class="en">Es Campur / Es Doger</div>
+                    <p>热带消暑圣品：椰奶刨冰 + 红豆、椰肉、仙草、水果丁、糯米团子、彩色糖浆，冰爽甜糯。</p>
+                    <div class="food-price"><span class="p">¥ 15</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=balinese%20kopi%20tubruk%20traditional%20coffee%20black%20thick%20sugar&image_size=square" alt="印尼咖啡">
+                </div>
+                <div class="food-body">
+                    <h3>印尼传统黑咖啡</h3>
+                    <div class="en">Kopi Tubruk</div>
+                    <p>最传统的印尼咖啡冲泡方式：咖啡粉直接加水煮沸沉淀，风味浓烈醇厚，配椰糖最地道，山间必备。</p>
+                    <div class="food-price"><span class="p">¥ 12</span><span class="r">⭐ 4.5 / 5</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 风景画廊 -->
+    <section class="section scenery" id="scenery">
+        <div class="sec-head sa">
+            <h2>风景画廊</h2>
+            <p>用镜头捕捉母庙群与阿贡火山的每个绝美瞬间</p>
+        </div>
+        <div class="scenery-masonry">
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Besakih%20temple%20Bali%20Mother%20temple%20staircase%2023%20meru%20towers%20jungle%20sunrise%20mountain&image_size=portrait_4_3" alt="百沙基母庙">
+                <div class="s-cap"><h4>🛕 母庙全景</h4><p>巴厘岛最神圣寺庙群的壮观全景</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mount%20Agung%20Bali%20highest%20peak%20volcano%20mist%20clouds%20green%20jungle%20aerial&image_size=square_hd" alt="阿贡火山">
+                <div class="s-cap"><h4>🌋 阿贡火山</h4><p>巴厘岛最高峰，云雾缭绕</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Besakih%20temple%20meru%20towers%20Bali%20Hindu%20architecture%20multi%20tiered%20roofs%20stone&image_size=landscape_16_9" alt="Meru塔">
+                <div class="s-cap"><h4>🏯 Meru塔林</h4><p>层叠有致的印度教风格宝塔群</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Besakih%20temple%20Bali%20Hindu%20ceremony%20offering%20prayers%20incense%20ritual&image_size=square_hd" alt="宗教仪式">
+                <div class="s-cap"><h4>🙏 宗教仪式</h4><p>当地信徒的虔诚祈福场景</p></div>
+            </div>
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Besakih%20temple%20Bali%20stone%20stairs%20entrance%20carvings%20balinese%20art&image_size=portrait_4_3" alt="石阶入口">
+                <div class="s-cap"><h4>🪨 古老石阶</h4><p>雕刻精美的主入口台阶</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Bali%20jungle%20near%20Besakih%20temple%20rice%20terraces%20green%20palm%20trees%20misty&image_size=landscape_16_9" alt="山间梯田">
+                <div class="s-cap"><h4>🌾 山间梯田</h4><p>寺庙周围翠绿的稻田风光</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Besakih%20temple%20Bali%20sunrise%20golden%20light%20mountain%20mist%20spiritual&image_size=square_hd" alt="日出金山">
+                <div class="s-cap"><h4>🌅 日出金光</h4><p>朝阳照耀下的神圣寺庙</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Klungkung%20palace%20Bali%20royal%20court%20justice%20ancient%20ruins%20historical&image_size=square_hd" alt="克隆孔宫">
+                <div class="s-cap"><h4>🏛️ 克隆孔宫</h4><p>附近的古代皇家宫殿遗址</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 打卡圣地 -->
+    <section class="section spots" id="spots">
+        <div class="sec-head sa">
+            <h2>母庙周边打卡圣地</h2>
+            <p>百沙基周边精选 5 处顶级景点，一次玩个够</p>
+        </div>
+        <div class="spots-list">
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">1</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Besakih%20mother%20temple%20Bali%20full%20view%2023%20temples%20Mount%20Agung&image_size=landscape_4_3" alt="百沙基母庙">
+                </div>
+                <div class="spot-body">
+                    <h3>百沙基母庙全景</h3>
+                    <div class="en">Pura Besakih · 景区核心</div>
+                    <p>巴厘岛最大最神圣的寺庙群，由23座独立寺庙组成，坐落在阿贡火山西坡。主庙 Pura Penataran Agung 是巴厘岛所有印度教寺庙的精神源头。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 必打卡 Top1</span><span class="spot-tag">母庙群</span><span class="spot-tag">印度教圣地</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">2</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mount%20Agung%20Bali%20highest%20volcano%20peak%203142m%20clouds%20sunrise&image_size=landscape_4_3" alt="阿贡火山">
+                </div>
+                <div class="spot-body">
+                    <h3>阿贡火山徒步</h3>
+                    <div class="en">Gunung Agung · 需徒步4-6小时</div>
+                    <p>巴厘岛最高峰（3142米），可从母庙附近出发登顶。凌晨出发，上午到达火山口，可俯瞰全岛壮观景色。需体力和装备。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 徒步圣地</span><span class="spot-tag">全岛最高峰</span><span class="spot-tag">火山徒步</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">3</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Klungkung%20royal%20palace%20Bali%20ancient%20court%20justice%20ruins%20historical&image_size=landscape_4_3" alt="克隆孔宫">
+                </div>
+                <div class="spot-body">
+                    <h3>克隆孔皇家宫殿</h3>
+                    <div class="en">Klungkung Palace · 驾车 20分钟</div>
+                    <p>巴厘岛历史上最强大的克隆孔王国首都。保存完好的宫殿遗址，包括著名的克差克（Kecak）壁画和古老的王座大厅。</p>
+                    <div class="spot-tags"><span class="spot-tag">🏛️ 历史遗迹</span><span class="spot-tag">皇家宫殿</span><span class="spot-tag">壁画艺术</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">4</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Bukit%20Jambul%20Bali%20pine%20forest%20park%20viewpoint%20agung%20mountain&image_size=landscape_4_3" alt="金巴兰丘陵">
+                </div>
+                <div class="spot-body">
+                    <h3>金巴兰丘陵松树公园</h3>
+                    <div class="en">Bukit Jambul · 驾车 15分钟</div>
+                    <p>松树林中的观景台，可同时俯瞰阿贡火山和巴厘岛南部海岸。空气清新，是远离人群的小众放松地，适合野餐和摄影。</p>
+                    <div class="spot-tags"><span class="spot-tag">🌲 松树林</span><span class="spot-tag">小众秘境</span><span class="spot-tag">双景观</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">5</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sidemen%20village%20Bali%20rice%20terraces%20Mount%20Agung%20view%20traditional&image_size=landscape_4_3" alt="Sidemen村">
+                </div>
+                <div class="spot-body">
+                    <h3>Sidemen 田园村庄</h3>
+                    <div class="en">Sidemen Village · 驾车 30分钟</div>
+                    <p>巴厘岛最宁静的传统村庄之一，可欣赏壮观的梯田与阿贡火山同框画面。有手工艺品作坊和精品民宿，是体验慢生活的绝佳选择。</p>
+                    <div class="spot-tags"><span class="spot-tag">🏡 传统村庄</span><span class="spot-tag">梯田景观</span><span class="spot-tag">慢生活</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>我们的服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="vacation.html">度假套餐</a></li><li><a href="insurance.html">旅行保险</a></li><li><a href="visa.html">签证服务</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助中心</h5><ul><li><a href="faq.html">常见问题</a></li><li><a href="#">联系我们</a></li><li><a href="privacy.html">隐私政策</a></li><li><a href="terms.html">服务条款</a></li><li><a href="#">退款政策</a></li></ul></div>
+            <div class="foot-sec"><h5>关于我们</h5><ul><li><a href="about.html">公司介绍</a></li><li><a href="#">加入我们</a></li><li><a href="partners.html">合作伙伴</a></li><li><a href="#">新闻动态</a></li><li><a href="#">博客</a></li></ul></div>
+            <div class="foot-sec"><h5>联系我们</h5><ul><li><a href="#">客服热线</a></li><li><a href="#">邮件咨询</a></li><li><a href="#">在线聊天</a></li><li><a href="#">社交媒体</a></li><li><a href="#">办公室地址</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe. 保留所有权利。</div>
+    </footer>
+
+    <script>
+        const hdr = document.getElementById('hdr');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) hdr.classList.add('scrolled');
+            else hdr.classList.remove('scrolled');
+        });
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+                if (en.isIntersecting) en.target.classList.add('on');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+    </script>
+</body>
+</html>
