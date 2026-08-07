@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>圣米歇尔山 Mont-Saint-Michel · 法国 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #002654;
+            --c2: #CE1126;
+            --c3: #f8f4ef;
+            --c4: #c9a961;
+            --c5: #fdfaf5;
+            --c6: #1a1a2e;
+            --c7: #d4a5a5;
+            --c8: #1e3a5f;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Georgia', 'Songti SC', 'Noto Serif SC', serif;
+            background: var(--c3);
+            color: var(--c1);
+            overflow-x: hidden;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+            padding: 20px 48px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(0, 38, 84, 0.35); backdrop-filter: blur(14px);
+            transition: all 0.4s ease;
+        }
+        .header.scrolled { background: rgba(0, 38, 84, 0.95); padding: 12px 48px; }
+        .logo {
+            font-size: 1.35rem; font-weight: 800;
+            background: linear-gradient(135deg, #c9a961, #d4a5a5);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 22px; }
+        .nav a {
+            color: rgba(248,244,239,0.88); text-decoration: none; font-size: 0.88rem;
+            padding: 8px 18px; background: rgba(248,244,239,0.05);
+            border: 1px solid rgba(201,169,97,0.22); border-radius: 22px;
+            backdrop-filter: blur(10px); transition: all 0.3s;
+        }
+        .nav a:hover { background: rgba(201,169,97,0.15); color: #c9a961; border-color: rgba(201,169,97,0.5); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, #c9a961, #d4a5a5); color: var(--c1); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(201,169,97,0.4); }
+        .btn-secondary { background: transparent; color: var(--c3); border: 2px solid var(--c4); }
+        .btn-secondary:hover { background: var(--c4); color: var(--c1); }
+        .back {
+            position: fixed; top: 84px; left: 30px; z-index: 998;
+            padding: 10px 22px; background: rgba(0,38,84,0.65); backdrop-filter: blur(14px);
+            border: 1px solid rgba(201,169,97,0.25); border-radius: 28px;
+            color: var(--c3); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+            transition: all 0.3s;
+        }
+        .back:hover { background: rgba(0,38,84,0.85); border-color: var(--c4); transform: translateX(-5px); }
+
+        .hero {
+            min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(rgba(0,38,84,0.35), rgba(26,26,46,0.75)),
+                        url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mont%20Saint%20Michel%20abbey%20tidal%20island%20Normandy%20France%20sunset%20Gothic%20architecture&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+        }
+        .hero-inner { position: relative; z-index: 2; max-width: 950px; padding: 0 40px; text-align: center; animation: fadeUp 1.2s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 26px; margin-bottom: 22px;
+            background: rgba(201,169,97,0.15); border: 1px solid rgba(201,169,97,0.4);
+            border-radius: 28px; color: var(--c4); font-size: 0.82rem; letter-spacing: 4px;
+        }
+        .hero h1 { font-size: 3.6rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+        .hero h1 .zh { background: linear-gradient(135deg, var(--c3), var(--c4)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero h1 .en { font-size: 1.8rem; font-style: italic; color: rgba(248,244,239,0.65); display: block; margin-top: 8px; font-weight: 400; letter-spacing: 6px; }
+        .hero-desc { font-size: 1rem; color: rgba(248,244,239,0.78); line-height: 2; margin: 18px auto 0; max-width: 650px; }
+        .hero-stats { display: flex; gap: 32px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+        .hero-stat {
+            padding: 14px 28px; background: rgba(26,26,46,0.55); backdrop-filter: blur(10px);
+            border: 1px solid rgba(201,169,97,0.25); border-radius: 14px;
+        }
+        .hero-stat .num { font-size: 1.6rem; font-weight: 800; color: var(--c4); }
+        .hero-stat .lbl { font-size: 0.78rem; color: rgba(248,244,239,0.55); margin-top: 2px; }
+
+        .scroll { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: var(--c4); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 {
+            font-size: 2.4rem; font-weight: 800; margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--c1), var(--c8));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .sec-head p { font-size: 0.9rem; color: var(--c8); }
+
+        .info { background: var(--c3); }
+        .info-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1300px; margin: 0 auto; }
+        .info-card {
+            background: white; border: 1px solid rgba(0,38,84,0.08);
+            border-radius: 18px; padding: 30px 26px; transition: all 0.4s; position: relative; overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,38,84,0.05);
+        }
+        .info-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--c4), var(--c2), transparent); opacity: 0; transition: opacity 0.4s;
+        }
+        .info-card:hover { transform: translateY(-6px); border-color: rgba(0,38,84,0.2); box-shadow: 0 16px 48px rgba(0,38,84,0.1); }
+        .info-card:hover::before { opacity: 1; }
+        .info-ico {
+            width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(30,58,95,0.1), rgba(201,169,97,0.1));
+            border: 1px solid rgba(30,58,95,0.15); border-radius: 16px; font-size: 1.7rem; margin-bottom: 18px;
+        }
+        .info-card h3 { font-size: 1.08rem; color: var(--c1); margin-bottom: 10px; }
+        .info-card p { font-size: 0.84rem; color: var(--c8); line-height: 1.9; }
+        .info-card .meta { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(0,38,84,0.06); }
+        .info-card .meta div { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 6px; }
+        .info-card .meta .k { color: rgba(0,38,84,0.5); }
+        .info-card .meta .v { color: var(--c1); font-weight: 600; }
+
+        .tips-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; max-width: 1300px; margin: 36px auto 0; }
+        .tip-card {
+            padding: 20px 24px; border-radius: 14px; border-left: 4px solid; display: flex; gap: 16px; align-items: flex-start;
+        }
+        .tip-card.warn { background: rgba(201,169,97,0.08); border-color: var(--c4); }
+        .tip-card.ok { background: rgba(30,58,95,0.06); border-color: var(--c8); }
+        .tip-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+        .tip-card h4 { font-size: 0.9rem; color: var(--c1); margin-bottom: 6px; }
+        .tip-card p { font-size: 0.8rem; color: var(--c8); line-height: 1.8; }
+
+        .food { background: white; }
+        .food-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1300px; margin: 0 auto; }
+        .food-card {
+            background: #fff; border: 1px solid rgba(0,38,84,0.06);
+            border-radius: 18px; overflow: hidden; transition: all 0.4s; cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,38,84,0.05);
+        }
+        .food-card:hover { transform: translateY(-8px); border-color: rgba(0,38,84,0.18); box-shadow: 0 20px 56px rgba(0,38,84,0.15); }
+        .food-img { height: 200px; position: relative; overflow: hidden; }
+        .food-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .food-card:hover .food-img img { transform: scale(1.12); }
+        .food-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(26,26,46,0.85)); }
+        .food-body { padding: 20px 22px 24px; }
+        .food-body h3 { font-size: 1.02rem; color: var(--c1); margin-bottom: 6px; }
+        .food-body .en { font-size: 0.74rem; color: rgba(0,38,84,0.4); font-style: italic; margin-bottom: 10px; }
+        .food-body p { font-size: 0.8rem; color: var(--c8); line-height: 1.8; margin-bottom: 12px; }
+        .food-price { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid rgba(0,38,84,0.06); }
+        .food-price .p { color: var(--c2); font-weight: 800; font-size: 1.05rem; }
+        .food-price .r { color: var(--c4); font-size: 0.78rem; }
+
+        .scenery { background: var(--c3); }
+        .scenery-masonry {
+            display: grid; grid-template-columns: repeat(4,1fr); grid-auto-rows: 200px; gap: 16px; max-width: 1400px; margin: 0 auto;
+        }
+        .s-item { position: relative; overflow: hidden; border-radius: 14px; cursor: pointer; transition: all 0.4s; }
+        .s-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
+        .s-item:hover { z-index: 2; transform: scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+        .s-item:hover img { transform: scale(1.08); }
+        .s-item::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(26,26,46,0.92));
+            opacity: 0.8; transition: opacity 0.4s;
+        }
+        .s-item:hover::after { opacity: 0.95; }
+        .s-cap {
+            position: absolute; bottom: 14px; left: 18px; right: 18px; z-index: 2;
+            transform: translateY(8px); opacity: 0.7; transition: all 0.4s;
+        }
+        .s-item:hover .s-cap { transform: translateY(0); opacity: 1; }
+        .s-cap h4 { font-size: 0.92rem; color: var(--c4); margin-bottom: 2px; }
+        .s-cap p { font-size: 0.74rem; color: rgba(248,244,239,0.75); }
+        .s-tall { grid-row: span 2; }
+        .s-wide { grid-column: span 2; }
+
+        .spots { background: white; }
+        .spots-list { display: flex; flex-direction: column; gap: 22px; max-width: 1100px; margin: 0 auto; }
+        .spot-card {
+            display: grid; grid-template-columns: 340px 1fr; gap: 0;
+            background: #fdfaf5; border: 1px solid rgba(0,38,84,0.06);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s;
+            box-shadow: 0 4px 20px rgba(0,38,84,0.05);
+        }
+        .spot-card:hover { border-color: rgba(0,38,84,0.18); transform: translateX(8px); box-shadow: -12px 12px 48px rgba(0,38,84,0.1); }
+        .spot-img { position: relative; min-height: 240px; }
+        .spot-img img { width: 100%; height: 100%; object-fit: cover; }
+        .spot-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, transparent, rgba(26,26,46,0.5)); }
+        .spot-num {
+            position: absolute; top: 16px; left: 16px; z-index: 2;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--c1), var(--c4));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; font-weight: 800; color: var(--c3);
+        }
+        .spot-body { padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; }
+        .spot-body h3 { font-size: 1.25rem; color: var(--c1); margin-bottom: 6px; }
+        .spot-body .en { font-size: 0.78rem; color: rgba(0,38,84,0.4); font-style: italic; margin-bottom: 14px; }
+        .spot-body p { font-size: 0.85rem; color: var(--c8); line-height: 1.9; margin-bottom: 16px; }
+        .spot-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .spot-tag {
+            padding: 5px 14px; background: rgba(30,58,95,0.07); border: 1px solid rgba(30,58,95,0.12);
+            border-radius: 16px; font-size: 0.72rem; color: var(--c8);
+        }
+        .spot-tag.hot { background: rgba(206,17,38,0.08); border-color: rgba(206,17,38,0.2); color: var(--c2); }
+        .spot-tag.gold { background: rgba(201,169,97,0.1); border-color: rgba(201,169,97,0.25); color: var(--c4); }
+
+        .foot { padding: 50px 56px 36px; background: var(--c6); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 28px; }
+        .foot-sec h5 { color: var(--c3); margin-bottom: 14px; font-size: 0.9rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 8px; }
+        .foot-sec a { color: rgba(248,244,239,0.5); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c4); }
+        .foot-bot { max-width: 1200px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(201,169,97,0.15); text-align: center; font-size: 0.78rem; color: rgba(248,244,239,0.4); }
+
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero h1 .en { font-size: 1.1rem; }
+            .info-grid, .food-grid { grid-template-columns: repeat(2,1fr); }
+            .scenery-masonry { grid-template-columns: repeat(2,1fr); grid-auto-rows: 180px; }
+            .s-wide { grid-column: span 2; }
+            .spot-card { grid-template-columns: 1fr; }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .section { padding: 70px 28px; }
+            .tips-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .food-grid { grid-template-columns: 1fr; }
+            .scenery-masonry { grid-template-columns: 1fr; }
+            .s-wide, .s-tall { grid-column: span 1; grid-row: span 1; }
+            .hero-stats { gap: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe · 法国</div>
+        <nav><ul class="nav">
+            <li><a href="#info">游玩信息</a></li>
+            <li><a href="#food">美食</a></li>
+            <li><a href="#scenery">风景画廊</a></li>
+            <li><a href="#spots">打卡圣地</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="france.html" class="back">← 返回法国</a>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-tag">UNESCO · WORLD HERITAGE</div>
+            <h1><span class="zh">圣米歇尔山</span><span class="en">MONT-SAINT-MICHEL · TIDAL ABBEY</span></h1>
+            <p class="hero-desc">法国诺曼底的潮汐孤岛，自 8 世纪本笃会修道院建立以来便是西方基督徒的朝圣之地。哥特式尖塔直插云霄，潮起为岛、潮落为陆的奇景令世人惊叹，被誉为"西方奇迹"。</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="num">1,000+</div><div class="lbl">年历史</div></div>
+                <div class="hero-stat"><div class="num">92m</div><div class="lbl">海拔高度</div></div>
+                <div class="hero-stat"><div class="num">15m</div><div class="lbl">潮汐落差</div></div>
+                <div class="hero-stat"><div class="num">1979</div><div class="lbl">列入世遗</div></div>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <section class="section info" id="info">
+        <div class="sec-head sa">
+            <h2>游玩信息</h2>
+            <p>潮汐攻略 · 交通到达 · 最佳时节，深度体验诺曼底圣山</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card sa">
+                <div class="info-ico">🚆</div>
+                <h3>交通与到达</h3>
+                <p>从巴黎蒙帕纳斯车站乘 TGV 高铁至雷恩（Rennes）约 1.5 小时，再换乘大巴直达圣米歇尔山。自驾是最灵活方式，从巴黎出发约 4 小时，山下有免费停车场，再乘摆渡车（Passeur）或步行约 40 分钟到达山门。</p>
+                <div class="meta">
+                    <div><span class="k">TGV 高铁</span><span class="v">巴黎 → 雷恩 1.5h</span></div>
+                    <div><span class="k">大巴接驳</span><span class="v">雷恩 → 圣山 1.5h</span></div>
+                    <div><span class="k">自驾距离</span><span class="v">巴黎 360km 约 4h</span></div>
+                    <div><span class="k">摆渡车</span><span class="v">免费，约 12 分钟</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">🎫</div>
+                <h3>门票与开放时间</h3>
+                <p>修道院（Abbaye）门票 €11，18-25 岁欧盟青年免费，每月第一个周日免费开放。开放时间 5-8 月 9:00-19:00，9-4 月 9:30-18:00，1/1、5/1、12/25 闭馆。古城墙与街道全天开放，无需门票。</p>
+                <div class="meta">
+                    <div><span class="k">修道院门票</span><span class="v">€11 / 成人</span></div>
+                    <div><span class="k">欧盟青年</span><span class="v">免费</span></div>
+                    <div><span class="k">夏季开放</span><span class="v">9:00 - 19:00</span></div>
+                    <div><span class="k">语音导览</span><span class="v">€3 含中文</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">📅</div>
+                <h3>最佳游玩时节</h3>
+                <p>春季（4-6月）和秋季（9-10月）气候温和游客较少，是最佳时节。夏季（7-8月）游客爆满需排队，但活动丰富。冬季（11-3月）寒冷但可观赏壮观潮汐大潮（春季潮 Equinox 期间潮差可达 15 米）。</p>
+                <div class="meta">
+                    <div><span class="k">春季</span><span class="v">4-6月 12-20°C</span></div>
+                    <div><span class="k">夏季</span><span class="v">7-8月 18-25°C</span></div>
+                    <div><span class="k">秋季</span><span class="v">9-10月 13-19°C</span></div>
+                    <div><span class="k">大潮日</span><span class="v">春秋分前后最佳</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-card warn sa"><div class="tip-icon">⚠️</div><div><h4>重要注意事项</h4><p>潮汐变化剧烈，切勿独自徒步穿越海湾，淤泥和涨潮极其危险，每年都有游客被困。务必跟随持证向导（Guide des traversées à pied）。古城内街道狭窄陡峭，穿防滑鞋。夏季人潮汹涌，建议清晨 8 点前或傍晚抵达。修道院登顶需爬 350 级台阶。</p></div></div>
+            <div class="tip-card ok sa"><div class="tip-icon">📷</div><div><h4>摄影师小贴士</h4><p>西眺台是拍摄修道院全景的黄金机位，日落金光打在尖塔上震撼人心；从对岸 Tombelaine 岛可拍出"海上孤山"的震撼构图；夜晚修道院灯光亮起，倒映在湿沙滩上如梦似幻；大潮日记录"潮水包围圣山"的瞬间是经典之作；长焦镜头可压缩尖塔与城墙的层次感。</p></div></div>
+        </div>
+    </section>
+
+    <section class="section food" id="food">
+        <div class="sec-head sa">
+            <h2>诺曼底地道美食</h2>
+            <p>潮汐之畔的诺曼底风味，8 道必尝招牌</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mere%20Poulard%20omelette%20fluffy%20Normandy%20France%20traditional%20egg%20dish&image_size=square" alt="Mere Poulard Omelette">
+                </div>
+                <div class="food-body">
+                    <h3>La Mère Poulard 欧姆蛋</h3>
+                    <div class="en">Mère Poulard Omelette</div>
+                    <p>圣米歇尔山招牌传奇，由 19 世纪的 Anne Poulard 创制。以铜锅长时间搅打蛋液，在柴火上烤出云朵般蓬松的质感，金黄外壳下是颤动的嫩滑内里。百年老店至今门庭若市。</p>
+                    <div class="food-price"><span class="p">€28-38</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Normandy%20cider%20apple%20wine%20bottle%20glass%20golden%20French%20traditional&image_size=square" alt="Normandy Cider">
+                </div>
+                <div class="food-body">
+                    <h3>诺曼底苹果酒</h3>
+                    <div class="en">Cidre Normand</div>
+                    <p>诺曼底标志性饮品，以本地苹果发酵而成，口感微甜起泡，酒精度仅 4-5%。分为 Brut（干型）和 Doux（甜型），搭配咸味煎饼和海鲜最为相宜，是圣山餐桌上的必备佐餐饮品。</p>
+                    <div class="food-price"><span class="p">€6-12/瓶</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Camembert%20Normandy%20cheese%20creamy%20soft%20brie%20French%20rustic%20board&image_size=square" alt="Camembert">
+                </div>
+                <div class="food-body">
+                    <h3>Camembert 奶酪</h3>
+                    <div class="en">Camembert de Normandie</div>
+                    <p>法国最著名的软质奶酪，原产于诺曼底 Camembert 村庄。以生牛奶制成，外层白色绒毛，内里金黄软糯，奶香浓郁略带泥土气息。AOP 认证原产地，是法式餐桌的灵魂主角。</p>
+                    <div class="food-price"><span class="p">€8-15</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Normandy%20blue%20lobster%20Homard%20Bleu%20gourmet%20French%20seafood%20plate&image_size=square" alt="Normandy Blue Lobster">
+                </div>
+                <div class="food-body">
+                    <h3>诺曼底蓝龙虾</h3>
+                    <div class="en">Homard Bleu de Normandie</div>
+                    <p>珍贵的欧洲蓝龙虾，外壳呈深蓝色，肉质紧实鲜甜。诺曼底海岸是主要产地，圣米歇尔山周边餐厅以水煮或烤制呈现，搭配熔化的黄油和海边香草，是奢华的味觉享受。</p>
+                    <div class="food-price"><span class="p">€45-80</span><span class="r">⭐ 4.9 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Normandy%20apple%20tart%20Tarte%20aux%20Pommes%20French%20dessert%20caramelized&image_size=square" alt="Normandy Apple Tart">
+                </div>
+                <div class="food-body">
+                    <h3>诺曼底苹果挞</h3>
+                    <div class="en">Tarte aux Pommes Normande</div>
+                    <p>诺曼底经典甜点，以本地苹果切片铺于酥皮上，撒上肉桂糖粉烤制。有些版本会加入卡仕达酱或 Calvados 苹果白兰地提香，温热食用最为香醇，是法国乡村风味的代表。</p>
+                    <div class="food-price"><span class="p">€7-11</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=salted%20butter%20caramel%20French%20candy%20golden%20Normandy%20confection&image_size=square" alt="Salted Butter Caramel">
+                </div>
+                <div class="food-body">
+                    <h3>咸黄油焦糖</h3>
+                    <div class="en">Caramel au Beurre Salé</div>
+                    <p>布列塔尼与诺曼底交界的传奇甜点，以咸黄油熬制焦糖，咸甜交织，口感丝滑。可直接涂抹面包，或制成糖果、冰淇淋。Henri Le Roux 是著名品牌，被誉为"黑色黄金"。</p>
+                    <div class="food-price"><span class="p">€6-14</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Normandy%20oysters%20seafood%20platter%20fresh%20oysters%20lemon%20ice%20French&image_size=square" alt="Oysters Seafood Platter">
+                </div>
+                <div class="food-body">
+                    <h3>生蚝海鲜拼盘</h3>
+                    <div class="en">Plateau de Fruits de Mer</div>
+                    <p>诺曼底海岸盛产生蚝、青口、海螺和虾蟹。豪华海鲜拼盘以冰块铺底，堆叠各种新鲜海产，搭配柠檬、鸡尾酒酱和红酒醋。圣米歇尔山附近 Cancale 渔港的生蚝被誉为全法最佳。</p>
+                    <div class="food-price"><span class="p">€35-65</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Calvados%20apple%20brandy%20Normandy%20French%20spirit%20glass%20bottle%20amber&image_size=square" alt="Calvados">
+                </div>
+                <div class="food-body">
+                    <h3>诺曼底卡巴度斯酒</h3>
+                    <div class="en">Calvados Apple Brandy</div>
+                    <p>诺曼底特产的苹果白兰地，以发酵苹果酒蒸馏后在橡木桶中陈酿至少 2 年。琥珀色泽，带有苹果、香草和橡木的复合香气。法式大餐中常作餐后酒（Trou Normand），解腻助消化。</p>
+                    <div class="food-price"><span class="p">€8-18/杯</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section scenery" id="scenery">
+        <div class="sec-head sa">
+            <h2>风景画廊</h2>
+            <p>用镜头捕捉圣米歇尔山的潮汐与圣光</p>
+        </div>
+        <div class="scenery-masonry">
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mont%20Saint%20Michel%20panorama%20tidal%20island%20Normandy%20France%20aerial%20view%20abbey&image_size=portrait_4_3" alt="Panorama">
+                <div class="s-cap"><h4>🏰 圣米歇尔山全景</h4><p>西方奇迹的孤岛剪影</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mont%20Saint%20Michel%20abbey%20church%20Gothic%20interior%20vault%20Romanesque%20nave&image_size=square_hd" alt="Abbey Church">
+                <div class="s-cap"><h4>⛪ 修道院教堂</h4><p>罗马式与哥特式交融</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mont%20Saint%20Michel%20bay%20tidal%20low%20tide%20sand%20reflection%20sunset%20Normandy&image_size=landscape_16_9" alt="Tidal Bay">
+                <div class="s-cap"><h4>🌊 潮汐景观</h4><p>欧洲最大潮差之一</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mont%20Saint%20Michel%20ancient%20ramparts%20city%20walls%20medieval%20fortress%20stone&image_size=square_hd" alt="Ramparts">
+                <div class="s-cap"><h4>🛡️ 古城墙</h4><p>中世纪军事堡垒</p></div>
+            </div>
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mont%20Saint%20Michel%20abbey%20cloister%20Gothic%20columns%20garden%20medieval&image_size=portrait_4_3" alt="Cloister">
+                <div class="s-cap"><h4>🌿 修道院回廊</h4><p>中世纪修士的花园</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mont%20Saint%20Michel%20west%20terrace%20view%20abbey%20spire%20golden%20hour%20panorama&image_size=landscape_16_9" alt="West Terrace">
+                <div class="s-cap"><h4>🌅 西眺台</h4><p>观赏日落的最佳平台</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mont%20Saint%20Michel%20bay%20sunset%20golden%20sky%20silhouette%20abbey%20reflection&image_size=square_hd" alt="Bay Sunset">
+                <div class="s-cap"><h4>🌇 海湾日落</h4><p>金色圣山的绝美瞬间</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mont%20Saint%20Michel%20night%20illumination%20lights%20dark%20sky%20abbey%20glowing&image_size=square_hd" alt="Night Illumination">
+                <div class="s-cap"><h4>🌃 夜景灯光</h4><p>夜空中的圣境之光</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section spots" id="spots">
+        <div class="sec-head sa">
+            <h2>圣米歇尔山打卡圣地</h2>
+            <p>必访 5 处顶级景点，深度探索潮汐圣山</p>
+        </div>
+        <div class="spots-list">
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">1</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mont%20Saint%20Michel%20abbey%20church%20facade%20Gothic%20Romanesque%20spire%20statue%20Archangel&image_size=landscape_4_3" alt="Abbey Church">
+                </div>
+                <div class="spot-body">
+                    <h3>修道院教堂</h3>
+                    <div class="en">Abbey Church · 罗马式与哥特式建筑瑰宝</div>
+                    <p>圣米歇尔山的核心建筑，始建于 11 世纪，融合罗马式与哥特式风格。教堂高踞山顶 80 米，尖塔顶端矗立着大天使米歇尔的镀金铜像。中殿以罗马式拱券为主，唱诗班部分则在 15 世纪以火焰哥特式重建，是中世纪建筑演变的活教材。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 必访之首</span><span class="spot-tag">哥特尖塔</span><span class="spot-tag gold">大天使米歇尔</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">2</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mont%20Saint%20Michel%20cloister%20garden%20Gothic%20arches%20medieval%20monastery%20columns&image_size=landscape_4_3" alt="Cloister">
+                </div>
+                <div class="spot-body">
+                    <h3>修道院回廊</h3>
+                    <div class="en">The Cloister · 中世纪空中花园</div>
+                    <p>建于 13 世纪初的奇迹楼（Merveille）二层，是欧洲最独特的回廊之一。双列拱廊以大理石雕成，每根柱子的雕花各不相同。回廊建于悬崖之上，仿佛悬浮空中，是中世纪修士沉思冥想的圣地，阳光透过拱廊洒下的光影令人屏息。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 空中回廊</span><span class="spot-tag">13 世纪</span><span class="spot-tag gold">大理石雕花</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">3</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mont%20Saint%20Michel%20west%20terrace%20observation%20deck%20abbey%20spire%20view%20bay&image_size=landscape_4_3" alt="West Terrace">
+                </div>
+                <div class="spot-body">
+                    <h3>西眺台</h3>
+                    <div class="en">West Terrace · 俯瞰海湾的最佳观景台</div>
+                    <p>位于修道院西侧的露天平台，是观赏圣米歇尔山湾全景的最佳位置。从这里可远眺康卡勒湾、Tombelaine 岛和诺曼底海岸线。日落时分，金光洒在海湾沙滩上，修道院尖塔的剪影如同剪贴画，是摄影师趋之若鹜的经典机位。</p>
+                    <div class="spot-tags"><span class="spot-tag">🌅 日落机位</span><span class="spot-tag">360° 全景</span><span class="spot-tag gold">观海湾</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">4</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mont%20Saint%20Michel%20ramparts%20fortifications%20medieval%20walls%20towers%20defensive&image_size=landscape_4_3" alt="Ramparts">
+                </div>
+                <div class="spot-body">
+                    <h3>古城墙与堡垒</h3>
+                    <div class="en">Ramparts & Fortifications · 百年战争的守护者</div>
+                    <p>环绕小山的 14-15 世纪军事防御工事，由城墙、塔楼和门楼组成，全长约 900 米。在百年战争期间成功抵御英军多次围攻，成为法国西北部唯一未被英军占领的据点。城墙步道可步行环绕一周，沿途可俯瞰海湾和城镇。</p>
+                    <div class="spot-tags"><span class="spot-tag">🛡️ 百年战争</span><span class="spot-tag">900m 城墙</span><span class="spot-tag">军事遗产</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">5</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mont%20Saint%20Michel%20bay%20crossing%20pilgrims%20hiking%20low%20tide%20quicksand%20guide&image_size=landscape_4_3" alt="Bay Crossing">
+                </div>
+                <div class="spot-body">
+                    <h3>海湾潮汐徒步</h3>
+                    <div class="en">Bay Crossing · 朝圣者的千年之路</div>
+                    <p>跟随持证向导穿越圣米歇尔山湾，是体验潮汐奇观最震撼的方式。退潮时裸露的沙滩延伸数公里，途中可见流沙区和涨潮时海水以"马奔跑的速度"追来的奇景。这条朝圣之路自中世纪延续至今，全程约 6 公里，是冒险与精神洗礼的双重体验。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 朝圣之路</span><span class="spot-tag">6km 徒步</span><span class="spot-tag gold">需向导陪同</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>我们的服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="vacation.html">度假套餐</a></li><li><a href="insurance.html">旅行保险</a></li><li><a href="visa.html">签证服务</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助中心</h5><ul><li><a href="faq.html">常见问题</a></li><li><a href="#">联系我们</a></li><li><a href="privacy.html">隐私政策</a></li><li><a href="terms.html">服务条款</a></li><li><a href="#">退款政策</a></li></ul></div>
+            <div class="foot-sec"><h5>关于我们</h5><ul><li><a href="about.html">公司介绍</a></li><li><a href="#">加入我们</a></li><li><a href="partners.html">合作伙伴</a></li><li><a href="#">新闻动态</a></li><li><a href="#">博客</a></li></ul></div>
+            <div class="foot-sec"><h5>联系我们</h5><ul><li><a href="#">客服热线</a></li><li><a href="#">邮件咨询</a></li><li><a href="#">在线聊天</a></li><li><a href="#">社交媒体</a></li><li><a href="#">办公室地址</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe. 保留所有权利。 | 法国 · 圣米歇尔山</div>
+    </footer>
+
+    <script>
+        const hdr = document.getElementById('hdr');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) hdr.classList.add('scrolled');
+            else hdr.classList.remove('scrolled');
+        });
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+                if (en.isIntersecting) en.target.classList.add('on');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+    </script>
+</body>
+</html>

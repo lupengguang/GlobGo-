@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首都领地 ACT · 澳大利亚 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #1B2A4A; /* 深海军蓝 */
+            --c2: #C9A84C; /* 国会金 */
+            --c3: #F5F0E6; /* 象牙白 */
+            --c4: #0F1829; /* 深蓝夜 */
+            --c5: #0A0F1C; /* 暗夜 */
+            --c6: #4A5A7A; /* 钢蓝 */
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Georgia', 'Noto Serif SC', serif;
+            background: var(--c5);
+            color: var(--c3);
+            overflow-x: hidden;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+            padding: 18px 48px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(10, 15, 28, 0.5); backdrop-filter: blur(14px);
+            transition: all 0.4s ease;
+        }
+        .header.scrolled { background: rgba(10, 15, 28, 0.95); padding: 12px 48px; }
+        .logo {
+            font-size: 1.35rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--c2), var(--c3));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 22px; }
+        .nav a {
+            color: rgba(245,240,230,0.85); text-decoration: none; font-size: 0.88rem;
+            padding: 8px 18px; background: rgba(201,168,76,0.05);
+            border: 1px solid rgba(201,168,76,0.22); border-radius: 22px;
+            backdrop-filter: blur(10px); transition: all 0.3s;
+        }
+        .nav a:hover { background: rgba(201,168,76,0.15); color: var(--c2); border-color: rgba(201,168,76,0.45); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, var(--c1), var(--c2)); color: var(--c3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(27,42,74,0.4); }
+        .btn-secondary { background: transparent; color: var(--c3); border: 2px solid var(--c2); }
+        .btn-secondary:hover { background: var(--c2); color: var(--c5); }
+        .back {
+            position: fixed; top: 84px; left: 30px; z-index: 998;
+            padding: 10px 22px; background: rgba(10,15,28,0.65); backdrop-filter: blur(14px);
+            border: 1px solid rgba(201,168,76,0.22); border-radius: 28px;
+            color: var(--c3); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+            transition: all 0.3s;
+        }
+        .back:hover { background: rgba(27,42,74,0.25); border-color: var(--c2); transform: translateX(-5px); }
+
+        .hero {
+            min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(rgba(10,15,28,0.4), rgba(10,15,28,0.85)),
+                        url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Parliament%20House%20Canberra%20Australia%20aerial%20view%20sunset%20Lake%20Burley%20Griffin&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+        }
+        .hero-inner { position: relative; z-index: 2; max-width: 900px; padding: 0 40px; text-align: center; animation: fadeUp 1.2s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 26px; margin-bottom: 22px;
+            background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.35);
+            border-radius: 28px; color: var(--c2); font-size: 0.82rem; letter-spacing: 4px;
+        }
+        .hero h1 { font-size: 3.6rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+        .hero h1 .zh { background: linear-gradient(135deg, var(--c3), var(--c2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero h1 .en { font-size: 1.8rem; font-style: italic; color: rgba(245,240,230,0.6); display: block; margin-top: 8px; font-weight: 400; letter-spacing: 6px; }
+        .hero-desc { font-size: 1rem; color: rgba(245,240,230,0.7); line-height: 2; margin: 18px auto 0; max-width: 650px; }
+        .hero-stats { display: flex; gap: 36px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+        .hero-stat {
+            padding: 14px 28px; background: rgba(10,15,28,0.55); backdrop-filter: blur(10px);
+            border: 1px solid rgba(201,168,76,0.22); border-radius: 14px;
+        }
+        .hero-stat .num { font-size: 1.6rem; font-weight: 800; color: var(--c2); }
+        .hero-stat .lbl { font-size: 0.78rem; color: rgba(245,240,230,0.5); margin-top: 2px; }
+
+        .scroll { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: var(--c2); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 {
+            font-size: 2.4rem; font-weight: 800; margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--c2), var(--c3));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .sec-head p { font-size: 0.9rem; color: rgba(245,240,230,0.55); }
+
+        .info { background: linear-gradient(180deg, var(--c4) 0%, var(--c5) 100%); }
+        .info-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1300px; margin: 0 auto; }
+        .info-card {
+            background: rgba(245,240,230,0.03); border: 1px solid rgba(201,168,76,0.12);
+            border-radius: 18px; padding: 30px 26px; transition: all 0.4s; position: relative; overflow: hidden;
+        }
+        .info-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--c2), var(--c3), transparent); opacity: 0; transition: opacity 0.4s;
+        }
+        .info-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,0.32); box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
+        .info-card:hover::before { opacity: 1; }
+        .info-ico {
+            width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(27,42,74,0.15));
+            border: 1px solid rgba(201,168,76,0.22); border-radius: 16px; font-size: 1.7rem; margin-bottom: 18px;
+        }
+        .info-card h3 { font-size: 1.08rem; color: var(--c2); margin-bottom: 10px; }
+        .info-card p { font-size: 0.84rem; color: rgba(245,240,230,0.65); line-height: 1.9; }
+        .info-card .meta { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(201,168,76,0.08); }
+        .info-card .meta div { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 6px; }
+        .info-card .meta .k { color: rgba(245,240,230,0.45); }
+        .info-card .meta .v { color: rgba(245,240,230,0.8); font-weight: 600; }
+
+        .tips-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; max-width: 1300px; margin: 36px auto 0; }
+        .tip-card {
+            padding: 20px 24px; border-radius: 14px; border-left: 4px solid; display: flex; gap: 16px; align-items: flex-start;
+        }
+        .tip-card.warn { background: rgba(201,168,76,0.08); border-color: var(--c2); }
+        .tip-card.ok { background: rgba(27,42,74,0.15); border-color: var(--c6); }
+        .tip-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+        .tip-card h4 { font-size: 0.9rem; color: var(--c2); margin-bottom: 6px; }
+        .tip-card p { font-size: 0.8rem; color: rgba(245,240,230,0.62); line-height: 1.8; }
+
+        .food { background: var(--c5); }
+        .food-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1300px; margin: 0 auto; }
+        .food-card {
+            background: rgba(245,240,230,0.03); border: 1px solid rgba(201,168,76,0.1);
+            border-radius: 18px; overflow: hidden; transition: all 0.4s; cursor: pointer;
+        }
+        .food-card:hover { transform: translateY(-8px); border-color: rgba(201,168,76,0.35); box-shadow: 0 20px 56px rgba(0,0,0,0.35); }
+        .food-img { height: 200px; position: relative; overflow: hidden; }
+        .food-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .food-card:hover .food-img img { transform: scale(1.12); }
+        .food-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(10,15,28,0.9)); }
+        .food-body { padding: 20px 22px 24px; }
+        .food-body h3 { font-size: 1.02rem; color: var(--c2); margin-bottom: 6px; }
+        .food-body .en { font-size: 0.74rem; color: rgba(245,240,230,0.4); font-style: italic; margin-bottom: 10px; }
+        .food-body p { font-size: 0.8rem; color: rgba(245,240,230,0.62); line-height: 1.8; margin-bottom: 12px; }
+        .food-price { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid rgba(201,168,76,0.08); }
+        .food-price .p { color: var(--c2); font-weight: 800; font-size: 1.05rem; }
+        .food-price .r { color: var(--c1); font-size: 0.78rem; }
+
+        .scenery { background: linear-gradient(180deg, var(--c5) 0%, var(--c4) 100%); }
+        .scenery-masonry {
+            display: grid; grid-template-columns: repeat(4,1fr); grid-auto-rows: 200px; gap: 16px; max-width: 1400px; margin: 0 auto;
+        }
+        .s-item { position: relative; overflow: hidden; border-radius: 14px; cursor: pointer; transition: all 0.4s; }
+        .s-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
+        .s-item:hover { z-index: 2; transform: scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+        .s-item:hover img { transform: scale(1.08); }
+        .s-item::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(10,15,28,0.92));
+            opacity: 0.8; transition: opacity 0.4s;
+        }
+        .s-item:hover::after { opacity: 0.95; }
+        .s-cap {
+            position: absolute; bottom: 14px; left: 18px; right: 18px; z-index: 2;
+            transform: translateY(8px); opacity: 0.7; transition: all 0.4s;
+        }
+        .s-item:hover .s-cap { transform: translateY(0); opacity: 1; }
+        .s-cap h4 { font-size: 0.92rem; color: var(--c2); margin-bottom: 2px; }
+        .s-cap p { font-size: 0.74rem; color: rgba(245,240,230,0.65); }
+        .s-tall { grid-row: span 2; }
+        .s-wide { grid-column: span 2; }
+
+        .spots { background: var(--c5); }
+        .spots-list { display: flex; flex-direction: column; gap: 22px; max-width: 1100px; margin: 0 auto; }
+        .spot-card {
+            display: grid; grid-template-columns: 340px 1fr; gap: 0;
+            background: rgba(245,240,230,0.03); border: 1px solid rgba(201,168,76,0.1);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s;
+        }
+        .spot-card:hover { border-color: rgba(201,168,76,0.35); transform: translateX(8px); box-shadow: -12px 12px 48px rgba(0,0,0,0.3); }
+        .spot-img { position: relative; min-height: 240px; }
+        .spot-img img { width: 100%; height: 100%; object-fit: cover; }
+        .spot-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, transparent, rgba(10,15,28,0.6)); }
+        .spot-num {
+            position: absolute; top: 16px; left: 16px; z-index: 2;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; font-weight: 800; color: var(--c3);
+        }
+        .spot-body { padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; }
+        .spot-body h3 { font-size: 1.25rem; color: var(--c2); margin-bottom: 6px; }
+        .spot-body .en { font-size: 0.78rem; color: rgba(245,240,230,0.4); font-style: italic; margin-bottom: 14px; }
+        .spot-body p { font-size: 0.85rem; color: rgba(245,240,230,0.63); line-height: 1.9; margin-bottom: 16px; }
+        .spot-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .spot-tag {
+            padding: 5px 14px; background: rgba(201,168,76,0.07); border: 1px solid rgba(201,168,76,0.15);
+            border-radius: 16px; font-size: 0.72rem; color: rgba(201,168,76,0.85);
+        }
+        .spot-tag.hot { background: rgba(27,42,74,0.15); border-color: rgba(27,42,74,0.3); color: var(--c2); }
+
+        .foot { padding: 50px 56px 36px; border-top: 1px solid rgba(201,168,76,0.08); background: var(--c4); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 28px; }
+        .foot-sec h5 { color: var(--c2); margin-bottom: 14px; font-size: 0.9rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 8px; }
+        .foot-sec a { color: rgba(245,240,230,0.5); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c2); }
+        .foot-bot { max-width: 1200px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(245,240,230,0.06); text-align: center; font-size: 0.78rem; color: rgba(245,240,230,0.3); }
+
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero h1 .en { font-size: 1.1rem; }
+            .info-grid, .food-grid { grid-template-columns: repeat(2,1fr); }
+            .scenery-masonry { grid-template-columns: repeat(2,1fr); grid-auto-rows: 180px; }
+            .s-wide { grid-column: span 2; }
+            .spot-card { grid-template-columns: 1fr; }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .section { padding: 70px 28px; }
+            .tips-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .food-grid { grid-template-columns: 1fr; }
+            .scenery-masonry { grid-template-columns: 1fr; }
+            .s-wide, .s-tall { grid-column: span 1; grid-row: span 1; }
+            .hero-stats { gap: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe · 澳大利亚</div>
+        <nav><ul class="nav">
+            <li><a href="#info">游玩信息</a></li>
+            <li><a href="#food">美食</a></li>
+            <li><a href="#scenery">风景画廊</a></li>
+            <li><a href="#spots">打卡圣地</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="australia.html" class="back">← 返回澳大利亚</a>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-tag">ACT · AUSTRALIA</div>
+            <h1><span class="zh">首都领地</span><span class="en">AUSTRALIAN CAPITAL TERRITORY</span></h1>
+            <p class="hero-desc">澳洲政治的心脏，堪培拉的国家级博物馆与艺术馆群。从国会大厦的庄严到国家画廊的璀璨，从战争纪念馆的肃穆到 Burley Griffin 湖的宁静，首都领地汇聚了澳洲最精华的文化与历史。</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="num">2,358</div><div class="lbl">面积(km²)</div></div>
+                <div class="hero-stat"><div class="num">堪培拉</div><div class="lbl">首府城市</div></div>
+                <div class="hero-stat"><div class="num">1913</div><div class="lbl">建国年份</div></div>
+                <div class="hero-stat"><div class="num">UNESCO</div><div class="lbl">5 项遗产</div></div>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <section class="section info" id="info">
+        <div class="sec-head sa">
+            <h2>游玩信息</h2>
+            <p>交通住宿 · 最佳时节 · 实用攻略，让你不虚此行</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card sa">
+                <div class="info-ico">✈️</div>
+                <h3>交通与到达</h3>
+                <p>堪培拉国际机场（CBR）是首都领地门户。市区有完善的 ACTION 公交系统，购买 MyWay 卡享优惠。主要景点集中在 Parliamentary Triangle，可步行或乘免费观光巴士。自驾是最便捷方式。</p>
+                <div class="meta">
+                    <div><span class="k">主要机场</span><span class="v">CBR 堪培拉</span></div>
+                    <div><span class="k">CBR到市区</span><span class="v">约 8 km</span></div>
+                    <div><span class="k">公交系统</span><span class="v">ACTION MyWay</span></div>
+                    <div><span class="k">租车费用</span><span class="v">AUD 70-130/天</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">🏨</div>
+                <h3>住宿推荐</h3>
+                <p>堪培拉住宿以商务酒店和精品公寓为主。推荐：Civic 区市中心酒店、Manuka 精品客栈、Kingston 湖畔公寓。主要景点附近的 Yarralumla 和 Parkes 区有高端酒店选择。</p>
+                <div class="meta">
+                    <div><span class="k">Civic五星</span><span class="v">AUD 220-450/晚</span></div>
+                    <div><span class="k">精品公寓</span><span class="v">AUD 150-320/晚</span></div>
+                    <div><span class="k">Yarralumla</span><span class="v">AUD 280-550/晚</span></div>
+                    <div><span class="k">青旅床位</span><span class="v">AUD 25-50/晚</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">📅</div>
+                <h3>最佳游玩时节</h3>
+                <p>秋季（3-5月）和春季（9-11月）是堪培拉最佳季节，气候温和宜人。夏季（12-2月）炎热干燥，适合湖边活动。冬季（6-8月）较冷，但郁金香节（9月）和圣诞老人导览别有风情。</p>
+                <div class="meta">
+                    <div><span class="k">春季</span><span class="v">9月-11月 花季</span></div>
+                    <div><span class="k">夏季</span><span class="v">12月-2月 湖边</span></div>
+                    <div><span class="k">秋季</span><span class="v">3月-5月 温和</span></div>
+                    <div><span class="k">冬季</span><span class="v">6月-8月 圣诞</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-card warn sa"><div class="tip-icon">⚠️</div><div><h4>重要注意事项</h4><p>堪培拉夏季紫外线较强，注意防晒。国会大厦、国家画廊等联邦建筑需要安全检查。部分景点周一闭馆。自驾注意单行道和环路规则。国家植物园周末有免费导览。</p></div></div>
+            <div class="tip-card ok sa"><div class="tip-icon">💡</div><div><h4>摄影师小贴士</h4><p>国会大厦的屋顶观景台可俯瞰整个城市；Burley Griffin 湖的倒影在清晨最美；国家画廊的雕塑花园光影迷人；战争纪念馆的光影秀（Sound & Light Show）是必拍项目；Black Mountain 电讯塔登顶可拍全城。</p></div></div>
+        </div>
+    </section>
+
+    <section class="section food" id="food">
+        <div class="sec-head sa">
+            <h2>首都领地美食</h2>
+            <p>从国会级餐厅到湖畔咖啡馆，8 道招牌菜一网打尽</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20fine%20dining%20restaurant%20Canberra%20gourmet%20plated%20dish&image_size=square" alt="Fine Dining">
+                </div>
+                <div class="food-body">
+                    <h3>国会级餐厅</h3>
+                    <div class="en">Parliament House Dining</div>
+                    <p>堪培拉最著名的高端用餐体验，在国会大厦内的 Menzies 餐厅可品尝顶级澳式料理。主厨以澳洲本土食材融合现代烹饪技法，是体验首都最高水准餐饮的标志选择。</p>
+                    <div class="food-price"><span class="p">AUD 120-250/位</span><span class="r">⭐ 5.0 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=lamb%20rack%20grilled%20herb%20crust%20gourmet%20australian%20fine%20dining&image_size=square" alt="Lamb Rack">
+                </div>
+                <div class="food-body">
+                    <h3>澳式羊排</h3>
+                    <div class="en">Australian Lamb Rack</div>
+                    <p>首都领地餐厅的标志性菜品，以澳洲优质羔羊排为主料，配百里香、迷迭香等香草和红酒酱汁。推荐在 Aubergine 或 Chairman Yau's 餐厅品尝，堪培拉 Fine Dining 代表。</p>
+                    <div class="food-price"><span class="p">AUD 55-85</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=pippies%20oyster%20bar%20Canberra%20seafood%20gourmet%20raw%20shellfish&image_size=square" alt="Oysters">
+                </div>
+                <div class="food-body">
+                    <h3>Pippies 生蚝吧</h3>
+                    <div class="en">Pippies Oyster Bar</div>
+                    <p>堪培拉最知名的海鲜餐厅，以新鲜生蚝和精致海鲜料理著称。位于 Manuka 的旗舰店是美食爱好者的必访之地。推荐尝试悉尼岩生蚝和太平洋生蚝拼盘。</p>
+                    <div class="food-price"><span class="p">AUD 3-5/只</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Korean%20fusion%20Canberra%20dumpling%20gourmet%20Asian%20fine%20dining&image_size=square" alt="Asian Fusion">
+                </div>
+                <div class="food-body">
+                    <h3>亚洲融合料理</h3>
+                    <div class="en">Asian Fusion Cuisine</div>
+                    <p>堪培拉多元文化的美食体现，以 Rasa、Chairman Yau's 等餐厅为代表。融合中餐、韩餐、泰餐的创新菜品，搭配澳洲本地食材，是首都餐饮的活力所在。</p>
+                    <div class="food-price"><span class="p">AUD 30-55</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=bread%20pastry%20bakery%20artisan%20sourdough%20Canberra%20cafe&image_size=square" alt="Bakery">
+                </div>
+                <div class="food-body">
+                    <h3>精品烘焙与咖啡馆</h3>
+                    <div class="en">Artisan Bakery & Cafe</div>
+                    <p>堪培拉的精品咖啡文化不输墨尔本。推荐：Lonsdale Street Roasters、Highroad、Ona Coffee 等知名精品咖啡馆。搭配 sourdough、pastry 等手工烘焙，堪称市民日常的小确幸。</p>
+                    <div class="food-price"><span class="p">AUD 8-18</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cheese%20wine%20platter%20gourmet%20Australian%20artisan%20produce&image_size=square" alt="Cheese Platter">
+                </div>
+                <div class="food-body">
+                    <h3>奶酪与葡萄酒</h3>
+                    <div class="en">Cheese & Wine Platter</div>
+                    <p>首都领地靠近新南威尔士酒庄区，Canberra Wine 产区以高品质冷气候葡萄酒著称。National Gallery 咖啡厅的奶酪拼盘配本地红酒是经典搭配。</p>
+                    <div class="food-price"><span class="p">AUD 35-60</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Turkish%20baklava%20sweet%20dessert%20pastry%20gourmet&image_size=square" alt="S desserts">
+                </div>
+                <div class="food-body">
+                    <h3>国际美食街</h3>
+                    <div class="en">International Food Street</div>
+                    <p>堪培拉多元文化社区带来的丰富国际美食。Lonsdale Street 和 Garema Place 聚集了土耳其、越南、墨西哥等各国餐厅，是吃货的宝库。推荐尝试周日早午餐集市。</p>
+                    <div class="food-price"><span class="p">AUD 15-30</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Canberra%20milk%20bar%20classic%20australian%20burger%20fish%20chips&image_size=square" alt="Milk Bar">
+                </div>
+                <div class="food-body">
+                    <h3>澳洲经典 Milk Bar</h3>
+                    <div class="en">Classic Australian Milk Bar</div>
+                    <p>体验澳洲怀旧风味的最佳去处。Canberra 的 Milk Bar 提供传统的 meat pie、fish & chips、Milk Bar burger 等经典快餐。推荐 Dickson 和 Braddon 区的复古 Milk Bar。</p>
+                    <div class="food-price"><span class="p">AUD 10-20</span><span class="r">⭐ 4.4 / 5</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section scenery" id="scenery">
+        <div class="sec-head sa">
+            <h2>风景画廊</h2>
+            <p>用镜头捕捉首都领地的每个精彩瞬间</p>
+        </div>
+        <div class="scenery-masonry">
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Parliament%20House%20Canberra%20aerial%20view%20sunset%20Lake%20Burley%20Griffin&image_size=portrait_4_3" alt="Parliament House">
+                <div class="s-cap"><h4>🏛️ 国会大厦</h4><p>澳洲政治中心</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Lake%20Burley%20Griffin%20Canberra%20calm%20water%20reflection%20sunset&image_size=square_hd" alt="Burley Griffin">
+                <div class="s-cap"><h4>🌊 Burley Griffin 湖</h4><p>堪培拉的灵魂之湖</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=National%20Gallery%20Australia%20Canberra%20modern%20architecture%20art%20museum&image_size=landscape_16_9" alt="National Gallery">
+                <div class="s-cap"><h4>🎨 国家画廊</h4><p>澳洲最大艺术博物馆</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Australian%20War%20Memorial%20Canberra%20architecture%20monument%20sunset&image_size=square_hd" alt="War Memorial">
+                <div class="s-cap"><h4>🛡️ 战争纪念馆</h4><p>国家精神地标</p></div>
+            </div>
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Australian%20National%20Botanic%20Gardens%20Canberra%20autumn%20colorful%20leaves&image_size=portrait_4_3" alt="Botanic Gardens">
+                <div class="s-cap"><h4>🌸 国家植物园</h4><p>南半球最大植物园</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Canberra%20city%20skyline%20aerial%20view%20night%20illuminated&image_size=landscape_16_9" alt="Canberra Skyline">
+                <div class="s-cap"><h4>🌃 堪培拉天际线</h4><p>规划之都的秩序之美</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=National%20Museum%20Australia%20Canberra%20modern%20architecture%20white&image_size=square_hd" alt="National Museum">
+                <div class="s-cap"><h4>🏛️ 国家博物馆</h4><p>澳洲历史全记录</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Black%20Mountain%20Telstra%20Tower%20Canberra%20aerial%20city%20view&image_size=square_hd" alt="Telstra Tower">
+                <div class="s-cap"><h4>🗼 Black Mountain 塔</h4><p>堪培拉最高观景台</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section spots" id="spots">
+        <div class="sec-head sa">
+            <h2>首都领地打卡圣地</h2>
+            <p>ACT 必访 5 处顶级景点，一次玩个够</p>
+        </div>
+        <div class="spots-list">
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">1</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Parliament%20House%20Canberra%20aerial%20view%20sunset%20golden%20roof&image_size=landscape_4_3" alt="Parliament House">
+                </div>
+                <div class="spot-body">
+                    <h3>国会大厦</h3>
+                    <div class="en">Parliament House · 澳洲政治中心</div>
+                    <p>澳洲联邦政府所在地，1988 年建成。屋顶以 81 米高的旗杆为标志，是堪培拉的核心地标。游客可参观众议院、参议院、众议院公共画廊。每天 11:30 和 14:30 有免费导览。日落时金色屋顶格外壮观。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 国家地标</span><span class="spot-tag">免费参观</span><span class="spot-tag">屋顶观景</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">2</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Australian%20War%20Memorial%20Canberra%20architecture%20monument%20sunset%20poppy&image_size=landscape_4_3" alt="War Memorial">
+                </div>
+                <div class="spot-body">
+                    <h3>澳大利亚战争纪念馆</h3>
+                    <div class="en">Australian War Memorial · 国家精神地标</div>
+                    <p>澳洲最庄严的纪念馆，以拜占庭复兴风格建筑为主体。展馆记录了澳洲从布尔战争到至今的所有军事历史。每日 17:00 的 Last Post 仪式是全国最重要的纪念活动之一。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 国家纪念</span><span class="spot-tag">Last Post</span><span class="spot-tag">UNESCO 候选</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">3</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=National%20Gallery%20Australia%20Canberra%20art%20gallery%20indigenous%20artwork&image_size=landscape_4_3" alt="National Gallery">
+                </div>
+                <div class="spot-body">
+                    <h3>澳大利亚国家画廊</h3>
+                    <div class="en">National Gallery of Australia · 澳洲最大艺术博物馆</div>
+                    <p>澳洲最大的艺术博物馆，收藏超过 167,000 件艺术品，包括澳洲土著艺术、殖民时期艺术、现代艺术和国际大师作品。常设展览免费，特别展览可能收费。是堪培拉文化体验的核心。</p>
+                    <div class="spot-tags"><span class="spot-tag">🎨 167,000+ 件藏品</span><span class="spot-tag">免费参观</span><span class="spot-tag">土著艺术</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">4</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=National%20Museum%20Australia%20Canberra%20modern%20white%20architecture%20exhibition&image_size=landscape_4_3" alt="National Museum">
+                </div>
+                <div class="spot-body">
+                    <h3>澳大利亚国家博物馆</h3>
+                    <div class="en">National Museum of Australia · 澳洲历史全记录</div>
+                    <p>记录澳洲从原住民时代到现代的全部历史。以"象征性建筑"著称，红色赭石色外墙灵感源自澳洲内陆。展品包括原住民文物、欧洲殖民史、移民史和国家象征。常设展免费。</p>
+                    <div class="spot-tags"><span class="spot-tag">🏛️ 澳洲历史</span><span class="spot-tag">原住民文化</span><span class="spot-tag">免费参观</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">5</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Australian%20National%20Botanic%20Gardens%20Canberra%20autumn%20Japanese%20garden%20colorful&image_size=landscape_4_3" alt="Botanic Gardens">
+                </div>
+                <div class="spot-body">
+                    <h3>澳大利亚国家植物园</h3>
+                    <div class="en">Australian National Botanic Gardens · 南半球最大</div>
+                    <p>南半球最大的植物园，收集了全球最大规模的澳洲本土植物。包括标志性的尤加利树林、Wollemi 松（千年活化石）、樱花林和丰富的本土花卉。秋季的彩叶和春季的野花最美。免费入园。</p>
+                    <div class="spot-tags"><span class="spot-tag">🌸 澳洲植物</span><span class="spot-tag">Wollemi 松</span><span class="spot-tag">免费入园</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>我们的服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="vacation.html">度假套餐</a></li><li><a href="insurance.html">旅行保险</a></li><li><a href="visa.html">签证服务</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助中心</h5><ul><li><a href="faq.html">常见问题</a></li><li><a href="#">联系我们</a></li><li><a href="privacy.html">隐私政策</a></li><li><a href="terms.html">服务条款</a></li><li><a href="#">退款政策</a></li></ul></div>
+            <div class="foot-sec"><h5>关于我们</h5><ul><li><a href="about.html">公司介绍</a></li><li><a href="#">加入我们</a></li><li><a href="partners.html">合作伙伴</a></li><li><a href="#">新闻动态</a></li><li><a href="#">博客</a></li></ul></div>
+            <div class="foot-sec"><h5>联系我们</h5><ul><li><a href="#">客服热线</a></li><li><a href="#">邮件咨询</a></li><li><a href="#">在线聊天</a></li><li><a href="#">社交媒体</a></li><li><a href="#">办公室地址</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe. 保留所有权利。</div>
+    </footer>
+
+    <script>
+        const hdr = document.getElementById('hdr');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) hdr.classList.add('scrolled');
+            else hdr.classList.remove('scrolled');
+        });
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+                if (en.isIntersecting) en.target.classList.add('on');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+    </script>
+</body>
+</html>

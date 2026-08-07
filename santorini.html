@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>圣托里尼 Santorini · 希腊 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #0a2e5c;
+            --c2: #1a56a8;
+            --c3: #f8f9fc;
+            --c4: #d4a853;
+            --c5: #e8eef7;
+            --c6: #2563eb;
+            --c7: #071d3b;
+            --c8: #64748b;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Georgia', 'Songti SC', 'Noto Serif SC', serif;
+            background: var(--c3);
+            color: var(--c1);
+            overflow-x: hidden;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+            padding: 20px 48px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(10, 46, 92, 0.35); backdrop-filter: blur(14px);
+            transition: all 0.4s ease;
+        }
+        .header.scrolled { background: rgba(10, 46, 92, 0.95); padding: 12px 48px; }
+        .logo {
+            font-size: 1.35rem; font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa, #93c5fd);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 22px; }
+        .nav a {
+            color: rgba(248,249,252,0.88); text-decoration: none; font-size: 0.88rem;
+            padding: 8px 18px; background: rgba(248,249,252,0.05);
+            border: 1px solid rgba(147,197,253,0.22); border-radius: 22px;
+            backdrop-filter: blur(10px); transition: all 0.3s;
+        }
+        .nav a:hover { background: rgba(147,197,253,0.15); color: #93c5fd; border-color: rgba(147,197,253,0.5); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, #60a5fa, #93c5fd); color: var(--c1); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(96,165,250,0.4); }
+        .btn-secondary { background: transparent; color: var(--c3); border: 2px solid var(--c4); }
+        .btn-secondary:hover { background: var(--c4); color: var(--c1); }
+        .back {
+            position: fixed; top: 84px; left: 30px; z-index: 998;
+            padding: 10px 22px; background: rgba(10,46,92,0.65); backdrop-filter: blur(14px);
+            border: 1px solid rgba(147,197,253,0.25); border-radius: 28px;
+            color: var(--c3); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+            transition: all 0.3s;
+        }
+        .back:hover { background: rgba(10,46,92,0.85); border-color: var(--c4); transform: translateX(-5px); }
+
+        .hero {
+            min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(rgba(7,29,59,0.25), rgba(7,29,59,0.7)),
+                        url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Santorini%20Greece%20Oia%20village%20white%20buildings%20blue%20dome%20churches%20sunset%20Aegean%20Sea%20caldera%20dramatic%20sky%20panoramic&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+        }
+        .hero-inner { position: relative; z-index: 2; max-width: 950px; padding: 0 40px; text-align: center; animation: fadeUp 1.2s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 26px; margin-bottom: 22px;
+            background: rgba(212,168,83,0.15); border: 1px solid rgba(212,168,83,0.4);
+            border-radius: 28px; color: var(--c4); font-size: 0.82rem; letter-spacing: 4px;
+        }
+        .hero h1 { font-size: 3.6rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+        .hero h1 .zh { background: linear-gradient(135deg, var(--c3), var(--c4)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero h1 .en { font-size: 1.8rem; font-style: italic; color: rgba(248,249,252,0.65); display: block; margin-top: 8px; font-weight: 400; letter-spacing: 6px; }
+        .hero-desc { font-size: 1rem; color: rgba(248,249,252,0.78); line-height: 2; margin: 18px auto 0; max-width: 650px; }
+        .hero-stats { display: flex; gap: 32px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+        .hero-stat {
+            padding: 14px 28px; background: rgba(7,29,59,0.55); backdrop-filter: blur(10px);
+            border: 1px solid rgba(212,168,83,0.25); border-radius: 14px;
+        }
+        .hero-stat .num { font-size: 1.6rem; font-weight: 800; color: var(--c4); }
+        .hero-stat .lbl { font-size: 0.78rem; color: rgba(248,249,252,0.55); margin-top: 2px; }
+
+        .scroll { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: var(--c4); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 {
+            font-size: 2.4rem; font-weight: 800; margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .sec-head p { font-size: 0.9rem; color: var(--c8); }
+
+        .info { background: var(--c5); }
+        .info-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1300px; margin: 0 auto; }
+        .info-card {
+            background: white; border: 1px solid rgba(10,46,92,0.08);
+            border-radius: 18px; padding: 30px 26px; transition: all 0.4s; position: relative; overflow: hidden;
+            box-shadow: 0 4px 20px rgba(10,46,92,0.05);
+        }
+        .info-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--c4), var(--c6), transparent); opacity: 0; transition: opacity 0.4s;
+        }
+        .info-card:hover { transform: translateY(-6px); border-color: rgba(10,46,92,0.2); box-shadow: 0 16px 48px rgba(10,46,92,0.1); }
+        .info-card:hover::before { opacity: 1; }
+        .info-ico {
+            width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(212,168,83,0.1));
+            border: 1px solid rgba(37,99,235,0.15); border-radius: 16px; font-size: 1.7rem; margin-bottom: 18px;
+        }
+        .info-card h3 { font-size: 1.08rem; color: var(--c1); margin-bottom: 10px; }
+        .info-card p { font-size: 0.84rem; color: var(--c8); line-height: 1.9; }
+        .info-card .meta { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(10,46,92,0.06); }
+        .info-card .meta div { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 6px; }
+        .info-card .meta .k { color: rgba(10,46,92,0.5); }
+        .info-card .meta .v { color: var(--c1); font-weight: 600; }
+
+        .tips-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; max-width: 1300px; margin: 36px auto 0; }
+        .tip-card {
+            padding: 20px 24px; border-radius: 14px; border-left: 4px solid; display: flex; gap: 16px; align-items: flex-start;
+        }
+        .tip-card.warn { background: rgba(212,168,83,0.08); border-color: var(--c4); }
+        .tip-card.ok { background: rgba(37,99,235,0.06); border-color: var(--c6); }
+        .tip-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+        .tip-card h4 { font-size: 0.9rem; color: var(--c1); margin-bottom: 6px; }
+        .tip-card p { font-size: 0.8rem; color: var(--c8); line-height: 1.8; }
+
+        .food { background: var(--c3); }
+        .food-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1300px; margin: 0 auto; }
+        .food-card {
+            background: white; border: 1px solid rgba(10,46,92,0.06);
+            border-radius: 18px; overflow: hidden; transition: all 0.4s; cursor: pointer;
+            box-shadow: 0 4px 20px rgba(10,46,92,0.05);
+        }
+        .food-card:hover { transform: translateY(-8px); border-color: rgba(10,46,92,0.18); box-shadow: 0 20px 56px rgba(10,46,92,0.15); }
+        .food-img { height: 200px; position: relative; overflow: hidden; }
+        .food-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .food-card:hover .food-img img { transform: scale(1.12); }
+        .food-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(7,29,59,0.85)); }
+        .food-body { padding: 20px 22px 24px; }
+        .food-body h3 { font-size: 1.02rem; color: var(--c1); margin-bottom: 6px; }
+        .food-body .en { font-size: 0.74rem; color: rgba(10,46,92,0.4); font-style: italic; margin-bottom: 10px; }
+        .food-body p { font-size: 0.8rem; color: var(--c8); line-height: 1.8; margin-bottom: 12px; }
+        .food-price { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid rgba(10,46,92,0.06); }
+        .food-price .p { color: var(--c6); font-weight: 800; font-size: 1.05rem; }
+        .food-price .r { color: var(--c4); font-size: 0.78rem; }
+
+        .scenery { background: var(--c5); }
+        .scenery-masonry {
+            display: grid; grid-template-columns: repeat(4,1fr); grid-auto-rows: 200px; gap: 16px; max-width: 1400px; margin: 0 auto;
+        }
+        .s-item { position: relative; overflow: hidden; border-radius: 14px; cursor: pointer; transition: all 0.4s; }
+        .s-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
+        .s-item:hover { z-index: 2; transform: scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+        .s-item:hover img { transform: scale(1.08); }
+        .s-item::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(7,29,59,0.92));
+            opacity: 0.8; transition: opacity 0.4s;
+        }
+        .s-item:hover::after { opacity: 0.95; }
+        .s-cap {
+            position: absolute; bottom: 14px; left: 18px; right: 18px; z-index: 2;
+            transform: translateY(8px); opacity: 0.7; transition: all 0.4s;
+        }
+        .s-item:hover .s-cap { transform: translateY(0); opacity: 1; }
+        .s-cap h4 { font-size: 0.92rem; color: var(--c4); margin-bottom: 2px; }
+        .s-cap p { font-size: 0.74rem; color: rgba(248,249,252,0.75); }
+        .s-tall { grid-row: span 2; }
+        .s-wide { grid-column: span 2; }
+
+        .spots { background: var(--c3); }
+        .spots-list { display: flex; flex-direction: column; gap: 22px; max-width: 1100px; margin: 0 auto; }
+        .spot-card {
+            display: grid; grid-template-columns: 340px 1fr; gap: 0;
+            background: white; border: 1px solid rgba(10,46,92,0.06);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s;
+            box-shadow: 0 4px 20px rgba(10,46,92,0.05);
+        }
+        .spot-card:hover { border-color: rgba(10,46,92,0.18); transform: translateX(8px); box-shadow: -12px 12px 48px rgba(10,46,92,0.1); }
+        .spot-img { position: relative; min-height: 240px; }
+        .spot-img img { width: 100%; height: 100%; object-fit: cover; }
+        .spot-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, transparent, rgba(7,29,59,0.5)); }
+        .spot-num {
+            position: absolute; top: 16px; left: 16px; z-index: 2;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--c1), var(--c4));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; font-weight: 800; color: var(--c3);
+        }
+        .spot-body { padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; }
+        .spot-body h3 { font-size: 1.25rem; color: var(--c1); margin-bottom: 6px; }
+        .spot-body .en { font-size: 0.78rem; color: rgba(10,46,92,0.4); font-style: italic; margin-bottom: 14px; }
+        .spot-body p { font-size: 0.85rem; color: var(--c8); line-height: 1.9; margin-bottom: 16px; }
+        .spot-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .spot-tag {
+            padding: 5px 14px; background: rgba(37,99,235,0.07); border: 1px solid rgba(37,99,235,0.12);
+            border-radius: 16px; font-size: 0.72rem; color: var(--c6);
+        }
+        .spot-tag.hot { background: rgba(212,168,83,0.1); border-color: rgba(212,168,83,0.25); color: var(--c4); }
+
+        .foot { padding: 50px 56px 36px; background: var(--c7); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 28px; }
+        .foot-sec h5 { color: var(--c3); margin-bottom: 14px; font-size: 0.9rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 8px; }
+        .foot-sec a { color: rgba(248,249,252,0.5); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c4); }
+        .foot-bot { max-width: 1200px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(147,197,253,0.15); text-align: center; font-size: 0.78rem; color: rgba(248,249,252,0.4); }
+
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero h1 .en { font-size: 1.1rem; }
+            .info-grid, .food-grid { grid-template-columns: repeat(2,1fr); }
+            .scenery-masonry { grid-template-columns: repeat(2,1fr); grid-auto-rows: 180px; }
+            .s-wide { grid-column: span 2; }
+            .spot-card { grid-template-columns: 1fr; }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .section { padding: 70px 28px; }
+            .tips-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .food-grid { grid-template-columns: 1fr; }
+            .scenery-masonry { grid-template-columns: 1fr; }
+            .s-wide, .s-tall { grid-column: span 1; grid-row: span 1; }
+            .hero-stats { gap: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe · 希腊</div>
+        <nav><ul class="nav">
+            <li><a href="#info">游玩信息</a></li>
+            <li><a href="#food">美食</a></li>
+            <li><a href="#scenery">风景画廊</a></li>
+            <li><a href="#spots">打卡圣地</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="greece.html" class="back">← 返回希腊</a>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-tag">TOP DESTINATION · GREECE</div>
+            <h1><span class="zh">圣托里尼</span><span class="en">SANTORINI · THE AEGEAN GEM</span></h1>
+            <p class="hero-desc">爱琴海上最璀璨的明珠，蓝顶白墙的经典画面、世界最美日落、浪漫的悬崖洞穴酒店，让每一位游客都为之倾心。这座火山岛的每一处都值得慢慢品味。</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="num">3,500+</div><div class="lbl">年历史</div></div>
+                <div class="hero-stat"><div class="num">250m</div><div class="lbl">悬崖高度</div></div>
+                <div class="hero-stat"><div class="num">16</div><div class="lbl">个村落</div></div>
+                <div class="hero-stat"><div class="num">200万</div><div class="lbl">年游客量</div></div>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <section class="section info" id="info">
+        <div class="sec-head sa">
+            <h2>游玩信息</h2>
+            <p>交通住宿 · 最佳时节 · 实用攻略，让你的爱琴海之旅完美无忧</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card sa">
+                <div class="info-ico">✈️</div>
+                <h3>交通与到达</h3>
+                <p>从雅典乘飞机约 45 分钟抵达圣托里尼机场（€50-150）。乘渡轮约 5-8 小时（€30-60），风景绝佳。岛上交通以 ATV/摩托车为主（€25-40/天），出租车较少且价格高。建议租车或参加当地一日游。</p>
+                <div class="meta">
+                    <div><span class="k">雅典航班</span><span class="v">约 45 分钟 €50-150</span></div>
+                    <div><span class="k">雅典渡轮</span><span class="v">5-8 小时 €30-60</span></div>
+                    <div><span class="k">ATV 租赁</span><span class="v">€25-40/天</span></div>
+                    <div><span class="k">岛上公交</span><span class="v">€2-4/程</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">🏨</div>
+                <h3>住宿推荐</h3>
+                <p>伊亚（Oia）镇以悬崖洞穴酒店闻名，是看日落的最佳地点。费拉（Fira）是岛上商业中心，选择更多。伊莫洛维里（Imerovigli）相对安静。旺季（7-8月）价格昂贵，建议提前 3 个月预订。</p>
+                <div class="meta">
+                    <div><span class="k">卡缇吉斯酒店</span><span class="v">€800-2000/晚</span></div>
+                    <div><span class="k">阿特兰蒂斯酒店</span><span class="v">€200-400/晚</span></div>
+                    <div><span class="k">洞穴民宿</span><span class="v">€150-300/晚</span></div>
+                    <div><span class="k">经济旅舍</span><span class="v">€40-80/晚</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">📅</div>
+                <h3>最佳游玩时节</h3>
+                <p>5-6月和 9-10月是最佳季节，气候宜人（22-28°C），游客相对较少，价格适中。7-8月炎热（28-35°C）且人多拥挤，但日落最美。11-4月淡季温暖（15-20°C），适合预算有限的旅行者，但部分设施关闭。</p>
+                <div class="meta">
+                    <div><span class="k">春季</span><span class="v">4-6月 20-26°C</span></div>
+                    <div><span class="k">夏季</span><span class="v">7-8月 28-35°C</span></div>
+                    <div><span class="k">秋季</span><span class="v">9-10月 22-28°C</span></div>
+                    <div><span class="k">冬季</span><span class="v">11-3月 15-20°C</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-card warn sa"><div class="tip-icon">⚠️</div><div><h4>重要注意事项</h4><p>7-8月是旅游高峰，日落最佳观赏点（伊亚城堡）需提前 1-2 小时占位。岛上道路多为上坡和下坡，骑 ATV 需注意安全。很多酒店有最少住宿天数要求（通常 2-3 晚）。悬崖边拍照时注意安全，风大浪急。圣托里尼的水是海水淡化的，不建议直接饮用。</p></div></div>
+            <div class="tip-card ok sa"><div class="tip-icon">📷</div><div><h4>摄影师小贴士</h4><p>伊亚城堡日落前 1 小时到达占机位；费拉到伊莫洛维里的悬崖步道是拍摄蓝顶教堂的最佳位置；清晨 7-8 点光线柔和，人少适合拍摄；利用黄金时刻拍摄火山口的倒影；游船一日游可从海上拍摄岛的全景；建议带广角和长焦镜头。</p></div></div>
+        </div>
+    </section>
+
+    <section class="section food" id="food">
+        <div class="sec-head sa">
+            <h2>圣托里尼美食</h2>
+            <p>爱琴海的味道，火山岛的独特风味，8 道招牌美食</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Domatokeftedes%20Santorini%20tomato%20fritters%20Greek%20traditional%20appetizer%20vegetable&image_size=square" alt="Domatokeftedes">
+                </div>
+                <div class="food-body">
+                    <h3>Domatokeftedes 番茄煎饼</h3>
+                    <div class="en">Santorini Tomato Fritters</div>
+                    <p>圣托里尼标志性美食，用当地樱桃番茄、洋葱、薄荷和面粉煎制而成。只有在圣托里尼才能吃到最正宗的版本，Volcanic 土壤赋予番茄独特甜味。配酸奶酱更佳。</p>
+                    <div class="food-price"><span class="p">€8-12</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Melitinia%20Santorini%20honey%20cheese%20pastry%20traditional%20dessert%20Greek&image_size=square" alt="Melitinia">
+                </div>
+                <div class="food-body">
+                    <h3>Melitinia 蜂蜜奶酪派</h3>
+                    <div class="en">Honey Cheese Pastry</div>
+                    <p>圣托里尼传统甜点，以新鲜奶酪、蜂蜜、糖和肉桂做成馅饼。每年复活节前后最为常见。口感丝滑，甜而不腻，是地中海甜品的极致代表。</p>
+                    <div class="food-price"><span class="p">€6-10</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Greek%20salad%20Santorini%20cherry%20tomatoes%20feta%20cheese%20olives%20traditional&image_size=square" alt="Greek Salad">
+                </div>
+                <div class="food-body">
+                    <h3>Santorini Greek Salad</h3>
+                    <div class="en">圣托里尼希腊沙拉</div>
+                    <p>使用圣托里尼特产的小番茄（Cherry Tomato）、黄瓜、橄榄、洋葱和当地 Feta 奶酪。淋上当地橄榄油和牛至叶（Oregano）。简单却极致，是最健康的地中海美食。</p>
+                    <div class="food-price"><span class="p">€10-16</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Grilled%20octopus%20Santorini%20sea%20food%20lemon%20olive%20oil%20Greek%20island&image_size=square" alt="Octopus">
+                </div>
+                <div class="food-body">
+                    <h3>炭烤章鱼</h3>
+                    <div class="en">Grilled Octopus</div>
+                    <p>爱琴海新鲜章鱼炭烤而成，肉质鲜嫩有嚼劲。配柠檬、橄榄油和牛至叶。在 Amoudi 湾的小酒馆可以吃到最地道的版本，港口的渔夫餐厅最值得推荐。</p>
+                    <div class="food-price"><span class="p">€18-28</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Koufeto%20Santorini%20sweets%20almond%20honey%20traditional%20Greek%20dessert&image_size=square" alt="Koufeto">
+                </div>
+                <div class="food-body">
+                    <h3>Koufeto 杏仁糖</h3>
+                    <div class="en">Almond Honey Candy</div>
+                    <p>圣托里尼特色甜点，由杏仁、蜂蜜和玫瑰水制成。口感柔软，甜香浓郁。在伊亚的小巷里可以找到手工制作的传统糖果店，是伴手礼的绝佳选择。</p>
+                    <div class="food-price"><span class="p">€5-8</span><span class="r">⭐ 4.5 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Santorini%20Assyrtiko%20wine%20volcanic%20vineyard%20white%20wine%20Greek%20island&image_size=square" alt="Wine">
+                </div>
+                <div class="food-body">
+                    <h3>Assyrtiko 阿斯蒂提可葡萄酒</h3>
+                    <div class="en">Volcanic White Wine</div>
+                    <p>圣托里尼最著名的特产之一，用本土 Assyrtiko 葡萄在火山土壤中种植酿成的白葡萄酒。酒体饱满，酸度适中，带有柑橘和矿物风味。是搭配海鲜的完美选择。</p>
+                    <div class="food-price"><span class="p">€25-60/瓶</span><span class="r">⭐ 4.9 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Greek%20Moussaka%20layered%20eggplant%20meat%20cream%20bechamel%20traditional&image_size=square" alt="Moussaka">
+                </div>
+                <div class="food-body">
+                    <h3>慕萨卡 Moussaka</h3>
+                    <div class="en">Layered Eggplant Casserole</div>
+                    <p>希腊经典家常菜，茄子层、肉酱层和奶油白酱层的完美组合。烤箱焗至金黄。在圣托里尼的悬崖餐厅享用，配当地红酒，是难忘的用餐体验。</p>
+                    <div class="food-price"><span class="p">€14-20</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Loukoumades%20Greek%20honey%20doughnuts%20walnut%20cinnamon%20traditional%20dessert&image_size=square" alt="Loukoumades">
+                </div>
+                <div class="food-body">
+                    <h3>Loukoumades 蜂蜜甜甜圈</h3>
+                    <div class="en">Honey Doughnuts</div>
+                    <p>希腊传统甜点，球形面团油炸后浇上蜂蜜、撒上核桃碎和肉桂粉。在伊亚的小市集随处可见。趁热食用口感最佳，是希腊甜品的代表之一。</p>
+                    <div class="food-price"><span class="p">€4-6</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section scenery" id="scenery">
+        <div class="sec-head sa">
+            <h2>风景画廊</h2>
+            <p>用镜头捕捉爱琴海上的每一个梦幻瞬间</p>
+        </div>
+        <div class="scenery-masonry">
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Santorini%20Oia%20village%20white%20houses%20blue%20dome%20sunset%20caldera%20view%20Greece&image_size=portrait_4_3" alt="Oia Sunset">
+                <div class="s-cap"><h4>🌅 伊亚日落</h4><p>世界上最美的日落之一</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Santorini%20white%20buildings%20blue%20domes%20church%20caldera%20Greek%20island&image_size=square_hd" alt="Blue Dome Church">
+                <div class="s-cap"><h4>⛪ 蓝顶教堂</h4><p>圣托里尼的标志性画面</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Santorini%20volcanic%20caldera%20panoramic%20view%20Aegean%20Sea%20cliff%20sunset&image_size=landscape_16_9" alt="Caldera Panorama">
+                <div class="s-cap"><h4>🌊 火山口全景</h4><p>爱琴海与悬崖的震撼画面</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Santorini%20Fira%20town%20white%20houses%20cliff%20side%20cable%20car%20Greece&image_size=square_hd" alt="Fira Town">
+                <div class="s-cap"><h4>🏘️ 费拉小镇</h4><p>圣托里尼的中心枢纽</p></div>
+            </div>
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Santorini%20Red%20Beach%20volcanic%20sand%20red%20rocks%20Greek%20island%20coast&image_size=portrait_4_3" alt="Red Beach">
+                <div class="s-cap"><h4>🔴 红沙滩</h4><p>火山岩形成的独特海滩</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Santorini%20sailing%20boat%20sunset%20volcanic%20island%20Aegean%20sea%20dinner&image_size=landscape_16_9" alt="Sailing Sunset">
+                <div class="s-cap"><h4>⛵ 帆船日落</h4><p>夕阳下的火山口巡航</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Santorini%20Akrotiri%20archaeological%20site%20ancient%20ruins%20Minoan%20civilization&image_size=square_hd" alt="Akrotiri">
+                <div class="s-cap"><h4>🏛️ 阿克罗蒂里</h4><p>米诺斯文明的庞贝古城</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Santorini%20Imerovigli%20village%20infinity%20pool%20cliff%20view%20white&image_size=square_hd" alt="Imerovigli">
+                <div class="s-cap"><h4>🏖️ 伊莫洛维里</h4><p>悬崖上的宁静天堂</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section spots" id="spots">
+        <div class="sec-head sa">
+            <h2>圣托里尼打卡圣地</h2>
+            <p>圣托里尼必访 5 处顶级景点，一次玩个够</p>
+        </div>
+        <div class="spots-list">
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">1</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Santorini%20Oia%20castle%20sunset%20blue%20dome%20churches%20crowd%20caldera&image_size=landscape_4_3" alt="Oia">
+                </div>
+                <div class="spot-body">
+                    <h3>伊亚小镇 Oia</h3>
+                    <div class="en">The Most Famous Sunset Spot · 世界最美日落</div>
+                    <p>圣托里尼最著名的小镇，以蓝顶白墙和世界最美日落闻名。伊亚城堡是观赏日落的最佳位置，每天日落前 1 小时就会挤满游客。漫步白色小巷，探索手工店铺，品尝当地美食，是圣托里尼体验的精华所在。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 必访之首</span><span class="spot-tag">日落观赏</span><span class="spot-tag">蓝顶教堂</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">2</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Santorini%20Fira%20town%20cable%20car%20old%20port%20stairs%20donkey%20ride&image_size=landscape_4_3" alt="Fira">
+                </div>
+                <div class="spot-body">
+                    <h3>费拉小镇 Fira</h3>
+                    <div class="en">Capital of Santorini · 圣托里尼的中心</div>
+                    <p>圣托里尼的首府和商业中心，位于悬崖之上。费拉老港可乘缆车或骑驴（约 588 级石阶）到达。白天热闹的商店街、夜晚的悬崖酒吧，是体验当地生活的最佳地点。从费拉到伊莫洛维里的悬崖步道堪称一绝。</p>
+                    <div class="spot-tags"><span class="spot-tag">🚠 缆车</span><span class="spot-tag">🐴 骑驴</span><span class="spot-tag">购物美食</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">3</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Santorini%20Akrotiri%20archaeological%20site%20covered%20ruins%20Minoan%20frescoes&image_size=landscape_4_3" alt="Akrotiri">
+                </div>
+                <div class="spot-body">
+                    <h3>阿克罗蒂里遗址 Akrotiri</h3>
+                    <div class="en">Minoan Pompeii · 米诺斯文明的庞贝</div>
+                    <p>位于圣托里尼南部的古代遗址，被称为"爱琴海的庞贝"。保存完好的米诺斯文明遗迹（约公元前 1600 年），包括精美的壁画、三层楼房、先进的排水系统。是了解爱琴海古代文明最重要的考古遗址，有空调保护展厅。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 历史必访</span><span class="spot-tag">米诺斯文明</span><span class="spot-tag">古代壁画</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">4</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Santorini%20Red%20Beach%20volcanic%20rocks%20red%20sand%20swimming%20Aegean&image_size=landscape_4_3" alt="Red Beach">
+                </div>
+                <div class="spot-body">
+                    <h3>红沙滩 Red Beach</h3>
+                    <div class="en">Volcanic Red Sand · 火山形成的奇观</div>
+                    <p>圣托里尼最独特的海滩之一，由火山喷发形成的红色火山岩和黑色沙石组成。与周围黑色岩石和蓝色爱琴海形成强烈对比。可从 Akrotiri 遗址步行到达。适合拍照，夏天水温适宜可以游泳，但没有遮阳设施。</p>
+                    <div class="spot-tags"><span class="spot-tag">🏖️ 红沙滩</span><span class="spot-tag">火山地貌</span><span class="spot-tag">游泳戏水</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">5</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Santorini%20Nea%20Kameni%20volcanic%20hot%20springs%20Aegean%20sea%20sailing&image_size=landscape_4_3" alt="Volcanic Hot Springs">
+                </div>
+                <div class="spot-body">
+                    <h3>火山岛温泉 Nea Kameni</h3>
+                    <div class="en">Volcanic Hot Springs · 活火山上的温泉</div>
+                    <p>位于圣托里尼火山口中央的小岛上，是欧洲最年轻的火山（1950 年最后一次喷发）。可乘帆船到达，岛上有黑色火山岩海滩和天然温泉（约 35°C）。游船日游通常包括：火山徒步、温泉游泳、蒂拉西亚岛希腊晚餐。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 火山温泉</span><span class="spot-tag">帆船一日游</span><span class="spot-tag">活火山徒步</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>我们的服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="vacation.html">度假套餐</a></li><li><a href="insurance.html">旅行保险</a></li><li><a href="visa.html">签证服务</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助中心</h5><ul><li><a href="faq.html">常见问题</a></li><li><a href="#">联系我们</a></li><li><a href="privacy.html">隐私政策</a></li><li><a href="terms.html">服务条款</a></li><li><a href="#">退款政策</a></li></ul></div>
+            <div class="foot-sec"><h5>关于我们</h5><ul><li><a href="about.html">公司介绍</a></li><li><a href="#">加入我们</a></li><li><a href="partners.html">合作伙伴</a></li><li><a href="#">新闻动态</a></li><li><a href="#">博客</a></li></ul></div>
+            <div class="foot-sec"><h5>联系我们</h5><ul><li><a href="#">客服热线</a></li><li><a href="#">邮件咨询</a></li><li><a href="#">在线聊天</a></li><li><a href="#">社交媒体</a></li><li><a href="#">办公室地址</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe. 保留所有权利。 | 希腊 · 圣托里尼</div>
+    </footer>
+
+    <script>
+        const hdr = document.getElementById('hdr');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) hdr.classList.add('scrolled');
+            else hdr.classList.remove('scrolled');
+        });
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+                if (en.isIntersecting) en.target.classList.add('on');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+    </script>
+</body>
+</html>

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>卢浮宫 Musée du Louvre · 法国 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #002654;
+            --c2: #CE1126;
+            --c3: #f8f4ef;
+            --c4: #c9a961;
+            --c5: #fdfaf5;
+            --c6: #1a1a2e;
+            --c7: #d4a5a5;
+            --c8: #1e3a5f;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Georgia', 'Songti SC', 'Noto Serif SC', serif;
+            background: var(--c3);
+            color: var(--c1);
+            overflow-x: hidden;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+            padding: 20px 48px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(0, 38, 84, 0.35); backdrop-filter: blur(14px);
+            transition: all 0.4s ease;
+        }
+        .header.scrolled { background: rgba(0, 38, 84, 0.95); padding: 12px 48px; }
+        .logo {
+            font-size: 1.35rem; font-weight: 800;
+            background: linear-gradient(135deg, #c9a961, #d4a5a5);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 22px; }
+        .nav a {
+            color: rgba(248,244,239,0.88); text-decoration: none; font-size: 0.88rem;
+            padding: 8px 18px; background: rgba(248,244,239,0.05);
+            border: 1px solid rgba(201,169,97,0.22); border-radius: 22px;
+            backdrop-filter: blur(10px); transition: all 0.3s;
+        }
+        .nav a:hover { background: rgba(201,169,97,0.15); color: #c9a961; border-color: rgba(201,169,97,0.5); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, #c9a961, #d4a5a5); color: var(--c1); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(201,169,97,0.4); }
+        .btn-secondary { background: transparent; color: var(--c3); border: 2px solid var(--c4); }
+        .btn-secondary:hover { background: var(--c4); color: var(--c1); }
+        .back {
+            position: fixed; top: 84px; left: 30px; z-index: 998;
+            padding: 10px 22px; background: rgba(0,38,84,0.65); backdrop-filter: blur(14px);
+            border: 1px solid rgba(201,169,97,0.25); border-radius: 28px;
+            color: var(--c3); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+            transition: all 0.3s;
+        }
+        .back:hover { background: rgba(0,38,84,0.85); border-color: var(--c4); transform: translateX(-5px); }
+
+        .hero {
+            min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(rgba(26,26,46,0.4), rgba(26,26,46,0.78)),
+                        url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Louvre%20Museum%20glass%20pyramid%20Paris%20France%20night%20illumination%20courtyard%20palace&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+        }
+        .hero-inner { position: relative; z-index: 2; max-width: 950px; padding: 0 40px; text-align: center; animation: fadeUp 1.2s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 26px; margin-bottom: 22px;
+            background: rgba(201,169,97,0.15); border: 1px solid rgba(201,169,97,0.4);
+            border-radius: 28px; color: var(--c4); font-size: 0.82rem; letter-spacing: 4px;
+        }
+        .hero h1 { font-size: 3.6rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+        .hero h1 .zh { background: linear-gradient(135deg, var(--c3), var(--c4)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero h1 .en { font-size: 1.8rem; font-style: italic; color: rgba(248,244,239,0.65); display: block; margin-top: 8px; font-weight: 400; letter-spacing: 6px; }
+        .hero-desc { font-size: 1rem; color: rgba(248,244,239,0.78); line-height: 2; margin: 18px auto 0; max-width: 680px; }
+        .hero-stats { display: flex; gap: 32px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+        .hero-stat {
+            padding: 14px 28px; background: rgba(26,26,46,0.55); backdrop-filter: blur(10px);
+            border: 1px solid rgba(201,169,97,0.25); border-radius: 14px;
+        }
+        .hero-stat .num { font-size: 1.6rem; font-weight: 800; color: var(--c4); }
+        .hero-stat .lbl { font-size: 0.78rem; color: rgba(248,244,239,0.55); margin-top: 2px; }
+
+        .scroll { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: var(--c4); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 {
+            font-size: 2.4rem; font-weight: 800; margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--c1), var(--c8));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .sec-head p { font-size: 0.9rem; color: var(--c8); }
+
+        .info { background: var(--c3); }
+        .info-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1300px; margin: 0 auto; }
+        .info-card {
+            background: white; border: 1px solid rgba(0,38,84,0.08);
+            border-radius: 18px; padding: 30px 26px; transition: all 0.4s; position: relative; overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,38,84,0.05);
+        }
+        .info-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--c4), var(--c2), transparent); opacity: 0; transition: opacity 0.4s;
+        }
+        .info-card:hover { transform: translateY(-6px); border-color: rgba(0,38,84,0.2); box-shadow: 0 16px 48px rgba(0,38,84,0.1); }
+        .info-card:hover::before { opacity: 1; }
+        .info-ico {
+            width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(30,58,95,0.1), rgba(201,169,97,0.1));
+            border: 1px solid rgba(30,58,95,0.15); border-radius: 16px; font-size: 1.7rem; margin-bottom: 18px;
+        }
+        .info-card h3 { font-size: 1.08rem; color: var(--c1); margin-bottom: 10px; }
+        .info-card p { font-size: 0.84rem; color: var(--c8); line-height: 1.9; }
+        .info-card .meta { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(0,38,84,0.06); }
+        .info-card .meta div { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 6px; }
+        .info-card .meta .k { color: rgba(0,38,84,0.5); }
+        .info-card .meta .v { color: var(--c1); font-weight: 600; }
+
+        .tips-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; max-width: 1300px; margin: 36px auto 0; }
+        .tip-card {
+            padding: 20px 24px; border-radius: 14px; border-left: 4px solid; display: flex; gap: 16px; align-items: flex-start;
+        }
+        .tip-card.warn { background: rgba(201,169,97,0.08); border-color: var(--c4); }
+        .tip-card.ok { background: rgba(30,58,95,0.06); border-color: var(--c8); }
+        .tip-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+        .tip-card h4 { font-size: 0.9rem; color: var(--c1); margin-bottom: 6px; }
+        .tip-card p { font-size: 0.8rem; color: var(--c8); line-height: 1.8; }
+
+        .food { background: #ffffff; }
+        .food-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1300px; margin: 0 auto; }
+        .food-card {
+            background: white; border: 1px solid rgba(0,38,84,0.06);
+            border-radius: 18px; overflow: hidden; transition: all 0.4s; cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,38,84,0.05);
+        }
+        .food-card:hover { transform: translateY(-8px); border-color: rgba(0,38,84,0.18); box-shadow: 0 20px 56px rgba(0,38,84,0.15); }
+        .food-img { height: 200px; position: relative; overflow: hidden; }
+        .food-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .food-card:hover .food-img img { transform: scale(1.12); }
+        .food-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(26,26,46,0.85)); }
+        .food-body { padding: 20px 22px 24px; }
+        .food-body h3 { font-size: 1.02rem; color: var(--c1); margin-bottom: 6px; }
+        .food-body .en { font-size: 0.74rem; color: rgba(0,38,84,0.4); font-style: italic; margin-bottom: 10px; }
+        .food-body p { font-size: 0.8rem; color: var(--c8); line-height: 1.8; margin-bottom: 12px; }
+        .food-price { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid rgba(0,38,84,0.06); }
+        .food-price .p { color: var(--c2); font-weight: 800; font-size: 1.05rem; }
+        .food-price .r { color: var(--c4); font-size: 0.78rem; }
+
+        .scenery { background: var(--c5); }
+        .scenery-masonry {
+            display: grid; grid-template-columns: repeat(4,1fr); grid-auto-rows: 200px; gap: 16px; max-width: 1400px; margin: 0 auto;
+        }
+        .s-item { position: relative; overflow: hidden; border-radius: 14px; cursor: pointer; transition: all 0.4s; }
+        .s-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
+        .s-item:hover { z-index: 2; transform: scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+        .s-item:hover img { transform: scale(1.08); }
+        .s-item::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(26,26,46,0.92));
+            opacity: 0.8; transition: opacity 0.4s;
+        }
+        .s-item:hover::after { opacity: 0.95; }
+        .s-cap {
+            position: absolute; bottom: 14px; left: 18px; right: 18px; z-index: 2;
+            transform: translateY(8px); opacity: 0.7; transition: all 0.4s;
+        }
+        .s-item:hover .s-cap { transform: translateY(0); opacity: 1; }
+        .s-cap h4 { font-size: 0.92rem; color: var(--c4); margin-bottom: 2px; }
+        .s-cap p { font-size: 0.74rem; color: rgba(248,244,239,0.75); }
+        .s-tall { grid-row: span 2; }
+        .s-wide { grid-column: span 2; }
+
+        .spots { background: #ffffff; }
+        .spots-list { display: flex; flex-direction: column; gap: 22px; max-width: 1100px; margin: 0 auto; }
+        .spot-card {
+            display: grid; grid-template-columns: 340px 1fr; gap: 0;
+            background: white; border: 1px solid rgba(0,38,84,0.06);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s;
+            box-shadow: 0 4px 20px rgba(0,38,84,0.05);
+        }
+        .spot-card:hover { border-color: rgba(0,38,84,0.18); transform: translateX(8px); box-shadow: -12px 12px 48px rgba(0,38,84,0.1); }
+        .spot-img { position: relative; min-height: 240px; }
+        .spot-img img { width: 100%; height: 100%; object-fit: cover; }
+        .spot-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, transparent, rgba(26,26,46,0.5)); }
+        .spot-num {
+            position: absolute; top: 16px; left: 16px; z-index: 2;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--c1), var(--c4));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; font-weight: 800; color: var(--c3);
+        }
+        .spot-body { padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; }
+        .spot-body h3 { font-size: 1.25rem; color: var(--c1); margin-bottom: 6px; }
+        .spot-body .en { font-size: 0.78rem; color: rgba(0,38,84,0.4); font-style: italic; margin-bottom: 14px; }
+        .spot-body p { font-size: 0.85rem; color: var(--c8); line-height: 1.9; margin-bottom: 16px; }
+        .spot-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .spot-tag {
+            padding: 5px 14px; background: rgba(30,58,95,0.07); border: 1px solid rgba(30,58,95,0.12);
+            border-radius: 16px; font-size: 0.72rem; color: var(--c8);
+        }
+        .spot-tag.hot { background: rgba(201,169,97,0.1); border-color: rgba(201,169,97,0.25); color: var(--c4); }
+
+        .foot { padding: 50px 56px 36px; background: var(--c6); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 28px; }
+        .foot-sec h5 { color: var(--c3); margin-bottom: 14px; font-size: 0.9rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 8px; }
+        .foot-sec a { color: rgba(248,244,239,0.5); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c4); }
+        .foot-bot { max-width: 1200px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(201,169,97,0.15); text-align: center; font-size: 0.78rem; color: rgba(248,244,239,0.4); }
+
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero h1 .en { font-size: 1.1rem; }
+            .info-grid, .food-grid { grid-template-columns: repeat(2,1fr); }
+            .scenery-masonry { grid-template-columns: repeat(2,1fr); grid-auto-rows: 180px; }
+            .s-wide { grid-column: span 2; }
+            .spot-card { grid-template-columns: 1fr; }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .section { padding: 70px 28px; }
+            .tips-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .food-grid { grid-template-columns: 1fr; }
+            .scenery-masonry { grid-template-columns: 1fr; }
+            .s-wide, .s-tall { grid-column: span 1; grid-row: span 1; }
+            .hero-stats { gap: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe · 法国</div>
+        <nav><ul class="nav">
+            <li><a href="#info">游玩信息</a></li>
+            <li><a href="#food">美食</a></li>
+            <li><a href="#scenery">风景画廊</a></li>
+            <li><a href="#spots">打卡圣地</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="france.html" class="back">← 返回法国</a>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-tag">UNESCO · WORLD HERITAGE</div>
+            <h1><span class="zh">卢浮宫</span><span class="en">MUSÉE DU LOUVRE · PALACE OF ARTS</span></h1>
+            <p class="hero-desc">世界最大的艺术博物馆，原为法国皇家宫殿。从12世纪堡垒到拿破仑时代的帝王居所，卢浮宫承载着800年法兰西文明。玻璃金字塔入口之下，藏着蒙娜丽莎的微笑、维纳斯的优雅与胜利女神的羽翼，38万件艺术珍宝静待您的探索。</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="num">380,000+</div><div class="lbl">件藏品</div></div>
+                <div class="hero-stat"><div class="num">800+</div><div class="lbl">年历史</div></div>
+                <div class="hero-stat"><div class="num">73,000㎡</div><div class="lbl">展览面积</div></div>
+                <div class="hero-stat"><div class="num">10M+</div><div class="lbl">年游客量</div></div>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <section class="section info" id="info">
+        <div class="sec-head sa">
+            <h2>游玩信息</h2>
+            <p>交通到达 · 门票时间 · 最佳时节，让你深度体验卢浮宫魅力</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card sa">
+                <div class="info-ico">🚇</div>
+                <h3>交通与到达</h3>
+                <p>地铁1号线和7号线直达 Palais Royal - Musée du Louvre 站，出站即到玻璃金字塔入口。从巴黎圣母院步行约15分钟，香榭丽舍大街乘地铁约10分钟。建议购买巴黎地铁通票，覆盖全区交通。卢浮宫周边有多个自行车租赁点，塞纳河畔步行尤为宜人。</p>
+                <div class="meta">
+                    <div><span class="k">最近地铁站</span><span class="v">Palais Royal（1/7号线）</span></div>
+                    <div><span class="k">步行时间</span><span class="v">1-3 分钟</span></div>
+                    <div><span class="k">单程票</span><span class="v">€2.15 / 人</span></div>
+                    <div><span class="k">戴高乐机场</span><span class="v">出租车约 €55</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">🎫</div>
+                <h3>门票与开放时间</h3>
+                <p>常设展览门票 €17，18岁以下免费。每月第一个周六晚间免费开放。卢浮宫周三、周五开放至21:45，是避开人流的最佳时段。建议提前官网预约购票，现场排队常超2小时。持有巴黎博物馆通票（Paris Museum Pass）可免排队优先入场。</p>
+                <div class="meta">
+                    <div><span class="k">常设展门票</span><span class="v">€17 / 人</span></div>
+                    <div><span class="k">18岁以下</span><span class="v">免费</span></div>
+                    <div><span class="k">开放时间</span><span class="v">9:00-18:00</span></div>
+                    <div><span class="k">夜场周三/五</span><span class="v">至 21:45</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">📅</div>
+                <h3>最佳游玩时节</h3>
+                <p>春季（4-6月）和秋季（9-10月）气候温和，游客相对较少。夏季（7-8月）旺季人流密集，建议清晨9点开馆即入场。冬季（11-3月）最清静，蒙娜丽莎前甚至不需排队。每周二闭馆，避开法国节假日和学校假期，体验更佳。</p>
+                <div class="meta">
+                    <div><span class="k">春季</span><span class="v">4-6月 15-22°C</span></div>
+                    <div><span class="k">夏季</span><span class="v">7-8月 25-30°C</span></div>
+                    <div><span class="k">秋季</span><span class="v">9-10月 12-20°C</span></div>
+                    <div><span class="k">冬季</span><span class="v">11-3月 5-10°C</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-card warn sa"><div class="tip-icon">⚠️</div><div><h4>重要注意事项</h4><p>卢浮宫面积巨大（73,000㎡），一日无法看完所有藏品。建议提前规划路线，重点选择3-4个区域。蒙娜丽莎展厅常年排队，预计等候30-60分钟。馆内禁止使用闪光灯和三脚架，部分展厅禁止拍照。携带行李需寄存（€2），建议轻装前往。每周二闭馆，请提前确认。</p></div></div>
+            <div class="tip-card ok sa"><div class="tip-icon">📷</div><div><h4>摄影师小贴士</h4><p>玻璃金字塔在清晨和黄昏光线最美，从拿破仑庭院地下倒置金字塔是隐藏机位。蒙娜丽莎前人多，建议使用广角低位拍摄。中世纪卢浮宫城壕遗址光线幽暗，需提高ISO。柯罗长廊天窗自然光下雕塑最具立体感。黎塞留馆法国雕塑馆是少有人知的拍照天堂。</p></div></div>
+        </div>
+    </section>
+
+    <section class="section food" id="food">
+        <div class="sec-head sa">
+            <h2>巴黎特色美食</h2>
+            <p>卢浮宫周边的法式经典与传统佳肴，8 道招牌菜</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=French%20croissant%20fresh%20baked%20golden%20flaky%20pastry%20breakfast%20Paris%20bakery&image_size=square" alt="Croissant">
+                </div>
+                <div class="food-body">
+                    <h3>法式羊角面包</h3>
+                    <div class="en">French Croissant</div>
+                    <p>法国早餐的灵魂，外层金黄酥脆层次分明，内里柔软蓬松。采用上等黄油经多次折叠发酵烘烤而成。卢浮宫附近的 Boulangerie Utopie 和 Du Pain et des Idées 是巴黎人推崇的面包店，清晨现烤的羊角面包香气四溢。</p>
+                    <div class="food-price"><span class="p">€1.5-3</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=foie%20gras%20French%20delicacy%20duck%20liver%20pate%20gourmet%20plate%20fine%20dining&image_size=square" alt="Foie Gras">
+                </div>
+                <div class="food-body">
+                    <h3>鹅肝酱</h3>
+                    <div class="en">Foie Gras</div>
+                    <p>法国国宴级美食，以特殊饲养的鸭肝或鹅肝制成，质地细腻如丝绒，入口即化。可搭配无花果酱、烤面包片享用。卢浮宫周边的精品餐厅提供顶级鹅肝，是法兰西美食文化最尊贵的象征。</p>
+                    <div class="food-price"><span class="p">€18-45</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=escargots%20French%20snails%20bourguignon%20garlic%20butter%20parsley%20shells%20appetizer&image_size=square" alt="Escargots">
+                </div>
+                <div class="food-body">
+                    <h3>法式蜗牛</h3>
+                    <div class="en">Escargots de Bourgogne</div>
+                    <p>勃艮第经典名菜，将蜗牛肉与香芹黄油、大蒜填入壳中焗烤。六只一份，用特制钳夹取，搭配面包蘸取蒜香黄油。L'Escargot Montorgueil 餐厅是巴黎最负盛名的蜗牛专门店，传承百年工艺。</p>
+                    <div class="food-price"><span class="p">€12-18</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=French%20onion%20soup%20gratinée%20melted%20cheese%20crouton%20bowl%20Parisian%20bistro&image_size=square" alt="Onion Soup">
+                </div>
+                <div class="food-body">
+                    <h3>法式洋葱汤</h3>
+                    <div class="en">Soupe à l'Oignon</div>
+                    <p>巴黎传统暖心汤品，以焦糖化洋葱慢炖高汤，覆盖烤面包片和大量格鲁耶尔奶酪焗烤至金黄。表层奶酪拉丝浓郁，是冬日游览卢浮宫后的完美暖身选择，Le Petit Pont 餐厅版本最为地道。</p>
+                    <div class="food-price"><span class="p">€9-14</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=French%20macarons%20colorful%20assorted%20pistachio%20rasperry%20pierre%20herme%20laduree%20dessert&image_size=square" alt="Macaron">
+                </div>
+                <div class="food-body">
+                    <h3>马卡龙</h3>
+                    <div class="en">French Macaron</div>
+                    <p>色彩缤纷的法式甜点，由杏仁粉蛋白饼夹馅而成，外壳薄脆内里柔软。Ladurée 和 Pierre Hermé 是两大传奇品牌，提供玫瑰、开心果、盐渍焦糖等数十种口味。卢浮宫旁的 Ladurée 皇家街店是百年老店。</p>
+                    <div class="food-price"><span class="p">€2.5-3.5/个</span><span class="r">⭐ 4.9 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=French%20crepe%20nutella%20strawberry%20thin%20pancake%20street%20food%20Paris&image_size=square" alt="Crêpe">
+                </div>
+                <div class="food-body">
+                    <h3>可丽饼</h3>
+                    <div class="en">French Crêpe</div>
+                    <p>布列塔尼传统美食，薄如纸张的法式煎饼。甜味可搭配 Nutella、草莓、柠檬糖；咸味 Galette 用荞麦面制作，配火腿奶酪鸡蛋。蒙帕纳斯街区是巴黎可丽饼发源地，Crêperie Josselin 是必访名店。</p>
+                    <div class="food-price"><span class="p">€6-12</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=mille-feuille%20napoleon%20pastry%20custard%20cream%20puff%20layers%20caramelized%20top%20French%20dessert&image_size=square" alt="Mille-feuille">
+                </div>
+                <div class="food-body">
+                    <h3>法式千层酥</h3>
+                    <div class="en">Mille-feuille</div>
+                    <p>又名拿破仑酥，三层酥皮夹两层香草卡仕达酱，顶层焦糖釉面。酥皮层层分明，咬下时碎屑纷飞，与丝滑奶油形成完美对比。Stohrer 巴黎最古老的甜品店（始于1730年）出品最为经典正宗。</p>
+                    <div class="food-price"><span class="p">€5-8</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=French%20red%20wine%20Bordeaux%20Burgundy%20glass%20bottle%20vineyard%20wine%20cellar%20elegant&image_size=square" alt="French Wine">
+                </div>
+                <div class="food-body">
+                    <h3>法国红酒</h3>
+                    <div class="en">Vin Rouge</div>
+                    <p>法国是世界顶级葡萄酒产区，波尔多、勃艮第、香槟产区享誉全球。卢浮宫周边的酒窖酒吧提供数千种藏酒，从平价的博若莱新酒到顶级的罗曼尼康帝应有尽有。搭配法国奶酪拼盘，是味蕾的终极享受。</p>
+                    <div class="food-price"><span class="p">€8-25/杯</span><span class="r">⭐ 4.9 / 5</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section scenery" id="scenery">
+        <div class="sec-head sa">
+            <h2>风景画廊</h2>
+            <p>用镜头捕捉卢浮宫的每个精彩瞬间</p>
+        </div>
+        <div class="scenery-masonry">
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Louvre%20Museum%20glass%20pyramid%20I.M.%20Pei%20Paris%20night%20illumination%20courtyard&image_size=portrait_4_3" alt="Glass Pyramid">
+                <div class="s-cap"><h4>🔮 玻璃金字塔</h4><p>贝聿铭的现代杰作</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mona%20Lisa%20Leonardo%20da%20Vinci%20Louvre%20painting%20Renaissance%20portrait&image_size=square_hd" alt="Mona Lisa">
+                <div class="s-cap"><h4>🖼️ 蒙娜丽莎</h4><p>永恒的神秘微笑</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Louvre%20Museum%20Paris%20night%20illuminated%20pyramid%20courtyard%20Napoléon%20fountain&image_size=landscape_16_9" alt="Louvre Night">
+                <div class="s-cap"><h4>🌃 卢浮宫夜景</h4><p>塞纳河畔的灯火辉煌</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Venus%20de%20Milo%20Louvre%20ancient%20Greek%20marble%20sculpture%20Sully%20wing&image_size=square_hd" alt="Venus de Milo">
+                <div class="s-cap"><h4>🗿 米洛的维纳斯</h4><p>古典美学的典范</p></div>
+            </div>
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Louvre%20ceiling%20fresco%20painted%20ornate%20gallery%20ceiling%20gold%20art&image_size=portrait_4_3" alt="Louvre Ceiling">
+                <div class="s-cap"><h4>🎨 卢浮宫穹顶</h4><p>金碧辉煌的天顶画</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Louvre%20Galerie%20Daru%20long%20hallway%20paintings%20sculptures%20marble%20floor&image_size=landscape_16_9" alt="Louvre Gallery">
+                <div class="s-cap"><h4>🏛️ 卢浮宫长廊</h4><p>艺术圣殿的纵深</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Louvre%20Richelieu%20wing%20French%20sculpture%20gallery%20marble%20statues&image_size=square_hd" alt="Richelieu Wing">
+                <div class="s-cap"><h4>🏰 黎塞留馆</h4><p>法国雕塑的殿堂</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Winged%20Victory%20of%20Samothrace%20Louvre%20marble%20sculpture%20staircase%20Daru&image_size=square_hd" alt="Winged Victory">
+                <div class="s-cap"><h4>🕊️ 萨莫色雷斯胜利女神</h4><p>卢浮宫之魂</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section spots" id="spots">
+        <div class="sec-head sa">
+            <h2>卢浮宫打卡圣地</h2>
+            <p>卢浮宫必访 5 处顶级景点，一次玩个够</p>
+        </div>
+        <div class="spots-list">
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">1</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Louvre%20glass%20pyramid%20I.M.%20Pei%20Paris%20main%20entrance%20day%20modern%20architecture&image_size=landscape_4_3" alt="Louvre Pyramid">
+                </div>
+                <div class="spot-body">
+                    <h3>玻璃金字塔</h3>
+                    <div class="en">The Louvre Pyramid · 贝聿铭的现代杰作</div>
+                    <p>1989 年由华裔建筑大师贝聿铭设计落成，高 21 米，由 603 块菱形玻璃和 70 块三角形玻璃组成。这座现代主义建筑曾引发巨大争议，如今已成为巴黎最具标志性的地标之一。地下倒置金字塔（La Pyramide Inversée）是《达·芬奇密码》中的关键场景，夜晚灯光下尤为迷人。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 必访之首</span><span class="spot-tag">贝聿铭设计</span><span class="spot-tag">现代地标</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">2</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mona%20Lisa%20Leonardo%20da%20Vinci%20Louvre%20Denon%20wing%20Salon%20Carre%20painting%20crowd&image_size=landscape_4_3" alt="Mona Lisa">
+                </div>
+                <div class="spot-body">
+                    <h3>蒙娜丽莎</h3>
+                    <div class="en">Mona Lisa · 德农馆的永恒微笑</div>
+                    <p>列奥纳多·达·芬奇 1503-1519 年创作的传世杰作，藏于德农馆 1 楼 6 号厅（Salon Carré）。画作仅 77×53 厘米，却承载着世界上最神秘的微笑。蒙娜丽莎前常年排队，建议预留 30-60 分钟。清晨开馆或夜场时段人最少，是近距离欣赏的最佳时机。防弹玻璃后的微笑永恒动人。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 镇馆之宝</span><span class="spot-tag">达·芬奇杰作</span><span class="spot-tag">德农馆</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">3</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Venus%20de%20Milo%20Louvre%20Sully%20wing%20ancient%20Greek%20marble%20statue%20display&image_size=landscape_4_3" alt="Venus de Milo">
+                </div>
+                <div class="spot-body">
+                    <h3>米洛的维纳斯</h3>
+                    <div class="en">Venus de Milo · 叙利馆的完美女神</div>
+                    <p>公元前 100 年左右的古希腊大理石雕像，1820 年在米洛斯岛被发现。高 2.04 米，以残缺的双臂和完美的身材比例闻名于世，是古典美学的典范。藏于叙利馆 0 楼 16 号厅，独立展台可 360 度环绕欣赏。维纳斯的优雅身姿令无数游客驻足惊叹。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 古希腊杰作</span><span class="spot-tag">叙利馆</span><span class="spot-tag">古典美学</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">4</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Winged%20Victory%20Samothrace%20Louvre%20Daru%20staircase%20marble%20ship%20prow%20sculpture&image_size=landscape_4_3" alt="Winged Victory">
+                </div>
+                <div class="spot-body">
+                    <h3>萨莫色雷斯胜利女神</h3>
+                    <div class="en">Winged Victory of Samothrace · 卢浮宫之魂</div>
+                    <p>公元前 190 年的希腊化时期杰作，1863 年在萨莫色雷斯岛出土。胜利女神尼姬展翅立于船首，无头无臂却气势磅礴。安置于德农馆达鲁楼梯顶端，是卢浮宫最震撼的展品之一。灰色大理石上衣裙被海风吹贴身体的雕刻技艺登峰造极，被誉为希腊化雕塑的巅峰。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 希腊化巅峰</span><span class="spot-tag">达鲁楼梯</span><span class="spot-tag">卢浮宫之魂</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">5</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Napoleon%20III%20apartments%20Louvre%20Richelieu%20wing%20gilded%20salon%20crystal%20chandelier%20empire&image_size=landscape_4_3" alt="Napoleon III Apartments">
+                </div>
+                <div class="spot-body">
+                    <h3>拿破仑三世套房</h3>
+                    <div class="en">Napoleon III Apartments · 帝国奢华见证</div>
+                    <p>黎塞留馆 1 楼的拿破仑三世套房，保留了 1850 年代第二帝国时期的奢华原貌。金色沙龙、蓝色沙龙、大餐桌厅金碧辉煌，水晶吊灯、丝绸墙饰、镶金家具无一不彰显皇家气派。是卢浮宫作为皇宫历史的最后见证，漫步其中仿佛穿越回拿破仑时代。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 第二帝国</span><span class="spot-tag">黎塞留馆</span><span class="spot-tag">皇家奢华</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>我们的服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="vacation.html">度假套餐</a></li><li><a href="insurance.html">旅行保险</a></li><li><a href="visa.html">签证服务</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助中心</h5><ul><li><a href="faq.html">常见问题</a></li><li><a href="#">联系我们</a></li><li><a href="privacy.html">隐私政策</a></li><li><a href="terms.html">服务条款</a></li><li><a href="#">退款政策</a></li></ul></div>
+            <div class="foot-sec"><h5>关于我们</h5><ul><li><a href="about.html">公司介绍</a></li><li><a href="#">加入我们</a></li><li><a href="partners.html">合作伙伴</a></li><li><a href="#">新闻动态</a></li><li><a href="#">博客</a></li></ul></div>
+            <div class="foot-sec"><h5>联系我们</h5><ul><li><a href="#">客服热线</a></li><li><a href="#">邮件咨询</a></li><li><a href="#">在线聊天</a></li><li><a href="#">社交媒体</a></li><li><a href="#">办公室地址</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe. 保留所有权利。 | 法国 · 巴黎卢浮宫</div>
+    </footer>
+
+    <script>
+        const hdr = document.getElementById('hdr');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) hdr.classList.add('scrolled');
+            else hdr.classList.remove('scrolled');
+        });
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+                if (en.isIntersecting) en.target.classList.add('on');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+    </script>
+</body>
+</html>

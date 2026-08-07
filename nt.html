@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北领地 NT · 澳大利亚 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #C4473A; /* 乌鲁鲁红 */
+            --c2: #E8A87C; /* 沙漠金 */
+            --c3: #F7E8D0; /* 沙漠白 */
+            --c4: #3D1F1A; /* 深红褐 */
+            --c5: #1A0E0C; /* 暗岩色 */
+            --c6: #8B5E3C; /* 土黄 */
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Georgia', 'Noto Serif SC', serif;
+            background: var(--c5);
+            color: var(--c3);
+            overflow-x: hidden;
+        }
+
+        /* 导航栏 */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+            padding: 18px 48px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(26, 14, 12, 0.45); backdrop-filter: blur(14px);
+            transition: all 0.4s ease;
+        }
+        .header.scrolled { background: rgba(26, 14, 12, 0.92); padding: 12px 48px; }
+        .logo {
+            font-size: 1.35rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 22px; }
+        .nav a {
+            color: rgba(247,232,208,0.85); text-decoration: none; font-size: 0.88rem;
+            padding: 8px 18px; background: rgba(196,71,58,0.06);
+            border: 1px solid rgba(196,71,58,0.25); border-radius: 22px;
+            backdrop-filter: blur(10px); transition: all 0.3s;
+        }
+        .nav a:hover { background: rgba(196,71,58,0.15); color: var(--c2); border-color: rgba(196,71,58,0.45); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, var(--c1), var(--c2)); color: var(--c3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(196,71,58,0.4); }
+        .btn-secondary { background: transparent; color: var(--c3); border: 2px solid var(--c2); }
+        .btn-secondary:hover { background: var(--c2); color: var(--c5); }
+        .back {
+            position: fixed; top: 84px; left: 30px; z-index: 998;
+            padding: 10px 22px; background: rgba(26,14,12,0.65); backdrop-filter: blur(14px);
+            border: 1px solid rgba(196,71,58,0.22); border-radius: 28px;
+            color: var(--c3); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+            transition: all 0.3s;
+        }
+        .back:hover { background: rgba(196,71,58,0.2); border-color: var(--c2); transform: translateX(-5px); }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(rgba(26,14,12,0.35), rgba(26,14,12,0.85)),
+                        url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uluru%20Ayers%20Rock%20sunset%20red%20desert%20aerial%20view%20Australia%20outback%20dramatic%20sky&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+        }
+        .hero-inner { position: relative; z-index: 2; max-width: 900px; padding: 0 40px; text-align: center; animation: fadeUp 1.2s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 26px; margin-bottom: 22px;
+            background: rgba(232,168,124,0.12); border: 1px solid rgba(232,168,124,0.35);
+            border-radius: 28px; color: var(--c2); font-size: 0.82rem; letter-spacing: 4px;
+        }
+        .hero h1 { font-size: 3.6rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+        .hero h1 .zh { background: linear-gradient(135deg, var(--c3), var(--c2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero h1 .en { font-size: 1.8rem; font-style: italic; color: rgba(247,232,208,0.6); display: block; margin-top: 8px; font-weight: 400; letter-spacing: 6px; }
+        .hero-desc { font-size: 1rem; color: rgba(247,232,208,0.7); line-height: 2; margin: 18px auto 0; max-width: 650px; }
+        .hero-stats { display: flex; gap: 36px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+        .hero-stat {
+            padding: 14px 28px; background: rgba(26,14,12,0.55); backdrop-filter: blur(10px);
+            border: 1px solid rgba(232,168,124,0.22); border-radius: 14px;
+        }
+        .hero-stat .num { font-size: 1.6rem; font-weight: 800; color: var(--c2); }
+        .hero-stat .lbl { font-size: 0.78rem; color: rgba(247,232,208,0.5); margin-top: 2px; }
+
+        /* 滚动提示 */
+        .scroll { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: var(--c2); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        /* 板块通用 */
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 {
+            font-size: 2.4rem; font-weight: 800; margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .sec-head p { font-size: 0.9rem; color: rgba(247,232,208,0.55); }
+
+        /* === 1. 游玩信息 === */
+        .info { background: linear-gradient(180deg, var(--c4) 0%, var(--c5) 100%); }
+        .info-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1300px; margin: 0 auto; }
+        .info-card {
+            background: rgba(247,232,208,0.03); border: 1px solid rgba(232,168,124,0.12);
+            border-radius: 18px; padding: 30px 26px; transition: all 0.4s; position: relative; overflow: hidden;
+        }
+        .info-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--c1), var(--c2), transparent); opacity: 0; transition: opacity 0.4s;
+        }
+        .info-card:hover { transform: translateY(-6px); border-color: rgba(232,168,124,0.32); box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
+        .info-card:hover::before { opacity: 1; }
+        .info-ico {
+            width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(196,71,58,0.25), rgba(232,168,124,0.12));
+            border: 1px solid rgba(232,168,124,0.22); border-radius: 16px; font-size: 1.7rem; margin-bottom: 18px;
+        }
+        .info-card h3 { font-size: 1.08rem; color: var(--c2); margin-bottom: 10px; }
+        .info-card p { font-size: 0.84rem; color: rgba(247,232,208,0.65); line-height: 1.9; }
+        .info-card .meta { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(232,168,124,0.08); }
+        .info-card .meta div { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 6px; }
+        .info-card .meta .k { color: rgba(247,232,208,0.45); }
+        .info-card .meta .v { color: rgba(247,232,208,0.8); font-weight: 600; }
+
+        /* 小提示卡片 */
+        .tips-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; max-width: 1300px; margin: 36px auto 0; }
+        .tip-card {
+            padding: 20px 24px; border-radius: 14px; border-left: 4px solid; display: flex; gap: 16px; align-items: flex-start;
+        }
+        .tip-card.warn { background: rgba(196,71,58,0.08); border-color: var(--c1); }
+        .tip-card.ok { background: rgba(139,94,60,0.08); border-color: var(--c6); }
+        .tip-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+        .tip-card h4 { font-size: 0.9rem; color: var(--c2); margin-bottom: 6px; }
+        .tip-card p { font-size: 0.8rem; color: rgba(247,232,208,0.62); line-height: 1.8; }
+
+        /* === 2. 美食信息 === */
+        .food { background: var(--c5); }
+        .food-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1300px; margin: 0 auto; }
+        .food-card {
+            background: rgba(247,232,208,0.03); border: 1px solid rgba(232,168,124,0.1);
+            border-radius: 18px; overflow: hidden; transition: all 0.4s; cursor: pointer;
+        }
+        .food-card:hover { transform: translateY(-8px); border-color: rgba(232,168,124,0.35); box-shadow: 0 20px 56px rgba(0,0,0,0.35); }
+        .food-img { height: 200px; position: relative; overflow: hidden; }
+        .food-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .food-card:hover .food-img img { transform: scale(1.12); }
+        .food-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(26,14,12,0.9)); }
+        .food-body { padding: 20px 22px 24px; }
+        .food-body h3 { font-size: 1.02rem; color: var(--c2); margin-bottom: 6px; }
+        .food-body .en { font-size: 0.74rem; color: rgba(247,232,208,0.4); font-style: italic; margin-bottom: 10px; }
+        .food-body p { font-size: 0.8rem; color: rgba(247,232,208,0.62); line-height: 1.8; margin-bottom: 12px; }
+        .food-price { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid rgba(232,168,124,0.08); }
+        .food-price .p { color: var(--c2); font-weight: 800; font-size: 1.05rem; }
+        .food-price .r { color: var(--c1); font-size: 0.78rem; }
+
+        /* === 3. 风景画廊 === */
+        .scenery { background: linear-gradient(180deg, var(--c5) 0%, var(--c4) 100%); }
+        .scenery-masonry {
+            display: grid; grid-template-columns: repeat(4,1fr); grid-auto-rows: 200px; gap: 16px; max-width: 1400px; margin: 0 auto;
+        }
+        .s-item { position: relative; overflow: hidden; border-radius: 14px; cursor: pointer; transition: all 0.4s; }
+        .s-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
+        .s-item:hover { z-index: 2; transform: scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+        .s-item:hover img { transform: scale(1.08); }
+        .s-item::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(26,14,12,0.92));
+            opacity: 0.8; transition: opacity 0.4s;
+        }
+        .s-item:hover::after { opacity: 0.95; }
+        .s-cap {
+            position: absolute; bottom: 14px; left: 18px; right: 18px; z-index: 2;
+            transform: translateY(8px); opacity: 0.7; transition: all 0.4s;
+        }
+        .s-item:hover .s-cap { transform: translateY(0); opacity: 1; }
+        .s-cap h4 { font-size: 0.92rem; color: var(--c2); margin-bottom: 2px; }
+        .s-cap p { font-size: 0.74rem; color: rgba(247,232,208,0.65); }
+        .s-tall { grid-row: span 2; }
+        .s-wide { grid-column: span 2; }
+
+        /* === 4. 打卡圣地 === */
+        .spots { background: var(--c5); }
+        .spots-list { display: flex; flex-direction: column; gap: 22px; max-width: 1100px; margin: 0 auto; }
+        .spot-card {
+            display: grid; grid-template-columns: 340px 1fr; gap: 0;
+            background: rgba(247,232,208,0.03); border: 1px solid rgba(232,168,124,0.1);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s;
+        }
+        .spot-card:hover { border-color: rgba(232,168,124,0.35); transform: translateX(8px); box-shadow: -12px 12px 48px rgba(0,0,0,0.3); }
+        .spot-img { position: relative; min-height: 240px; }
+        .spot-img img { width: 100%; height: 100%; object-fit: cover; }
+        .spot-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, transparent, rgba(26,14,12,0.6)); }
+        .spot-num {
+            position: absolute; top: 16px; left: 16px; z-index: 2;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; font-weight: 800; color: var(--c3);
+        }
+        .spot-body { padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; }
+        .spot-body h3 { font-size: 1.25rem; color: var(--c2); margin-bottom: 6px; }
+        .spot-body .en { font-size: 0.78rem; color: rgba(247,232,208,0.4); font-style: italic; margin-bottom: 14px; }
+        .spot-body p { font-size: 0.85rem; color: rgba(247,232,208,0.63); line-height: 1.9; margin-bottom: 16px; }
+        .spot-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .spot-tag {
+            padding: 5px 14px; background: rgba(232,168,124,0.07); border: 1px solid rgba(232,168,124,0.15);
+            border-radius: 16px; font-size: 0.72rem; color: rgba(232,168,124,0.85);
+        }
+        .spot-tag.hot { background: rgba(196,71,58,0.1); border-color: rgba(196,71,58,0.3); color: #F4A06B; }
+
+        /* Footer */
+        .foot { padding: 50px 56px 36px; border-top: 1px solid rgba(232,168,124,0.08); background: var(--c4); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 28px; }
+        .foot-sec h5 { color: var(--c2); margin-bottom: 14px; font-size: 0.9rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 8px; }
+        .foot-sec a { color: rgba(247,232,208,0.5); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c2); }
+        .foot-bot { max-width: 1200px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(247,232,208,0.06); text-align: center; font-size: 0.78rem; color: rgba(247,232,208,0.3); }
+
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero h1 .en { font-size: 1.1rem; }
+            .info-grid, .food-grid { grid-template-columns: repeat(2,1fr); }
+            .scenery-masonry { grid-template-columns: repeat(2,1fr); grid-auto-rows: 180px; }
+            .s-wide { grid-column: span 2; }
+            .spot-card { grid-template-columns: 1fr; }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .section { padding: 70px 28px; }
+            .tips-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .food-grid { grid-template-columns: 1fr; }
+            .scenery-masonry { grid-template-columns: 1fr; }
+            .s-wide, .s-tall { grid-column: span 1; grid-row: span 1; }
+            .hero-stats { gap: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe · 澳大利亚</div>
+        <nav><ul class="nav">
+            <li><a href="#info">游玩信息</a></li>
+            <li><a href="#food">美食</a></li>
+            <li><a href="#scenery">风景画廊</a></li>
+            <li><a href="#spots">打卡圣地</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="australia.html" class="back">← 返回澳大利亚</a>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-tag">NT · AUSTRALIA</div>
+            <h1><span class="zh">北领地</span><span class="en">NORTHERN TERRITORY</span></h1>
+            <p class="hero-desc">澳洲的红色心脏，乌鲁鲁巨岩的精神力量、卡卡杜湿地的原始生态、达尔文的热带活力与澳洲最古老的原住民文化，共同构成北领地独有的魅力。世界的中心，梦的起点。</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="num">1,349,129</div><div class="lbl">面积(km²)</div></div>
+                <div class="hero-stat"><div class="num">达尔文</div><div class="lbl">首府城市</div></div>
+                <div class="hero-stat"><div class="num">乌鲁鲁</div><div class="lbl">世界中心</div></div>
+                <div class="hero-stat"><div class="num">UNESCO</div><div class="lbl">双遗产</div></div>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <!-- 1. 游玩信息 -->
+    <section class="section info" id="info">
+        <div class="sec-head sa">
+            <h2>游玩信息</h2>
+            <p>交通住宿 · 最佳时节 · 实用攻略，让你不虚此行</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card sa">
+                <div class="info-ico">✈️</div>
+                <h3>交通与到达</h3>
+                <p>达尔文国际机场（DRW）是北领地主要门户。爱丽丝泉（ASP）是前往乌鲁鲁的中转。州内飞行是主要交通方式，尤其是偏远地区。乌鲁鲁至爱丽丝泉约 463 km 车程（4.5 小时）。建议 4WD 进入卡卡杜。</p>
+                <div class="meta">
+                    <div><span class="k">主要机场</span><span class="v">DRW / ASP</span></div>
+                    <div><span class="k">DRW到市区</span><span class="v">约 12 km</span></div>
+                    <div><span class="k">租车费用</span><span class="v">AUD 80-150/天</span></div>
+                    <div><span class="k">乌鲁鲁飞行</span><span class="v">约 2 小时</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">🏨</div>
+                <h3>住宿推荐</h3>
+                <p>北领地住宿以度假酒店和生态营地为主：达尔文的 Mindil Beach 附近酒店、乌鲁鲁的 Ayers Rock Resort（唯一住宿选择）、卡卡杜的 Cooinda Lodge、爱丽丝泉的精品旅馆。建议提前预订。</p>
+                <div class="meta">
+                    <div><span class="k">达尔文五星</span><span class="v">AUD 200-420/晚</span></div>
+                    <div><span class="k">乌鲁鲁Resort</span><span class="v">AUD 280-550/晚</span></div>
+                    <div><span class="k">卡卡杜Lodge</span><span class="v">AUD 250-480/晚</span></div>
+                    <div><span class="k">Camping</span><span class="v">AUD 35-65/晚</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">📅</div>
+                <h3>最佳游玩时节</h3>
+                <p>旱季（5-10月）是北领地最佳季节，天气晴朗凉爽，适合户外活动。湿季（11-4月）炎热多雨，但瀑布水量充沛，绿色原野最美。乌鲁鲁四季皆宜，卡卡杜旱季更适合徒步。</p>
+                <div class="meta">
+                    <div><span class="k">旱季</span><span class="v">5月-10月</span></div>
+                    <div><span class="k">湿季</span><span class="v">11月-4月</span></div>
+                    <div><span class="k">乌鲁鲁</span><span class="v">全年适宜</span></div>
+                    <div><span class="k">卡卡杜徒步</span><span class="v">旱季最佳</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-card warn sa"><div class="tip-icon">⚠️</div><div><h4>重要注意事项</h4><p>北领地紫外线极强，必须 SPF50+ 防晒。乌鲁鲁和卡卡杜部分地区是原住民圣地，禁止攀爬乌鲁鲁！遵守 4WD 路段标记。湿季部分道路关闭。注意野生鳄鱼，切勿在不明水域游泳。</p></div></div>
+            <div class="tip-card ok sa"><div class="tip-icon">💡</div><div><h4>摄影师小贴士</h4><p>乌鲁鲁日出日落色彩变化最壮观；卡卡杜的 Jim Jim 瀑布雨季最佳；达尔文的 Mindil Beach 日落市场是拍摄热点；国王峡谷（Kings Canyon）日出徒步不可错过；Tennant Creek 附近的 Devil's Marble 巨岩群光影迷人。</p></div></div>
+        </div>
+    </section>
+
+    <!-- 2. 美食信息 -->
+    <section class="section food" id="food">
+        <div class="sec-head sa">
+            <h2>北领地美食</h2>
+            <p>从鳄鱼到袋鼠，从布什食物到现代融合菜，8 道招牌菜</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Crocodile%20steak%20grilled%20crocodile%20meat%20gourmet%20australian%20wildlife%20food&image_size=square" alt="Crocodile">
+                </div>
+                <div class="food-body">
+                    <h3>鳄鱼肉排</h3>
+                    <div class="en">Crocodile Steak</div>
+                    <p>北领地最独特的食材之一，来自卡卡杜和达尔文附近的鳄鱼养殖场。肉质类似鸡肉但更紧实，通常以黑椒或柠檬黄油烤制。推荐在 Darwin 的 Snapper Rocks 或 Kakadu Lodge 尝试。</p>
+                    <div class="food-price"><span class="p">AUD 42-65</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=kangaroo%20steak%20grilled%20herb%20gourmet%20australian%20meat%20dish%20red%20wine&image_size=square" alt="Kangaroo">
+                </div>
+                <div class="food-body">
+                    <h3>袋鼠肉排</h3>
+                    <div class="en">Kangaroo Steak</div>
+                    <p>北领地袋鼠是常见食材，低脂肪高蛋白。通常以 pepper berry 或 bush tomato 调味。推荐在 Alice Springs 或 Darwin 的 Outback Steakhouse 尝试。口感类似鹿肉，肉质紧实。</p>
+                    <div class="food-price"><span class="p">AUD 32-52</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=barramundi%20fish%20grilled%20seafood%20gourmet%20australian%20NT%20freshwater&image_size=square" alt="Barramundi">
+                </div>
+                <div class="food-body">
+                    <h3>澳洲肺鱼</h3>
+                    <div class="en">Barramundi</div>
+                    <p>北领地的标志性鱼类，卡卡杜湿地和阿诺河出产。肉质细腻，可烤、煎或清蒸。推荐在 Kakadu 的 Billabong Camp 直接从河中捕捞烹饪，是最纯粹的北领地美食体验。</p>
+                    <div class="food-price"><span class="p">AUD 35-55</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=wedge-tailed%20eagle%20bush%20food%20damper%20bread%20traditional%20australian%20indigenous&image_size=square" alt="Damper">
+                </div>
+                <div class="food-body">
+                    <h3>丹珀面包</h3>
+                    <div class="en">Damper Bread</div>
+                    <p>澳洲传统的 bush bread，由面粉、水和盐制成，在篝火或煤灰中烘烤。是内陆原住民和开拓者的主食。现在可在 Darwin 机场和 Alice Springs 的 bakery 品尝到现代版本的 Damper。</p>
+                    <div class="food-price"><span class="p">AUD 6-12</span><span class="r">⭐ 4.5 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mindil%20Beach%20Sunset%20Market%20Darwin%20food%20stall%20gourmet%20asian&image_size=square" alt="Mindil Market">
+                </div>
+                <div class="food-body">
+                    <h3>Mindil 日落市场</h3>
+                    <div class="en">Mindil Beach Sunset Market</div>
+                    <p>达尔文最著名的夜市，每周四和周日傍晚举行。汇集亚洲、澳洲原住民和国际美食。现场音乐表演与壮丽的海上日落相结合，是北领地不可错过的体验。</p>
+                    <div class="food-price"><span class="p">AUD 10-30/份</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=wattle%20seed%20lemon%20myrtle%20australian%20native%20spices%20bush%20tucker&image_size=square" alt="Bush Tucker">
+                </div>
+                <div class="food-body">
+                    <h3>原住民 Bush Tucker</h3>
+                    <div class="en">Native Australian Bush Tucker</div>
+                    <p>体验澳洲最古老的美食传统：Wattle Seed、Lemon Myrtle、Bush Tomato、Kakadu Plum 等原住民食材。在 Alice Springs 的 Red Ochre 餐厅或 Darwin 的 Aboriginal 烹饪课上可品尝。</p>
+                    <div class="food-price"><span class="p">AUD 45-70</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chicken%20parma%20grill%20australian%20pub%20food%20pub%20classic&image_size=square" alt="Parma">
+                </div>
+                <div class="food-body">
+                    <h3>Parma 鸡排</h3>
+                    <div class="en">Parma Chicken</div>
+                    <p>北领地酒吧的经典：面包屑鸡排配 ham、napoli 酱和 mozzarella 奶酪，再配薯条和沙拉。在 Darwin 的 Hot Tamale 或 Alice Springs 的 Aussie Pub 是热门选择。</p>
+                    <div class="food-price"><span class="p">AUD 28-42</span><span class="r">⭐ 4.5 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Bush%20Bee%20honey%20australian%20native%20honey%20raw%20gourmet&image_size=square" alt="Honey">
+                </div>
+                <div class="food-body">
+                    <h3>原住民蜂蜜</h3>
+                    <div class="en">Native Australian Honey</div>
+                    <p>北领地原住民传统采集的野生蜂蜜，由无刺蜜蜂生产。风味独特，带有 bush flower 的香气。可在 Darwin 的 Aboriginal 艺术中心和 Alice Springs 市场购买。是珍贵的原住民文化产品。</p>
+                    <div class="food-price"><span class="p">AUD 20-35/瓶</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 风景画廊 -->
+    <section class="section scenery" id="scenery">
+        <div class="sec-head sa">
+            <h2>风景画廊</h2>
+            <p>用镜头捕捉北领地的每个精彩瞬间</p>
+        </div>
+        <div class="scenery-masonry">
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uluru%20Ayers%20Rock%20sunset%20red%20desert%20aerial%20Australia%20outback&image_size=portrait_4_3" alt="Uluru">
+                <div class="s-cap"><h4>🪨 乌鲁鲁</h4><p>世界最大单体岩石</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kakadu%20National%20Park%20wetlands%20billabong%20crocodile%20aerial%20view&image_size=square_hd" alt="Kakadu">
+                <div class="s-cap"><h4>🐊 卡卡杜</h4><p>澳洲最大国家公园</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kings%20Canyon%20red%20rock%20canyon%20helicopter%20aerial%20NT%20Australia&image_size=landscape_16_9" alt="Kings Canyon">
+                <div class="s-cap"><h4>🏜️ 国王峡谷</h4><p>北领地最壮丽的峡谷</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Darwin%20city%20harbour%20Mindil%20Beach%20sunset%20tropical&image_size=square_hd" alt="Darwin">
+                <div class="s-cap"><h4>🌴 达尔文</h4><p>北领地首府</p></div>
+            </div>
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Devils%20Marbles%20giant%20boulders%20red%20granite%20NT%20Australia%20sunset&image_size=portrait_4_3" alt="Devil's Marbles">
+                <div class="s-cap"><h4>🗿 Devil's Marbles</h4><p>神秘的巨岩群</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Jim%20Jim%20Falls%20Kakadu%20waterfall%20tropical%20rainforest%20aerial%20view&image_size=landscape_16_9" alt="Jim Jim Falls">
+                <div class="s-cap"><h4>💧 Jim Jim 瀑布</h4><p>卡卡杜最壮观瀑布</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Alice%20Springs%20red%20desert%20outback%20australian%20aerial%20view&image_size=square_hd" alt="Alice Springs">
+                <div class="s-cap"><h4>🌵 爱丽丝泉</h4><p>红土中心小镇</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Nitmiluk%20Gorge%20Katherine%20river%20cliff%20canyon%20NT%20Australia&image_size=square_hd" alt="Nitmiluk Gorge">
+                <div class="s-cap"><h4>🏞️ Nitmiluk 峡谷</h4><p>凯瑟琳河的壮丽峡谷</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 打卡圣地 -->
+    <section class="section spots" id="spots">
+        <div class="sec-head sa">
+            <h2>北领地打卡圣地</h2>
+            <p>NT 必访 5 处顶级景点，一次玩个够</p>
+        </div>
+        <div class="spots-list">
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">1</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uluru%20Ayers%20Rock%20sunset%20red%20desert%20Australia%20UNESCO%20world%20heritage&image_size=landscape_4_3" alt="Uluru">
+                </div>
+                <div class="spot-body">
+                    <h3>乌鲁鲁</h3>
+                    <div class="en">Uluru · 世界最大单体岩石，UNESCO 遗产</div>
+                    <p>世界上最大的单体岩石（高 348 米，周长 9.4 公里），被列入 UNESCO 世界遗产。AAnangu 原住民人的神圣圣地，有超过 6 万年的文化历史。日出日落时色彩变化壮观，是澳洲最具标志性的自然景观。请遵守规定：不要攀爬乌鲁鲁！</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 世界遗产</span><span class="spot-tag">原住民圣地</span><span class="spot-tag">禁止攀爬</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">2</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kakadu%20National%20Park%20billabong%20wetlands%20crocodile%20aerial%20UNESCO&image_size=landscape_4_3" alt="Kakadu">
+                </div>
+                <div class="spot-body">
+                    <h3>卡卡杜国家公园</h3>
+                    <div class="en">Kakadu National Park · UNESCO 双遗产</div>
+                    <p>澳洲最大的国家公园（19,804 km²），UNESCO 双遗产（自然+文化）。以湿地、瀑布、峡谷和原住民岩画闻名。主要景点：Jim Jim 瀑布、Twin Falls、Yellow Water 湿地巡航。建议 3-4 天行程，需要 4WD。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 UNESCO 双遗产</span><span class="spot-tag">4WD 必备</span><span class="spot-tag">Yellow Water</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">3</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kings%20Canyon%20red%20rock%20canyon%20rim%20walk%20aerial%20NT%20Australia&image_size=landscape_4_3" alt="Kings Canyon">
+                </div>
+                <div class="spot-body">
+                    <h3>国王峡谷</h3>
+                    <div class="en">Kings Canyon · 北领地最壮丽的峡谷</div>
+                    <p>北领地最壮观的峡谷景观，以 300 米高的红色岩壁和底部的棕榈绿洲闻名。6 公里的 Rim Walk 沿峡谷边缘行走，可欣赏到"失落之城"岩阵。6 公里的 Creek Walk 可深入峡谷底部。日出是最佳拍摄时机。</p>
+                    <div class="spot-tags"><span class="spot-tag">🗺️ Rim Walk</span><span class="spot-tag">300m 岩壁</span><span class="spot-tag">日出最佳</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">4</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Darwin%20Mindil%20Beach%20sunset%20market%20coastal%20tropical%20Australia&image_size=landscape_4_3" alt="Darwin">
+                </div>
+                <div class="spot-body">
+                    <h3>达尔文</h3>
+                    <div class="en">Darwin · 北领地首府，热带活力之都</div>
+                    <p>澳洲最北端的首府城市，以热带气候、多元文化和轻松生活著称。必访：Mindil Beach 日落市场、达尔文军事博物馆、Crocosaurus Cove 鳄鱼中心、Bicentennial Park。作为通往卡卡杜和提维群岛的门户。</p>
+                    <div class="spot-tags"><span class="spot-tag">🌴 Mindil Beach</span><span class="spot-tag">鳄鱼中心</span><span class="spot-tag">热带风情</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">5</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Devils%20Marbles%20red%20granite%20boulders%20mysterious%20rock%20formation%20NT&image_size=landscape_4_3" alt="Devil's Marbles">
+                </div>
+                <div class="spot-body">
+                    <h3>Devil's Marbles</h3>
+                    <div class="en">Devil's Marbles · 神秘的红色巨岩群</div>
+                    <p>位于 Tennant Creek 附近的巨型花岗岩群，被 Warumungu 原住民视为神圣之地。岩石经过数百万年的风化形成奇特造型，有的平衡悬立。日落时红色巨岩在金色阳光下格外壮丽，是北领地最神秘的地质奇观。</p>
+                    <div class="spot-tags"><span class="spot-tag">🪨 原住民圣地</span><span class="spot-tag">花岗岩群</span><span class="spot-tag">日落奇观</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>我们的服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="vacation.html">度假套餐</a></li><li><a href="insurance.html">旅行保险</a></li><li><a href="visa.html">签证服务</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助中心</h5><ul><li><a href="faq.html">常见问题</a></li><li><a href="#">联系我们</a></li><li><a href="privacy.html">隐私政策</a></li><li><a href="terms.html">服务条款</a></li><li><a href="#">退款政策</a></li></ul></div>
+            <div class="foot-sec"><h5>关于我们</h5><ul><li><a href="about.html">公司介绍</a></li><li><a href="#">加入我们</a></li><li><a href="partners.html">合作伙伴</a></li><li><a href="#">新闻动态</a></li><li><a href="#">博客</a></li></ul></div>
+            <div class="foot-sec"><h5>联系我们</h5><ul><li><a href="#">客服热线</a></li><li><a href="#">邮件咨询</a></li><li><a href="#">在线聊天</a></li><li><a href="#">社交媒体</a></li><li><a href="#">办公室地址</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe. 保留所有权利。</div>
+    </footer>
+
+    <script>
+        const hdr = document.getElementById('hdr');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) hdr.classList.add('scrolled');
+            else hdr.classList.remove('scrolled');
+        });
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+                if (en.isIntersecting) en.target.classList.add('on');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+    </script>
+</body>
+</html>

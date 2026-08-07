@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>伏见稻荷大社 Fushimi Inari · 日本 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #b91c1c; /* 主红色 · 日本红 */
+            --c2: #991b1b; /* 深红 */
+            --c3: #18181b; /* 黑色 */
+            --c4: #fdfaf6; /* 奶油色 */
+            --c5: #fecdd3; /* 樱花粉 */
+            --c6: #ca8a04; /* 金色 */
+            --c7: #1e3a5f; /* 靛蓝 */
+            --c8: #fef7f0; /* 和纸色 */
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Georgia', 'Noto Serif SC', serif;
+            background: var(--c4);
+            color: var(--c3);
+            overflow-x: hidden;
+        }
+
+        /* === 顶部导航栏 === */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+            padding: 18px 48px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(24,24,27,0.35); backdrop-filter: blur(14px);
+            transition: all 0.4s ease;
+        }
+        .header.scrolled { background: rgba(24,24,27,0.92); padding: 12px 48px; }
+        .logo {
+            font-size: 1.35rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--c5), var(--c1));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 22px; }
+        .nav a {
+            color: rgba(253,250,246,0.85); text-decoration: none; font-size: 0.88rem;
+            padding: 8px 18px; background: rgba(253,250,246,0.06);
+            border: 1px solid rgba(254,205,211,0.18); border-radius: 22px;
+            backdrop-filter: blur(10px); transition: all 0.3s;
+        }
+        .nav a:hover { background: rgba(185,28,28,0.22); color: #fff; border-color: rgba(185,28,28,0.55); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, var(--c1), var(--c2)); color: var(--c4); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(185,28,28,0.45); }
+        .btn-secondary { background: transparent; color: var(--c4); border: 2px solid var(--c5); }
+        .btn-secondary:hover { background: var(--c5); color: var(--c3); }
+        .back {
+            position: fixed; top: 84px; left: 30px; z-index: 998;
+            padding: 10px 22px; background: rgba(24,24,27,0.55); backdrop-filter: blur(14px);
+            border: 1px solid rgba(254,205,211,0.22); border-radius: 28px;
+            color: var(--c4); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+            transition: all 0.3s;
+        }
+        .back:hover { background: rgba(185,28,28,0.55); border-color: var(--c1); transform: translateX(-5px); }
+
+        /* === Hero === */
+        .hero {
+            min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(rgba(24,24,27,0.42), rgba(24,24,27,0.78)),
+                        url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Fushimi%20Inari%20thousand%20vermilion%20torii%20gates%20red%20path%20forest%20Kyoto%20Japan%20sunset%20cinematic%20ultra%20HD&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+        }
+        .hero-inner { position: relative; z-index: 2; max-width: 900px; padding: 0 40px; text-align: center; animation: fadeUp 1.2s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 26px; margin-bottom: 22px;
+            background: rgba(185,28,28,0.20); border: 1px solid rgba(254,205,211,0.4);
+            border-radius: 28px; color: var(--c5); font-size: 0.82rem; letter-spacing: 4px;
+        }
+        .hero h1 { font-size: 3.6rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; color: #fff; }
+        .hero h1 .zh { background: linear-gradient(135deg, var(--c4), var(--c5)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero h1 .en { font-size: 1.8rem; font-style: italic; color: rgba(253,250,246,0.65); display: block; margin-top: 8px; font-weight: 400; letter-spacing: 6px; }
+        .hero-desc { font-size: 1rem; color: rgba(253,250,246,0.78); line-height: 2; margin: 18px auto 0; max-width: 680px; }
+        .hero-stats { display: flex; gap: 36px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+        .hero-stat {
+            padding: 14px 28px; background: rgba(24,24,27,0.45); backdrop-filter: blur(10px);
+            border: 1px solid rgba(254,205,211,0.2); border-radius: 14px;
+        }
+        .hero-stat .num { font-size: 1.6rem; font-weight: 800; color: var(--c5); }
+        .hero-stat .lbl { font-size: 0.78rem; color: rgba(253,250,246,0.6); margin-top: 2px; }
+
+        /* 滚动提示 */
+        .scroll { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: var(--c5); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        /* === 板块通用 === */
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 {
+            font-size: 2.4rem; font-weight: 800; margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .sec-head p { font-size: 0.9rem; color: rgba(24,24,27,0.55); }
+
+        /* === 1. 游玩信息 === */
+        .info { background: linear-gradient(180deg, var(--c8) 0%, var(--c4) 100%); }
+        .info-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1300px; margin: 0 auto; }
+        .info-card {
+            background: #fff; border: 1px solid rgba(185,28,28,0.1);
+            border-radius: 18px; padding: 30px 26px; transition: all 0.4s; position: relative; overflow: hidden;
+            box-shadow: 0 4px 20px rgba(24,24,27,0.04);
+        }
+        .info-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--c1), var(--c6), transparent); opacity: 0; transition: opacity 0.4s;
+        }
+        .info-card:hover { transform: translateY(-6px); border-color: rgba(185,28,28,0.32); box-shadow: 0 16px 48px rgba(185,28,28,0.12); }
+        .info-card:hover::before { opacity: 1; }
+        .info-ico {
+            width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(254,205,211,0.3), rgba(185,28,28,0.1));
+            border: 1px solid rgba(185,28,28,0.18); border-radius: 16px; font-size: 1.7rem; margin-bottom: 18px;
+        }
+        .info-card h3 { font-size: 1.08rem; color: var(--c1); margin-bottom: 10px; }
+        .info-card p { font-size: 0.84rem; color: rgba(24,24,27,0.7); line-height: 1.9; }
+        .info-card .meta { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(185,28,28,0.08); }
+        .info-card .meta div { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 6px; }
+        .info-card .meta .k { color: rgba(24,24,27,0.5); }
+        .info-card .meta .v { color: var(--c3); font-weight: 600; }
+
+        /* 提示卡片 */
+        .tips-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; max-width: 1300px; margin: 36px auto 0; }
+        .tip-card {
+            padding: 20px 24px; border-radius: 14px; border-left: 4px solid; display: flex; gap: 16px; align-items: flex-start;
+        }
+        .tip-card.warn { background: rgba(202,138,4,0.07); border-color: var(--c6); }
+        .tip-card.ok { background: rgba(30,58,95,0.06); border-color: var(--c7); }
+        .tip-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+        .tip-card.warn h4 { color: var(--c6); }
+        .tip-card.ok h4 { color: var(--c7); }
+        .tip-card h4 { font-size: 0.9rem; margin-bottom: 6px; }
+        .tip-card p { font-size: 0.8rem; color: rgba(24,24,27,0.65); line-height: 1.8; }
+
+        /* === 2. 美食信息 === */
+        .food { background: #fff; }
+        .food-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1300px; margin: 0 auto; }
+        .food-card {
+            background: #fff; border: 1px solid rgba(185,28,28,0.08);
+            border-radius: 18px; overflow: hidden; transition: all 0.4s; cursor: pointer;
+            box-shadow: 0 4px 16px rgba(24,24,27,0.04);
+        }
+        .food-card:hover { transform: translateY(-8px); border-color: rgba(185,28,28,0.3); box-shadow: 0 20px 56px rgba(185,28,28,0.14); }
+        .food-img { height: 200px; position: relative; overflow: hidden; }
+        .food-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .food-card:hover .food-img img { transform: scale(1.12); }
+        .food-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 45%, rgba(24,24,27,0.45)); }
+        .food-body { padding: 20px 22px 24px; }
+        .food-body h3 { font-size: 1.02rem; color: var(--c1); margin-bottom: 6px; }
+        .food-body .en { font-size: 0.74rem; color: rgba(24,24,27,0.4); font-style: italic; margin-bottom: 10px; }
+        .food-body p { font-size: 0.8rem; color: rgba(24,24,27,0.65); line-height: 1.8; margin-bottom: 12px; }
+        .food-price { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid rgba(185,28,28,0.08); }
+        .food-price .p { color: var(--c1); font-weight: 800; font-size: 1.05rem; }
+        .food-price .r { color: var(--c6); font-size: 0.78rem; }
+
+        /* === 3. 风景画廊 === */
+        .scenery { background: linear-gradient(180deg, var(--c4) 0%, var(--c8) 100%); }
+        .scenery-masonry {
+            display: grid; grid-template-columns: repeat(4,1fr); grid-auto-rows: 200px; gap: 16px; max-width: 1400px; margin: 0 auto;
+        }
+        .s-item { position: relative; overflow: hidden; border-radius: 14px; cursor: pointer; transition: all 0.4s; box-shadow: 0 4px 16px rgba(24,24,27,0.06); }
+        .s-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
+        .s-item:hover { z-index: 2; transform: scale(1.02); box-shadow: 0 20px 60px rgba(185,28,28,0.2); }
+        .s-item:hover img { transform: scale(1.08); }
+        .s-item::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(24,24,27,0.85));
+            opacity: 0.8; transition: opacity 0.4s;
+        }
+        .s-item:hover::after { opacity: 0.95; }
+        .s-cap {
+            position: absolute; bottom: 14px; left: 18px; right: 18px; z-index: 2;
+            transform: translateY(8px); opacity: 0.85; transition: all 0.4s;
+        }
+        .s-item:hover .s-cap { transform: translateY(0); opacity: 1; }
+        .s-cap h4 { font-size: 0.92rem; color: var(--c5); margin-bottom: 2px; }
+        .s-cap p { font-size: 0.74rem; color: rgba(253,250,246,0.72); }
+        .s-tall { grid-row: span 2; }
+        .s-wide { grid-column: span 2; }
+
+        /* === 4. 打卡圣地 === */
+        .spots { background: #fff; }
+        .spots-list { display: flex; flex-direction: column; gap: 22px; max-width: 1100px; margin: 0 auto; }
+        .spot-card {
+            display: grid; grid-template-columns: 340px 1fr; gap: 0;
+            background: #fff; border: 1px solid rgba(185,28,28,0.08);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s;
+            box-shadow: 0 4px 16px rgba(24,24,27,0.04);
+        }
+        .spot-card:hover { border-color: rgba(185,28,28,0.3); transform: translateX(8px); box-shadow: -12px 12px 48px rgba(185,28,28,0.16); }
+        .spot-img { position: relative; min-height: 240px; }
+        .spot-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .spot-card:hover .spot-img img { transform: scale(1.06); }
+        .spot-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, transparent, rgba(24,24,27,0.5)); }
+        .spot-num {
+            position: absolute; top: 16px; left: 16px; z-index: 2;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; font-weight: 800; color: var(--c4);
+        }
+        .spot-body { padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; }
+        .spot-body h3 { font-size: 1.25rem; color: var(--c1); margin-bottom: 6px; }
+        .spot-body .en { font-size: 0.78rem; color: rgba(24,24,27,0.4); font-style: italic; margin-bottom: 14px; }
+        .spot-body p { font-size: 0.85rem; color: rgba(24,24,27,0.65); line-height: 1.9; margin-bottom: 16px; }
+        .spot-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .spot-tag {
+            padding: 5px 14px; background: rgba(185,28,28,0.06); border: 1px solid rgba(185,28,28,0.15);
+            border-radius: 16px; font-size: 0.72rem; color: rgba(185,28,28,0.85);
+        }
+        .spot-tag.hot { background: rgba(202,138,4,0.1); border-color: rgba(202,138,4,0.28); color: rgba(202,138,4,0.95); }
+
+        /* === Footer === */
+        .foot { padding: 50px 56px 36px; border-top: 1px solid rgba(254,205,211,0.08); background: var(--c3); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 28px; }
+        .foot-sec h5 { color: var(--c5); margin-bottom: 14px; font-size: 0.9rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 8px; }
+        .foot-sec a { color: rgba(253,250,246,0.5); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c5); }
+        .foot-bot { max-width: 1200px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(253,250,246,0.06); text-align: center; font-size: 0.78rem; color: rgba(253,250,246,0.3); }
+
+        /* === 滚动入场动画 === */
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        /* === 响应式 === */
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero h1 .en { font-size: 1.1rem; }
+            .info-grid, .food-grid { grid-template-columns: repeat(2,1fr); }
+            .scenery-masonry { grid-template-columns: repeat(2,1fr); grid-auto-rows: 180px; }
+            .s-wide { grid-column: span 2; }
+            .spot-card { grid-template-columns: 1fr; }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .section { padding: 70px 28px; }
+            .tips-grid { grid-template-columns: 1fr; }
+            .back { top: 76px; left: 18px; }
+        }
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .food-grid { grid-template-columns: 1fr; }
+            .scenery-masonry { grid-template-columns: 1fr; }
+            .s-wide, .s-tall { grid-column: span 1; grid-row: span 1; }
+            .hero-stats { gap: 14px; }
+            .header { padding: 14px 20px; }
+            .auth .btn { padding: 8px 14px; font-size: 0.78rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe · 日本</div>
+        <nav><ul class="nav">
+            <li><a href="#info">游玩信息</a></li>
+            <li><a href="#food">美食</a></li>
+            <li><a href="#scenery">风景画廊</a></li>
+            <li><a href="#spots">打卡圣地</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="japan.html" class="back">← 返回日本</a>
+
+    <!-- === Hero === -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-tag">UNESCO · SHINTO SHRINE</div>
+            <h1><span class="zh">伏见稻荷大社</span><span class="en">FUSHIMI INARI · THOUSAND TORII</span></h1>
+            <p class="hero-desc">日本全国约三万座稻荷神社的总本社，以数以千计的朱红色"千本鸟居"隧道闻名于世。始建于公元711年，主祭稻荷大神，掌管五谷丰登、商业繁荣与家宅平安，是京都最具代表性的神道圣地。</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="num">1300+</div><div class="lbl">年历史</div></div>
+                <div class="hero-stat"><div class="num">10000+</div><div class="lbl">鸟居</div></div>
+                <div class="hero-stat"><div class="num">233m</div><div class="lbl">稻荷山</div></div>
+                <div class="hero-stat"><div class="num">免费</div><div class="lbl">参拜</div></div>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <!-- === 1. 游玩信息 === -->
+    <section class="section info" id="info">
+        <div class="sec-head sa">
+            <h2>游玩信息</h2>
+            <p>开放时间 · 交通方式 · 最佳时节，让你不虚此行</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card sa">
+                <div class="info-ico">🚆</div>
+                <h3>交通与到达</h3>
+                <p>从京都站搭乘 JR 奈良线至"稻荷站"，仅需5分钟车程，出站即是楼门；亦可乘京阪本线至"伏见稻荷站"，步行5分钟到达。建议清晨或傍晚前往以避开人潮。</p>
+                <div class="meta">
+                    <div><span class="k">JR 京都站</span><span class="v">5分钟 / ¥150</span></div>
+                    <div><span class="k">京阪伏见稻荷站</span><span class="v">步行5分钟</span></div>
+                    <div><span class="k">营业时间</span><span class="v">全天开放</span></div>
+                    <div><span class="k">参拜费用</span><span class="v">免费</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">🏨</div>
+                <h3>住宿推荐</h3>
+                <p>推荐入住京都站周边，交通便利、餐饮丰富；预算充裕可选择祇园附近的传统町屋民宿，体验古都夜色；背包客可选择伏见区的平价旅馆，步行即可到达神社。</p>
+                <div class="meta">
+                    <div><span class="k">京都站周边</span><span class="v">¥600-1200/晚</span></div>
+                    <div><span class="k">祇园町屋民宿</span><span class="v">¥1500+/晚</span></div>
+                    <div><span class="k">伏见平价旅馆</span><span class="v">¥300-500/晚</span></div>
+                    <div><span class="k">需提前预订</span><span class="v">赏樱/红叶季</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">🌸</div>
+                <h3>最佳游玩时节</h3>
+                <p>春樱（3月底-4月初）与秋枫（11月中-12月初）是最美的季节。夏季清晨凉爽适合登山，冬季人少可独享宁静。建议清晨6点前到达，避开旅行团享受空山鸟居。</p>
+                <div class="meta">
+                    <div><span class="k">赏樱佳期</span><span class="v">3月底 - 4月初</span></div>
+                    <div><span class="k">红叶佳期</span><span class="v">11月中 - 12月初</span></div>
+                    <div><span class="k">建议时长</span><span class="v">2-3 小时</span></div>
+                    <div><span class="k">登顶往返</span><span class="v">约 2-3 小时</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-card warn sa"><div class="tip-icon">⚠️</div><div><h4>重要注意事项</h4><p>鸟居中央是神道，请靠两侧通行；不要触碰或倚靠鸟居；尊重参拜礼仪"二礼二拍一礼"；山中常有野猪、狐狸出没，请勿喂食靠近；夏季注意防蚊，冬季山路湿滑需穿防滑鞋；夜间登山建议结伴并备好手电。</p></div></div>
+            <div class="tip-card ok sa"><div class="tip-icon">💡</div><div><h4>摄影师小贴士</h4><p>清晨6-7点是千本鸟居无人的黄金时段，可拍出纯净的朱红隧道；阴天光线柔和更适合人像；广角镜头（16-35mm）能强化鸟居纵深感；登顶四ツ辻后俯瞰京都全景日落不可错过；红叶季节结合鸟居色彩最佳。</p></div></div>
+        </div>
+    </section>
+
+    <!-- === 2. 美食信息 === -->
+    <section class="section food" id="food">
+        <div class="sec-head sa">
+            <h2>京都特色美食</h2>
+            <p>从稻荷寿司到抹茶甜点，8 道京都必尝滋味一网打尽</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=inari%20sushi%20fried%20tofu%20pouch%20rice%20Japanese%20traditional%20food%20plate&image_size=square" alt="稻荷寿司">
+                </div>
+                <div class="food-body">
+                    <h3>稻荷寿司</h3>
+                    <div class="en">Inari Sushi</div>
+                    <p>稻荷大神的供品，甜味油豆腐包裹醋饭，形似狐狸耳朵。神社周边老铺的招牌，软糯香甜，是来伏见必尝的神圣滋味。</p>
+                    <div class="food-price"><span class="p">¥ 25</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=kyoto%20tsukemono%20Japanese%20pickled%20vegetables%20colorful%20plate%20traditional&image_size=square" alt="京渍物">
+                </div>
+                <div class="food-body">
+                    <h3>京渍物</h3>
+                    <div class="en">Kyotsukemono</div>
+                    <p>京都传统腌菜，以春樱萝卜、茄子、白菜为代表，色彩缤纷、咸鲜爽脆。配白饭与茶粥，是京料理的灵魂小菜。</p>
+                    <div class="food-price"><span class="p">¥ 35</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=matcha%20green%20tea%20ice%20cream%20Japanese%20dessert%20bowl%20waffle%20cone&image_size=square" alt="抹茶冰激凌">
+                </div>
+                <div class="food-body">
+                    <h3>抹茶冰激凌</h3>
+                    <div class="en">Matcha Ice Cream</div>
+                    <p>京都宇治抹茶制作的浓郁冰激凌，茶香苦甜平衡，入口丝滑。参道老铺现做现卖，是夏日登山的消暑圣品。</p>
+                    <div class="food-price"><span class="p">¥ 22</span><span class="r">⭐ 4.9 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=yudofu%20hot%20tofu%20Japanese%20Kyoto%20traditional%20dish%20pot%20kelp&image_size=square" alt="汤豆腐">
+                </div>
+                <div class="food-body">
+                    <h3>汤豆腐</h3>
+                    <div class="en">Yudofu</div>
+                    <p>京都精进料理代表，昆布高汤中慢煮的嫩豆腐，配橘醋与葱花，清淡温润。南禅寺周边老店最为出名，冬日必尝。</p>
+                    <div class="food-price"><span class="p">¥ 88</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=kyoto%20traditional%20mochi%20rice%20cake%20Japanese%20dessert%20sweet%20bean%20seri%20herb&image_size=square" alt="京芹饼">
+                </div>
+                <div class="food-body">
+                    <h3>京芹饼</h3>
+                    <div class="en">Kyoseri Mochi</div>
+                    <p>京都传统和果子，以芹菜汁入糯米团，包红豆馅，软糯清香、翠绿剔透。是伏见老铺的招牌点心，搭配抹茶享用最佳。</p>
+                    <div class="food-price"><span class="p">¥ 18</span><span class="r">⭐ 4.5 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=unagi%20don%20grilled%20eel%20rice%20bowl%20Japanese%20cuisine%20lacquer%20box&image_size=square" alt="鳗鱼饭">
+                </div>
+                <div class="food-body">
+                    <h3>鳗鱼饭</h3>
+                    <div class="en">Unadon / Unagi Don</div>
+                    <p>炭火慢烤的关西风味蒲烧鳗鱼，外焦里嫩，甜酱油焦香四溢，盖在热腾腾的米饭上。京都老铺秘制酱汁，回味无穷。</p>
+                    <div class="food-price"><span class="p">¥ 138</span><span class="r">⭐ 4.9 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=matcha%20green%20tea%20cake%20slice%20Japanese%20dessert%20powdered%20sugar&image_size=square" alt="抹茶蛋糕">
+                </div>
+                <div class="food-body">
+                    <h3>抹茶蛋糕</h3>
+                    <div class="en">Matcha Cake</div>
+                    <p>宇治抹茶粉烘焙的戚风蛋糕，茶香浓郁不腻，质地松软湿润。配一杯煎茶，是参拜后完美的下午茶选择。</p>
+                    <div class="food-price"><span class="p">¥ 28</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=sake%20Japanese%20rice%20wine%20bottle%20cups%20traditional%20ceramic%20Fushimi&image_size=square" alt="清酒">
+                </div>
+                <div class="food-body">
+                    <h3>伏见清酒</h3>
+                    <div class="en">Fushimi Sake</div>
+                    <p>伏见是日本三大酒乡之一，名水酿造的纯米大吟酿口感柔滑、香气清雅。月桂冠、黄樱等老铺酒藏开放品鉴，不可错过。</p>
+                    <div class="food-price"><span class="p">¥ 68</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === 3. 风景画廊 === -->
+    <section class="section scenery" id="scenery">
+        <div class="sec-head sa">
+            <h2>风景画廊</h2>
+            <p>用镜头捕捉千本鸟居与稻荷山的每个绝美瞬间</p>
+        </div>
+        <div class="scenery-masonry">
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Fushimi%20Inari%20thousand%20vermilion%20torii%20gates%20red%20path%20forest%20tunnel%20Kyoto%20Japan&image_size=portrait_4_3" alt="千本鸟居">
+                <div class="s-cap"><h4>⛩️ 千本鸟居</h4><p>朱红鸟居交织成的神圣隧道</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Fushimi%20Inari%20Okusha%20inner%20shrine%20building%20red%20torii%20Japanese&image_size=square_hd" alt="奥社奉拜所">
+                <div class="s-cap"><h4>🏯 奥社奉拜所</h4><p>山道深处的内殿神域</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Inari%20mountain%20peak%20Kyoto%20city%20view%20sunset%20aerial%20panorama&image_size=landscape_16_9" alt="稻荷山顶">
+                <div class="s-cap"><h4>⛰️ 稻荷山顶</h4><p>一之峰俯瞰京都全景</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Fushimi%20Inari%20fox%20statue%20kitsune%20stone%20vermilion%20shrine%20guardian&image_size=square_hd" alt="狐狸雕像">
+                <div class="s-cap"><h4>🦊 狐狸雕像</h4><p>稻荷大神的使者，随处可见</p></div>
+            </div>
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Fushimi%20Inari%20Romon%20gate%20giant%20vermilion%20wooden%20gate%20Japanese&image_size=portrait_4_3" alt="楼门">
+                <div class="s-cap"><h4>⛩️ 楼门</h4><p>丰臣秀吉捐建的山门巨构</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Fushimi%20Inari%20Honden%20main%20shrine%20hall%20vermilion%20architecture%20Kyoto&image_size=landscape_16_9" alt="本殿">
+                <div class="s-cap"><h4>🏛️ 本殿</h4><p>主祭稻荷大神的核心殿宇</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Yotsutsuji%20Fushimi%20Inari%20crossroads%20viewpoint%20Kyoto%20city%20panorama%20day&image_size=square_hd" alt="四ツ辻">
+                <div class="s-cap"><h4>🗺️ 四ツ辻</h4><p>登山十字路口，京都全景</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Fushimi%20Inari%20torii%20gates%20night%20red%20lanterns%20atmospheric%20moody&image_size=square_hd" alt="夜景">
+                <div class="s-cap"><h4>🌃 鸟居夜景</h4><p>夜灯笼下的神秘参道</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === 4. 打卡圣地 === -->
+    <section class="section spots" id="spots">
+        <div class="sec-head sa">
+            <h2>伏见稻荷周边打卡圣地</h2>
+            <p>伏见区精选 5 处顶级景点，一次玩个够</p>
+        </div>
+        <div class="spots-list">
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">1</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Fushimi%20Inari%20senbon%20torii%20tunnel%20vermilion%20gates%20red%20path%20forest%20Kyoto&image_size=landscape_4_3" alt="千本鸟居隧道">
+                </div>
+                <div class="spot-body">
+                    <h3>千本鸟居隧道</h3>
+                    <div class="en">Senbon Torii · 景区核心</div>
+                    <p>伏见稻荷最具标志性的景观，由数千座朱红色鸟居紧密排列形成的隧道，自奥社奉拜所起延伸至山顶。鸟居由企业与信徒捐献，背面刻有奉纳者姓名与日期，每一步都踏在千年信仰之上。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 必打卡 Top1</span><span class="spot-tag">千本鸟居</span><span class="spot-tag">朱红隧道</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">2</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Fushimi%20Inari%20Okusha%20Hohaisho%20inner%20shrine%20red%20building%20Japanese&image_size=landscape_4_3" alt="奥社奉拜所">
+                </div>
+                <div class="spot-body">
+                    <h3>奥社奉拜所</h3>
+                    <div class="en">Okusha Hohaisho · 步行 15 分钟</div>
+                    <p>千本鸟居尽头的内殿，是参拜稻荷山大神的中枢。著名的"重轻石"也在此——抬起石灯笼，若感觉比预想轻则愿望易成，反之则难。古老占卜至今人气不减。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 占卜灵石</span><span class="spot-tag">奥社神域</span><span class="spot-tag">重轻石</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">3</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Inariyama%20Ichinomine%20peak%20Kyoto%20city%20view%20sunset%20hiking&image_size=landscape_4_3" alt="稻荷山顶">
+                </div>
+                <div class="spot-body">
+                    <h3>稻荷山顶 · 一之峰</h3>
+                    <div class="en">Inariyama Ichinomine · 登山 1 小时</div>
+                    <p>稻荷山（233米）最高点的"一之峰上社"，是参拜路线的终点。穿过四ツ辻观景台后，可俯瞰整个京都市区与远方群山。日落时分尤为壮观，是登山者的终极目标。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 全景之巅</span><span class="spot-tag">山顶神域</span><span class="spot-tag">日落机位</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">4</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Tofukuji%20temple%20Kyoto%20zen%20garden%20autumn%20maple%20red%20leaves&image_size=landscape_4_3" alt="东福寺">
+                </div>
+                <div class="spot-body">
+                    <h3>东福寺</h3>
+                    <div class="en">Tofuku-ji · JR 一站 / 3 分钟</div>
+                    <p>京都五大禅寺之一，以通天桥的红叶闻名天下。每年11月下旬，2000株枫树染成火海，是京都赏枫第一圣地。寺内还有日本最古老的禅庭与现代方丈庭园。</p>
+                    <div class="spot-tags"><span class="spot-tag">🍁 红叶名所</span><span class="spot-tag">禅寺庭园</span><span class="spot-tag">通天桥</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">5</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Fushimi%20Momoyama%20castle%20Kyoto%20reconstructed%20tower%20Japanese%20history&image_size=landscape_4_3" alt="伏见桃山城">
+                </div>
+                <div class="spot-body">
+                    <h3>伏见桃山城</h3>
+                    <div class="en">Fushimi Momoyama Castle · 京阪 15 分钟</div>
+                    <p>丰臣秀吉晚年的居城遗址，1964年重建的天守阁矗立于桃山之上，登顶可俯瞰伏见全区。周边的桃山御陵、寺町商店街保留着浓郁的古都风情，是了解战国史的窗口。</p>
+                    <div class="spot-tags"><span class="spot-tag">🏯 战国遗迹</span><span class="spot-tag">秀吉居城</span><span class="spot-tag">桃山文化</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === Footer === -->
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>我们的服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="vacation.html">度假套餐</a></li><li><a href="insurance.html">旅行保险</a></li><li><a href="visa.html">签证服务</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助中心</h5><ul><li><a href="faq.html">常见问题</a></li><li><a href="#">联系我们</a></li><li><a href="privacy.html">隐私政策</a></li><li><a href="terms.html">服务条款</a></li><li><a href="#">退款政策</a></li></ul></div>
+            <div class="foot-sec"><h5>关于我们</h5><ul><li><a href="about.html">公司介绍</a></li><li><a href="#">加入我们</a></li><li><a href="partners.html">合作伙伴</a></li><li><a href="#">新闻动态</a></li><li><a href="#">博客</a></li></ul></div>
+            <div class="foot-sec"><h5>联系我们</h5><ul><li><a href="#">客服热线</a></li><li><a href="#">邮件咨询</a></li><li><a href="#">在线聊天</a></li><li><a href="#">社交媒体</a></li><li><a href="#">办公室地址</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe. 保留所有权利。</div>
+    </footer>
+
+    <script>
+        // 导航栏滚动变深
+        const hdr = document.getElementById('hdr');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) hdr.classList.add('scrolled');
+            else hdr.classList.remove('scrolled');
+        });
+
+        // IntersectionObserver 滚动入场动画
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+                if (en.isIntersecting) en.target.classList.add('on');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+    </script>
+</body>
+</html>

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>南澳大利亚州 SA · 澳大利亚 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #7B2D26; /* 巴罗莎红酒 */
+            --c2: #C9A66B; /* 琥珀金 */
+            --c3: #4A7C59; /* 尤加利绿 */
+            --c4: #F5E6D3; /* 米色 */
+            --c5: #1C1410; /* 深褐 */
+            --c6: #3D2914; /* 古铜 */
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Georgia', 'Noto Serif SC', serif;
+            background: var(--c5);
+            color: var(--c4);
+            overflow-x: hidden;
+        }
+
+        /* 导航栏 */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+            padding: 18px 48px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(28, 20, 16, 0.45); backdrop-filter: blur(14px);
+            transition: all 0.4s ease;
+        }
+        .header.scrolled { background: rgba(28, 20, 16, 0.92); padding: 12px 48px; }
+        .logo {
+            font-size: 1.35rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 22px; }
+        .nav a {
+            color: rgba(245,230,211,0.85); text-decoration: none; font-size: 0.88rem;
+            padding: 8px 18px; background: rgba(245,230,211,0.06);
+            border: 1px solid rgba(123,45,38,0.15); border-radius: 22px;
+            backdrop-filter: blur(10px); transition: all 0.3s;
+        }
+        .nav a:hover { background: rgba(123,45,38,0.12); color: var(--c2); border-color: rgba(123,45,38,0.4); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, var(--c1), var(--c2)); color: var(--c4); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(123,45,38,0.4); }
+        .btn-secondary { background: transparent; color: var(--c4); border: 2px solid var(--c2); }
+        .btn-secondary:hover { background: var(--c2); color: var(--c5); }
+        .back {
+            position: fixed; top: 84px; left: 30px; z-index: 998;
+            padding: 10px 22px; background: rgba(28,20,16,0.65); backdrop-filter: blur(14px);
+            border: 1px solid rgba(123,45,38,0.22); border-radius: 28px;
+            color: var(--c4); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+            transition: all 0.3s;
+        }
+        .back:hover { background: rgba(74,124,89,0.15); border-color: var(--c1); transform: translateX(-5px); }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(rgba(28,20,16,0.35), rgba(28,20,16,0.8)),
+                        url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Barossa%20Valley%20vineyard%20autumn%20grape%20rows%20sunset%20wine%20region%20South%20Australia%20aerial%20drone%20ultra%20HD&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+        }
+        .hero-inner { position: relative; z-index: 2; max-width: 900px; padding: 0 40px; text-align: center; animation: fadeUp 1.2s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 26px; margin-bottom: 22px;
+            background: rgba(201,166,107,0.12); border: 1px solid rgba(201,166,107,0.35);
+            border-radius: 28px; color: var(--c2); font-size: 0.82rem; letter-spacing: 4px;
+        }
+        .hero h1 { font-size: 3.6rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+        .hero h1 .zh { background: linear-gradient(135deg, var(--c4), var(--c2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero h1 .en { font-size: 1.8rem; font-style: italic; color: rgba(245,230,211,0.65); display: block; margin-top: 8px; font-weight: 400; letter-spacing: 6px; }
+        .hero-desc { font-size: 1rem; color: rgba(245,230,211,0.7); line-height: 2; margin: 18px auto 0; max-width: 650px; }
+        .hero-stats { display: flex; gap: 36px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+        .hero-stat {
+            padding: 14px 28px; background: rgba(28,20,16,0.5); backdrop-filter: blur(10px);
+            border: 1px solid rgba(201,166,107,0.2); border-radius: 14px;
+        }
+        .hero-stat .num { font-size: 1.6rem; font-weight: 800; color: var(--c2); }
+        .hero-stat .lbl { font-size: 0.78rem; color: rgba(245,230,211,0.5); margin-top: 2px; }
+
+        /* 滚动提示 */
+        .scroll { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: var(--c2); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        /* 板块通用 */
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 {
+            font-size: 2.4rem; font-weight: 800; margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .sec-head p { font-size: 0.9rem; color: rgba(245,230,211,0.55); }
+
+        /* === 1. 游玩信息 === */
+        .info { background: linear-gradient(180deg, var(--c6) 0%, var(--c5) 100%); }
+        .info-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1300px; margin: 0 auto; }
+        .info-card {
+            background: rgba(245,230,211,0.03); border: 1px solid rgba(201,166,107,0.12);
+            border-radius: 18px; padding: 30px 26px; transition: all 0.4s; position: relative; overflow: hidden;
+        }
+        .info-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--c1), var(--c2), transparent); opacity: 0; transition: opacity 0.4s;
+        }
+        .info-card:hover { transform: translateY(-6px); border-color: rgba(201,166,107,0.32); box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
+        .info-card:hover::before { opacity: 1; }
+        .info-ico {
+            width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(123,45,38,0.2), rgba(201,166,107,0.12));
+            border: 1px solid rgba(201,166,107,0.22); border-radius: 16px; font-size: 1.7rem; margin-bottom: 18px;
+        }
+        .info-card h3 { font-size: 1.08rem; color: var(--c2); margin-bottom: 10px; }
+        .info-card p { font-size: 0.84rem; color: rgba(245,230,211,0.65); line-height: 1.9; }
+        .info-card .meta { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(201,166,107,0.08); }
+        .info-card .meta div { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 6px; }
+        .info-card .meta .k { color: rgba(245,230,211,0.45); }
+        .info-card .meta .v { color: rgba(245,230,211,0.8); font-weight: 600; }
+
+        /* 小提示卡片 */
+        .tips-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; max-width: 1300px; margin: 36px auto 0; }
+        .tip-card {
+            padding: 20px 24px; border-radius: 14px; border-left: 4px solid; display: flex; gap: 16px; align-items: flex-start;
+        }
+        .tip-card.warn { background: rgba(74,124,89,0.08); border-color: var(--c3); }
+        .tip-card.ok { background: rgba(201,166,107,0.06); border-color: var(--c2); }
+        .tip-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+        .tip-card h4 { font-size: 0.9rem; color: var(--c2); margin-bottom: 6px; }
+        .tip-card p { font-size: 0.8rem; color: rgba(245,230,211,0.62); line-height: 1.8; }
+
+        /* === 2. 美食信息 === */
+        .food { background: var(--c5); }
+        .food-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1300px; margin: 0 auto; }
+        .food-card {
+            background: rgba(245,230,211,0.03); border: 1px solid rgba(201,166,107,0.1);
+            border-radius: 18px; overflow: hidden; transition: all 0.4s; cursor: pointer;
+        }
+        .food-card:hover { transform: translateY(-8px); border-color: rgba(201,166,107,0.35); box-shadow: 0 20px 56px rgba(0,0,0,0.35); }
+        .food-img { height: 200px; position: relative; overflow: hidden; }
+        .food-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .food-card:hover .food-img img { transform: scale(1.12); }
+        .food-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(28,20,16,0.9)); }
+        .food-body { padding: 20px 22px 24px; }
+        .food-body h3 { font-size: 1.02rem; color: var(--c2); margin-bottom: 6px; }
+        .food-body .en { font-size: 0.74rem; color: rgba(245,230,211,0.4); font-style: italic; margin-bottom: 10px; }
+        .food-body p { font-size: 0.8rem; color: rgba(245,230,211,0.62); line-height: 1.8; margin-bottom: 12px; }
+        .food-price { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid rgba(201,166,107,0.08); }
+        .food-price .p { color: var(--c2); font-weight: 800; font-size: 1.05rem; }
+        .food-price .r { color: var(--c3); font-size: 0.78rem; }
+
+        /* === 3. 风景画廊 === */
+        .scenery { background: linear-gradient(180deg, var(--c5) 0%, var(--c6) 100%); }
+        .scenery-masonry {
+            display: grid; grid-template-columns: repeat(4,1fr); grid-auto-rows: 200px; gap: 16px; max-width: 1400px; margin: 0 auto;
+        }
+        .s-item { position: relative; overflow: hidden; border-radius: 14px; cursor: pointer; transition: all 0.4s; }
+        .s-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
+        .s-item:hover { z-index: 2; transform: scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+        .s-item:hover img { transform: scale(1.08); }
+        .s-item::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(28,20,16,0.92));
+            opacity: 0.8; transition: opacity 0.4s;
+        }
+        .s-item:hover::after { opacity: 0.95; }
+        .s-cap {
+            position: absolute; bottom: 14px; left: 18px; right: 18px; z-index: 2;
+            transform: translateY(8px); opacity: 0.7; transition: all 0.4s;
+        }
+        .s-item:hover .s-cap { transform: translateY(0); opacity: 1; }
+        .s-cap h4 { font-size: 0.92rem; color: var(--c2); margin-bottom: 2px; }
+        .s-cap p { font-size: 0.74rem; color: rgba(245,230,211,0.65); }
+        .s-tall { grid-row: span 2; }
+        .s-wide { grid-column: span 2; }
+
+        /* === 4. 打卡圣地 === */
+        .spots { background: var(--c5); }
+        .spots-list { display: flex; flex-direction: column; gap: 22px; max-width: 1100px; margin: 0 auto; }
+        .spot-card {
+            display: grid; grid-template-columns: 340px 1fr; gap: 0;
+            background: rgba(245,230,211,0.03); border: 1px solid rgba(201,166,107,0.1);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s;
+        }
+        .spot-card:hover { border-color: rgba(201,166,107,0.35); transform: translateX(8px); box-shadow: -12px 12px 48px rgba(0,0,0,0.3); }
+        .spot-img { position: relative; min-height: 240px; }
+        .spot-img img { width: 100%; height: 100%; object-fit: cover; }
+        .spot-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, transparent, rgba(28,20,16,0.6)); }
+        .spot-num {
+            position: absolute; top: 16px; left: 16px; z-index: 2;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; font-weight: 800; color: var(--c4);
+        }
+        .spot-body { padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; }
+        .spot-body h3 { font-size: 1.25rem; color: var(--c2); margin-bottom: 6px; }
+        .spot-body .en { font-size: 0.78rem; color: rgba(245,230,211,0.4); font-style: italic; margin-bottom: 14px; }
+        .spot-body p { font-size: 0.85rem; color: rgba(245,230,211,0.63); line-height: 1.9; margin-bottom: 16px; }
+        .spot-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .spot-tag {
+            padding: 5px 14px; background: rgba(201,166,107,0.07); border: 1px solid rgba(201,166,107,0.15);
+            border-radius: 16px; font-size: 0.72rem; color: rgba(201,166,107,0.85);
+        }
+        .spot-tag.hot { background: rgba(123,45,38,0.1); border-color: rgba(123,45,38,0.25); color: rgba(123,45,38,0.9); }
+
+        /* Footer */
+        .foot { padding: 50px 56px 36px; border-top: 1px solid rgba(201,166,107,0.08); background: var(--c6); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 28px; }
+        .foot-sec h5 { color: var(--c2); margin-bottom: 14px; font-size: 0.9rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 8px; }
+        .foot-sec a { color: rgba(245,230,211,0.5); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c2); }
+        .foot-bot { max-width: 1200px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(245,230,211,0.06); text-align: center; font-size: 0.78rem; color: rgba(245,230,211,0.3); }
+
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero h1 .en { font-size: 1.1rem; }
+            .info-grid, .food-grid { grid-template-columns: repeat(2,1fr); }
+            .scenery-masonry { grid-template-columns: repeat(2,1fr); grid-auto-rows: 180px; }
+            .s-wide { grid-column: span 2; }
+            .spot-card { grid-template-columns: 1fr; }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .section { padding: 70px 28px; }
+            .tips-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .food-grid { grid-template-columns: 1fr; }
+            .scenery-masonry { grid-template-columns: 1fr; }
+            .s-wide, .s-tall { grid-column: span 1; grid-row: span 1; }
+            .hero-stats { gap: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe · 澳大利亚</div>
+        <nav><ul class="nav">
+            <li><a href="#info">游玩信息</a></li>
+            <li><a href="#food">美食</a></li>
+            <li><a href="#scenery">风景画廊</a></li>
+            <li><a href="#spots">打卡圣地</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="australia.html" class="back">← 返回澳大利亚</a>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-tag">SA · AUSTRALIA</div>
+            <h1><span class="zh">南澳大利亚州</span><span class="en">SOUTH AUSTRALIA</span></h1>
+            <p class="hero-desc">澳洲的美食美酒之都，巴罗莎谷的世界顶级西拉、袋鼠岛的珍稀野生动物、阿德莱德的精致生活与弗林德斯山脉的壮丽峡谷，每一处都彰显南澳的独特魅力。</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="num">98万</div><div class="lbl">面积(km²)</div></div>
+                <div class="hero-stat"><div class="num">阿德莱德</div><div class="lbl">州府城市</div></div>
+                <div class="hero-stat"><div class="num">葡萄酒之都</div><div class="lbl">巴罗莎谷</div></div>
+                <div class="hero-stat"><div class="num">UNESCO</div><div class="lbl">自然遗产</div></div>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <!-- 1. 游玩信息 -->
+    <section class="section info" id="info">
+        <div class="sec-head sa">
+            <h2>游玩信息</h2>
+            <p>交通住宿 · 最佳时节 · 实用攻略，让你不虚此行</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card sa">
+                <div class="info-ico">✈️</div>
+                <h3>交通与到达</h3>
+                <p>阿德莱德国际机场（ADL）是南澳的主要门户。市区内有完善的电车、火车和巴士网络。购买 Metrocard 交通卡可享受优惠。前往巴罗莎谷可乘大巴或自驾 1 小时。袋鼠岛需乘渡轮或小型飞机。</p>
+                <div class="meta">
+                    <div><span class="k">主要机场</span><span class="v">ADL 阿德莱德</span></div>
+                    <div><span class="k">机场到市区</span><span class="v">约 6 km</span></div>
+                    <div><span class="k">电车系统</span><span class="v">阿德莱德市区</span></div>
+                    <div><span class="k">租车费用</span><span class="v">AUD 65-120/天</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">🏨</div>
+                <h3>住宿推荐</h3>
+                <p>南澳住宿选择丰富：阿德莱德 CBD 精品酒店、巴罗莎谷酒庄住宿、袋鼠岛生态度假村、弗林德斯山脉荒野营地。推荐区域：阿德莱德市中心、巴罗莎谷、麦克拉伦谷。</p>
+                <div class="meta">
+                    <div><span class="k">阿德莱德五星</span><span class="v">AUD 220-450/晚</span></div>
+                    <div><span class="k">巴罗莎酒庄</span><span class="v">AUD 280-500/晚</span></div>
+                    <div><span class="k">袋鼠岛度假村</span><span class="v">AUD 350-600/晚</span></div>
+                    <div><span class="k">青旅床位</span><span class="v">AUD 20-45/晚</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">📅</div>
+                <h3>最佳游玩时节</h3>
+                <p>春季（9-11月）和秋季（3-5月）是南澳最佳季节，气候温和适合葡萄酒品鉴和户外活动。夏季（12-2月）炎热但适合海滩。冬季（6-8月）山区较冷，可体验弗林德斯山脉雪景。</p>
+                <div class="meta">
+                    <div><span class="k">春季</span><span class="v">9月-11月 花季</span></div>
+                    <div><span class="k">夏季</span><span class="v">12月-2月 海滩</span></div>
+                    <div><span class="k">秋季</span><span class="v">3月-5月 美酒</span></div>
+                    <div><span class="k">冬季</span><span class="v">6月-8月 雪山</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-card warn sa"><div class="tip-icon">⚠️</div><div><h4>重要注意事项</h4><p>南澳内陆夏季极端炎热，务必携带防晒用品和充足饮水。袋鼠岛和弗林德斯山脉部分地区需 4WD。在袋鼠岛注意野生动物，行驶速度不要超过 40km/h。巴罗莎谷品鉴建议预约。</p></div></div>
+            <div class="tip-card ok sa"><div class="tip-icon">💡</div><div><h4>摄影师小贴士</h4><p>巴罗莎谷秋季（3-5月）色彩最丰富；袋鼠岛海豹湾日出最佳；弗林德斯山脉的 Wilpena Pound 日出日落壮观；阿德莱德蓝调湖是拍摄热点；Gorge 峡谷光线在清晨最美。</p></div></div>
+        </div>
+    </section>
+
+    <!-- 2. 美食信息 -->
+    <section class="section food" id="food">
+        <div class="sec-head sa">
+            <h2>南澳美食</h2>
+            <p>从顶级海鲜到世界级葡萄酒，8 道招牌菜一网打尽</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Barossa%20Valley%20Shiraz%20wine%20glass%20red%20vineyard%20grapes%20autumn%20gourmet&image_size=square" alt="Barossa Shiraz">
+                </div>
+                <div class="food-body">
+                    <h3>巴罗莎西拉</h3>
+                    <div class="en">Barossa Valley Shiraz</div>
+                    <p>南澳的灵魂之酒，世界最著名的西拉产区。Penfolds Grange、Seppeltsfield、Henschke 都是传奇酒庄。浓郁的黑果、胡椒和橡木气息，是澳洲葡萄酒的标杆。</p>
+                    <div class="food-price"><span class="p">AUD 40-150/瓶</span><span class="r">⭐ 5.0 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=pie%20floater%20australian%20meat%20pie%20floating%20soup%20traditional%20food&image_size=square" alt="Pie Floater">
+                </div>
+                <div class="food-body">
+                    <h3>肉派浮汤</h3>
+                    <div class="en">Pie Floater</div>
+                    <p>南澳独有的经典街头食物！一个完整的肉派漂浮在浓稠的豌豆汤上，配番茄酱。起源于 1890 年代的阿德莱德，是南澳人的集体记忆与骄傲。</p>
+                    <div class="food-price"><span class="p">AUD 12</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Adelaide%20Hills%20wine%20region%20vineyard%20grapes%20Chardonnay%20Sauvignon%20Blanc&image_size=square" alt="Adelaide Hills Wine">
+                </div>
+                <div class="food-body">
+                    <h3>阿德莱德山葡萄酒</h3>
+                    <div class="en">Adelaide Hills Wines</div>
+                    <p>南澳精品葡萄酒产区，以 Chardonnay、Sauvignon Blanc 和 Pinot Noir 闻名。距阿德莱德仅 30 分钟车程，沿途风景秀丽。推荐访问 Hahndorf Hill 等精品酒庄。</p>
+                    <div class="food-price"><span class="p">AUD 25品鉴</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=fresh%20oysters%20Sydney%20Rock%20Pacific%20oyster%20seafood%20gourmet%20plate&image_size=square" alt="Oysters">
+                </div>
+                <div class="food-body">
+                    <h3>南澳生蚝</h3>
+                    <div class="en">South Australian Oysters</div>
+                    <p>南澳艾尔半岛的 Ceduna 和 Denial Bay 产优质生蚝，肉质饱满鲜甜。阿德莱德中央市场的生蚝摊是必打卡地，可现场品尝新鲜开壳生蚝。</p>
+                    <div class="food-price"><span class="p">AUD 2/只</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maclaren%20Vale%20wine%20sea%20view%20vineyard%20grapes%20coastal%20wine%20region&image_size=square" alt="McLaren Vale">
+                </div>
+                <div class="food-body">
+                    <h3>麦克拉伦谷葡萄酒</h3>
+                    <div class="en">McLaren Vale Wines</div>
+                    <p>南澳沿海葡萄酒产区，以 Shiraz、Cabernet Sauvignon 和 Grenache 闻名。距阿德莱德 40 分钟车程，酒庄与海滩完美结合，是南澳最具特色的产区之一。</p>
+                    <div class="food-price"><span class="p">AUD 30品鉴</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=grilled%20kangaroo%20steak%20herb%20butter%20red%20wine%20gourmet%20australian%20food&image_size=square" alt="Kangaroo">
+                </div>
+                <div class="food-body">
+                    <h3>袋鼠肉排</h3>
+                    <div class="en">Kangaroo Steak</div>
+                    <p>南澳内陆袋鼠是特色食材，低脂肪高蛋白。Grilled 袋鼠肉排配灌木丛香料和红酒酱汁。推荐在阿德莱德的 African Violet 或 Orana 餐厅尝试。</p>
+                    <div class="food-price"><span class="p">AUD 38</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=farmhouse%20cheese%20platter%20gourmet%20australian%20artisan%20cheese%20board&image_size=square" alt="Cheese Platter">
+                </div>
+                <div class="food-body">
+                    <h3>农夫奶酪拼盘</h3>
+                    <div class="en">Farmhouse Cheese Platter</div>
+                    <p>南澳东南部的 Limestone Coast 是奶酪之乡，以 Woombye、Woodside 等产区闻名。奶酪拼盘搭配巴罗莎红酒，是南澳美食的精髓体验。</p>
+                    <div class="food-price"><span class="p">AUD 28</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Adelaide%20Central%20Market%20food%20stall%20gourmet%20produce%20australian&image_size=square" alt="Adelaide Market">
+                </div>
+                <div class="food-body">
+                    <h3>阿德莱德中央市场</h3>
+                    <div class="en">Adelaide Central Market</div>
+                    <p>南半球最大的室内生鲜市场，汇集南澳各地的优质农产品。从生蚝、奶酪到水果、咖啡，是了解南澳美食文化的最佳起点。周二至周六开放。</p>
+                    <div class="food-price"><span class="p">免费入场</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 风景画廊 -->
+    <section class="section scenery" id="scenery">
+        <div class="sec-head sa">
+            <h2>风景画廊</h2>
+            <p>用镜头捕捉南澳的每个精彩瞬间</p>
+        </div>
+        <div class="scenery-masonry">
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Barossa%20Valley%20vineyard%20rows%20autumn%20grapes%20sunset%20aerial%20view&image_size=portrait_4_3" alt="巴罗莎谷">
+                <div class="s-cap"><h4>🍇 巴罗莎谷</h4><p>世界著名的西拉产区</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kangaroo%20Island%20seal%20bay%20beach%20kangaroo%20wildlife%20australia&image_size=square_hd" alt="袋鼠岛">
+                <div class="s-cap"><h4>🦘 袋鼠岛</h4><p>澳洲的加拉帕戈斯</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Flinders%20Ranges%20National%20Park%20Wilpena%20Pound%20mountain%20gorge%20sunset&image_size=landscape_16_9" alt="弗林德斯山脉">
+                <div class="s-cap"><h4>⛰️ 弗林德斯山脉</h4><p>南澳最壮丽的山脉</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Adelaide%20city%20skyline%20view%20church%20coastal%20sunset&image_size=square_hd" alt="阿德莱德">
+                <div class="s-cap"><h4>🏙️ 阿德莱德</h4><p>优雅的节日之城</p></div>
+            </div>
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Gorge%20Chasm%20rock%20formation%20Cradle%20Mountain%20South%20Australia%20blue%20waters&image_size=portrait_4_3" alt="Gorge峡谷">
+                <div class="s-cap"><h4>🌋 Gorge峡谷</h4><p>南澳最神秘的地貌</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=McLaren%20Vale%20beach%20coastal%20wine%20region%20vineyard%20rows%20sunset&image_size=landscape_16_9" alt="麦克拉伦谷">
+                <div class="s-cap"><h4>🌊 麦克拉伦谷</h4><p>海滩与酒庄的完美融合</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Hahndorf%20German%20village%20Adelaide%20Hills%20heritage%20buildings%20autumn&image_size=square_hd" alt="汉多夫">
+                <div class="s-cap"><h4>🏘️ 汉多夫</h4><p>澳洲最古老的德国村</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Eyre%20Peninsula%20coastal%20cliffs%20ocean%20aerial%20view%20wilderness&image_size=square_hd" alt="艾尔半岛">
+                <div class="s-cap"><h4>🌊 艾尔半岛</h4><p>南澳的海鲜门户</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 打卡圣地 -->
+    <section class="section spots" id="spots">
+        <div class="sec-head sa">
+            <h2>南澳大利亚州打卡圣地</h2>
+            <p>SA 必访 5 处顶级景点，一次玩个够</p>
+        </div>
+        <div class="spots-list">
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">1</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Barossa%20Valley%20vineyard%20autumn%20grape%20rows%20sunset%20aerial%20view%20wine&image_size=landscape_4_3" alt="巴罗莎谷">
+                </div>
+                <div class="spot-body">
+                    <h3>巴罗莎谷</h3>
+                    <div class="en">Barossa Valley · 距阿德莱德 1 小时</div>
+                    <p>世界最著名的葡萄酒产区之一，以传奇的 Penfolds Grange 西拉闻名。超过 150 家酒庄开放品鉴，推荐访问 Seppeltsfield、Henschke 和 Penfolds 酒庄。秋季（3-5月）是收获季。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 世界顶级产区</span><span class="spot-tag">Penfolds Grange</span><span class="spot-tag">西拉之都</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">2</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kangaroo%20Island%20Seal%20Bay%20wildlife%20kangaroo%20koala%20beach%20australia%20wilderness&image_size=landscape_4_3" alt="袋鼠岛">
+                </div>
+                <div class="spot-body">
+                    <h3>袋鼠岛</h3>
+                    <div class="en">Kangaroo Island · 澳洲第三大岛</div>
+                    <p>被誉为"澳洲的加拉帕戈斯"，90% 为原生野生动物。可观赏袋鼠、考拉、海豹、企鹅等。主要景点：海豹湾、奇妙岩石、Admiral's Arch、Eaglehawk 海角。需乘渡轮或飞机前往。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 野生动物天堂</span><span class="spot-tag">UNESCO 候选</span><span class="spot-tag">2,500 km²</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">3</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Flinders%20Ranges%20Wilpena%20Pound%20mountain%20ring%20gorge%20creek%20UNESCO%20heritage&image_size=landscape_4_3" alt="弗林德斯山脉">
+                </div>
+                <div class="spot-body">
+                    <h3>弗林德斯山脉</h3>
+                    <div class="en">Flinders Ranges · 南澳最大山脉</div>
+                    <p>南澳最壮丽的自然奇观，以 Wilpena Pound 碗状山谷和 Gorge 峡谷闻名。UNESCO 世界遗产候选地。可徒步、露营、观星。Adnyamathanha 原住民文化在这里延续数千年。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 星空保护区</span><span class="spot-tag">UNESCO 候选</span><span class="spot-tag">原住民文化</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">4</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Adelaide%20city%20Hutt%20Street%20colorful%20buildings%20architecture%20festival%20sunset&image_size=landscape_4_3" alt="阿德莱德">
+                </div>
+                <div class="spot-body">
+                    <h3>阿德莱德</h3>
+                    <div class="en">Adelaide · 南澳首府</div>
+                    <p>澳洲最优雅的城市之一，以绿树成荫的街区和文化节日著称。必访：阿德莱德中央市场、Gouger Street 美食街、阿德莱德植物园、南澳博物馆。每年 3 月 Womadelaide 音乐节举世闻名。</p>
+                    <div class="spot-tags"><span class="spot-tag">🎭 节日之城</span><span class="spot-tag">中央市场</span><span class="spot-tag">Gouger Street</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">5</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Hahndorf%20German%20settlement%20Adelaide%20Hills%20heritage%20houses%20autumn%20foliage&image_size=landscape_4_3" alt="汉多夫">
+                </div>
+                <div class="spot-body">
+                    <h3>汉多夫与阿德莱德山</h3>
+                    <div class="en">Hahndorf & Adelaide Hills · 距阿德莱德 30 分钟</div>
+                    <p>澳洲最古老的德国移民村落（1839年），保留完整的德国文化与建筑。阿德莱德山是精品葡萄酒产区，以 Chardonnay 和 Pinot Noir 闻名。推荐 Clever Hill、Hahndorf Hill 酒庄。</p>
+                    <div class="spot-tags"><span class="spot-tag">🍷 精品酒区</span><span class="spot-tag">德国文化</span><span class="spot-tag">Adelaide Hills</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>我们的服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="vacation.html">度假套餐</a></li><li><a href="insurance.html">旅行保险</a></li><li><a href="visa.html">签证服务</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助中心</h5><ul><li><a href="faq.html">常见问题</a></li><li><a href="#">联系我们</a></li><li><a href="privacy.html">隐私政策</a></li><li><a href="terms.html">服务条款</a></li><li><a href="#">退款政策</a></li></ul></div>
+            <div class="foot-sec"><h5>关于我们</h5><ul><li><a href="about.html">公司介绍</a></li><li><a href="#">加入我们</a></li><li><a href="partners.html">合作伙伴</a></li><li><a href="#">新闻动态</a></li><li><a href="#">博客</a></li></ul></div>
+            <div class="foot-sec"><h5>联系我们</h5><ul><li><a href="#">客服热线</a></li><li><a href="#">邮件咨询</a></li><li><a href="#">在线聊天</a></li><li><a href="#">社交媒体</a></li><li><a href="#">办公室地址</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe. 保留所有权利。</div>
+    </footer>
+
+    <script>
+        const hdr = document.getElementById('hdr');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) hdr.classList.add('scrolled');
+            else hdr.classList.remove('scrolled');
+        });
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+                if (en.isIntersecting) en.target.classList.add('on');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+    </script>
+</body>
+</html>

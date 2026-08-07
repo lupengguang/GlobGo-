@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奈良东大寺 Todaiji · 日本 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #18181b;
+            --c2: #b91c1c;
+            --c3: #fdfaf6;
+            --c4: #ca8a04;
+            --c5: #fef7f0;
+            --c6: #1e3a5f;
+            --c7: #18181b;
+            --c8: #64748b;
+            --c9: #991b1b;
+            --c10: #fecdd3;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Songti SC', 'Noto Serif SC', serif;
+            background: var(--c3);
+            color: var(--c1);
+            overflow-x: hidden;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+            padding: 20px 48px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(24,24,27,0.35); backdrop-filter: blur(14px);
+            transition: all 0.4s ease;
+        }
+        .header.scrolled { background: rgba(24,24,27,0.95); padding: 12px 48px; }
+        .logo {
+            font-size: 1.35rem; font-weight: 800;
+            background: linear-gradient(135deg, #fecdd3, #b91c1c);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 22px; }
+        .nav a {
+            color: rgba(253,250,246,0.88); text-decoration: none; font-size: 0.88rem;
+            padding: 8px 18px; background: rgba(253,250,246,0.05);
+            border: 1px solid rgba(254,205,211,0.22); border-radius: 22px;
+            backdrop-filter: blur(10px); transition: all 0.3s;
+        }
+        .nav a:hover { background: rgba(254,205,211,0.15); color: #fecdd3; border-color: rgba(254,205,211,0.5); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, #b91c1c, #991b1b); color: var(--c3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(185,28,28,0.4); }
+        .btn-secondary { background: transparent; color: var(--c3); border: 2px solid var(--c4); }
+        .btn-secondary:hover { background: var(--c4); color: var(--c1); }
+        .back {
+            position: fixed; top: 84px; left: 30px; z-index: 998;
+            padding: 10px 22px; background: rgba(24,24,27,0.65); backdrop-filter: blur(14px);
+            border: 1px solid rgba(254,205,211,0.25); border-radius: 28px;
+            color: var(--c3); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+            transition: all 0.3s;
+        }
+        .back:hover { background: rgba(24,24,27,0.85); border-color: var(--c4); transform: translateX(-5px); }
+
+        .hero {
+            min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(rgba(24,24,27,0.35), rgba(24,24,27,0.78)),
+                        url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Nara%20Todaiji%20temple%20giant%20buddha%20statue%20wooden%20hall%20Japan%20ancient%20great%20eastern%20temple&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+        }
+        .hero-inner { position: relative; z-index: 2; max-width: 950px; padding: 0 40px; text-align: center; animation: fadeUp 1.2s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 26px; margin-bottom: 22px;
+            background: rgba(202,138,4,0.15); border: 1px solid rgba(202,138,4,0.4);
+            border-radius: 28px; color: var(--c4); font-size: 0.82rem; letter-spacing: 4px;
+        }
+        .hero h1 { font-size: 3.6rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+        .hero h1 .zh { background: linear-gradient(135deg, var(--c3), var(--c4)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero h1 .en { font-size: 1.8rem; font-style: italic; color: rgba(253,250,246,0.65); display: block; margin-top: 8px; font-weight: 400; letter-spacing: 6px; }
+        .hero-desc { font-size: 1rem; color: rgba(253,250,246,0.78); line-height: 2; margin: 18px auto 0; max-width: 650px; }
+        .hero-stats { display: flex; gap: 32px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+        .hero-stat {
+            padding: 14px 28px; background: rgba(24,24,27,0.55); backdrop-filter: blur(10px);
+            border: 1px solid rgba(202,138,4,0.25); border-radius: 14px;
+        }
+        .hero-stat .num { font-size: 1.6rem; font-weight: 800; color: var(--c4); }
+        .hero-stat .lbl { font-size: 0.78rem; color: rgba(253,250,246,0.55); margin-top: 2px; }
+
+        .scroll { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: var(--c4); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 {
+            font-size: 2.4rem; font-weight: 800; margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--c2), var(--c9));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .sec-head p { font-size: 0.9rem; color: var(--c8); }
+
+        .info { background: var(--c5); }
+        .info-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1300px; margin: 0 auto; }
+        .info-card {
+            background: white; border: 1px solid rgba(185,28,28,0.08);
+            border-radius: 18px; padding: 30px 26px; transition: all 0.4s; position: relative; overflow: hidden;
+            box-shadow: 0 4px 20px rgba(24,24,27,0.05);
+        }
+        .info-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--c4), var(--c2), transparent); opacity: 0; transition: opacity 0.4s;
+        }
+        .info-card:hover { transform: translateY(-6px); border-color: rgba(185,28,28,0.2); box-shadow: 0 16px 48px rgba(24,24,27,0.1); }
+        .info-card:hover::before { opacity: 1; }
+        .info-ico {
+            width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(185,28,28,0.1), rgba(202,138,4,0.1));
+            border: 1px solid rgba(185,28,28,0.15); border-radius: 16px; font-size: 1.7rem; margin-bottom: 18px;
+        }
+        .info-card h3 { font-size: 1.08rem; color: var(--c1); margin-bottom: 10px; }
+        .info-card p { font-size: 0.84rem; color: var(--c8); line-height: 1.9; }
+        .info-card .meta { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(24,24,27,0.06); }
+        .info-card .meta div { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 6px; }
+        .info-card .meta .k { color: rgba(24,24,27,0.5); }
+        .info-card .meta .v { color: var(--c2); font-weight: 600; }
+
+        .tips-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; max-width: 1300px; margin: 36px auto 0; }
+        .tip-card {
+            padding: 20px 24px; border-radius: 14px; border-left: 4px solid; display: flex; gap: 16px; align-items: flex-start;
+        }
+        .tip-card.warn { background: rgba(202,138,4,0.08); border-color: var(--c4); }
+        .tip-card.ok { background: rgba(30,58,95,0.06); border-color: var(--c6); }
+        .tip-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+        .tip-card h4 { font-size: 0.9rem; color: var(--c1); margin-bottom: 6px; }
+        .tip-card p { font-size: 0.8rem; color: var(--c8); line-height: 1.8; }
+
+        .food { background: var(--c3); }
+        .food-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1300px; margin: 0 auto; }
+        .food-card {
+            background: white; border: 1px solid rgba(185,28,28,0.06);
+            border-radius: 18px; overflow: hidden; transition: all 0.4s; cursor: pointer;
+            box-shadow: 0 4px 20px rgba(24,24,27,0.05);
+        }
+        .food-card:hover { transform: translateY(-8px); border-color: rgba(185,28,28,0.18); box-shadow: 0 20px 56px rgba(24,24,27,0.15); }
+        .food-img { height: 200px; position: relative; overflow: hidden; }
+        .food-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .food-card:hover .food-img img { transform: scale(1.12); }
+        .food-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(24,24,27,0.85)); }
+        .food-body { padding: 20px 22px 24px; }
+        .food-body h3 { font-size: 1.02rem; color: var(--c1); margin-bottom: 6px; }
+        .food-body .en { font-size: 0.74rem; color: rgba(24,24,27,0.4); font-style: italic; margin-bottom: 10px; }
+        .food-body p { font-size: 0.8rem; color: var(--c8); line-height: 1.8; margin-bottom: 12px; }
+        .food-price { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid rgba(24,24,27,0.06); }
+        .food-price .p { color: var(--c2); font-weight: 800; font-size: 1.05rem; }
+        .food-price .r { color: var(--c4); font-size: 0.78rem; }
+
+        .scenery { background: var(--c5); }
+        .scenery-masonry {
+            display: grid; grid-template-columns: repeat(4,1fr); grid-auto-rows: 200px; gap: 16px; max-width: 1400px; margin: 0 auto;
+        }
+        .s-item { position: relative; overflow: hidden; border-radius: 14px; cursor: pointer; transition: all 0.4s; }
+        .s-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
+        .s-item:hover { z-index: 2; transform: scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+        .s-item:hover img { transform: scale(1.08); }
+        .s-item::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(24,24,27,0.92));
+            opacity: 0.8; transition: opacity 0.4s;
+        }
+        .s-item:hover::after { opacity: 0.95; }
+        .s-cap {
+            position: absolute; bottom: 14px; left: 18px; right: 18px; z-index: 2;
+            transform: translateY(8px); opacity: 0.7; transition: all 0.4s;
+        }
+        .s-item:hover .s-cap { transform: translateY(0); opacity: 1; }
+        .s-cap h4 { font-size: 0.92rem; color: var(--c4); margin-bottom: 2px; }
+        .s-cap p { font-size: 0.74rem; color: rgba(253,250,246,0.75); }
+        .s-tall { grid-row: span 2; }
+        .s-wide { grid-column: span 2; }
+
+        .spots { background: var(--c3); }
+        .spots-list { display: flex; flex-direction: column; gap: 22px; max-width: 1100px; margin: 0 auto; }
+        .spot-card {
+            display: grid; grid-template-columns: 340px 1fr; gap: 0;
+            background: white; border: 1px solid rgba(185,28,28,0.06);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s;
+            box-shadow: 0 4px 20px rgba(24,24,27,0.05);
+        }
+        .spot-card:hover { border-color: rgba(185,28,28,0.18); transform: translateX(8px); box-shadow: -12px 12px 48px rgba(24,24,27,0.1); }
+        .spot-img { position: relative; min-height: 240px; }
+        .spot-img img { width: 100%; height: 100%; object-fit: cover; }
+        .spot-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, transparent, rgba(24,24,27,0.5)); }
+        .spot-num {
+            position: absolute; top: 16px; left: 16px; z-index: 2;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--c2), var(--c4));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; font-weight: 800; color: var(--c3);
+        }
+        .spot-body { padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; }
+        .spot-body h3 { font-size: 1.25rem; color: var(--c1); margin-bottom: 6px; }
+        .spot-body .en { font-size: 0.78rem; color: rgba(24,24,27,0.4); font-style: italic; margin-bottom: 14px; }
+        .spot-body p { font-size: 0.85rem; color: var(--c8); line-height: 1.9; margin-bottom: 16px; }
+        .spot-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .spot-tag {
+            padding: 5px 14px; background: rgba(185,28,28,0.07); border: 1px solid rgba(185,28,28,0.12);
+            border-radius: 16px; font-size: 0.72rem; color: var(--c2);
+        }
+        .spot-tag.hot { background: rgba(202,138,4,0.1); border-color: rgba(202,138,4,0.25); color: var(--c4); }
+
+        .foot { padding: 50px 56px 36px; background: var(--c7); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 28px; }
+        .foot-sec h5 { color: var(--c3); margin-bottom: 14px; font-size: 0.9rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 8px; }
+        .foot-sec a { color: rgba(253,250,246,0.5); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c4); }
+        .foot-bot { max-width: 1200px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(254,205,211,0.15); text-align: center; font-size: 0.78rem; color: rgba(253,250,246,0.4); }
+
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero h1 .en { font-size: 1.1rem; }
+            .info-grid, .food-grid { grid-template-columns: repeat(2,1fr); }
+            .scenery-masonry { grid-template-columns: repeat(2,1fr); grid-auto-rows: 180px; }
+            .s-wide { grid-column: span 2; }
+            .spot-card { grid-template-columns: 1fr; }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .section { padding: 70px 28px; }
+            .tips-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .food-grid { grid-template-columns: 1fr; }
+            .scenery-masonry { grid-template-columns: 1fr; }
+            .s-wide, .s-tall { grid-column: span 1; grid-row: span 1; }
+            .hero-stats { gap: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe · 日本</div>
+        <nav><ul class="nav">
+            <li><a href="#info">游玩信息</a></li>
+            <li><a href="#food">美食</a></li>
+            <li><a href="#scenery">风景画廊</a></li>
+            <li><a href="#spots">打卡圣地</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="japan.html" class="back">← 返回日本</a>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-tag">UNESCO · WORLD HERITAGE</div>
+            <h1><span class="zh">奈良东大寺</span><span class="en">TODAIJI · GREAT EASTERN TEMPLE</span></h1>
+            <p class="hero-desc">"山川异域，风月同天"——日本华严宗总本山，世界现存最大木造建筑之一。752 年由圣武天皇敕建，主奉卢舍那佛（Vairocana Buddha），高 15 米、重 300 吨的青铜大佛端坐殿中，与奈良神鹿共生千年。</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="num">752</div><div class="lbl">年创建</div></div>
+                <div class="hero-stat"><div class="num">15m</div><div class="lbl">大佛高度</div></div>
+                <div class="hero-stat"><div class="num">1200只</div><div class="lbl">神鹿</div></div>
+                <div class="hero-stat"><div class="num">300吨</div><div class="lbl">大佛重量</div></div>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <section class="section info" id="info">
+        <div class="sec-head sa">
+            <h2>游玩信息</h2>
+            <p>交通住宿 · 最佳时节 · 实用攻略，让你深度体验东大寺的千年庄严</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card sa">
+                <div class="info-ico">🚆</div>
+                <h3>交通与到达</h3>
+                <p>从大阪难波乘近铁奈良线约 40 分钟（¥560）可到近铁奈良站；从京都乘 JR 奈良线约 45 分钟（¥720）。从车站步行至东大寺南大门约 20 分钟，或乘市内巴士 70/72/97 路至"大佛殿春日大社前"站下车即达。建议搭配奈良公园一日游。</p>
+                <div class="meta">
+                    <div><span class="k">大阪难波</span><span class="v">约 40 分钟 ¥560</span></div>
+                    <div><span class="k">京都站</span><span class="v">约 45 分钟 ¥720</span></div>
+                    <div><span class="k">最近机场</span><span class="v">关西国际机场</span></div>
+                    <div><span class="k">市内巴士</span><span class="v">¥210/次</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">🏯</div>
+                <h3>住宿推荐</h3>
+                <p>奈良站周边以日式旅馆和现代酒店为主，步行可达东大寺和奈良公园。推荐：奈良酒店（百年经典）、日航奈良酒店（景观绝佳）、春日 Hoterikanami 町屋民宿、奈良雅乐都站前超级酒店经济实惠。旺季樱花期需提前 2 个月预订。</p>
+                <div class="meta">
+                    <div><span class="k">奈良酒店</span><span class="v">¥3,500-7,000/晚</span></div>
+                    <div><span class="k">日航奈良</span><span class="v">¥2,000-4,500/晚</span></div>
+                    <div><span class="k">町屋民宿</span><span class="v">¥1,200-2,500/晚</span></div>
+                    <div><span class="k">青旅床位</span><span class="v">¥250-450/晚</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">🌸</div>
+                <h3>最佳游玩时节</h3>
+                <p>春季（3-5月）樱花盛开，若草山脚粉色烂漫，是奈良最美时节。秋季（10-11月）红叶如火，二月堂眺望层林尽染。夏季（6-8月）绿意盎然但炎热多雨。冬季（12-2月）人少清静，可独享大佛殿的庄严。建议清晨 8 点开馆时入场。</p>
+                <div class="meta">
+                    <div><span class="k">春季</span><span class="v">3-5月 12-22°C</span></div>
+                    <div><span class="k">夏季</span><span class="v">6-8月 25-33°C</span></div>
+                    <div><span class="k">秋季</span><span class="v">9-11月 13-22°C</span></div>
+                    <div><span class="k">冬季</span><span class="v">12-2月 3-10°C</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-card warn sa"><div class="tip-icon">⚠️</div><div><h4>重要注意事项</h4><p>大佛殿门票 ¥800（成人）、¥500（儿童），南大门免费。殿内禁止吸烟、饮食和使用闪光灯。奈良神鹿虽温顺但属野生动物，切勿用塑料袋或纸张喂食（专用鹿饼干 ¥200 可在路边购买）。鹿在发情期（9-11月）和产仔期（5-7月）可能具有攻击性，请保持距离。脱鞋入殿，殿内地面有拖鞋可使用。春季樱花和秋季红叶旺季排队可能超过 1 小时。</p></div></div>
+            <div class="tip-card ok sa"><div class="tip-icon">📷</div><div><h4>摄影师小贴士</h4><p>南大门仁王像与远眺大佛殿的经典构图在上午 9-10 点顺光最佳；大佛殿内大佛正面建议用 16-24mm 广角拍摄；大佛殿侧面"大佛的鼻孔洞"柱洞是网红机位；二月堂回廊俯瞰奈良盆地的夜景不容错过；黄昏时分奈良公园的鹿群剪影配夕阳是经典画面；春日大社参道的石灯笼配上斑驳光影极具禅意。建议携带 24-70mm 与 70-200mm 双镜头。</p></div></div>
+        </div>
+    </section>
+
+    <section class="section food" id="food">
+        <div class="sec-head sa">
+            <h2>奈良特色美食</h2>
+            <p>千年古都的传统和食与寺院风味，8 道招牌</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Nara%20tsukemono%20pickled%20vegetables%20Japanese%20traditional%20white%20radish%20daikon&image_size=square" alt="奈良渍">
+                </div>
+                <div class="food-body">
+                    <h3>奈良渍</h3>
+                    <div class="en">Nara-zuke Pickles</div>
+                    <p>奈良最具代表性的渍物，将白萝卜、黄瓜用酒糟腌制成深琥珀色。起源于奈良时代的寺院保存食物工艺，咸香回甘，是奈良老铺"山中油店"传承千年的招牌佐茶小食。</p>
+                    <div class="food-price"><span class="p">¥600-1,200</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20kamameshi%20rice%20pot%20iron%20kettle%20seasonal%20ingredients%20traditional&image_size=square" alt="釜饭">
+                </div>
+                <div class="food-body">
+                    <h3>奈良釜饭</h3>
+                    <div class="en">Kamameshi Rice Pot</div>
+                    <p>用小铁锅现煮的传统米饭料理，配以季节性食材如香菇、鸡肉、鳗鱼、银杏等。奈良老铺"志津香"创业 60 余年，米粒吸饱高汤精华，锅底形成的焦香锅巴堪称一绝。</p>
+                    <div class="food-price"><span class="p">¥1,500-2,500</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kakinoha%20sushi%20persimmon%20leaf%20wrapped%20rice%20Nara%20Japan%20traditional&image_size=square" alt="柿叶寿司">
+                </div>
+                <div class="food-body">
+                    <h3>柿叶寿司</h3>
+                    <div class="en">Kakinoha-zushi</div>
+                    <p>奈良独有的乡土寿司，将醋饭与腌制鲭鱼或鲑鱼用柿叶包裹压制成型。起源于江户时代深山保存食物的智慧，柿叶清香渗入饭中，酸爽开胃。老铺"平宗"传承 200 余年。</p>
+                    <div class="food-price"><span class="p">¥800-1,500</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Matcha%20dango%20green%20tea%20mochi%20rice%20dumplings%20skewer%20Japanese%20sweet&image_size=square" alt="抹茶团子">
+                </div>
+                <div class="food-body">
+                    <h3>抹茶团子</h3>
+                    <div class="en">Matcha Dango</div>
+                    <p>用宇治抹茶粉调制的手工糯米团子，串联成串，淋抹茶酱或红豆馅。奈良作为日本茶文化发源地之一，茶香浓郁、口感软糯。东大寺参道上的"中谷堂"现做现烤最为出名。</p>
+                    <div class="food-price"><span class="p">¥500-900</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Miwa%20somen%20thin%20wheat%20noodles%20cold%20Japanese%20summer%20traditional&image_size=square" alt="三輪素面">
+                </div>
+                <div class="food-body">
+                    <h3>三輪素面</h3>
+                    <div class="en">Miwa Somen</div>
+                    <p>日本三大素面之一，起源于奈良樱井市三輪地区，相传有 1300 年历史。手工拉制的细面如丝，煮熟后过冰水，蘸鲣鱼昆布高汤食用，爽滑筋道。夏季凉拌、冬季吃"煮物"火锅皆为佳品。</p>
+                    <div class="food-price"><span class="p">¥900-1,800</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Shika%20senbei%20deer%20crackers%20Nara%20park%20biscuits%20round%20Japanese&image_size=square" alt="鹿饼干">
+                </div>
+                <div class="food-body">
+                    <h3>奈良鹿饼干</h3>
+                    <div class="en">Shika Senbei</div>
+                    <p>专为奈良神鹿设计的无盐无糖薄饼干，圆形或心形，公园内多处有售（统一价 ¥200）。喂食时鹿群会鞠躬讨食，已成奈良经典画面。也可购买人食版作为伴手礼，抹茶、红薯口味最受欢迎。</p>
+                    <div class="food-price"><span class="p">¥200-800</span><span class="r">⭐ 4.9 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Nara%20chagayu%20tea%20porridge%20green%20tea%20rice%20traditional%20Japanese%20monk%20food&image_size=square" alt="奈良茶粥">
+                </div>
+                <div class="food-body">
+                    <h3>奈良茶粥</h3>
+                    <div class="en">Nara Cha-gayu</div>
+                    <p>用煎茶或焙茶煮制的日式米粥，是奈良寺院僧侣的传统朝食。茶香清雅、米粒软糯，配上奈良渍和烤豆腐堪称古都早餐之王。东大寺周边老铺"塔之茶屋"和"椿寿庵"的茶粥套餐最为正宗。</p>
+                    <div class="food-price"><span class="p">¥1,000-1,800</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Nara%20sake%20Japanese%20rice%20wine%20bottle%20cup%20traditional%20brass&image_size=square" alt="清酒">
+                </div>
+                <div class="food-body">
+                    <h3>奈良清酒</h3>
+                    <div class="en">Nara Sake</div>
+                    <p>日本清酒发源地之一，奈良的正暹寺僧侣在 15 世纪发明了"菩提酛"酿造法。如今奈良有 30 余家酒造，"春鹿"（今西清造）、"风の森"（油长酒造）和"澪"是最具代表性的品牌，口感清爽甘醇。</p>
+                    <div class="food-price"><span class="p">¥800-2,000/杯</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section scenery" id="scenery">
+        <div class="sec-head sa">
+            <h2>风景画廊</h2>
+            <p>用镜头捕捉东大寺与奈良的每个精彩瞬间</p>
+        </div>
+        <div class="scenery-masonry">
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Todaiji%20Daibutsuden%20hall%20giant%20wooden%20temple%20ancient%20Japan%20Nara&image_size=portrait_4_3" alt="大佛殿">
+                <div class="s-cap"><h4>🏯 大佛殿</h4><p>世界最大木造建筑之一</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Todaiji%20Nandaimon%20south%20gate%20wooden%20Japanese%20temple%20ancient&image_size=square_hd" alt="南大门">
+                <div class="s-cap"><h4>⛩️ 南大门</h4><p>镰仓时代国宝建筑</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Nigatsudo%20hall%20Todaiji%20Nara%20wooden%20temple%20overlooking%20city%20sunset&image_size=landscape_16_9" alt="二月堂">
+                <div class="s-cap"><h4>🏯 二月堂</h4><p>俯瞰奈良盆地的最佳点</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sangatsudo%20Hokkedo%20hall%20Todaiji%20Nara%20ancient%20wooden%20temple%20statue&image_size=square_hd" alt="三月堂">
+                <div class="s-cap"><h4>🏯 三月堂</h4><p>东大寺最古建筑法华堂</p></div>
+            </div>
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mount%20Wakakusa%20Nara%20grass%20hill%20cherry%20blossom%20spring%20Japan&image_size=portrait_4_3" alt="若草山">
+                <div class="s-cap"><h4>⛰️ 若草山</h4><p>奈良标志性的青草山丘</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Nara%20park%20deer%20herd%20sacred%20deer%20grazing%20ancient%20capital%20Japan&image_size=landscape_16_9" alt="奈良公园鹿群">
+                <div class="s-cap"><h4>🦌 奈良公园鹿群</h4><p>1200 只神鹿自在漫步</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kasuga%20Taisha%20shrine%20stone%20lanterns%20pathway%20sacred%20Nara%20Japan&image_size=square_hd" alt="春日大社参道">
+                <div class="s-cap"><h4>🏮 春日大社参道</h4><p>数千石灯笼守护的圣道</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Todaiji%20temple%20night%20illumination%20Nara%20Japan%20evening%20lights&image_size=square_hd" alt="东大寺夜景">
+                <div class="s-cap"><h4>✨ 东大寺夜景</h4><p>灯火映照的庄严殿宇</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section spots" id="spots">
+        <div class="sec-head sa">
+            <h2>东大寺打卡圣地</h2>
+            <p>东大寺及周边必访 5 处顶级景点，一次玩个够</p>
+        </div>
+        <div class="spots-list">
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">1</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Todaiji%20Daibutsuden%20Vairocana%20Buddha%20giant%20bronze%20statue%20hall%20interior&image_size=landscape_4_3" alt="大佛殿">
+                </div>
+                <div class="spot-body">
+                    <h3>大佛殿（卢舍那大佛）</h3>
+                    <div class="en">Daibutsuden · Vairocana Buddha · 东大寺的核心</div>
+                    <p>世界现存最大木造建筑之一，宽 57 米、深 50 米、高 49 米。殿内供奉的卢舍那大佛（奈良大佛）高 14.98 米、重约 300 吨，是日本最大的青铜佛像。佛像于 752 年开眼供养，曾历经两次战火重铸。大佛右手的"大佛的鼻孔洞"柱洞是著名网红打卡点，相传钻过能保佑安康。门票 ¥800。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 必访之首</span><span class="spot-tag">世界遗产</span><span class="spot-tag">¥800</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">2</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Todaiji%20Nandaimon%20gate%20Nio%20guardian%20statues%20wooden%20Kongorikishi%20Japan&image_size=landscape_4_3" alt="南大门仁王像">
+                </div>
+                <div class="spot-body">
+                    <h3>南大门（仁王像）</h3>
+                    <div class="en">Nandaimon Gate · 镰仓重建的国宝</div>
+                    <p>东大寺的正门，建于 1199 年（镰仓时代），高 25 米，是日本最大的寺门之一。门两侧矗立着高 8.4 米的巨大仁王像（金刚力士）——"阿形"与"吽形"，由著名雕刻师运庆、快庆及其弟子于 1203 年仅用 69 天完成，是镰仓雕刻艺术的巅峰之作。免费参观，是进入大佛殿的必经之路。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 国宝建筑</span><span class="spot-tag">运庆快庆</span><span class="spot-tag">免费参观</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">3</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Nigatsudo%20Todaiji%20Nara%20wooden%20veranda%20view%20city%20night%20sunset&image_size=landscape_4_3" alt="二月堂">
+                </div>
+                <div class="spot-body">
+                    <h3>二月堂（眺望奈良）</h3>
+                    <div class="en">Nigatsu-do Hall · 奈良最佳观景台</div>
+                    <p>建于 752 年的东大寺别院，因每年农历二月举行"修二会"（お水取り）而得名，是奈良最重要的传统仪式之一，已延续 1200 余年。从二楼回廊可俯瞰整个奈良盆地，是观赏夕阳和夜景的最佳地点，天气晴朗时甚至可远眺京都。回廊悬空挑出，木造结构古朴典雅，黄昏时分尤为迷人。免费参观。</p>
+                    <div class="spot-tags"><span class="spot-tag">🏯 修二会</span><span class="spot-tag">夜景胜地</span><span class="spot-tag">免费参观</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">4</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Nara%20park%20sacred%20deer%20bowing%20tourist%20feeding%20senbei%20autumn&image_size=landscape_4_3" alt="奈良公园神鹿">
+                </div>
+                <div class="spot-body">
+                    <h3>奈良公园（神鹿互动）</h3>
+                    <div class="en">Nara Park · 1200 只神鹿的家园</div>
+                    <p>占地 502 公顷的奈良公园，居住着约 1200 头野生梅花鹿，被指定为日本国家天然纪念物。相传春日大社的祭神是骑鹿而来，因此鹿被视为神的使者。这里的鹿会向游客鞠躬讨食，已成为奈良最经典的画面。专用鹿饼干 ¥200/包，公园内多处有售。鹿群温顺可爱，但发情期和产仔期需保持距离。免费入园。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 网红必拍</span><span class="spot-tag">🦌 神鹿鞠躬</span><span class="spot-tag">免费入园</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">5</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kasuga%20Taisha%20shrine%20thousands%20stone%20lanterns%20pathway%20vermillion%20Nara%20Japan&image_size=landscape_4_3" alt="春日大社参道">
+                </div>
+                <div class="spot-body">
+                    <h3>春日大社（灯笼参道）</h3>
+                    <div class="en">Kasuga Taisha · 三千灯笼的圣道</div>
+                    <p>建于 768 年的世界遗产，与东大寺同为奈良的标志性建筑。藤原氏的家神社，朱红殿堂隐于原始森林中。参道两侧矗立着约 2000 座石灯笼，社内悬挂约 1000 座吊灯笼，共计 3000 余座，多为贵族和武士捐赠。每年 2 月和 8 月的"万灯节"所有灯笼点亮，宛如仙境。参道常有神鹿陪伴散步，构成奈良最经典的画面之一。门票 ¥500（本殿前区域）。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 万灯节</span><span class="spot-tag">🏮 3000 灯笼</span><span class="spot-tag">¥500</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>我们的服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="vacation.html">度假套餐</a></li><li><a href="insurance.html">旅行保险</a></li><li><a href="visa.html">签证服务</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助中心</h5><ul><li><a href="faq.html">常见问题</a></li><li><a href="#">联系我们</a></li><li><a href="privacy.html">隐私政策</a></li><li><a href="terms.html">服务条款</a></li><li><a href="#">退款政策</a></li></ul></div>
+            <div class="foot-sec"><h5>关于我们</h5><ul><li><a href="about.html">公司介绍</a></li><li><a href="#">加入我们</a></li><li><a href="partners.html">合作伙伴</a></li><li><a href="#">新闻动态</a></li><li><a href="#">博客</a></li></ul></div>
+            <div class="foot-sec"><h5>联系我们</h5><ul><li><a href="#">客服热线</a></li><li><a href="#">邮件咨询</a></li><li><a href="#">在线聊天</a></li><li><a href="#">社交媒体</a></li><li><a href="#">办公室地址</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe. 保留所有权利。 | 日本 · 奈良东大寺</div>
+    </footer>
+
+    <script>
+        const hdr = document.getElementById('hdr');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) hdr.classList.add('scrolled');
+            else hdr.classList.remove('scrolled');
+        });
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+                if (en.isIntersecting) en.target.classList.add('on');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+    </script>
+</body>
+</html>

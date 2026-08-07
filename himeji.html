@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>姬路城 Himeji Castle · 日本 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --japan-red: #b91c1c;
+            --japan-crimson: #991b1b;
+            --japan-black: #18181b;
+            --japan-cream: #fdfaf6;
+            --japan-sakura: #fecdd3;
+            --japan-gold: #ca8a04;
+            --japan-indigo: #1e3a5f;
+            --japan-washi: #fef7f0;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Georgia', 'Songti SC', 'Yu Mincho', serif;
+            background: var(--japan-cream);
+            color: var(--japan-black);
+            overflow-x: hidden;
+        }
+
+        /* ===== 顶部导航 ===== */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 20px 48px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(24, 24, 27, 0.35); backdrop-filter: blur(14px);
+            transition: all 0.4s ease;
+        }
+        .header.scrolled { background: rgba(24, 24, 27, 0.95); padding: 13px 48px; box-shadow: 0 4px 30px rgba(0,0,0,0.15); }
+        .logo {
+            font-size: 1.35rem; font-weight: 800;
+            background: linear-gradient(135deg, #fca5a5, #b91c1c);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 22px; }
+        .nav a {
+            color: rgba(253, 250, 246, 0.9); text-decoration: none; font-size: 0.88rem; font-weight: 500;
+            padding: 8px 18px; background: rgba(253, 250, 246, 0.06); backdrop-filter: blur(10px);
+            border: 1px solid rgba(252, 165, 165, 0.2); border-radius: 22px; transition: all 0.3s ease;
+        }
+        .nav a:hover { background: rgba(252, 165, 165, 0.15); color: #fca5a5; border-color: rgba(252, 165, 165, 0.5); box-shadow: 0 0 15px rgba(252, 165, 165, 0.2); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; display: inline-block; }
+        .btn-primary { background: linear-gradient(135deg, #b91c1c, #fca5a5); color: var(--japan-cream); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(185, 28, 28, 0.4); }
+        .btn-secondary { background: transparent; color: var(--japan-cream); border: 2px solid var(--japan-gold); }
+        .btn-secondary:hover { background: var(--japan-gold); color: var(--japan-black); }
+        .mobile-menu-btn { display: none; background: none; border: none; color: var(--japan-cream); font-size: 24px; cursor: pointer; }
+
+        /* ===== 返回按钮 ===== */
+        .back {
+            position: fixed; top: 88px; left: 30px; z-index: 998;
+            display: flex; align-items: center; gap: 8px;
+            padding: 11px 22px; background: rgba(24, 24, 27, 0.6); backdrop-filter: blur(14px);
+            border: 1px solid rgba(252, 165, 165, 0.25); border-radius: 28px;
+            color: var(--japan-cream); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .back:hover { background: rgba(252, 165, 165, 0.15); border-color: #fca5a5; transform: translateX(-5px); box-shadow: 0 5px 20px rgba(252, 165, 165, 0.2); }
+        .back .arrow { font-size: 1.1rem; transition: transform 0.3s ease; }
+        .back:hover .arrow { transform: translateX(-3px); }
+
+        /* ===== Hero ===== */
+        .hero {
+            position: relative; min-height: 100vh;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            background: linear-gradient(rgba(24, 24, 27, 0.35), rgba(24, 24, 27, 0.7)),
+                url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Himeji%20Castle%20Japan%20white%20heron%20castle%20main%20keep%20cherry%20blossom%20spring%20samurai%20fortress%20UNESCO%20world%20heritage%20cinematic%20ultra%20HD&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+            background-attachment: fixed;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(24, 24, 27, 0.3) 100%);
+        }
+        .hero-inner { position: relative; z-index: 2; max-width: 920px; padding: 0 30px; animation: fadeUp 1.3s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 26px; margin-bottom: 22px;
+            background: rgba(252, 165, 165, 0.15); border: 1px solid rgba(252, 165, 165, 0.4);
+            border-radius: 30px; color: #fecdd3; font-size: 0.82rem; letter-spacing: 4px;
+            text-transform: uppercase; backdrop-filter: blur(10px);
+        }
+        .hero h1 {
+            font-size: 5rem; font-weight: 800; line-height: 1.1; margin-bottom: 14px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5); color: var(--japan-cream);
+        }
+        .hero h1 .zh {
+            background: linear-gradient(135deg, #fecdd3, #b91c1c, #fdfaf6);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero h1 .en {
+            display: block; font-size: 1.6rem; font-style: italic; font-weight: 400; letter-spacing: 6px;
+            color: rgba(253, 250, 246, 0.7); margin-top: 10px; text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+        .hero-desc {
+            font-size: 1.05rem; color: rgba(253, 250, 246, 0.88); line-height: 1.9;
+            margin: 20px auto 0; max-width: 680px; text-shadow: 1px 1px 4px rgba(0,0,0,0.5); font-style: italic;
+        }
+        .hero-stats { display: flex; gap: 24px; justify-content: center; margin-top: 42px; flex-wrap: wrap; }
+        .hero-stat {
+            padding: 16px 28px; background: rgba(24, 24, 27, 0.5); backdrop-filter: blur(10px);
+            border: 1px solid rgba(252, 165, 165, 0.22); border-radius: 14px;
+            transition: all 0.4s ease;
+        }
+        .hero-stat:hover { transform: translateY(-5px); border-color: rgba(252, 165, 165, 0.55); box-shadow: 0 12px 30px rgba(252, 165, 165, 0.15); }
+        .hero-stat .num { font-size: 1.65rem; font-weight: 800; color: #fca5a5; }
+        .hero-stat .lbl { font-size: 0.78rem; color: rgba(253, 250, 246, 0.7); margin-top: 3px; }
+        .scroll {
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+            color: #fca5a5; font-size: 2rem; animation: bounce 2s infinite; z-index: 2;
+        }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        /* ===== 板块通用 ===== */
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head .subtitle {
+            color: var(--japan-red); font-size: 0.85rem; letter-spacing: 4px;
+            text-transform: uppercase; margin-bottom: 10px; font-weight: 600;
+        }
+        .sec-head h2 {
+            font-size: 2.6rem; font-weight: 800; margin-bottom: 14px;
+            background: linear-gradient(135deg, var(--japan-red), var(--japan-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .sec-head p { font-size: 1rem; color: #52525b; max-width: 600px; margin: 0 auto; }
+
+        /* ===== 1. 游玩信息 ===== */
+        .info { background: linear-gradient(180deg, var(--japan-cream) 0%, var(--japan-washi) 100%); }
+        .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; max-width: 1300px; margin: 0 auto; }
+        .info-card {
+            background: white; border: 1px solid rgba(24, 24, 27, 0.08);
+            border-radius: 20px; padding: 32px 28px; transition: all 0.4s ease;
+            position: relative; overflow: hidden;
+            box-shadow: 0 4px 20px rgba(24, 24, 27, 0.05);
+        }
+        .info-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--japan-red), var(--japan-sakura), var(--japan-gold), transparent);
+            background-size: 200% 100%; opacity: 0; transition: opacity 0.4s;
+            animation: flowLight 3s linear infinite;
+        }
+        @keyframes flowLight { from { background-position: 0% 0; } to { background-position: 200% 0; } }
+        .info-card:hover { transform: translateY(-10px); border-color: rgba(185, 28, 28, 0.22); box-shadow: 0 22px 55px rgba(185, 28, 28, 0.12); }
+        .info-card:hover::before { opacity: 1; }
+        .info-ico {
+            width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(185, 28, 28, 0.1), rgba(252, 165, 165, 0.15));
+            border: 1px solid rgba(185, 28, 28, 0.2); border-radius: 16px;
+            font-size: 1.8rem; margin-bottom: 20px;
+        }
+        .info-card h3 { font-size: 1.2rem; color: var(--japan-black); margin-bottom: 10px; font-weight: 700; }
+        .info-card p { font-size: 0.9rem; color: #52525b; line-height: 1.85; }
+        .info-card .meta { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(24, 24, 27, 0.06); }
+        .info-card .meta div { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 8px; }
+        .info-card .meta div:last-child { margin-bottom: 0; }
+        .info-card .meta .k { color: #71717a; }
+        .info-card .meta .v { color: var(--japan-black); font-weight: 600; }
+
+        /* 提示卡片 */
+        .tips-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; max-width: 1300px; margin: 38px auto 0; }
+        .tip-card {
+            padding: 22px 26px; border-radius: 16px; border-left: 4px solid;
+            display: flex; gap: 16px; align-items: flex-start;
+        }
+        .tip-card.warn { background: rgba(202, 138, 4, 0.08); border-color: var(--japan-gold); }
+        .tip-card.ok { background: rgba(30, 58, 95, 0.06); border-color: var(--japan-indigo); }
+        .tip-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 1px; }
+        .tip-card h4 { font-size: 0.95rem; margin-bottom: 6px; font-weight: 700; }
+        .tip-card.warn h4 { color: var(--japan-gold); }
+        .tip-card.ok h4 { color: var(--japan-indigo); }
+        .tip-card p { font-size: 0.84rem; color: #52525b; line-height: 1.85; }
+
+        /* ===== 2. 美食 ===== */
+        .food { background: white; }
+        .food-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1300px; margin: 0 auto; }
+        .food-card {
+            background: var(--japan-washi); border: 1px solid rgba(24, 24, 27, 0.06);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s ease; cursor: pointer;
+        }
+        .food-card:hover { transform: translateY(-10px); border-color: rgba(185, 28, 28, 0.2); box-shadow: 0 22px 55px rgba(185, 28, 28, 0.12); }
+        .food-img { height: 200px; position: relative; overflow: hidden; }
+        .food-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .food-card:hover .food-img img { transform: scale(1.12); }
+        .food-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 55%, rgba(254, 247, 240, 0.4)); }
+        .food-body { padding: 22px 24px 24px; }
+        .food-body h3 { font-size: 1.1rem; color: var(--japan-black); margin-bottom: 5px; font-weight: 700; }
+        .food-body .en { font-size: 0.76rem; color: var(--japan-red); font-style: italic; margin-bottom: 10px; font-weight: 600; }
+        .food-body p { font-size: 0.84rem; color: #52525b; line-height: 1.8; margin-bottom: 14px; }
+        .food-price { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid rgba(24, 24, 27, 0.06); }
+        .food-price .p { color: var(--japan-gold); font-weight: 800; font-size: 1.05rem; }
+        .food-price .r { color: var(--japan-red); font-size: 0.8rem; font-weight: 600; }
+
+        /* ===== 3. 风景画廊 ===== */
+        .scenery { background: linear-gradient(180deg, var(--japan-washi) 0%, var(--japan-cream) 100%); }
+        .scenery-masonry {
+            display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px;
+            gap: 16px; max-width: 1400px; margin: 0 auto;
+        }
+        .s-item { position: relative; overflow: hidden; border-radius: 16px; cursor: pointer; transition: all 0.4s ease; box-shadow: 0 4px 18px rgba(24, 24, 27, 0.06); }
+        .s-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+        .s-item:hover { z-index: 2; transform: scale(1.02); box-shadow: 0 22px 60px rgba(0,0,0,0.18); }
+        .s-item:hover img { transform: scale(1.08); }
+        .s-item::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to bottom, transparent 45%, rgba(24, 24, 27, 0.92));
+            opacity: 0.85; transition: opacity 0.4s;
+        }
+        .s-item:hover::after { opacity: 1; }
+        .s-cap {
+            position: absolute; bottom: 16px; left: 18px; right: 18px; z-index: 2;
+            transform: translateY(8px); opacity: 0.75; transition: all 0.4s ease;
+        }
+        .s-item:hover .s-cap { transform: translateY(0); opacity: 1; }
+        .s-cap h4 { font-size: 0.95rem; color: #fca5a5; margin-bottom: 3px; font-weight: 600; }
+        .s-cap p { font-size: 0.76rem; color: rgba(253, 250, 246, 0.7); }
+        .s-tall { grid-row: span 2; }
+        .s-wide { grid-column: span 2; }
+
+        /* ===== 4. 打卡圣地 ===== */
+        .spots { background: white; }
+        .spots-list { display: flex; flex-direction: column; gap: 24px; max-width: 1100px; margin: 0 auto; }
+        .spot-card {
+            display: grid; grid-template-columns: 360px 1fr; gap: 0;
+            background: var(--japan-washi); border: 1px solid rgba(24, 24, 27, 0.07);
+            border-radius: 22px; overflow: hidden; transition: all 0.4s ease;
+        }
+        .spot-card:hover { border-color: rgba(185, 28, 28, 0.22); transform: translateX(8px); box-shadow: -14px 14px 45px rgba(185, 28, 28, 0.1); }
+        .spot-img { position: relative; min-height: 250px; overflow: hidden; }
+        .spot-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .spot-card:hover .spot-img img { transform: scale(1.06); }
+        .spot-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, transparent 40%, rgba(254, 247, 240, 0.5)); }
+        .spot-num {
+            position: absolute; top: 16px; left: 16px; z-index: 2;
+            width: 42px; height: 42px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--japan-red), var(--japan-sakura));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.15rem; font-weight: 800; color: white;
+            box-shadow: 0 6px 18px rgba(185, 28, 28, 0.35);
+        }
+        .spot-body { padding: 30px 34px; display: flex; flex-direction: column; justify-content: center; }
+        .spot-body h3 { font-size: 1.3rem; color: var(--japan-black); margin-bottom: 6px; font-weight: 700; }
+        .spot-body .en { font-size: 0.8rem; color: var(--japan-red); font-style: italic; margin-bottom: 16px; font-weight: 600; }
+        .spot-body p { font-size: 0.88rem; color: #52525b; line-height: 1.9; margin-bottom: 18px; }
+        .spot-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .spot-tag {
+            padding: 5px 14px; background: rgba(185, 28, 28, 0.08); border: 1px solid rgba(185, 28, 28, 0.15);
+            border-radius: 16px; font-size: 0.74rem; color: var(--japan-red); font-weight: 600;
+        }
+        .spot-tag.hot { background: rgba(202, 138, 4, 0.1); border-color: rgba(202, 138, 4, 0.25); color: var(--japan-gold); }
+        .spot-tag.blue { background: rgba(30, 58, 95, 0.08); border-color: rgba(30, 58, 95, 0.2); color: var(--japan-indigo); }
+
+        /* ===== Footer ===== */
+        .foot {
+            padding: 56px 56px 36px;
+            background: linear-gradient(135deg, var(--japan-black), var(--japan-indigo));
+            border-top: 3px solid var(--japan-red);
+        }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 30px; }
+        .foot-sec h5 { color: #fca5a5; margin-bottom: 16px; font-size: 0.92rem; font-weight: 700; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 9px; }
+        .foot-sec a { color: rgba(253, 250, 246, 0.55); text-decoration: none; font-size: 0.84rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: #fca5a5; }
+        .foot-bot { max-width: 1200px; margin: 36px auto 0; padding-top: 22px; border-top: 1px solid rgba(253, 250, 246, 0.08); text-align: center; font-size: 0.8rem; color: rgba(253, 250, 246, 0.35); }
+
+        /* ===== 滚动入场动画 ===== */
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 2.6rem; }
+            .hero h1 .en { font-size: 1.1rem; letter-spacing: 4px; }
+            .hero-desc { font-size: 0.95rem; }
+            .info-grid, .food-grid { grid-template-columns: repeat(2, 1fr); }
+            .scenery-masonry { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; }
+            .s-wide { grid-column: span 2; }
+            .spot-card { grid-template-columns: 1fr; }
+            .spot-img { min-height: 220px; }
+            .foot-grid { grid-template-columns: repeat(2, 1fr); }
+            .section { padding: 70px 28px; }
+            .sec-head h2 { font-size: 1.9rem; }
+            .tips-grid { grid-template-columns: 1fr; }
+            .back { top: 78px; left: 18px; }
+        }
+        @media (max-width: 600px) {
+            .header { padding: 16px 22px; }
+            .header.scrolled { padding: 12px 22px; }
+            .auth .btn { padding: 8px 14px; font-size: 0.78rem; }
+            .hero h1 { font-size: 2rem; }
+            .info-grid, .food-grid { grid-template-columns: 1fr; }
+            .scenery-masonry { grid-template-columns: 1fr; grid-auto-rows: 200px; }
+            .s-wide, .s-tall { grid-column: span 1; grid-row: span 1; }
+            .hero-stats { gap: 12px; }
+            .hero-stat { padding: 12px 18px; }
+            .hero-stat .num { font-size: 1.25rem; }
+            .spot-body { padding: 24px; }
+            .foot-grid { grid-template-columns: 1fr; }
+            .section { padding: 60px 18px; }
+            .sec-head { margin-bottom: 40px; }
+            .sec-head h2 { font-size: 1.7rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header" id="hdr">
+        <div class="logo">GoGlobe · 日本</div>
+        <nav>
+            <ul class="nav">
+                <li><a href="#info">游玩信息</a></li>
+                <li><a href="#food">美食</a></li>
+                <li><a href="#scenery">风景画廊</a></li>
+                <li><a href="#spots">打卡圣地</a></li>
+            </ul>
+        </nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </header>
+
+    <!-- 返回按钮 -->
+    <a href="japan.html" class="back"><span class="arrow">←</span> 返回日本</a>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-tag">UNESCO · WORLD HERITAGE</div>
+            <h1><span class="zh">姬路城</span><span class="en">HIMEJI CASTLE · WHITE HERON CASTLE</span></h1>
+            <p class="hero-desc">日本最壮丽的木造城堡，因其纯白城墙宛如白鹭展翅而得别名"白鹭城"。建于400多年前的江户初期，是日本首批世界文化遗产之一，也是十二座现存天守之一。82栋国宝建筑完整保存，樱花季千株樱花盛开，演绎日式极致美学。</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="num">400+</div><div class="lbl">年历史</div></div>
+                <div class="hero-stat"><div class="num">82</div><div class="lbl">栋 建筑</div></div>
+                <div class="hero-stat"><div class="num">6</div><div class="lbl">层 天守阁</div></div>
+                <div class="hero-stat"><div class="num">1000</div><div class="lbl">株 樱花</div></div>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <!-- 1. 游玩信息 -->
+    <section class="section info" id="info">
+        <div class="sec-head sa">
+            <div class="subtitle">TRAVEL INFO</div>
+            <h2>游玩信息</h2>
+            <p>开放时间 · 门票交通 · 实用攻略，让你不虚此行</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card sa">
+                <div class="info-ico">🚆</div>
+                <h3>交通与到达</h3>
+                <p>从大阪乘JR新快速约1小时30分直达姬路站，从京都出发约1小时50分。出站后步行15分钟或乘环城巴士5分钟可达城堡入口。建议购买姬路旅游一日券，含巴士无限次乘坐及景点折扣。</p>
+                <div class="meta">
+                    <div><span class="k">大阪出发</span><span class="v">约90分钟</span></div>
+                    <div><span class="k">京都出发</span><span class="v">约110分钟</span></div>
+                    <div><span class="k">姬路站步行</span><span class="v">约15分钟</span></div>
+                    <div><span class="k">环城巴士</span><span class="v">¥100/次</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">🏨</div>
+                <h3>住宿推荐</h3>
+                <p>姬路站前商务酒店聚集，交通便利适合一日游；城下町有传统町家民宿，体验日式庭院生活；预算充足可入住山顶景观酒店，俯瞰天守夜景。樱花季需提前2-3个月预订。</p>
+                <div class="meta">
+                    <div><span class="k">商务酒店</span><span class="v">¥400-800/晚</span></div>
+                    <div><span class="k">町家民宿</span><span class="v">¥800-1500/晚</span></div>
+                    <div><span class="k">景观酒店</span><span class="v">¥2000+/晚</span></div>
+                    <div><span class="k">樱花季预订</span><span class="v">提前2-3月</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">🌸</div>
+                <h3>最佳游玩时节</h3>
+                <p>3月底至4月初樱花盛开，1000株樱花环绕白墙，是姬路城最梦幻时刻；11月中下旬红叶季，银杏与枫叶映衬古堡；冬季雪景难得一见，需提前查询天气。建议上午抵达避开人流。</p>
+                <div class="meta">
+                    <div><span class="k">樱花季</span><span class="v">3月底-4月初</span></div>
+                    <div><span class="k">红叶季</span><span class="v">11月中下旬</span></div>
+                    <div><span class="k">建议时长</span><span class="v">3-4小时</span></div>
+                    <div><span class="k">开放时间</span><span class="v">09:00-17:00</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-card warn sa">
+                <div class="tip-icon">⚠️</div>
+                <div>
+                    <h4>重要注意事项</h4>
+                    <p>进入天守阁需脱鞋，建议穿易穿脱鞋袜；城堡内石阶陡峭湿滑，雨雪天慎入；禁止触摸城墙及文物；城堡内禁止饮食和三脚架拍摄；大型行李需寄存站前；春夏季注意防晒补水。</p>
+                </div>
+            </div>
+            <div class="tip-card ok sa">
+                <div class="tip-icon">📷</div>
+                <div>
+                    <h4>摄影师小贴士</h4>
+                    <p>大天守最佳拍摄位在护城河对面"姬山公园"草坪；樱花季建议清晨7点入园拍人少景美；日落时分西之丸庭园逆光剪影绝美；夜景限定开放时段可拍灯光城堡；推荐广角镜头+长焦压缩构图。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 美食 -->
+    <section class="section food" id="food">
+        <div class="sec-head sa">
+            <div class="subtitle">LOCAL CUISINE</div>
+            <h2>姬路特色美食</h2>
+            <p>播州风味与关西料理的完美交融，8道招牌菜一网打尽</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Himeji%20oden%20Japanese%20miso%20odendengaku%20tofu%20miso%20paste%20grilled%20skewer%20local%20food&image_size=square" alt="姬路关东煮">
+                </div>
+                <div class="food-body">
+                    <h3>姬路关东煮</h3>
+                    <div class="en">Himeji Oden</div>
+                    <p>姬路独有的"おでん"吃法，将煮好的关东煮蘸甜味噌酱食用，配料丰富，是当地灵魂早餐，冬天一串下肚暖透全身。</p>
+                    <div class="food-price"><span class="p">¥ 18</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20unagi%20grilled%20eel%20rice%20bowl%20 kabayaki%20teriyaki%20glaze%20delicious&image_size=square" alt="烤鳗鱼">
+                </div>
+                <div class="food-body">
+                    <h3>烤鳗鱼饭</h3>
+                    <div class="en">Unagi Don</div>
+                    <p>播州濑户内海新鲜鳗鱼，炭火慢烤至外焦内嫩，刷上甜咸酱汁，铺满白米饭，是姬路駅前老铺的招牌，香气四溢。</p>
+                    <div class="food-price"><span class="p">¥ 120</span><span class="r">⭐ 4.9 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20ramen%20Banshu%20soy%20sauce%20broth%20noodle%20pork%20chashu%20bowl%20warm&image_size=square" alt="播州拉面">
+                </div>
+                <div class="food-body">
+                    <h3>播州拉面</h3>
+                    <div class="en">Banshu Ramen</div>
+                    <p>兵库县播州地区代表性拉面，以清淡酱油豚骨汤底为特色，细直面配薄切叉烧，清爽鲜美，姬路站前多家百年老店。</p>
+                    <div class="food-price"><span class="p">¥ 45</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Himeji%20yaki%20grilled%20meat%20skewers%20Japanese%20local%20street%20food%20teppanyaki&image_size=square" alt="姬路烧">
+                </div>
+                <div class="food-body">
+                    <h3>姬路烧</h3>
+                    <div class="en">Himeji-yaki</div>
+                    <p>当地特色铁板烧物，鸡肉、牛肉、内脏串烤或煎烤，配独家酱料，是城下町居酒屋的下酒名物，烟火气十足。</p>
+                    <div class="food-price"><span class="p">¥ 38</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20sake%20manju%20sweet%20bun%20bun%20steamed%20dessert%20traditional%20confection&image_size=square" alt="酒馒头">
+                </div>
+                <div class="food-body">
+                    <h3>酒馒头</h3>
+                    <div class="en">Sake Manju</div>
+                    <p>用日本酒糟发酵制作的传统和果子，外皮松软带淡淡酒香，内馅红豆沙，是姬路传承百年的伴手礼名物。</p>
+                    <div class="food-price"><span class="p">¥ 22</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20senbei%20rice%20crackers%20snack%20traditional%20wafu%20assorted&image_size=square" alt="煎饼">
+                </div>
+                <div class="food-body">
+                    <h3>姬路煎饼</h3>
+                    <div class="en">Himeji Senbei</div>
+                    <p>姬路传统米果煎饼，烤制酥脆，口味有酱油、味噌、海苔、樱花多种，是当地最具代表性的伴手礼，可现烤现买。</p>
+                    <div class="food-price"><span class="p">¥ 28</span><span class="r">⭐ 4.5 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20oyster%20dishes%20fresh%20raw%20oysters%20grilled%20platter%20seafood%20Harima&image_size=square" alt="牡蛎料理">
+                </div>
+                <div class="food-body">
+                    <h3>播磨牡蛎</h3>
+                    <div class="en">Harima Oyster</div>
+                    <p>姬路近海播磨滩养殖的肥美牡蛎，冬季最鲜，可生食、烤制或做牡蛎饭，浓鲜甘甜，是姬路冬季限定美味。</p>
+                    <div class="food-price"><span class="p">¥ 88</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20sake%20bottle%20cup%20 Banshu%20local%20brew%20rice%20wine%20traditional&image_size=square" alt="日本酒">
+                </div>
+                <div class="food-body">
+                    <h3>播州地酒</h3>
+                    <div class="en">Banshu Sake</div>
+                    <p>兵库县是日本酒故乡，姬路周边酒造云集。播州地酒以软水酿造，口感柔顺米香浓郁，温热后配当地料理最地道。</p>
+                    <div class="food-price"><span class="p">¥ 65</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 风景画廊 -->
+    <section class="section scenery" id="scenery">
+        <div class="sec-head sa">
+            <div class="subtitle">SCENERY GALLERY</div>
+            <h2>风景画廊</h2>
+            <p>用镜头捕捉白鹭城四季的每个绝美瞬间</p>
+        </div>
+        <div class="scenery-masonry">
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Himeji%20Castle%20main%20keep%20tenshu%20tower%20six%20stories%20wooden%20architecture%20white%20walls%20blue%20sky&image_size=portrait_4_3" alt="大天守">
+                <div class="s-cap"><h4>🏯 大天守</h4><p>六层木造天守阁的雄伟身姿</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Himeji%20Castle%20cherry%20blossom%20sakura%20spring%20pink%20flowers%20white%20castle%20wall%20romantic&image_size=square_hd" alt="樱花季姬路城">
+                <div class="s-cap"><h4>🌸 樱花季</h4><p>千株樱花环绕白鹭城</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Himeji%20Castle%20Nishinomaru%20garden%20Japanese%20landscape%20pond%20pine%20trees%20panoramic%20view&image_size=landscape_16_9" alt="三之丸庭园">
+                <div class="s-cap"><h4>🏯 三之丸庭园</h4><p>池泉回游式庭园四季景致</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Himeji%20Castle%20Nishinomaru%20corridor%20Long%20Corridor%20100%20meters%20wooden%20architecture%20historical&image_size=square_hd" alt="西之丸">
+                <div class="s-cap"><h4>🏮 西之丸</h4><p>千姬公主的居所与百间长廊</p></div>
+            </div>
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Himeji%20Castle%20stone%20walls%20ishi%20gaki%20ancient%20masonry%20samurai%20fortress%20defensive%20structure&image_size=portrait_4_3" alt="石垣">
+                <div class="s-cap"><h4>🪨 古老石垣</h4><p>层层堆叠的精妙石墙工事</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Himeji%20Castle%20moat%20water%20reflection%20white%20heron%20castle%20serene%20morning&image_size=square_hd" alt="护城河">
+                <div class="s-cap"><h4>🌊 护城河</h4><p>倒映天守的宁静水面</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Himeji%20Castle%20town%20jokamachi%20traditional%20streets%20old%20houses%20historic%20district%20Japan&image_size=landscape_16_9" alt="城下町">
+                <div class="s-cap"><h4>🏘️ 城下町</h4><p>古意盎然的城堡周边街道</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Himeji%20Castle%20night%20view%20illuminated%20castle%20evening%20lights%20dramatic%20twilight&image_size=square_hd" alt="夜景">
+                <div class="s-cap"><h4>🌃 城堡夜景</h4><p>灯光下的白鹭城梦幻身姿</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 打卡圣地 -->
+    <section class="section spots" id="spots">
+        <div class="sec-head sa">
+            <div class="subtitle">MUST-VISIT SPOTS</div>
+            <h2>姬路城打卡圣地</h2>
+            <p>精选 5 处顶级景点，一次玩遍白鹭城精髓</p>
+        </div>
+        <div class="spots-list">
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">1</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Himeji%20Castle%20main%20keep%20daitenshu%20six%20story%20wooden%20tower%20white%20walls%20UNESCO%20heritage%20Japan&image_size=landscape_4_3" alt="大天守">
+                </div>
+                <div class="spot-body">
+                    <h3>大天守</h3>
+                    <div class="en">Daitenshu · 6层木造建筑</div>
+                    <p>姬路城的灵魂建筑，外观5层内部6层的木造天守阁，建于1609年。登顶可俯瞰姬路市全景，内部保留了江户时期的武器架、投石口等防御设施，是日本十二座现存天守之首。</p>
+                    <div class="spot-tags">
+                        <span class="spot-tag hot">🔥 必打卡 Top1</span>
+                        <span class="spot-tag">国宝建筑</span>
+                        <span class="spot-tag blue">现存天守</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">2</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Himeji%20Castle%20Nishinomaru%20garden%20Japanese%20stroll%20garden%20pond%20spring%20water%20pine%20trees%20traditional%20landscape&image_size=landscape_4_3" alt="三之丸庭园">
+                </div>
+                <div class="spot-body">
+                    <h3>三之丸庭园</h3>
+                    <div class="en">Nishinomaru Teien · 池泉回游式</div>
+                    <p>位于西之丸北侧的池泉回游式庭园，以大天守为借景，池塘、石桥、松树相映成趣。春樱秋枫倒映水面，是拍摄天守倒影的最佳地点，也是姬路城赏樱的核心区域。</p>
+                    <div class="spot-tags">
+                        <span class="spot-tag hot">🔥 赏樱名所</span>
+                        <span class="spot-tag">回游式庭园</span>
+                        <span class="spot-tag blue">摄影胜地</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">3</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Himeji%20Castle%20Nishinomaru%20corridor%20Senhime%20princess%20residence%20long%20wooden%20corridor%20historical%20architecture&image_size=landscape_4_3" alt="西之丸">
+                </div>
+                <div class="spot-body">
+                    <h3>西之丸</h3>
+                    <div class="en">Nishinomaru · 千姬公主居所</div>
+                    <p>德川幕府千姬公主的居所，著名的"百间走廊"绵延300米，连接护城河边的"阿菊井"传说地。建筑保存完好，可观赏姬路城最美的化妆橹与婚礼橹，感受武家女性生活。</p>
+                    <div class="spot-tags">
+                        <span class="spot-tag hot">🔥 千姬传说</span>
+                        <span class="spot-tag">百间走廊</span>
+                        <span class="spot-tag blue">重要文化财</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">4</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kokoen%20garden%20Himeji%20samurai%20garden%20nine%20different%20Japanese%20gardens%20tea%20house%20pond%20waterfall&image_size=landscape_4_3" alt="好古园">
+                </div>
+                <div class="spot-body">
+                    <h3>好古园</h3>
+                    <div class="en">Koko-en · 武士庭园</div>
+                    <p>姬路城西御宅遗址上建造的9座主题庭园群，包括池泉回游式、坪庭、茶庭等不同风格。1992年为纪念姬路市100周年建成，可一边品抹茶一边欣赏庭院四季景致，是武士文化的浓缩。</p>
+                    <div class="spot-tags">
+                        <span class="spot-tag hot">🔥 九园相连</span>
+                        <span class="spot-tag">茶室体验</span>
+                        <span class="spot-tag blue">现代名园</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">5</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Himeji%20Castle%20cherry%20blossom%20thousand%20sakura%20trees%20spring%20full%20bloom%20pink%20white%20castle%20panoramic&image_size=landscape_4_3" alt="姬路城樱花">
+                </div>
+                <div class="spot-body">
+                    <h3>姬路城樱花</h3>
+                    <div class="en">Sakura · 1000株樱花</div>
+                    <p>姬路城内种植约1000株樱花树，以染井吉野樱为主，搭配枝垂樱、八重樱。3月底至4月初樱花盛开时，白色城墙与粉色樱花相映成辉，被列为"日本樱花名所百选"，是关西赏樱必到之地。</p>
+                    <div class="spot-tags">
+                        <span class="spot-tag hot">🔥 樱花百选</span>
+                        <span class="spot-tag">染井吉野</span>
+                        <span class="spot-tag blue">春季限定</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>我们的服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="vacation.html">度假套餐</a></li><li><a href="insurance.html">旅行保险</a></li><li><a href="visa.html">签证服务</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助中心</h5><ul><li><a href="faq.html">常见问题</a></li><li><a href="#">联系我们</a></li><li><a href="privacy.html">隐私政策</a></li><li><a href="terms.html">服务条款</a></li><li><a href="#">退款政策</a></li></ul></div>
+            <div class="foot-sec"><h5>关于我们</h5><ul><li><a href="about.html">公司介绍</a></li><li><a href="#">加入我们</a></li><li><a href="partners.html">合作伙伴</a></li><li><a href="#">新闻动态</a></li><li><a href="#">博客</a></li></ul></div>
+            <div class="foot-sec"><h5>联系我们</h5><ul><li><a href="#">客服热线</a></li><li><a href="#">邮件咨询</a></li><li><a href="#">在线聊天</a></li><li><a href="#">社交媒体</a></li><li><a href="#">办公室地址</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe. 保留所有权利。姬路城 · 白鹭城 · UNESCO 世界文化遗产</div>
+    </footer>
+
+    <script>
+        // 导航栏滚动变深色
+        const hdr = document.getElementById('hdr');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) hdr.classList.add('scrolled');
+            else hdr.classList.remove('scrolled');
+        });
+
+        // IntersectionObserver 滚动入场动画
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+                if (en.isIntersecting) {
+                    en.target.classList.add('on');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+
+        // 平滑滚动到锚点
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    window.scrollTo({ top: target.offsetTop - 70, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

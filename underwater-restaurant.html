@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>海底餐厅 Underwater Restaurant · 马尔代夫 | GoGlobe 旅行</title>
+<style>
+  :root{
+    --c1:#00CED1; /* 绿松石 */
+    --c2:#008B8B; /* 海洋蓝 */
+    --c3:#87CEEB; /* 天空蓝 */
+    --c4:#F4E4BC; /* 沙金色 */
+    --c5:#003366; /* 深海蓝 */
+    --c6:#FF7F50; /* 珊瑚橙 */
+    --c7:#ffffff; /* 白色 */
+    --c8:#001f3f; /* 海军蓝 */
+    --shadow-sm:0 4px 12px rgba(0,31,63,.08);
+    --shadow-md:0 10px 30px rgba(0,31,63,.12);
+    --shadow-lg:0 20px 50px rgba(0,31,63,.18);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    color:var(--c5);
+    background:var(--c7);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{text-decoration:none;color:inherit}
+  ul{list-style:none}
+
+  /* ============ 顶部导航栏 ============ */
+  .navbar{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 48px;
+    background:rgba(0,31,63,.15);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.12);
+    transition:background .35s ease, padding .35s ease, box-shadow .35s ease;
+  }
+  .navbar.scrolled{
+    background:rgba(0,31,63,.92);
+    padding:12px 48px;
+    box-shadow:0 4px 24px rgba(0,0,0,.25);
+  }
+  .logo{
+    display:flex;align-items:center;gap:10px;
+    color:var(--c7);font-weight:700;font-size:20px;letter-spacing:.5px;
+  }
+  .logo .dot{
+    width:10px;height:10px;border-radius:50%;
+    background:linear-gradient(135deg,var(--c1),var(--c3));
+    box-shadow:0 0 12px var(--c1);
+  }
+  .logo small{color:var(--c3);font-weight:400;font-size:13px;margin-left:4px}
+  .nav-links{display:flex;gap:30px}
+  .nav-links a{
+    color:var(--c7);font-size:14px;font-weight:500;opacity:.9;
+    position:relative;padding:6px 0;transition:opacity .25s;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:0;height:2px;width:0;
+    background:var(--c1);transition:width .3s ease;
+  }
+  .nav-links a:hover{opacity:1}
+  .nav-links a:hover::after{width:100%}
+  .nav-actions{display:flex;gap:12px}
+  .btn{
+    padding:9px 20px;border-radius:30px;font-size:13px;font-weight:600;
+    cursor:pointer;border:none;transition:transform .25s, box-shadow .25s, background .25s;
+  }
+  .btn-ghost{background:transparent;color:var(--c7);border:1px solid rgba(255,255,255,.5)}
+  .btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--c1),var(--c2));
+    color:var(--c7);box-shadow:0 6px 18px rgba(0,206,209,.4);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,206,209,.55)}
+
+  /* ============ 返回按钮 ============ */
+  .back-bar{
+    position:fixed;top:74px;left:0;right:0;z-index:90;
+    padding:14px 48px;
+    background:linear-gradient(to bottom, rgba(0,31,63,.4), transparent);
+  }
+  .back-link{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--c7);font-size:14px;font-weight:500;
+    padding:8px 16px;border-radius:24px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.2);
+    transition:all .25s;
+  }
+  .back-link:hover{background:var(--c6);transform:translateX(-4px)}
+
+  /* ============ Hero ============ */
+  .hero{
+    position:relative;height:100vh;min-height:680px;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;color:var(--c7);overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives underwater restaurant glass dome dining tropical fish aquarium luxury&image_size=landscape_16_9') center/cover no-repeat;
+    transform:scale(1.05);
+    transition:transform 8s ease;
+  }
+  .hero:hover .hero-bg{transform:scale(1.12)}
+  .hero-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(0,31,63,.55) 0%, rgba(0,51,102,.55) 50%, rgba(0,31,63,.85) 100%);
+  }
+  .hero-content{position:relative;z-index:2;padding:0 24px;max-width:1100px}
+  .hero-tag{
+    display:inline-block;padding:8px 22px;border-radius:30px;
+    background:rgba(0,206,209,.18);border:1px solid var(--c1);
+    color:var(--c1);font-size:12px;font-weight:700;letter-spacing:3px;
+    margin-bottom:24px;
+    opacity:0;animation:fadeUp .9s .2s forwards;
+  }
+  .hero h1{
+    font-size:64px;font-weight:800;letter-spacing:2px;margin-bottom:14px;
+    text-shadow:0 4px 30px rgba(0,0,0,.5);
+    opacity:0;animation:fadeUp .9s .35s forwards;
+  }
+  .hero-sub{
+    font-size:18px;font-weight:600;letter-spacing:6px;color:var(--c3);
+    margin-bottom:22px;
+    opacity:0;animation:fadeUp .9s .5s forwards;
+  }
+  .hero-desc{
+    font-size:16px;max-width:720px;margin:0 auto 44px;line-height:1.9;
+    color:rgba(255,255,255,.88);
+    opacity:0;animation:fadeUp .9s .65s forwards;
+  }
+  .hero-stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:880px;margin:0 auto;
+    opacity:0;animation:fadeUp .9s .8s forwards;
+  }
+  .stat{
+    padding:18px 12px;border-radius:14px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(8px);
+  }
+  .stat .num{
+    font-size:34px;font-weight:800;color:var(--c1);
+    text-shadow:0 0 16px rgba(0,206,209,.5);
+  }
+  .stat .label{font-size:13px;color:rgba(255,255,255,.8);margin-top:4px;letter-spacing:1px}
+  .scroll-hint{
+    position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+    color:var(--c7);font-size:12px;letter-spacing:2px;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    opacity:.8;
+    animation:bounce 2s infinite;
+  }
+  .scroll-hint .arrow{
+    width:22px;height:22px;border-right:2px solid var(--c7);border-bottom:2px solid var(--c7);
+    transform:rotate(45deg);
+  }
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(30px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  @keyframes bounce{
+    0%,100%{transform:translateX(-50%) translateY(0)}
+    50%{transform:translateX(-50%) translateY(10px)}
+  }
+
+  /* ============ 通用板块 ============ */
+  .section{
+    padding:90px 48px;
+  }
+  .section-head{
+    text-align:center;margin-bottom:56px;
+  }
+  .section-head .eyebrow{
+    display:inline-block;color:var(--c2);font-size:13px;font-weight:700;letter-spacing:4px;
+    margin-bottom:12px;
+  }
+  .section-head h2{
+    font-size:40px;font-weight:800;color:var(--c5);margin-bottom:14px;letter-spacing:1px;
+  }
+  .section-head .line{
+    width:60px;height:3px;margin:0 auto 18px;
+    background:linear-gradient(90deg,var(--c1),var(--c2));
+    border-radius:2px;
+  }
+  .section-head p{color:#5a6e7a;font-size:15px;max-width:680px;margin:0 auto}
+
+  .bg-light{background:#f0f9fa}
+  .bg-white{background:var(--c7)}
+
+  /* ============ 游玩信息板块 ============ */
+  .info-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1200px;margin:0 auto 32px;
+  }
+  .info-card{
+    position:relative;overflow:hidden;
+    background:var(--c7);border-radius:18px;padding:34px 28px;
+    box-shadow:var(--shadow-sm);
+    transition:transform .35s ease, box-shadow .35s ease;
+    border-top:3px solid transparent;
+  }
+  .info-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:4px;
+    background:linear-gradient(90deg, var(--c1), var(--c3), var(--c6), var(--c1));
+    background-size:300% 100%;
+    animation:gradientMove 4s linear infinite;
+    opacity:0;transition:opacity .35s;
+  }
+  .info-card:hover::before{opacity:1}
+  .info-card:hover{transform:translateY(-10px);box-shadow:var(--shadow-lg)}
+  @keyframes gradientMove{
+    0%{background-position:0% 50%}
+    100%{background-position:300% 50%}
+  }
+  .info-card .icon{
+    width:54px;height:54px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;margin-bottom:18px;
+    background:linear-gradient(135deg, rgba(0,206,209,.15), rgba(0,139,139,.15));
+    color:var(--c2);
+  }
+  .info-card h3{font-size:20px;color:var(--c5);margin-bottom:12px;font-weight:700}
+  .info-card p{color:#5a6e7a;font-size:14px;line-height:1.8;margin-bottom:14px}
+  .info-card ul{font-size:13px;color:#5a6e7a;line-height:2}
+  .info-card ul li::before{content:"◆";color:var(--c1);margin-right:8px;font-size:10px}
+
+  .tips-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:1200px;margin:0 auto;
+  }
+  .tip-card{
+    border-radius:16px;padding:26px 28px;background:var(--c7);
+    box-shadow:var(--shadow-sm);
+    border-left:5px solid var(--c1);
+    transition:transform .35s, box-shadow .35s;
+  }
+  .tip-card.warn{border-left-color:var(--c6)}
+  .tip-card.ok{border-left-color:var(--c1)}
+  .tip-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+  .tip-card .tip-head{
+    display:flex;align-items:center;gap:10px;margin-bottom:12px;
+  }
+  .tip-card .tip-head .badge{
+    width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+    font-size:18px;color:var(--c7);
+  }
+  .tip-card.warn .badge{background:var(--c6)}
+  .tip-card.ok .badge{background:var(--c1)}
+  .tip-card h4{font-size:17px;color:var(--c5);font-weight:700}
+  .tip-card p{color:#5a6e7a;font-size:14px;line-height:1.85}
+  .tip-card p strong{color:var(--c2)}
+
+  /* ============ 美食板块 ============ */
+  .food-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:26px;max-width:1280px;margin:0 auto;
+  }
+  .food-card{
+    background:var(--c7);border-radius:18px;overflow:hidden;
+    box-shadow:var(--shadow-sm);
+    transition:transform .4s ease, box-shadow .4s ease;
+  }
+  .food-card:hover{transform:translateY(-10px);box-shadow:var(--shadow-lg)}
+  .food-img{
+    position:relative;height:220px;overflow:hidden;
+  }
+  .food-img img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .6s ease;
+  }
+  .food-card:hover .food-img img{transform:scale(1.12)}
+  .food-img::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(to top, rgba(0,31,63,.5), transparent 50%);
+  }
+  .food-tag{
+    position:absolute;top:14px;left:14px;z-index:2;
+    padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;
+    background:rgba(255,127,80,.92);color:var(--c7);letter-spacing:1px;
+  }
+  .food-body{padding:22px 20px}
+  .food-body h3{font-size:18px;color:var(--c5);font-weight:700;margin-bottom:6px}
+  .food-body .en{font-size:12px;color:var(--c2);letter-spacing:1.5px;margin-bottom:10px;text-transform:uppercase}
+  .food-body p{font-size:13px;color:#5a6e7a;line-height:1.7}
+  .food-price{
+    margin-top:14px;display:flex;align-items:center;justify-content:space-between;
+    padding-top:14px;border-top:1px dashed #e1eaec;
+  }
+  .food-price .price{color:var(--c6);font-size:18px;font-weight:800}
+  .food-price .price small{font-size:11px;color:#9aa9b3;font-weight:400}
+  .food-price .order{
+    font-size:12px;color:var(--c2);font-weight:600;
+  }
+
+  /* ============ 风景画廊瀑布流 ============ */
+  .gallery{
+    column-count:4;column-gap:20px;max-width:1280px;margin:0 auto;
+  }
+  .gallery-item{
+    position:relative;break-inside:avoid;margin-bottom:20px;border-radius:14px;
+    overflow:hidden;box-shadow:var(--shadow-sm);
+    cursor:pointer;
+    transition:transform .35s, box-shadow .35s;
+  }
+  .gallery-item:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+  .gallery-item img{
+    width:100%;display:block;
+    transition:transform .8s ease;
+  }
+  .gallery-item:hover img{transform:scale(1.08)}
+  .gallery-cap{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:22px 18px 16px;
+    background:linear-gradient(to top, rgba(0,31,63,.92), transparent);
+    color:var(--c7);
+    transform:translateY(20px);opacity:0;
+    transition:transform .35s, opacity .35s;
+  }
+  .gallery-item:hover .gallery-cap{transform:translateY(0);opacity:1}
+  .gallery-cap h4{font-size:15px;font-weight:700;margin-bottom:3px}
+  .gallery-cap span{font-size:11px;color:var(--c3);letter-spacing:1.5px}
+
+  /* ============ 打卡圣地 ============ */
+  .spots-list{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+  .spot-card{
+    display:grid;grid-template-columns:380px 1fr;gap:0;
+    background:var(--c7);border-radius:18px;overflow:hidden;
+    box-shadow:var(--shadow-sm);
+    transition:transform .35s, box-shadow .35s;
+  }
+  .spot-card:hover{transform:translateX(8px);box-shadow:var(--shadow-lg)}
+  .spot-img{position:relative;height:260px;overflow:hidden}
+  .spot-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+  .spot-card:hover .spot-img img{transform:scale(1.1)}
+  .spot-num{
+    position:absolute;top:18px;left:18px;z-index:2;
+    width:44px;height:44px;border-radius:50%;
+    background:linear-gradient(135deg,var(--c1),var(--c2));
+    color:var(--c7);font-size:18px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 18px rgba(0,206,209,.45);
+  }
+  .spot-body{padding:30px 36px;display:flex;flex-direction:column;justify-content:center}
+  .spot-body .loc{font-size:12px;color:var(--c2);letter-spacing:2px;font-weight:600;margin-bottom:8px}
+  .spot-body h3{font-size:24px;color:var(--c5);font-weight:800;margin-bottom:10px}
+  .spot-body .desc{font-size:14px;color:#5a6e7a;line-height:1.85;margin-bottom:16px}
+  .spot-meta{display:flex;gap:18px;flex-wrap:wrap}
+  .spot-meta span{
+    font-size:12px;color:var(--c2);
+    padding:5px 12px;border-radius:14px;
+    background:rgba(0,206,209,.1);
+  }
+  .spot-meta span strong{color:var(--c6);font-weight:700;margin-left:4px}
+
+  /* ============ 页脚 ============ */
+  .footer{
+    background:var(--c8);color:rgba(255,255,255,.75);
+    padding:64px 48px 24px;
+  }
+  .footer-grid{
+    display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:40px;
+    max-width:1280px;margin:0 auto 40px;
+  }
+  .footer-col h4{color:var(--c7);font-size:15px;font-weight:700;margin-bottom:18px;letter-spacing:1px}
+  .footer-col p{font-size:13px;line-height:1.9;margin-bottom:14px}
+  .footer-col ul li{margin-bottom:10px;font-size:13px}
+  .footer-col ul li a{transition:color .25s, padding-left .25s}
+  .footer-col ul li a:hover{color:var(--c1);padding-left:5px}
+  .footer-brand .logo{margin-bottom:14px}
+  .footer-social{display:flex;gap:12px;margin-top:14px}
+  .footer-social a{
+    width:36px;height:36px;border-radius:50%;
+    background:rgba(255,255,255,.1);
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;color:var(--c7);
+    transition:background .25s, transform .25s;
+  }
+  .footer-social a:hover{background:var(--c1);transform:translateY(-3px)}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,.1);
+    padding-top:20px;text-align:center;font-size:12px;color:rgba(255,255,255,.5);
+    max-width:1280px;margin:0 auto;
+  }
+
+  /* ============ 滚动入场动画 ============ */
+  .reveal{
+    opacity:0;transform:translateY(40px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  .reveal.d1{transition-delay:.1s}
+  .reveal.d2{transition-delay:.2s}
+  .reveal.d3{transition-delay:.3s}
+  .reveal.d4{transition-delay:.4s}
+
+  /* ============ 响应式 ============ */
+  @media (max-width:968px){
+    .navbar{padding:14px 24px}
+    .navbar.scrolled{padding:10px 24px}
+    .nav-links{display:none}
+    .back-bar{padding:12px 24px;top:62px}
+    .section{padding:64px 24px}
+    .hero h1{font-size:42px}
+    .hero-sub{font-size:14px;letter-spacing:4px}
+    .hero-stats{grid-template-columns:repeat(2,1fr)}
+    .info-grid{grid-template-columns:repeat(2,1fr)}
+    .food-grid{grid-template-columns:repeat(2,1fr)}
+    .gallery{column-count:2}
+    .spot-card{grid-template-columns:1fr}
+    .spot-img{height:220px}
+    .footer-grid{grid-template-columns:repeat(2,1fr)}
+    .section-head h2{font-size:30px}
+  }
+  @media (max-width:600px){
+    .navbar{padding:12px 18px}
+    .nav-actions .btn-ghost{display:none}
+    .back-bar{padding:10px 18px}
+    .section{padding:48px 18px}
+    .hero h1{font-size:32px}
+    .hero-stats{grid-template-columns:1fr 1fr;gap:14px}
+    .stat .num{font-size:26px}
+    .info-grid{grid-template-columns:1fr}
+    .tips-grid{grid-template-columns:1fr}
+    .food-grid{grid-template-columns:1fr}
+    .gallery{column-count:1}
+    .spot-body{padding:22px 20px}
+    .spot-body h3{font-size:20px}
+    .footer-grid{grid-template-columns:1fr}
+    .section-head h2{font-size:26px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== 顶部导航 ====== -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="logo">
+    <span class="dot"></span>
+    GoGlobe <small>· 马尔代夫</small>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#info">游玩信息</a></li>
+    <li><a href="#food">美食</a></li>
+    <li><a href="#scenery">风景画廊</a></li>
+    <li><a href="#spots">打卡圣地</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn btn-ghost">登录</button>
+    <button class="btn btn-primary">注册</button>
+  </div>
+</nav>
+
+<!-- ====== 返回按钮 ====== -->
+<div class="back-bar">
+  <a href="maldives.html" class="back-link">← 返回马尔代夫</a>
+</div>
+
+<!-- ====== Hero ====== -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-tag">UNIQUE · UNDERWATER DINING</span>
+    <h1>海底餐厅</h1>
+    <p class="hero-sub">UNDERWATER RESTAURANT · DEEP BLUE DINING</p>
+    <p class="hero-desc">
+      在印度洋海面以下 5 米的玻璃穹顶中，与鲨鱼、鳐鱼、热带鱼群共进晚餐。
+      270° 全景视野，让每一道米其林级料理都被深蓝海洋温柔环绕，
+      这是地球上最接近海底龙宫的用餐体验。
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">5m</div><div class="label">海底深度</div></div>
+      <div class="stat"><div class="num">270°</div><div class="label">全景观景</div></div>
+      <div class="stat"><div class="num">2,000+</div><div class="label">游鱼</div></div>
+      <div class="stat"><div class="num">14人</div><div class="label">座位</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <span class="arrow"></span>
+  </div>
+</header>
+
+<!-- ====== 游玩信息板块 ====== -->
+<section class="section bg-light" id="info">
+  <div class="section-head reveal">
+    <span class="eyebrow">PLAN YOUR VISIT</span>
+    <h2>游玩信息</h2>
+    <div class="line"></div>
+    <p>从预订到达达，从体验到价格，全方位了解这场深海盛宴的所有细节。</p>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card reveal d1">
+      <div class="icon">📅</div>
+      <h3>预订与到达</h3>
+      <p>海底餐厅席位稀缺，建议提前规划您的深海之旅。</p>
+      <ul>
+        <li>提前 60-90 天在线预订席位</li>
+        <li>提供马累机场至度假村的水上飞机接送</li>
+        <li>抵达后由专属管家引导至海底通道</li>
+        <li>建议穿着浅色服装以获得最佳视觉效果</li>
+      </ul>
+    </div>
+    <div class="info-card reveal d2">
+      <div class="icon">🍽️</div>
+      <h3>用餐体验与价格</h3>
+      <p>从午后茶歇到午夜星光，多时段任您选择。</p>
+      <ul>
+        <li>午餐套餐：USD 320 / 人起</li>
+        <li>晚餐套餐：USD 580 / 人起</li>
+        <li>私人求婚包场：USD 8,000+ / 场</li>
+        <li>4-7 道式米其林级主厨套餐可选</li>
+      </ul>
+    </div>
+    <div class="info-card reveal d3">
+      <div class="icon">🌊</div>
+      <h3>最佳用餐时节</h3>
+      <p>选择对的季节，遇见最澄澈的印度洋。</p>
+      <ul>
+        <li>11 月 - 4 月：旱季，能见度 30m+ 最佳</li>
+        <li>5 月 - 10 月：雨季，价格更亲民</li>
+        <li>建议选择 11:30 午餐时段，光线最佳</li>
+        <li>满月夜晚宴，可见珊瑚产卵奇观</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tips-grid">
+    <div class="tip-card warn reveal d1">
+      <div class="tip-head">
+        <div class="badge">!</div>
+        <h4>用餐注意事项</h4>
+      </div>
+      <p>
+        海底餐厅为<strong>封闭空间</strong>，建议幽闭恐惧症客人谨慎选择；
+        全程请保持安静，避免惊扰窗外海洋生物；用餐全程禁止闪光灯拍照；
+        12 岁以下儿童需由监护人陪同；建议提前告知任何食物过敏史。
+      </p>
+    </div>
+    <div class="tip-card ok reveal d2">
+      <div class="tip-head">
+        <div class="badge">✓</div>
+        <h4>拍照小贴士</h4>
+      </div>
+      <p>
+        穿着<strong>白色或浅蓝色</strong>衣物在玻璃反光下效果最佳；
+        推荐使用广角镜头捕捉 270° 全景；利用窗外游鱼做前景构图；
+        关闭闪光灯，使用自然光线；晚餐时段灯光偏暖，建议使用手机夜景模式。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 美食板块 ====== -->
+<section class="section bg-white" id="food">
+  <div class="section-head reveal">
+    <span class="eyebrow">SIGNATURE MENU</span>
+    <h2>海底餐厅招牌菜</h2>
+    <div class="line"></div>
+    <p>由米其林星级主厨亲制，融合马尔代夫本地海产与世界顶级食材。</p>
+  </div>
+
+  <div class="food-grid">
+    <div class="food-card reveal d1">
+      <div class="food-img">
+        <span class="food-tag">招牌</span>
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=lobster pasta gourmet plate fine dining white plate&image_size=square" alt="龙虾意面">
+      </div>
+      <div class="food-body">
+        <h3>龙虾意面</h3>
+        <div class="en">Lobster Linguine</div>
+        <p>本地岩龙虾配手工意面，以白葡萄酒与海胆酱汁提鲜。</p>
+        <div class="food-price">
+          <div class="price">¥480 <small>/ 份</small></div>
+          <span class="order">立即预订 →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="food-card reveal d2">
+      <div class="food-img">
+        <span class="food-tag">主厨推荐</span>
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=black truffle seafood rice fine dining plating gourmet&image_size=square" alt="黑松露海鲜饭">
+      </div>
+      <div class="food-body">
+        <h3>黑松露海鲜饭</h3>
+        <div class="en">Black Truffle Seafood Rice</div>
+        <p>意大利 Acqualagna 黑松露配三种本地海鲜，饭香馥郁。</p>
+        <div class="food-price">
+          <div class="price">¥620 <small>/ 份</small></div>
+          <span class="order">立即预订 →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="food-card reveal d3">
+      <div class="food-img">
+        <span class="food-tag">限定</span>
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=bluefin tuna sashimi fine dining plating minimalist&image_size=square" alt="蓝鳍金枪鱼">
+      </div>
+      <div class="food-body">
+        <h3>蓝鳍金枪鱼</h3>
+        <div class="en">Bluefin Tuna Sashimi</div>
+        <p>冰钓蓝鳍腩肉三吃，配柚子盐与紫苏花，入口即化。</p>
+        <div class="food-price">
+          <div class="price">¥880 <small>/ 份</small></div>
+          <span class="order">立即预订 →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="food-card reveal d4">
+      <div class="food-img">
+        <span class="food-tag">甜品</span>
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=molecular gastronomy dessert fine dining plating ocean blue&image_size=square" alt="分子料理甜品">
+      </div>
+      <div class="food-body">
+        <h3>分子料理甜品</h3>
+        <div class="en">Molecular Dessert</div>
+        <p>海洋气泡配青柠鱼子，烟雾缭绕如坠深海奇境。</p>
+        <div class="food-price">
+          <div class="price">¥260 <small>/ 份</small></div>
+          <span class="order">立即预订 →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="food-card reveal d1">
+      <div class="food-img">
+        <span class="food-tag">前菜</span>
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=caviar appetizer fine dining plating luxury gold spoon&image_size=square" alt="鱼子酱前菜">
+      </div>
+      <div class="food-body">
+        <h3>鱼子酱前菜</h3>
+        <div class="en">Caviar Appetizer</div>
+        <p>Beluga 鱼子酱配薄饼与法式酸奶油，海洋的奢华前奏。</p>
+        <div class="food-price">
+          <div class="price">¥780 <small>/ 份</small></div>
+          <span class="order">立即预订 →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="food-card reveal d2">
+      <div class="food-img">
+        <span class="food-tag">招牌</span>
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=sea urchin pasta Italian fine dining gourmet plating&image_size=square" alt="海胆意面">
+      </div>
+      <div class="food-body">
+        <h3>海胆意面</h3>
+        <div class="en">Sea Urchin Linguine</div>
+        <p>北海道紫海胆配手工蛋黄面，奶油般顺滑，鲜甜满溢。</p>
+        <div class="food-price">
+          <div class="price">¥520 <small>/ 份</small></div>
+          <span class="order">立即预订 →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="food-card reveal d3">
+      <div class="food-img">
+        <span class="food-tag">特调</span>
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=coral reef blue cocktail tropical drink beach glass&image_size=square" alt="珊瑚礁鸡尾酒">
+      </div>
+      <div class="food-body">
+        <h3>珊瑚礁鸡尾酒</h3>
+        <div class="en">Coral Reef Cocktail</div>
+        <p>蓝橙力娇酒配椰子朗姆，渐变蓝绿如窗外珊瑚礁。</p>
+        <div class="food-price">
+          <div class="price">¥180 <small>/ 杯</small></div>
+          <span class="order">立即预订 →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="food-card reveal d4">
+      <div class="food-img">
+        <span class="food-tag">甜品</span>
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dark chocolate dessert fine dining plating gold leaf&image_size=square" alt="深海巧克力">
+      </div>
+      <div class="food-body">
+        <h3>深海巧克力</h3>
+        <div class="en">Deep Sea Chocolate</div>
+        <p>70% 单一产地黑巧配海盐焦糖，可食用金箔点缀。</p>
+        <div class="food-price">
+          <div class="price">¥220 <small>/ 份</small></div>
+          <span class="order">立即预订 →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 风景画廊 ====== -->
+<section class="section bg-light" id="scenery">
+  <div class="section-head reveal">
+    <span class="eyebrow">GALLERY</span>
+    <h2>风景画廊</h2>
+    <div class="line"></div>
+    <p>用镜头记录深海与玻璃穹顶之间，那些只属于海底餐厅的瞬间。</p>
+  </div>
+
+  <div class="gallery">
+    <div class="gallery-item reveal d1">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives underwater restaurant panoramic interior glass dome wide&image_size=landscape_16_9" alt="海底餐厅全景">
+      <div class="gallery-cap"><h4>海底餐厅全景</h4><span>PANORAMIC VIEW</span></div>
+    </div>
+    <div class="gallery-item reveal d2">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=underwater glass dome ceiling tropical fish swimming above&image_size=portrait_4_3" alt="玻璃穹顶">
+      <div class="gallery-cap"><h4>玻璃穹顶</h4><span>GLASS DOME</span></div>
+    </div>
+    <div class="gallery-item reveal d3">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=underwater restaurant dining area elegant table setting candlelight&image_size=square_hd" alt="用餐区">
+      <div class="gallery-cap"><h4>用餐区</h4><span>DINING AREA</span></div>
+    </div>
+    <div class="gallery-item reveal d4">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=shark swimming outside underwater restaurant window blue ocean&image_size=portrait_4_3" alt="鲨鱼窗外">
+      <div class="gallery-cap"><h4>鲨鱼窗外</h4><span>SHARK WINDOW</span></div>
+    </div>
+    <div class="gallery-item reveal d1">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=vibrant coral reef wall underwater tropical fish colorful&image_size=square_hd" alt="珊瑚墙">
+      <div class="gallery-cap"><h4>珊瑚墙</h4><span>CORAL WALL</span></div>
+    </div>
+    <div class="gallery-item reveal d2">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=underwater restaurant night ambient blue lighting luxury&image_size=landscape_16_9" alt="灯光夜景">
+      <div class="gallery-cap"><h4>灯光夜景</h4><span>NIGHT AMBIENCE</span></div>
+    </div>
+    <div class="gallery-item reveal d3">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=romantic proposal dinner underwater restaurant champagne ring&image_size=portrait_4_3" alt="求婚场景">
+      <div class="gallery-cap"><h4>求婚场景</h4><span>PROPOSAL</span></div>
+    </div>
+    <div class="gallery-item reveal d4">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional chef plating gourmet dish underwater restaurant kitchen&image_size=square_hd" alt="主厨料理">
+      <div class="gallery-cap"><h4>主厨料理</h4><span>CHEF PLATING</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 打卡圣地 ====== -->
+<section class="section bg-white" id="spots">
+  <div class="section-head reveal">
+    <span class="eyebrow">MUST VISIT</span>
+    <h2>马尔代夫海底打卡圣地</h2>
+    <div class="line"></div>
+    <p>盘点全球 5 大海底餐厅与水下套房，每一处都是一生必去一次的奇幻地标。</p>
+  </div>
+
+  <div class="spots-list">
+    <div class="spot-card reveal d1">
+      <div class="spot-img">
+        <span class="spot-num">1</span>
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Ithaa underwater restaurant Conrad Maldives glass arch dining&image_size=landscape_4_3" alt="Ithaa海底餐厅">
+      </div>
+      <div class="spot-body">
+        <div class="loc">CONRAD MALDIVES · RANGALI ISLAND</div>
+        <h3>Ithaa 海底餐厅</h3>
+        <p class="desc">
+          全球第一家全玻璃海底餐厅，建于 2005 年，位于海面下 5 米。
+          270° 丙烯酸玻璃拱顶让用餐者仿佛置身水族馆中央，
+          曾被《纽约时报》评为"世界最美丽餐厅"之一。
+        </p>
+        <div class="spot-meta">
+          <span>深度<strong>5m</strong></span>
+          <span>开业<strong>2005</strong></span>
+          <span>席位<strong>14人</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot-card reveal d2">
+      <div class="spot-img">
+        <span class="spot-num">2</span>
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Hurawalhi 5.8 undersea restaurant Maldives glass dome luxury&image_size=landscape_4_3" alt="5.8 Undersea Restaurant">
+      </div>
+      <div class="spot-body">
+        <div class="loc">HURAWALHI ISLAND RESORT · LHAVIYANI ATOLL</div>
+        <h3>5.8 Undersea Restaurant</h3>
+        <p class="desc">
+          以其位于海面下 5.8 米的深度命名，是世界最大的全玻璃海底餐厅。
+          独特的椭圆形设计让每位客人都拥有 240° 无遮挡海景视角，
+          主菜单随季节与渔获每日更换。
+        </p>
+        <div class="spot-meta">
+          <span>深度<strong>5.8m</strong></span>
+          <span>开业<strong>2016</strong></span>
+          <span>席位<strong>10人</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot-card reveal d3">
+      <div class="spot-img">
+        <span class="spot-num">3</span>
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Anantara Kihavah SEA underwater restaurant Maldives luxury dining&image_size=landscape_4_3" alt="SEA水下餐厅">
+      </div>
+      <div class="spot-body">
+        <div class="loc">ANANTARA KIHAVAH · BAA ATOLL</div>
+        <h3>SEA 水下餐厅</h3>
+        <p class="desc">
+          集用餐、酒窖与品酒于一体的海底空间，
+          拥有印度洋首座水下酒窖，藏酒超过 400 款。
+          夜晚灯光熄灭时，可见发光浮游生物如星河般飘过窗外。
+        </p>
+        <div class="spot-meta">
+          <span>深度<strong>6m</strong></span>
+          <span>藏酒<strong>400+</strong></span>
+          <span>席位<strong>12人</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot-card reveal d4">
+      <div class="spot-img">
+        <span class="spot-num">4</span>
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Muraka underwater villa suite Maldives bedroom glass ocean view&image_size=landscape_4_3" alt="Muraka水下套房">
+      </div>
+      <div class="spot-body">
+        <div class="loc">CONRAD MALDIVES · RANGALI ISLAND</div>
+        <h3>Muraka 水下套房</h3>
+        <p class="desc">
+          全球首座双层水下别墅，下层卧室完全沉于海下，
+          180° 玻璃主墙让您与鲨鱼共眠。
+          含专属管家、私人主厨与直达海面电梯，一晚价格超 5 万美元。
+        </p>
+        <div class="spot-meta">
+          <span>深度<strong>8m</strong></span>
+          <span>面积<strong>368㎡</strong></span>
+          <span>入住<strong>2人</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot-card reveal d1">
+      <div class="spot-img">
+        <span class="spot-num">5</span>
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=beach dinner starry night Maldives romantic candlelight table ocean&image_size=landscape_4_3" alt="星空海滩晚餐">
+      </div>
+      <div class="spot-body">
+        <div class="loc">PRIVATE SAND BANK · MALDIVES</div>
+        <h3>星空海滩晚餐</h3>
+        <p class="desc">
+          距离海面最近的"准海底"用餐体验，
+          在私人沙洲上由主厨现场烹饪，
+          印度洋星空与生物荧光海浪共同见证这一难忘夜晚。
+        </p>
+        <div class="spot-meta">
+          <span>时段<strong>19:00+</strong></span>
+          <span>时长<strong>3h</strong></span>
+          <span>席位<strong>2人</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 页脚 ====== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col footer-brand">
+      <a href="#" class="logo">
+        <span class="dot"></span>
+        GoGlobe <small>· 马尔代夫</small>
+      </a>
+      <p>GoGlobe 旅行致力于为您打造独一无二的马尔代夫深度体验，从海底餐厅到水上别墅，每一段旅程都值得珍藏。</p>
+      <div class="footer-social">
+        <a href="#" aria-label="微信">WX</a>
+        <a href="#" aria-label="微博">WB</a>
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="YouTube">YT</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>目的地</h4>
+      <ul>
+        <li><a href="maldives.html">马尔代夫</a></li>
+        <li><a href="#">巴厘岛</a></li>
+        <li><a href="#">塞舌尔</a></li>
+        <li><a href="#">大溪地</a></li>
+        <li><a href="#">斐济</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>主题旅行</h4>
+      <ul>
+        <li><a href="#">蜜月海岛</a></li>
+        <li><a href="#">潜水探险</a></li>
+        <li><a href="#">家庭亲子</a></li>
+        <li><a href="#">奢华定制</a></li>
+        <li><a href="#">摄影之旅</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>服务支持</h4>
+      <ul>
+        <li><a href="#">在线咨询</a></li>
+        <li><a href="#">预订流程</a></li>
+        <li><a href="#">签证服务</a></li>
+        <li><a href="#">旅游保险</a></li>
+        <li><a href="#">常见问题</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>关于我们</h4>
+      <ul>
+        <li><a href="#">公司介绍</a></li>
+        <li><a href="#">合作伙伴</a></li>
+        <li><a href="#">人才招聘</a></li>
+        <li><a href="#">媒体报道</a></li>
+        <li><a href="#">联系客服</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 GoGlobe Travel · 马尔代夫 · All Rights Reserved · ICP 备案号 12345678
+  </div>
+</footer>
+
+<script>
+  // ====== 导航栏滚动变深色 ======
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // ====== IntersectionObserver 滚动入场动画 ======
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  reveals.forEach((el) => io.observe(el));
+
+  // ====== 平滑滚动到锚点 ======
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if (targetId.length > 1) {
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          window.scrollTo({
+            top: target.offsetTop - 70,
+            behavior: 'smooth'
+          });
+        }
+      }
+    });
+  });
+
+  // ====== Hero 视差缓慢背景 ======
+  const heroBg = document.querySelector('.hero-bg');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    if (scrolled < window.innerHeight) {
+      heroBg.style.transform = `scale(1.05) translateY(${scrolled * 0.3}px)`;
+    }
+  });
+</script>
+
+</body>
+</html>

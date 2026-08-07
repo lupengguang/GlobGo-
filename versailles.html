@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>凡尔赛宫 Château de Versailles · 法国 | GoGlobe 旅行</title>
+<style>
+  :root {
+    --c1: #002654; /* 法国蓝 */
+    --c2: #CE1126; /* 法国红 */
+    --c3: #f8f4ef; /* 奶油白 */
+    --c4: #c9a961; /* 金色 */
+    --c5: #fdfaf5; /* 浅奶油 */
+    --c6: #1a1a2e; /* 深蓝黑 */
+    --c7: #d4a5a5; /* 玫瑰粉 */
+    --c8: #1e3a5f; /* 海军蓝 */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--c5);
+    color: var(--c6);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  img { display: block; max-width: 100%; }
+
+  /* ============ 导航栏 ============ */
+  .navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    transition: all 0.4s ease;
+  }
+  .navbar.scrolled {
+    background: rgba(26, 26, 46, 0.92);
+    border-bottom: 1px solid rgba(201, 169, 97, 0.25);
+    padding: 12px 5%;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+  .logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+  .logo .dot { color: var(--c4); margin: 0 6px; }
+  .logo .country { color: var(--c4); font-size: 14px; font-weight: 500; }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+  }
+  .nav-links a {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px; left: 0;
+    width: 0; height: 2px;
+    background: var(--c4);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--c4); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+  .btn {
+    padding: 8px 20px;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--c4); }
+  .btn-solid {
+    background: var(--c4);
+    color: var(--c6);
+  }
+  .btn-solid:hover { background: #d8b878; transform: translateY(-2px); }
+
+  /* ============ 返回按钮 ============ */
+  .back-btn {
+    position: fixed;
+    top: 90px; left: 5%;
+    z-index: 999;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s;
+  }
+  .back-btn:hover {
+    background: var(--c4);
+    color: var(--c6);
+    border-color: var(--c4);
+    transform: translateX(-4px);
+  }
+
+  /* ============ Hero 区 ============ */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Versailles Palace Hall of Mirrors grand chandelier baroque France golden light&image_size=landscape_16_9');
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.05);
+    animation: heroZoom 20s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom {
+    from { transform: scale(1.05); }
+    to { transform: scale(1.15); }
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,38,84,0.55) 0%, rgba(26,26,46,0.7) 50%, rgba(0,0,0,0.85) 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 20px;
+    max-width: 1000px;
+  }
+  .hero-tag {
+    display: inline-block;
+    padding: 6px 18px;
+    background: rgba(201, 169, 97, 0.15);
+    border: 1px solid var(--c4);
+    border-radius: 20px;
+    color: var(--c4);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+  .hero-title {
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+  .hero-subtitle {
+    font-size: clamp(13px, 1.8vw, 18px);
+    color: var(--c4);
+    letter-spacing: 4px;
+    font-weight: 500;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+  .hero-desc {
+    font-size: clamp(14px, 1.5vw, 16px);
+    color: rgba(255,255,255,0.85);
+    max-width: 720px;
+    margin: 0 auto 48px;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    max-width: 800px;
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1s forwards;
+  }
+  .stat-item {
+    text-align: center;
+    padding: 16px 8px;
+    border-left: 1px solid rgba(201, 169, 97, 0.3);
+  }
+  .stat-item:first-child { border-left: none; }
+  .stat-num {
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 800;
+    color: var(--c4);
+    line-height: 1.1;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 1px;
+    margin-top: 6px;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    color: rgba(255,255,255,0.7);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-align: center;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint .arrow {
+    display: block;
+    width: 20px; height: 20px;
+    margin: 8px auto 0;
+    border-right: 2px solid var(--c4);
+    border-bottom: 2px solid var(--c4);
+    transform: rotate(45deg);
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+  }
+
+  /* ============ 通用区块 ============ */
+  section { padding: 100px 5%; }
+  .section-head {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .section-eyebrow {
+    display: inline-block;
+    color: var(--c2);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .section-title {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    color: var(--c1);
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+  .section-sub {
+    color: var(--c8);
+    font-size: 15px;
+    letter-spacing: 1px;
+    opacity: 0.8;
+  }
+  .section-divider {
+    width: 60px; height: 3px;
+    background: var(--c4);
+    margin: 18px auto 0;
+  }
+
+  /* ============ 游玩信息 ============ */
+  #info { background: var(--c3); }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto 28px;
+  }
+  .info-card {
+    position: relative;
+    background: #fff;
+    border-radius: 16px;
+    padding: 36px 30px;
+    box-shadow: 0 4px 24px rgba(0, 38, 84, 0.06);
+    overflow: hidden;
+    transition: all 0.4s ease;
+    border-top: 3px solid var(--c1);
+  }
+  .info-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, transparent, var(--c4), var(--c2), var(--c4), transparent);
+    transition: left 0.8s ease;
+  }
+  .info-card:hover::before { left: 100%; }
+  .info-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 40px rgba(0, 38, 84, 0.15);
+  }
+  .info-icon {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--c1), var(--c8));
+    color: var(--c4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+  .info-card h3 {
+    font-size: 20px;
+    color: var(--c1);
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .info-card p, .info-card li {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  .info-card ul li {
+    padding-left: 18px;
+    position: relative;
+    margin-bottom: 6px;
+  }
+  .info-card ul li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    color: var(--c4);
+    font-size: 10px;
+    top: 6px;
+  }
+  .info-card .meta-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+    font-size: 13px;
+  }
+  .info-card .meta-row:last-child { border-bottom: none; }
+  .info-card .meta-row .k { color: #888; }
+  .info-card .meta-row .v { color: var(--c1); font-weight: 600; }
+
+  .tip-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .tip-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px 32px;
+    border-left: 5px solid var(--c4);
+    box-shadow: 0 4px 24px rgba(0, 38, 84, 0.06);
+    transition: all 0.4s ease;
+  }
+  .tip-card.ok { border-left-color: var(--c8); }
+  .tip-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 36px rgba(0, 38, 84, 0.12);
+  }
+  .tip-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .tip-icon {
+    font-size: 24px;
+  }
+  .tip-card h3 {
+    font-size: 18px;
+    color: var(--c1);
+    font-weight: 700;
+  }
+  .tip-card.ok h3 { color: var(--c8); }
+  .tip-card p {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  /* ============ 美食 ============ */
+  #food { background: #fff; }
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .food-card {
+    background: var(--c5);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    transition: all 0.4s ease;
+    cursor: pointer;
+  }
+  .food-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 18px 40px rgba(0, 38, 84, 0.18);
+  }
+  .food-img {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+  }
+  .food-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .food-card:hover .food-img img { transform: scale(1.12); }
+  .food-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.4) 100%);
+  }
+  .food-body {
+    padding: 20px 22px;
+  }
+  .food-body h3 {
+    font-size: 17px;
+    color: var(--c1);
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .food-body .en {
+    font-size: 11px;
+    color: var(--c4);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .food-body p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.7;
+  }
+  .food-tag {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 3px 10px;
+    background: rgba(206, 17, 38, 0.08);
+    color: var(--c2);
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* ============ 风景画廊 ============ */
+  #scenery { background: var(--c3); }
+  .masonry {
+    column-count: 4;
+    column-gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .masonry-item {
+    break-inside: avoid;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    transition: all 0.4s ease;
+    cursor: pointer;
+  }
+  .masonry-item:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 16px 36px rgba(0,0,0,0.2);
+  }
+  .masonry-item img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.7s ease;
+  }
+  .masonry-item:hover img { transform: scale(1.1); }
+  .masonry-cap {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 24px 20px 16px;
+    background: linear-gradient(180deg, transparent, rgba(0,0,0,0.85));
+    color: #fff;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.4s ease;
+  }
+  .masonry-item:hover .masonry-cap {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .masonry-cap h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .masonry-cap p {
+    font-size: 12px;
+    color: var(--c4);
+    letter-spacing: 1px;
+  }
+
+  /* ============ 打卡圣地 ============ */
+  #spots { background: #fff; }
+  .spots-list {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .spot-card {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr;
+    background: var(--c5);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0, 38, 84, 0.07);
+    transition: all 0.4s ease;
+    min-height: 240px;
+  }
+  .spot-card:hover {
+    transform: translateX(8px);
+    box-shadow: 0 14px 40px rgba(0, 38, 84, 0.18);
+  }
+  .spot-num {
+    background: linear-gradient(180deg, var(--c1), var(--c8));
+    color: var(--c4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    font-weight: 800;
+    font-family: Georgia, serif;
+  }
+  .spot-img {
+    overflow: hidden;
+  }
+  .spot-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .spot-card:hover .spot-img img { transform: scale(1.1); }
+  .spot-body {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .spot-tag {
+    display: inline-block;
+    width: fit-content;
+    padding: 3px 12px;
+    background: rgba(201, 169, 97, 0.15);
+    color: var(--c4);
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .spot-body h3 {
+    font-size: 22px;
+    color: var(--c1);
+    margin-bottom: 8px;
+    font-weight: 800;
+  }
+  .spot-body .spot-en {
+    font-size: 12px;
+    color: var(--c2);
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .spot-body p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 12px;
+  }
+  .spot-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: #888;
+  }
+  .spot-meta span::before {
+    content: '◆ ';
+    color: var(--c4);
+  }
+
+  /* ============ 页脚 ============ */
+  footer {
+    background: var(--c6);
+    color: rgba(255,255,255,0.7);
+    padding: 70px 5% 30px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 40px;
+    max-width: 1300px;
+    margin: 0 auto 40px;
+  }
+  .footer-col h4 {
+    color: #fff;
+    font-size: 15px;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+  .footer-col p { font-size: 13px; line-height: 1.8; margin-bottom: 14px; }
+  .footer-col ul li {
+    margin-bottom: 10px;
+  }
+  .footer-col ul li a {
+    font-size: 13px;
+    transition: color 0.3s;
+    cursor: pointer;
+  }
+  .footer-col ul li a:hover { color: var(--c4); }
+  .footer-logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+  }
+  .footer-logo .dot { color: var(--c4); margin: 0 6px; }
+  .footer-logo .country { color: var(--c4); font-size: 16px; }
+  .social {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .social a {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 14px;
+    transition: all 0.3s;
+  }
+  .social a:hover {
+    background: var(--c4);
+    color: var(--c6);
+    transform: translateY(-3px);
+  }
+  .footer-bottom {
+    text-align: center;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
+  }
+  .footer-bottom .tricolor {
+    display: inline-block;
+    width: 30px; height: 4px;
+    vertical-align: middle;
+    margin: 0 8px;
+    background: linear-gradient(90deg, var(--c1) 33%, #fff 33% 66%, var(--c2) 66%);
+  }
+
+  /* ============ 滚动入场动画 ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ============ 响应式 ============ */
+  @media (max-width: 968px) {
+    .nav-links { display: none; }
+    .info-grid { grid-template-columns: 1fr; }
+    .tip-grid { grid-template-columns: 1fr; }
+    .food-grid { grid-template-columns: repeat(2, 1fr); }
+    .masonry { column-count: 2; }
+    .spot-card { grid-template-columns: 60px 1fr; }
+    .spot-card .spot-img { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .stat-item:nth-child(3) { border-left: none; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 60px 5%; }
+    .navbar { padding: 14px 5%; }
+    .nav-actions .btn-ghost { display: none; }
+    .food-grid { grid-template-columns: 1fr; }
+    .masonry { column-count: 1; }
+    .spot-card { grid-template-columns: 50px 1fr; }
+    .spot-num { font-size: 28px; }
+    .spot-body { padding: 18px 20px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .stat-item { border-left: none !important; }
+    .back-btn { top: 70px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 导航栏 -->
+<nav class="navbar" id="navbar">
+  <div class="logo">GoGlobe<span class="dot">·</span><span class="country">法国</span></div>
+  <ul class="nav-links">
+    <li><a href="#info">游玩信息</a></li>
+    <li><a href="#food">美食</a></li>
+    <li><a href="#scenery">风景画廊</a></li>
+    <li><a href="#spots">打卡圣地</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn btn-ghost">登录</button>
+    <button class="btn btn-solid">注册</button>
+  </div>
+</nav>
+
+<!-- 返回按钮 -->
+<a href="france.html" class="back-btn">← 返回法国</a>
+
+<!-- Hero 区 -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-tag">UNESCO · WORLD HERITAGE</span>
+    <h1 class="hero-title">凡尔赛宫</h1>
+    <p class="hero-subtitle">CHÂTEAU DE VERSAILLES · SUN KING'S PALACE</p>
+    <p class="hero-desc">凡尔赛宫位于法国巴黎西南郊的凡尔赛镇，是法国路易十四时期兴建的皇家宫殿，被誉为欧洲最宏伟的巴洛克建筑瑰宝。这里曾是法国政治、文化中心，见证了太阳王的辉煌、大革命的浪潮与近代欧洲的历史变迁，至今仍以其奢华的镜厅、几何花园与皇家气派震撼世人。</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">1623</div>
+        <div class="stat-label">年始建</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2,300</div>
+        <div class="stat-label">间房间</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">800</div>
+        <div class="stat-label">公顷花园</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1979</div>
+        <div class="stat-label">列入世遗</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    SCROLL
+    <span class="arrow"></span>
+  </div>
+</section>
+
+<!-- 游玩信息 -->
+<section id="info">
+  <div class="section-head reveal">
+    <span class="section-eyebrow">VISITOR GUIDE</span>
+    <h2 class="section-title">游玩信息</h2>
+    <p class="section-sub">Plan Your Royal Journey</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card reveal">
+      <div class="info-icon">🚆</div>
+      <h3>交通与到达</h3>
+      <ul>
+        <li>RER C 线 Versailles Château Rive Gauche 站，约 30 分钟直达</li>
+        <li>SNCF 列车从 Paris Montparnasse 至 Versailles Chantiers</li>
+        <li>地铁 9 号线 Pont de Sèvres 换 171 路公交</li>
+        <li>自驾可停 Place d'Armes 地下停车场</li>
+      </ul>
+      <p style="margin-top:14px;font-size:13px;color:var(--c4);font-weight:600;">距巴黎市中心约 20 公里</p>
+    </div>
+
+    <div class="info-card reveal">
+      <div class="info-icon">🎟️</div>
+      <h3>门票与开放时间</h3>
+      <div class="meta-row"><span class="k">宫殿通票</span><span class="v">€21</span></div>
+      <div class="meta-row"><span class="k">宫殿+花园</span><span class="v">€30</span></div>
+      <div class="meta-row"><span class="k">通票(全部)</span><span class="v">€32</span></div>
+      <div class="meta-row"><span class="k">开放时间</span><span class="v">9:00-18:30</span></div>
+      <div class="meta-row"><span class="k">闭馆日</span><span class="v">每周一</span></div>
+      <p style="margin-top:14px;font-size:13px;color:var(--c4);font-weight:600;">建议提前网上预约，旺季常售罄</p>
+    </div>
+
+    <div class="info-card reveal">
+      <div class="info-icon">🌤️</div>
+      <h3>最佳游玩时节</h3>
+      <ul>
+        <li>4-6 月：花园花海盛开，气候宜人</li>
+        <li>9-10 月：秋色层林尽染，游客较少</li>
+        <li>夏季：喷泉秀与夜间灯光秀上演</li>
+        <li>冬季：室内宫殿体验更佳，但花园景观稍逊</li>
+      </ul>
+      <p style="margin-top:14px;font-size:13px;color:var(--c4);font-weight:600;">推荐游玩时长：1 整天</p>
+    </div>
+  </div>
+
+  <div class="tip-grid">
+    <div class="tip-card reveal">
+      <div class="tip-head">
+        <span class="tip-icon">⚠️</span>
+        <h3>重要注意事项</h3>
+      </div>
+      <p>进入宫殿需经过安检，请勿携带大型行李;宫殿内严禁触摸文物与壁画;花园喷泉秀时段需另购票;周末与法国节假日游客量极大,建议错峰出行;宫殿内部禁止使用闪光灯拍摄;建议穿舒适步行鞋,全程需步行约 5-7 公里。</p>
+    </div>
+    <div class="tip-card ok reveal">
+      <div class="tip-head">
+        <span class="tip-icon">📸</span>
+        <h3>摄影师小贴士</h3>
+      </div>
+      <p>镜厅最佳拍摄时间为上午 9 点开门瞬间,可避开人群;花园大运河日落时分光线最为动人,推荐使用广角镜头;晨雾中的凡尔赛外观最具皇家气派;玛丽王后庄园适合人像摄影;建议携带三脚架用于宫殿内部长曝光,但部分展厅限制使用。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 美食板块 -->
+<section id="food">
+  <div class="section-head reveal">
+    <span class="section-eyebrow">FRENCH GASTRONOMY</span>
+    <h2 class="section-title">凡尔赛美食</h2>
+    <p class="section-sub">Royal Flavors of Versailles & Paris</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="food-grid">
+    <div class="food-card reveal">
+      <div class="food-img"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=French foie gras gourmet luxury fine dining plate&image_size=square" alt="法式鹅肝"></div>
+      <div class="food-body">
+        <h3>法式鹅肝</h3>
+        <div class="en">Foie Gras</div>
+        <p>法国国宴级珍馐,丝滑细腻,配无花果酱与烤面包,回味无穷。</p>
+        <span class="food-tag">米其林推荐</span>
+      </div>
+    </div>
+
+    <div class="food-card reveal">
+      <div class="food-img"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Versailles royal waffle golden pastry French dessert&image_size=square" alt="凡尔赛松饼"></div>
+      <div class="food-body">
+        <h3>凡尔赛松饼</h3>
+        <div class="en">Gaufre de Versailles</div>
+        <p>宫廷御用配方,外酥内软,撒以皇室秘制糖霜,拿破仑最爱甜点之一。</p>
+        <span class="food-tag">宫廷甜品</span>
+      </div>
+    </div>
+
+    <div class="food-card reveal">
+      <div class="food-img"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chicken cordon bleu French cuisine golden breaded&image_size=square" alt="蓝带鸡"></div>
+      <div class="food-body">
+        <h3>蓝带鸡</h3>
+        <div class="en">Cordon Bleu</div>
+        <p>鸡胸裹火腿与瑞士芝士,黄金面包糠炸制,一刀切开芝士流心四溢。</p>
+        <span class="food-tag">经典法餐</span>
+      </div>
+    </div>
+
+    <div class="food-card reveal">
+      <div class="food-img"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=French beef bourguignon stew red wine rustic&image_size=square" alt="法式炖牛肉"></div>
+      <div class="food-body">
+        <h3>法式炖牛肉</h3>
+        <div class="en">Bœuf Bourguignon</div>
+        <p>勃艮第红酒慢炖数小时,牛肉软烂入味,配蘑菇与珍珠洋葱,暖心暖胃。</p>
+        <span class="food-tag">家常名菜</span>
+      </div>
+    </div>
+
+    <div class="food-card reveal">
+      <div class="food-img"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Versailles royal chocolate dessert elegant gold leaf&image_size=square" alt="凡尔赛皇家巧克力"></div>
+      <div class="food-body">
+        <h3>凡尔赛皇家巧克力</h3>
+        <div class="en">Chocolat Royal Versailles</div>
+        <p>凡尔赛糕点师手作,黑巧克力裹金箔,致敬路易十四的奢华甜点艺术。</p>
+        <span class="food-tag">皇室限定</span>
+      </div>
+    </div>
+
+    <div class="food-card reveal">
+      <div class="food-img"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=French quiche lorraine tart savory egg bacon&image_size=square" alt="法式咸派"></div>
+      <div class="food-body">
+        <h3>法式咸派</h3>
+        <div class="en">Quiche Lorraine</div>
+        <p>洛林经典,蛋奶馅料配培根与奶酪,酥皮咸香,法式下午茶首选。</p>
+        <span class="food-tag">人气小吃</span>
+      </div>
+    </div>
+
+    <div class="food-card reveal">
+      <div class="food-img"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Versailles garden honey jar golden French artisan&image_size=square" alt="凡尔赛花园蜂蜜"></div>
+      <div class="food-body">
+        <h3>凡尔赛花园蜂蜜</h3>
+        <div class="en">Miel des Jardins</div>
+        <p>采自凡尔赛花园蜂巢,金黄色泽,花香馥郁,凡尔赛宫官方纪念品。</p>
+        <span class="food-tag">限定伴手礼</span>
+      </div>
+    </div>
+
+    <div class="food-card reveal">
+      <div class="food-img"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Champagne bottle flute glass celebration French&image_size=square" alt="香槟"></div>
+      <div class="food-body">
+        <h3>香槟</h3>
+        <div class="en">Champagne</div>
+        <p>法国国酒,细腻气泡,优雅果香,凡尔赛宫宴会厅里的金色灵魂。</p>
+        <span class="food-tag">皇室御用</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 风景画廊 -->
+<section id="scenery">
+  <div class="section-head reveal">
+    <span class="section-eyebrow">VISUAL JOURNEY</span>
+    <h2 class="section-title">风景画廊</h2>
+    <p class="section-sub">Glimpses of Royal Splendor</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="masonry">
+    <div class="masonry-item reveal">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Versailles Palace Hall of Mirrors grand chandelier baroque golden&image_size=portrait_4_3" alt="镜厅">
+      <div class="masonry-cap">
+        <h4>镜厅</h4>
+        <p>Galerie des Glaces</p>
+      </div>
+    </div>
+
+    <div class="masonry-item reveal">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Versailles Gardens geometric fountains Le Notre aerial view&image_size=square_hd" alt="凡尔赛花园">
+      <div class="masonry-cap">
+        <h4>凡尔赛花园</h4>
+        <p>Jardins de Versailles</p>
+      </div>
+    </div>
+
+    <div class="masonry-item reveal">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Versailles Grand Canal cross water reflection sunset&image_size=landscape_16_9" alt="大运河">
+      <div class="masonry-cap">
+        <h4>大运河</h4>
+        <p>Grand Canal</p>
+      </div>
+    </div>
+
+    <div class="masonry-item reveal">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Versailles War Hall painted ceiling battles Louis XIV&image_size=portrait_4_3" alt="战争厅">
+      <div class="masonry-cap">
+        <h4>战争厅</h4>
+        <p>Salon de la Guerre</p>
+      </div>
+    </div>
+
+    <div class="masonry-item reveal">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Versailles Peace Hall marble angels golden ornaments&image_size=square_hd" alt="和平厅">
+      <div class="masonry-cap">
+        <h4>和平厅</h4>
+        <p>Salon de la Paix</p>
+      </div>
+    </div>
+
+    <div class="masonry-item reveal">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Versailles Palace facade exterior golden gate sunrise majestic&image_size=landscape_16_9" alt="凡尔赛宫外观">
+      <div class="masonry-cap">
+        <h4>凡尔赛宫外观</h4>
+        <p>Palace Facade</p>
+      </div>
+    </div>
+
+    <div class="masonry-item reveal">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Versailles garden fountain statue Apollo water spray&image_size=portrait_4_3" alt="花园喷泉">
+      <div class="masonry-cap">
+        <h4>花园喷泉</h4>
+        <p>Garden Fountains</p>
+      </div>
+    </div>
+
+    <div class="masonry-item reveal">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Marie Antoinette estate Versailles rustic village hamlet&image_size=square_hd" alt="玛丽王后庄园">
+      <div class="masonry-cap">
+        <h4>玛丽王后庄园</h4>
+        <p>Hameau de la Reine</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 打卡圣地 -->
+<section id="spots">
+  <div class="section-head reveal">
+    <span class="section-eyebrow">MUST-VISIT SPOTS</span>
+    <h2 class="section-title">打卡圣地</h2>
+    <p class="section-sub">Five Iconic Landmarks of Versailles</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="spots-list">
+    <div class="spot-card reveal">
+      <div class="spot-num">1</div>
+      <div class="spot-img"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Versailles Hall of Mirrors 357 mirrors chandelier baroque&image_size=landscape_4_3" alt="镜厅"></div>
+      <div class="spot-body">
+        <span class="spot-tag">SIGNATURE</span>
+        <h3>镜厅</h3>
+        <div class="spot-en">Galerie des Glaces · 357 Mirrors</div>
+        <p>凡尔赛宫最负盛名的厅堂,长 73 米,17 扇拱窗与 357 面镜子相对而立,24 盏水晶吊灯映出黄金光辉。路易十四曾在此举办盛大宴会,1919 年《凡尔赛和约》亦在此签署。</p>
+        <div class="spot-meta">
+          <span>必看指数 ★★★★★</span>
+          <span>建议停留 25 分钟</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot-card reveal">
+      <div class="spot-num">2</div>
+      <div class="spot-img"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Versailles Gardens Le Notre geometric design fountains&image_size=landscape_4_3" alt="凡尔赛花园"></div>
+      <div class="spot-body">
+        <span class="spot-tag">MASTERPIECE</span>
+        <h3>凡尔赛花园</h3>
+        <div class="spot-en">Jardins de Versailles · Designed by Le Nôtre</div>
+        <p>由园艺大师勒诺特耗时 40 年设计的法式几何花园,800 公顷内分布 50 座喷泉、400 座雕像与 6 公里运河。是欧洲园林艺术的巅峰之作,被联合国教科文组织誉为"人类想象力的奇迹"。</p>
+        <div class="spot-meta">
+          <span>必看指数 ★★★★★</span>
+          <span>建议停留 2-3 小时</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot-card reveal">
+      <div class="spot-num">3</div>
+      <div class="spot-img"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Versailles Grand Canal cross water boat sunset reflection&image_size=landscape_4_3" alt="大运河"></div>
+      <div class="spot-body">
+        <span class="spot-tag">ICONIC VIEW</span>
+        <h3>大运河</h3>
+        <div class="spot-en">Grand Canal · The Cross Canal</div>
+        <p>凡尔赛花园中轴线上的十字形人工运河,长 1.5 公里,宽 62 米。路易十四曾在此举办水上庆典,如今游客可租电动船漫游水面,日落时分的金色倒影是凡尔赛最经典的明信片风景。</p>
+        <div class="spot-meta">
+          <span>必看指数 ★★★★☆</span>
+          <span>建议停留 40 分钟</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot-card reveal">
+      <div class="spot-num">4</div>
+      <div class="spot-img"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Versailles War and Peace Halls ceiling painting Louis XIV&image_size=landscape_4_3" alt="战争厅与和平厅"></div>
+      <div class="spot-body">
+        <span class="spot-tag">ART TREASURE</span>
+        <h3>战争厅与和平厅</h3>
+        <div class="spot-en">Salon de la Guerre & Salon de la Paix</div>
+        <p>位于镜厅两端的对称厅堂,穹顶壁画分别描绘路易十四征服敌国与欧洲和平的盛景。战争厅由勒布伦绘制,和平厅由勒穆瓦纳执笔,共同讲述太阳王"以战止战"的政治寓言。</p>
+        <div class="spot-meta">
+          <span>必看指数 ★★★★☆</span>
+          <span>建议停留 20 分钟</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot-card reveal">
+      <div class="spot-num">5</div>
+      <div class="spot-img"><img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Marie Antoinette estate hamlet village rustic thatched cottage&image_size=landscape_4_3" alt="玛丽·安托瓦内特庄园"></div>
+      <div class="spot-body">
+        <span class="spot-tag">HIDDEN GEM</span>
+        <h3>玛丽·安托瓦内特庄园</h3>
+        <div class="spot-en">Hameau de la Reine · Marie Antoinette's Retreat</div>
+        <p>玛丽王后逃离宫廷礼节的私密田园,12 座茅屋、风车与磨坊散布湖畔,她常在此扮演"牧羊女"。这座洛可可风格乡村庄园静谧迷人,是凡尔赛最浪漫的隐秘角落。</p>
+        <div class="spot-meta">
+          <span>必看指数 ★★★★☆</span>
+          <span>建议停留 1 小时</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 页脚 -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo">GoGlobe<span class="dot">·</span><span class="country">法国</span></div>
+      <p>GoGlobe 是一家专注于全球深度文化旅行的精品服务平台,带您走进世界遗产,品味历史与艺术的盛宴。</p>
+      <div class="social">
+        <a href="#">f</a>
+        <a href="#">in</a>
+        <a href="#">X</a>
+        <a href="#">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>目的地</h4>
+      <ul>
+        <li><a href="france.html">法国</a></li>
+        <li><a href="#">意大利</a></li>
+        <li><a href="#">西班牙</a></li>
+        <li><a href="#">英国</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>旅行服务</h4>
+      <ul>
+        <li><a href="#">跟团游</a></li>
+        <li><a href="#">自由行</a></li>
+        <li><a href="#">私人订制</a></li>
+        <li><a href="#">签证服务</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>关于我们</h4>
+      <ul>
+        <li><a href="#">公司简介</a></li>
+        <li><a href="#">联系我们</a></li>
+        <li><a href="#">加入我们</a></li>
+        <li><a href="#">媒体报道</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>帮助中心</h4>
+      <ul>
+        <li><a href="#">常见问题</a></li>
+        <li><a href="#">退改政策</a></li>
+        <li><a href="#">用户协议</a></li>
+        <li><a href="#">隐私政策</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 GoGlobe Travel · All Rights Reserved
+    <span class="tricolor"></span>
+    Made with passion for French Heritage
+  </div>
+</footer>
+
+<script>
+  // 导航栏滚动变深色
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // IntersectionObserver 滚动入场动画
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry, idx) => {
+      if (entry.isIntersecting) {
+        // 同组元素错峰动画
+        const siblings = Array.from(entry.target.parentElement.children).filter(el => el.classList.contains('reveal'));
+        const sibIdx = siblings.indexOf(entry.target);
+        entry.target.style.transitionDelay = (sibIdx * 0.1) + 's';
+        entry.target.classList.add('active');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+  reveals.forEach(el => io.observe(el));
+
+  // 导航链接平滑滚动 (兼容性补丁)
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const targetId = link.getAttribute('href');
+      if (targetId.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(targetId);
+        if (target) {
+          window.scrollTo({ top: target.offsetTop - 70, behavior: 'smooth' });
+        }
+      }
+    });
+  });
+
+  // 图片加载失败兜底
+  document.querySelectorAll('img').forEach(img => {
+    img.addEventListener('error', () => {
+      img.style.background = 'linear-gradient(135deg, var(--c1), var(--c8))';
+      img.style.minHeight = '200px';
+    });
+  });
+</script>
+
+</body>
+</html>

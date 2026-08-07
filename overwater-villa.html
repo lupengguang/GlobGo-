@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>水上别墅 Overwater Villa · 马尔代夫 | GoGlobe 旅行</title>
+<style>
+  :root{
+    --c1:#00CED1; /* 绿松石 */
+    --c2:#008B8B; /* 海洋蓝 */
+    --c3:#87CEEB; /* 天空蓝 */
+    --c4:#F4E4BC; /* 沙金色 */
+    --c5:#003366; /* 深海蓝 */
+    --c6:#FF7F50; /* 珊瑚橙 */
+    --c7:#ffffff; /* 白色 */
+    --c8:#001f3f; /* 海军蓝 */
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    color:#1a2a3a;
+    background:var(--c7);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{text-decoration:none;color:inherit;}
+  img{display:block;max-width:100%;}
+  ul{list-style:none;}
+
+  /* ========== 顶部导航栏 ========== */
+  .navbar{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 6%;
+    background:rgba(0,31,63,0.25);
+    backdrop-filter:blur(14px) saturate(160%);
+    -webkit-backdrop-filter:blur(14px) saturate(160%);
+    border-bottom:1px solid rgba(255,255,255,0.12);
+    transition:background .4s ease, padding .4s ease, box-shadow .4s ease;
+  }
+  .navbar.scrolled{
+    background:rgba(0,31,63,0.85);
+    padding:12px 6%;
+    box-shadow:0 8px 30px rgba(0,0,0,0.25);
+  }
+  .logo{
+    font-size:1.35rem;font-weight:700;color:var(--c7);
+    letter-spacing:0.5px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .logo .dot{
+    width:10px;height:10px;border-radius:50%;
+    background:linear-gradient(135deg,var(--c1),var(--c6));
+    box-shadow:0 0 12px var(--c1);
+  }
+  .logo span{color:var(--c1);}
+  .nav-links{display:flex;gap:32px;align-items:center;}
+  .nav-links a{
+    color:rgba(255,255,255,0.85);
+    font-size:0.95rem;font-weight:500;
+    position:relative;padding:6px 0;
+    transition:color .3s ease;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:0;height:2px;width:0;
+    background:linear-gradient(90deg,var(--c1),var(--c6));
+    transition:width .3s ease;
+  }
+  .nav-links a:hover{color:#fff;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{display:flex;gap:12px;align-items:center;}
+  .btn{
+    display:inline-block;padding:9px 20px;border-radius:30px;
+    font-size:0.9rem;font-weight:600;cursor:pointer;
+    transition:all .3s ease;border:none;
+  }
+  .btn-ghost{
+    background:transparent;color:var(--c7);
+    border:1px solid rgba(255,255,255,0.4);
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,0.12);}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--c1),var(--c2));
+    color:var(--c7);
+    box-shadow:0 6px 20px rgba(0,206,209,0.4);
+  }
+  .btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 26px rgba(0,206,209,0.55);
+  }
+
+  /* ========== 返回按钮 ========== */
+  .back-bar{
+    position:fixed;top:78px;left:0;right:0;z-index:900;
+    padding:14px 6%;
+  }
+  .back-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:8px 18px;border-radius:30px;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(8px);
+    color:var(--c5);font-size:0.88rem;font-weight:600;
+    box-shadow:0 4px 14px rgba(0,0,0,0.12);
+    transition:all .3s ease;
+  }
+  .back-btn:hover{
+    background:var(--c1);color:#fff;
+    transform:translateX(-4px);
+    box-shadow:0 6px 20px rgba(0,206,209,0.45);
+  }
+
+  /* ========== Hero 区 ========== */
+  .hero{
+    position:relative;min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;color:var(--c7);
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background-image:url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives overwater villa glass floor turquoise ocean luxury resort sunset aerial view&image_size=landscape_16_9');
+    background-size:cover;background-position:center;
+    transform:scale(1.05);
+    animation:heroZoom 18s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom{
+    from{transform:scale(1.05);}
+    to{transform:scale(1.18);}
+  }
+  .hero-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(0,31,63,0.55) 0%,rgba(0,31,63,0.35) 40%,rgba(0,31,63,0.75) 100%);
+  }
+  .hero-content{
+    position:relative;z-index:2;
+    max-width:1000px;padding:120px 20px 80px;
+  }
+  .hero-tag{
+    display:inline-block;
+    padding:8px 22px;border-radius:30px;
+    background:rgba(0,206,209,0.18);
+    border:1px solid rgba(0,206,209,0.5);
+    color:var(--c1);
+    font-size:0.82rem;font-weight:700;letter-spacing:3px;
+    margin-bottom:28px;
+    opacity:0;transform:translateY(20px);
+    animation:fadeUp .8s ease .2s forwards;
+  }
+  .hero h1{
+    font-size:5.2rem;font-weight:800;
+    line-height:1.05;letter-spacing:2px;
+    margin-bottom:18px;
+    text-shadow:0 4px 30px rgba(0,0,0,0.5);
+    opacity:0;transform:translateY(30px);
+    animation:fadeUp .9s ease .4s forwards;
+  }
+  .hero h1 .accent{
+    background:linear-gradient(135deg,var(--c1),var(--c3),var(--c4));
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .hero-sub{
+    font-size:1.05rem;font-weight:500;letter-spacing:6px;
+    color:var(--c3);margin-bottom:24px;
+    opacity:0;transform:translateY(20px);
+    animation:fadeUp .9s ease .55s forwards;
+  }
+  .hero-desc{
+    font-size:1.05rem;color:rgba(255,255,255,0.88);
+    max-width:680px;margin:0 auto 48px;
+    opacity:0;transform:translateY(20px);
+    animation:fadeUp .9s ease .7s forwards;
+  }
+  .hero-stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+    max-width:880px;margin:0 auto 50px;
+    opacity:0;transform:translateY(20px);
+    animation:fadeUp .9s ease .85s forwards;
+  }
+  .stat-item{
+    padding:22px 14px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:14px;
+    backdrop-filter:blur(8px);
+    transition:all .3s ease;
+  }
+  .stat-item:hover{
+    transform:translateY(-6px);
+    background:rgba(0,206,209,0.18);
+    border-color:var(--c1);
+  }
+  .stat-num{
+    font-size:1.9rem;font-weight:800;
+    background:linear-gradient(135deg,var(--c1),var(--c4));
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    display:block;
+  }
+  .stat-label{
+    font-size:0.82rem;color:rgba(255,255,255,0.78);
+    margin-top:4px;letter-spacing:1px;
+  }
+  @keyframes fadeUp{
+    to{opacity:1;transform:translateY(0);}
+  }
+  .scroll-hint{
+    position:absolute;bottom:30px;left:50%;
+    transform:translateX(-50%);
+    z-index:3;color:rgba(255,255,255,0.7);
+    font-size:0.78rem;letter-spacing:2px;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .scroll-hint .arrow{
+    width:22px;height:34px;border:2px solid rgba(255,255,255,0.55);
+    border-radius:14px;position:relative;
+  }
+  .scroll-hint .arrow::after{
+    content:"";position:absolute;top:6px;left:50%;
+    width:4px;height:8px;border-radius:2px;
+    background:var(--c1);
+    transform:translateX(-50%);
+    animation:scrollDot 1.6s infinite;
+  }
+  @keyframes scrollDot{
+    0%{top:6px;opacity:1;}
+    70%{top:20px;opacity:0;}
+    100%{top:6px;opacity:0;}
+  }
+
+  /* ========== 通用板块 ========== */
+  section{padding:90px 6%;}
+  .section-head{text-align:center;margin-bottom:60px;}
+  .section-tag{
+    display:inline-block;
+    padding:6px 18px;border-radius:20px;
+    background:rgba(0,206,209,0.12);color:var(--c2);
+    font-size:0.78rem;font-weight:700;letter-spacing:3px;
+    margin-bottom:18px;
+  }
+  .section-title{
+    font-size:2.6rem;font-weight:800;color:var(--c5);
+    line-height:1.2;margin-bottom:14px;
+  }
+  .section-title .accent{color:var(--c2);}
+  .section-desc{
+    color:#5a6a7a;max-width:680px;margin:0 auto;font-size:1rem;
+  }
+
+  /* ========== 游玩信息板块 ========== */
+  #info{background:#f0f9fa;}
+  .info-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+    margin-bottom:28px;
+  }
+  .info-card{
+    position:relative;
+    background:#fff;border-radius:18px;
+    padding:38px 30px 30px;
+    box-shadow:0 8px 24px rgba(0,51,102,0.07);
+    overflow:hidden;
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .info-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:5px;
+    background:linear-gradient(90deg,var(--c1),var(--c6));
+    background-size:200% 100%;
+    animation:gradientShift 4s linear infinite;
+  }
+  @keyframes gradientShift{
+    0%{background-position:0% 0;}
+    100%{background-position:200% 0;}
+  }
+  .info-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(0,51,102,0.18);
+  }
+  .info-icon{
+    font-size:2.6rem;margin-bottom:16px;display:block;
+  }
+  .info-card h3{
+    font-size:1.4rem;color:var(--c5);margin-bottom:12px;font-weight:700;
+  }
+  .info-card p{color:#5a6a7a;font-size:0.95rem;margin-bottom:18px;}
+  .info-meta{
+    display:flex;flex-wrap:wrap;gap:10px;
+    padding-top:16px;border-top:1px dashed #d6e5ea;
+  }
+  .info-meta span{
+    font-size:0.78rem;color:var(--c2);
+    background:rgba(0,206,209,0.1);
+    padding:5px 12px;border-radius:20px;font-weight:600;
+  }
+  .tip-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:28px;
+  }
+  .tip-card{
+    border-radius:18px;padding:30px;
+    background:#fff;
+    border-left:6px solid var(--c6);
+    box-shadow:0 8px 24px rgba(0,51,102,0.07);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .tip-card.ok{border-left-color:var(--c1);}
+  .tip-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 18px 38px rgba(0,51,102,0.16);
+  }
+  .tip-card h4{
+    display:flex;align-items:center;gap:10px;
+    font-size:1.2rem;color:var(--c5);margin-bottom:12px;font-weight:700;
+  }
+  .tip-card h4 .emoji{font-size:1.5rem;}
+  .tip-card p{color:#5a6a7a;font-size:0.92rem;line-height:1.75;}
+  .tip-card.warn h4{color:var(--c6);}
+  .tip-card.ok h4{color:var(--c2);}
+
+  /* ========== 美食板块 ========== */
+  #food{background:#fff;}
+  .food-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  }
+  .food-card{
+    background:#fff;border-radius:18px;overflow:hidden;
+    box-shadow:0 8px 22px rgba(0,51,102,0.08);
+    transition:transform .35s ease, box-shadow .35s ease;
+    display:flex;flex-direction:column;
+  }
+  .food-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 22px 42px rgba(0,51,102,0.18);
+  }
+  .food-img{
+    height:200px;overflow:hidden;position:relative;
+  }
+  .food-img img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .6s ease;
+  }
+  .food-card:hover .food-img img{transform:scale(1.12);}
+  .food-rating{
+    position:absolute;top:12px;right:12px;
+    background:rgba(0,31,63,0.78);color:var(--c4);
+    padding:5px 12px;border-radius:20px;
+    font-size:0.78rem;font-weight:700;
+    backdrop-filter:blur(4px);
+  }
+  .food-body{padding:20px;flex:1;display:flex;flex-direction:column;}
+  .food-body h3{
+    font-size:1.15rem;color:var(--c5);font-weight:700;margin-bottom:4px;
+  }
+  .food-en{
+    font-size:0.78rem;color:var(--c2);letter-spacing:1px;
+    margin-bottom:10px;font-weight:600;
+  }
+  .food-body p{
+    color:#5a6a7a;font-size:0.86rem;flex:1;margin-bottom:14px;
+  }
+  .food-footer{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:12px;border-top:1px solid #eef4f6;
+  }
+  .food-price{
+    color:var(--c6);font-weight:800;font-size:1.05rem;
+  }
+  .food-price small{font-size:0.72rem;color:#8a9aaa;font-weight:500;}
+  .food-tag{
+    font-size:0.74rem;color:var(--c2);
+    background:rgba(0,206,209,0.12);
+    padding:4px 10px;border-radius:14px;font-weight:600;
+  }
+
+  /* ========== 风景画廊板块 ========== */
+  #scenery{background:#f0f9fa;}
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    grid-auto-rows:220px;gap:18px;
+  }
+  .gallery-item{
+    position:relative;border-radius:16px;overflow:hidden;
+    box-shadow:0 8px 22px rgba(0,51,102,0.1);
+    cursor:pointer;
+  }
+  .gallery-item.s-tall{grid-row:span 2;}
+  .gallery-item.s-wide{grid-column:span 2;}
+  .gallery-item img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .8s ease;
+  }
+  .gallery-item:hover img{transform:scale(1.15);}
+  .gallery-cap{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:24px 18px 14px;
+    background:linear-gradient(180deg,transparent,rgba(0,31,63,0.85));
+    color:#fff;
+    transform:translateY(20px);opacity:0;
+    transition:all .4s ease;
+  }
+  .gallery-item:hover .gallery-cap{transform:translateY(0);opacity:1;}
+  .gallery-cap h4{font-size:1rem;font-weight:700;margin-bottom:2px;}
+  .gallery-cap span{font-size:0.76rem;color:var(--c3);letter-spacing:1px;}
+
+  /* ========== 打卡圣地板块 ========== */
+  #spots{background:#fff;}
+  .spots-list{display:flex;flex-direction:column;gap:28px;}
+  .spot-card{
+    display:grid;grid-template-columns:380px 1fr;
+    background:#fff;border-radius:20px;overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,51,102,0.09);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .spot-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 22px 48px rgba(0,51,102,0.18);
+  }
+  .spot-img{position:relative;overflow:hidden;}
+  .spot-img img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .6s ease;
+  }
+  .spot-card:hover .spot-img img{transform:scale(1.1);}
+  .spot-num{
+    position:absolute;top:16px;left:16px;
+    width:44px;height:44px;border-radius:50%;
+    background:linear-gradient(135deg,var(--c1),var(--c2));
+    color:#fff;font-size:1.2rem;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 16px rgba(0,206,209,0.5);
+  }
+  .spot-body{padding:34px 38px;display:flex;flex-direction:column;justify-content:center;}
+  .spot-body .spot-en{
+    font-size:0.78rem;color:var(--c2);letter-spacing:2px;
+    font-weight:600;margin-bottom:6px;
+  }
+  .spot-body h3{
+    font-size:1.6rem;color:var(--c5);font-weight:800;margin-bottom:12px;
+  }
+  .spot-body p{color:#5a6a7a;font-size:0.95rem;margin-bottom:18px;}
+  .spot-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+  .spot-tags span{
+    font-size:0.76rem;padding:5px 12px;border-radius:14px;
+    background:rgba(0,206,209,0.12);color:var(--c2);font-weight:600;
+  }
+  .spot-tags span.hot{background:rgba(255,127,80,0.14);color:var(--c6);}
+  .spot-price{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--c6);font-weight:800;font-size:1.1rem;
+  }
+  .spot-price small{color:#8a9aaa;font-weight:500;font-size:0.78rem;}
+
+  /* ========== 页脚 ========== */
+  footer{
+    background:var(--c8);color:rgba(255,255,255,0.7);
+    padding:70px 6% 30px;
+  }
+  .footer-grid{
+    display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;
+    gap:40px;margin-bottom:50px;
+  }
+  .footer-brand .logo{margin-bottom:18px;}
+  .footer-brand p{font-size:0.9rem;line-height:1.8;margin-bottom:18px;}
+  .footer-social{display:flex;gap:12px;}
+  .footer-social a{
+    width:38px;height:38px;border-radius:50%;
+    background:rgba(255,255,255,0.08);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:0.95rem;transition:all .3s ease;
+  }
+  .footer-social a:hover{
+    background:var(--c1);transform:translateY(-4px);
+  }
+  .footer-col h4{
+    color:#fff;font-size:1.05rem;margin-bottom:18px;font-weight:700;
+  }
+  .footer-col ul li{margin-bottom:10px;}
+  .footer-col ul li a{
+    font-size:0.88rem;color:rgba(255,255,255,0.65);
+    transition:color .3s ease;
+  }
+  .footer-col ul li a:hover{color:var(--c1);}
+  .footer-bottom{
+    text-align:center;padding-top:24px;
+    border-top:1px solid rgba(255,255,255,0.1);
+    font-size:0.82rem;color:rgba(255,255,255,0.5);
+  }
+
+  /* ========== 滚动入场动画 ========== */
+  .sa{
+    opacity:0;transform:translateY(40px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .sa.visible{opacity:1;transform:translateY(0);}
+  .sa-delay-1{transition-delay:.15s;}
+  .sa-delay-2{transition-delay:.3s;}
+  .sa-delay-3{transition-delay:.45s;}
+
+  /* ========== 响应式 ========== */
+  @media (max-width:968px){
+    .nav-links{display:none;}
+    .hero h1{font-size:3.4rem;}
+    .hero-stats{grid-template-columns:repeat(2,1fr);}
+    .info-grid{grid-template-columns:1fr;}
+    .tip-grid{grid-template-columns:1fr;}
+    .food-grid{grid-template-columns:repeat(2,1fr);}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .spot-card{grid-template-columns:1fr;}
+    .spot-img{height:240px;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .section-title{font-size:2rem;}
+  }
+  @media (max-width:600px){
+    section{padding:60px 5%;}
+    .hero h1{font-size:2.5rem;}
+    .hero-sub{font-size:0.85rem;letter-spacing:3px;}
+    .hero-stats{grid-template-columns:1fr 1fr;gap:12px;}
+    .food-grid{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:1fr;grid-auto-rows:200px;}
+    .gallery-item.s-tall{grid-row:span 1;}
+    .gallery-item.s-wide{grid-column:span 1;}
+    .spot-body{padding:24px;}
+    .footer-grid{grid-template-columns:1fr;}
+    .navbar{padding:14px 5%;}
+    .back-bar{padding:12px 5%;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- ========== 顶部导航栏 ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="logo">
+      <span class="dot"></span>
+      GoGlobe <span>·</span> 马尔代夫
+    </div>
+    <ul class="nav-links">
+      <li><a href="#info">游玩信息</a></li>
+      <li><a href="#food">美食</a></li>
+      <li><a href="#scenery">风景画廊</a></li>
+      <li><a href="#spots">打卡圣地</a></li>
+    </ul>
+    <div class="nav-cta">
+      <button class="btn btn-ghost">登录</button>
+      <button class="btn btn-primary">注册</button>
+    </div>
+  </nav>
+
+  <!-- ========== 返回按钮 ========== -->
+  <div class="back-bar">
+    <a href="maldives.html" class="back-btn">← 返回马尔代夫</a>
+  </div>
+
+  <!-- ========== Hero 区 ========== -->
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-tag">LUXURY · OVERWATER LIVING</span>
+      <h1>水上<span class="accent">别墅</span></h1>
+      <p class="hero-sub">OVERWATER VILLA · OCEAN PARADISE</p>
+      <p class="hero-desc">
+        漂浮于印度洋的碧波之上，推门即是玻璃般透明的潟湖。
+        在马尔代夫的水上别墅里，每一缕海风都裹挟着奢华与宁静，
+        让您与海洋、星空、日出日落共同谱写一段永恒的海岛记忆。
+      </p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">1,192</span>
+          <span class="stat-label">座岛屿</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">5星级</span>
+          <span class="stat-label">度假村</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">360°</span>
+          <span class="stat-label">海景</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">24/7</span>
+          <span class="stat-label">管家服务</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>SCROLL</span>
+      <div class="arrow"></div>
+    </div>
+  </header>
+
+  <!-- ========== 游玩信息板块 ========== -->
+  <section id="info">
+    <div class="section-head sa">
+      <span class="section-tag">TRAVEL INFO</span>
+      <h2 class="section-title">游玩<span class="accent">信息</span></h2>
+      <p class="section-desc">从抵达方式到住宿选择，从最佳时节到贴心提示，为您提供全方位的马尔代夫水上别墅出行指南。</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card sa">
+        <span class="info-icon">✈️</span>
+        <h3>交通与到达</h3>
+        <p>从马累国际机场出发，可选择水上飞机（约30-45分钟）或内陆飞机+快艇组合抵达各度假岛。水上飞机提供俯瞰环礁的绝佳视野，是旅程的第一份惊喜。</p>
+        <div class="info-meta">
+          <span>✈ 水上飞机</span>
+          <span>🚤 快艇接驳</span>
+          <span>⏱ 30-90 分钟</span>
+        </div>
+      </div>
+      <div class="info-card sa sa-delay-1">
+        <span class="info-icon">🏖</span>
+        <h3>住宿类型与价格</h3>
+        <p>从标准水上屋到星空双卧顶级别墅，房型丰富多样。普通水上别墅每晚约 $500-$1500，奢华型可达 $3000-$10000+，含三餐及管家服务。</p>
+        <div class="info-meta">
+          <span>💵 $500 - $10,000</span>
+          <span>🏨 一至五卧</span>
+          <span>🍽 含餐可选</span>
+        </div>
+      </div>
+      <div class="info-card sa sa-delay-2">
+        <span class="info-icon">🌤</span>
+        <h3>最佳游玩时节</h3>
+        <p>11月至次年4月为旱季，阳光充足、海况平稳，是最佳旅行时段。5-10月雨季价格更优惠，偶有阵雨但景色同样迷人，适合预算出行。</p>
+        <div class="info-meta">
+          <span>📅 11月-4月 旺季</span>
+          <span>🌡 26-32°C</span>
+          <span>💧 湿度适中</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-grid">
+      <div class="tip-card warn sa">
+        <h4><span class="emoji">⚠️</span>重要注意事项</h4>
+        <p>马尔代夫为伊斯兰教国家，请尊重当地宗教习俗。度假岛外禁止饮酒、穿着暴露。注意防晒防中暑，建议自备常备药品。切勿踩踏珊瑚、触摸海洋生物，保护脆弱的珊瑚礁生态。携带防水袋保护电子设备，购买旅游保险以防万一。</p>
+      </div>
+      <div class="tip-card ok sa sa-delay-1">
+        <h4><span class="emoji">📷</span>摄影师小贴士</h4>
+        <p>日出（6:00左右）与日落（18:00左右）是拍摄黄金时段，水上别墅的剪影与朝霞晚霞交相辉映。建议携带广角镜头捕捉海景全景，偏振镜可消除水面反光。玻璃地板下方可拍摄鱼群游弋，无人机航拍需提前向度假村申请许可。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 美食板块 ========== -->
+  <section id="food">
+    <div class="section-head sa">
+      <span class="section-tag">GOURMET</span>
+      <h2 class="section-title">海岛<span class="accent">美食</span></h2>
+      <p class="section-desc">从鲜活的印度洋龙虾到醇香的椰子冰淇淋，8 道马尔代夫特色佳肴，唤醒舌尖上的海岛风情。</p>
+    </div>
+
+    <div class="food-grid">
+      <div class="food-card sa">
+        <div class="food-img">
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives grilled lobster feast luxury platter lemon butter&image_size=square" alt="龙虾大餐">
+          <span class="food-rating">★ 4.9</span>
+        </div>
+        <div class="food-body">
+          <h3>龙虾大餐</h3>
+          <p class="food-en">LOBSTER FEAST</p>
+          <p>现捕印度洋龙虾，炭火慢烤搭配柠檬黄油酱汁，肉质鲜甜弹嫩，海岛奢华之味。</p>
+          <div class="food-footer">
+            <span class="food-price">¥680 <small>/份</small></span>
+            <span class="food-tag">招牌</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="food-card sa sa-delay-1">
+        <div class="food-img">
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldivian yellowfin tuna sashimi cuisine fresh plating&image_size=square" alt="金枪鱼料理">
+          <span class="food-rating">★ 4.8</span>
+        </div>
+        <div class="food-body">
+          <h3>金枪鱼料理</h3>
+          <p class="food-en">YELLOWFIN TUNA</p>
+          <p>当地黄鳍金枪鱼，可生食刺身、香煎或炭烤，配以马尔代夫特色辣酱，鲜而不腥。</p>
+          <div class="food-footer">
+            <span class="food-price">¥320 <small>/份</small></span>
+            <span class="food-tag">特色</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="food-card sa sa-delay-2">
+        <div class="food-img">
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=coconut crab dish Maldives tropical gourmet plating&image_size=square" alt="椰子蟹">
+          <span class="food-rating">★ 4.7</span>
+        </div>
+        <div class="food-body">
+          <h3>椰子蟹</h3>
+          <p class="food-en">COCONUT CRAB</p>
+          <p>以椰肉为食的稀有陆生蟹，蟹肉带淡淡椰香，清蒸保留原味，海岛珍馐代表。</p>
+          <div class="food-footer">
+            <span class="food-price">¥880 <small>/只</small></span>
+            <span class="food-tag">稀有</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="food-card sa sa-delay-3">
+        <div class="food-img">
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldivian curry fish coconut milk rice traditional dish&image_size=square" alt="马尔代夫咖喱">
+          <span class="food-rating">★ 4.6</span>
+        </div>
+        <div class="food-body">
+          <h3>马尔代夫咖喱</h3>
+          <p class="food-en">MAS HUNI CURRY</p>
+          <p>椰浆为底的温和咖喱，搭配金枪鱼碎或鸡肉，配米饭食用，浓郁却不辛辣。</p>
+          <div class="food-footer">
+            <span class="food-price">¥158 <small>/份</small></span>
+            <span class="food-tag">传统</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="food-card sa">
+        <div class="food-img">
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tropical fruit platter mango pineapple papaya beach resort&image_size=square" alt="热带水果拼盘">
+          <span class="food-rating">★ 4.7</span>
+        </div>
+        <div class="food-body">
+          <h3>热带水果拼盘</h3>
+          <p class="food-en">TROPICAL FRUIT PLATTER</p>
+          <p>芒果、木瓜、菠萝、百香果等现切热带水果，色彩缤纷，清新解腻，富含维生素。</p>
+          <div class="food-footer">
+            <span class="food-price">¥88 <small>/份</small></span>
+            <span class="food-tag">清新</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="food-card sa sa-delay-1">
+        <div class="food-img">
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=sunset cocktail orange turquoise beach bar Maldives overwater&image_size=square" alt="日落鸡尾酒">
+          <span class="food-rating">★ 4.9</span>
+        </div>
+        <div class="food-body">
+          <h3>日落鸡尾酒</h3>
+          <p class="food-en">SUNSET COCKTAIL</p>
+          <p>朗姆酒为基，融入百香果与椰浆，渐变橙红呼应落日，水上酒吧观海最佳伴侣。</p>
+          <div class="food-footer">
+            <span class="food-price">¥128 <small>/杯</small></span>
+            <span class="food-tag">人气</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="food-card sa sa-delay-2">
+        <div class="food-img">
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=beach BBQ seafood grill prawns squid Maldives night&image_size=square" alt="海滩烧烤">
+          <span class="food-rating">★ 4.8</span>
+        </div>
+        <div class="food-body">
+          <h3>海滩烧烤</h3>
+          <p class="food-en">BEACH BBQ</p>
+          <p>沙滩星空下的海鲜烧烤盛宴，大明虾、鱿鱼、石斑鱼现烤现吃，配冰镇啤酒畅饮。</p>
+          <div class="food-footer">
+            <span class="food-price">¥588 <small>/位</small></span>
+            <span class="food-tag">盛宴</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="food-card sa sa-delay-3">
+        <div class="food-img">
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=coconut ice cream tropical dessert Maldives bowl&image_size=square" alt="椰子冰淇淋">
+          <span class="food-rating">★ 4.6</span>
+        </div>
+        <div class="food-body">
+          <h3>椰子冰淇淋</h3>
+          <p class="food-en">COCONUT ICE CREAM</p>
+          <p>新鲜椰奶手工制作，口感绵密顺滑，配烤椰片与热带水果，海岛午后清凉甜点。</p>
+          <div class="food-footer">
+            <span class="food-price">¥68 <small>/份</small></span>
+            <span class="food-tag">甜点</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 风景画廊板块 ========== -->
+  <section id="scenery">
+    <div class="section-head sa">
+      <span class="section-tag">GALLERY</span>
+      <h2 class="section-title">风景<span class="accent">画廊</span></h2>
+      <p class="section-desc">8 帧定格瞬间，记录水上别墅的清晨、正午、黄昏与星夜，每一帧都是值得收藏的明信片。</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item s-tall sa">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives overwater villa panoramic view turquoise lagoon aerial&image_size=portrait_4_3" alt="水上别墅全景">
+        <div class="gallery-cap"><h4>水上别墅全景</h4><span>PANORAMIC VIEW</span></div>
+      </div>
+      <div class="gallery-item sa sa-delay-1">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=glass floor villa underwater fish tropical Maldives room&image_size=square_hd" alt="玻璃地板观鱼">
+        <div class="gallery-cap"><h4>玻璃地板观鱼</h4><span>GLASS FLOOR</span></div>
+      </div>
+      <div class="gallery-item sa sa-delay-2">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=private infinity pool overwater villa Maldives ocean&image_size=square_hd" alt="私人泳池">
+        <div class="gallery-cap"><h4>私人泳池</h4><span>PRIVATE POOL</span></div>
+      </div>
+      <div class="gallery-item s-wide sa sa-delay-1">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives sunset ocean view overwater villa golden hour&image_size=landscape_16_9" alt="日落海景">
+        <div class="gallery-cap"><h4>日落海景</h4><span>SUNSET VIEW</span></div>
+      </div>
+      <div class="gallery-item s-tall sa sa-delay-2">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=starry night overwater villa Maldives glass roof bedroom stars&image_size=portrait_4_3" alt="星空别墅">
+        <div class="gallery-cap"><h4>星空别墅</h4><span>STARRY NIGHT</span></div>
+      </div>
+      <div class="gallery-item sa">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=water slide overwater villa Maldives turquoise ocean slide&image_size=square_hd" alt="水滑梯">
+        <div class="gallery-cap"><h4>水滑梯</h4><span>WATER SLIDE</span></div>
+      </div>
+      <div class="gallery-item s-wide sa sa-delay-1">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=hammock over water Maldives relaxation turquoise sea palm&image_size=landscape_16_9" alt="水上吊床">
+        <div class="gallery-cap"><h4>水上吊床</h4><span>OVERWATER HAMMOCK</span></div>
+      </div>
+      <div class="gallery-item sa sa-delay-2">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives sunrise dawn overwater villa pink orange sky calm sea&image_size=portrait_4_3" alt="黎明日出">
+        <div class="gallery-cap"><h4>黎明日出</h4><span>SUNRISE</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 打卡圣地板块 ========== -->
+  <section id="spots">
+    <div class="section-head sa">
+      <span class="section-tag">INSTAGRAMMABLE</span>
+      <h2 class="section-title">打卡<span class="accent">圣地</span></h2>
+      <p class="section-desc">5 处不可错过的网红打卡房型，每一栋都是社交媒体上的焦点，让您的旅程成为朋友圈的视觉盛宴。</p>
+    </div>
+
+    <div class="spots-list">
+      <div class="spot-card sa">
+        <div class="spot-img">
+          <span class="spot-num">1</span>
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=glass floor overwater villa Maldives transparent room turquoise water fish&image_size=landscape_4_3" alt="玻璃地板别墅">
+        </div>
+        <div class="spot-body">
+          <p class="spot-en">GLASS FLOOR VILLA</p>
+          <h3>玻璃地板别墅</h3>
+          <p>卧室地面嵌入透明玻璃面板，足下即是游弋的热带鱼群与彩色珊瑚。夜晚开启水下灯光，私享一片流动的海底星河，是马尔代夫最具代表性的房型。</p>
+          <div class="spot-tags">
+            <span class="hot">🔥 爆款</span>
+            <span>🐠 海底观景</span>
+            <span>🛏 一卧室</span>
+          </div>
+          <span class="spot-price">¥4,800 / 晚起 <small>含早餐</small></span>
+        </div>
+      </div>
+
+      <div class="spot-card sa sa-delay-1">
+        <div class="spot-img">
+          <span class="spot-num">2</span>
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=infinity pool overwater villa Maldives ocean view luxury sunset&image_size=landscape_4_3" alt="无边泳池别墅">
+        </div>
+        <div class="spot-body">
+          <p class="spot-en">INFINITY POOL VILLA</p>
+          <h3>无边泳池别墅</h3>
+          <p>私人无边泳池与印度洋无缝衔接，池水仿佛延伸至地平线。清晨在泳池中迎接第一缕阳光，傍晚品着香槟看落日沉入海面，每一刻都是大片。</p>
+          <div class="spot-tags">
+            <span class="hot">🔥 网红</span>
+            <span>🏊 私人泳池</span>
+            <span>🌅 看日落</span>
+          </div>
+          <span class="spot-price">¥6,200 / 晚起 <small>含半餐</small></span>
+        </div>
+      </div>
+
+      <div class="spot-card sa">
+        <div class="spot-img">
+          <span class="spot-num">3</span>
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=water slide overwater villa sunset Maldives luxury ocean&image_size=landscape_4_3" alt="日落水滑梯别墅">
+        </div>
+        <div class="spot-body">
+          <p class="spot-en">SUNSET SLIDE VILLA</p>
+          <h3>日落水滑梯别墅</h3>
+          <p>从别墅二层直滑入潟湖的双层水滑梯，是孩子与大人共同的快乐源泉。专为日落朝向设计，整日阳光充足，黄昏时分滑入海中，浪漫值拉满。</p>
+          <div class="spot-tags">
+            <span class="hot">🔥 家庭首选</span>
+            <span>🛝 水滑梯</span>
+            <span>👨‍👩‍👧 双卧室</span>
+          </div>
+          <span class="spot-price">¥7,800 / 晚起 <small>含三餐</small></span>
+        </div>
+      </div>
+
+      <div class="spot-card sa sa-delay-1">
+        <div class="spot-img">
+          <span class="spot-num">4</span>
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=starry sky spa overwater villa Maldives night glass roof wellness&image_size=landscape_4_3" alt="星空水疗别墅">
+        </div>
+        <div class="spot-body">
+          <p class="spot-en">STARRY SPA VILLA</p>
+          <h3>星空水疗别墅</h3>
+          <p>玻璃穹顶的卧室让星空触手可及，私人水疗室配备双人按摩浴缸与蒸汽房。在繁星下入眠，在海浪声中苏醒，是浪漫蜜月的不二之选。</p>
+          <div class="spot-tags">
+            <span class="hot">🔥 蜜月推荐</span>
+            <span>⭐ 观星</span>
+            <span>💆 水疗</span>
+          </div>
+          <span class="spot-price">¥9,500 / 晚起 <small>含水疗</small></span>
+        </div>
+      </div>
+
+      <div class="spot-card sa">
+        <div class="spot-img">
+          <span class="spot-num">5</span>
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=private beach two bedroom villa Maldives luxury pool oceanfront&image_size=landscape_4_3" alt="私人沙滩双卧别墅">
+        </div>
+        <div class="spot-body">
+          <p class="spot-en">BEACHFRONT DUPLEX VILLA</p>
+          <h3>私人沙滩双卧别墅</h3>
+          <p>独享一片私人沙滩的双卧别墅，前院临海后院带泳池，客厅宽敞通透。适合多人家庭或好友结伴出行，私密性与社交性兼具，度假感拉满。</p>
+          <div class="spot-tags">
+            <span class="hot">🔥 团聚首选</span>
+            <span>🏖 私人沙滩</span>
+            <span>👥 4-6人</span>
+          </div>
+          <span class="spot-price">¥12,800 / 晚起 <small>含管家</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 页脚 ========== -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="dot"></span>
+          GoGlobe <span>·</span> 马尔代夫
+        </div>
+        <p>GoGlobe 旅行，带您探索地球上最美的目的地。从马尔代夫的水上别墅到世界的每一个角落，我们用心打造每一段旅程。</p>
+        <div class="footer-social">
+          <a href="#" title="微信">微信</a>
+          <a href="#" title="微博">微博</a>
+          <a href="#" title="小红书">小红书</a>
+          <a href="#" title="抖音">抖音</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>目的地</h4>
+        <ul>
+          <li><a href="maldives.html">马尔代夫</a></li>
+          <li><a href="#">巴厘岛</a></li>
+          <li><a href="#">塞舌尔</a></li>
+          <li><a href="#">大溪地</a></li>
+          <li><a href="#">斐济</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>住宿类型</h4>
+        <ul>
+          <li><a href="overwater-villa.html">水上别墅</a></li>
+          <li><a href="#">沙滩别墅</a></li>
+          <li><a href="#">家庭套房</a></li>
+          <li><a href="#">蜜月专属</a></li>
+          <li><a href="#">奢华庄园</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>旅行服务</h4>
+        <ul>
+          <li><a href="#">机票预订</a></li>
+          <li><a href="#">接送服务</a></li>
+          <li><a href="#">潜水体验</a></li>
+          <li><a href="#">婚礼策划</a></li>
+          <li><a href="#">私人定制</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>关于我们</h4>
+        <ul>
+          <li><a href="#">公司介绍</a></li>
+          <li><a href="#">联系我们</a></li>
+          <li><a href="#">人才招聘</a></li>
+          <li><a href="#">合作伙伴</a></li>
+          <li><a href="#">隐私政策</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 GoGlobe 旅行 · 马尔代夫水上别墅 · 用心为您打造每一次海岛之旅
+    </div>
+  </footer>
+
+<script>
+  // 导航栏滚动变深色
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // IntersectionObserver 滚动入场动画
+  const saItems = document.querySelectorAll('.sa');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+  saItems.forEach(el => io.observe(el));
+
+  // 平滑滚动到锚点（导航栏偏移补偿）
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(targetId);
+        if (target) {
+          const offset = 80;
+          const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      }
+    });
+  });
+</script>
+</body>
+</html>

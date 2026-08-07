@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>潜水与浮潜 Diving & Snorkeling · 马尔代夫 | GoGlobe 旅行</title>
+<style>
+:root{
+  --c1:#00CED1; /* 绿松石 */
+  --c2:#008B8B; /* 海洋蓝 */
+  --c3:#87CEEB; /* 天空蓝 */
+  --c4:#F4E4BC; /* 沙金色 */
+  --c5:#003366; /* 深海蓝 */
+  --c6:#FF7F50; /* 珊瑚橙 */
+  --c7:#ffffff; /* 白色 */
+  --c8:#001f3f; /* 海军蓝 */
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:#1a2a3a;
+  background:var(--c7);
+  line-height:1.65;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit;}
+img{display:block;max-width:100%;}
+
+/* ============ 导航栏 ============ */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:18px 44px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(0,31,63,0.18);
+  backdrop-filter:blur(14px) saturate(160%);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);
+  border-bottom:1px solid rgba(255,255,255,0.12);
+  transition:background .45s ease, padding .45s ease, box-shadow .45s ease;
+}
+.navbar.scrolled{
+  background:rgba(0,31,63,0.94);
+  padding:12px 44px;
+  box-shadow:0 10px 36px rgba(0,0,0,.35);
+}
+.logo{
+  font-size:20px;font-weight:800;letter-spacing:.5px;
+  color:#fff;display:flex;align-items:center;gap:8px;
+}
+.logo .dot{width:9px;height:9px;border-radius:50%;background:var(--c1);box-shadow:0 0 12px var(--c1);}
+.logo .sep{color:var(--c1);}
+.nav-links{display:flex;gap:30px;list-style:none;}
+.nav-links a{
+  color:rgba(255,255,255,.88);font-size:14px;font-weight:500;
+  position:relative;padding:6px 0;transition:color .3s;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:0;width:0;height:2px;
+  background:var(--c1);transition:width .35s ease;
+}
+.nav-links a:hover{color:#fff;}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{display:flex;gap:12px;align-items:center;}
+.btn-login{
+  color:#fff;font-size:14px;font-weight:500;padding:8px 18px;
+  border:1px solid rgba(255,255,255,.4);border-radius:24px;
+  transition:all .3s;
+}
+.btn-login:hover{background:rgba(255,255,255,.12);border-color:#fff;}
+.btn-register{
+  color:var(--c8);font-size:14px;font-weight:600;padding:8px 20px;
+  background:var(--c1);border-radius:24px;border:1px solid var(--c1);
+  transition:all .3s;
+}
+.btn-register:hover{background:#fff;border-color:#fff;transform:translateY(-1px);}
+
+/* ============ 返回按钮 ============ */
+.back-bar{
+  position:fixed;top:78px;left:0;right:0;z-index:999;
+  padding:10px 44px;
+  background:rgba(0,31,63,0.0);
+  transition:background .4s ease;
+}
+.back-bar.scrolled{background:rgba(0,31,63,0.9);}
+.back-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  color:rgba(255,255,255,.9);font-size:13px;font-weight:500;
+  padding:7px 16px;border-radius:20px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.18);
+  transition:all .3s;
+}
+.back-btn:hover{background:var(--c1);color:var(--c8);border-color:var(--c1);transform:translateX(-3px);}
+
+/* ============ Hero ============ */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;color:#fff;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20diving%20snorkeling%20coral%20reef%20manta%20ray%20tropical%20fish%20crystal%20clear%20water%20underwater%20paradise&image_size=landscape_16_9') center/cover no-repeat;
+  transform:scale(1.05);
+  animation:heroZoom 18s ease-in-out infinite alternate;
+}
+@keyframes heroZoom{from{transform:scale(1.05);}to{transform:scale(1.18);}}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,31,63,0.55) 0%,rgba(0,31,63,0.45) 40%,rgba(0,31,63,0.85) 100%);
+}
+.hero-content{position:relative;z-index:2;padding:0 24px;max-width:1100px;}
+.hero-tag{
+  display:inline-block;font-size:12px;font-weight:700;letter-spacing:4px;
+  color:var(--c4);padding:8px 18px;border:1px solid var(--c4);
+  border-radius:24px;margin-bottom:28px;text-transform:uppercase;
+  background:rgba(0,0,0,.18);
+  opacity:0;transform:translateY(20px);
+  animation:fadeUp .9s .2s forwards;
+}
+.hero h1{
+  font-size:78px;font-weight:900;line-height:1.05;letter-spacing:-1px;
+  margin-bottom:14px;
+  background:linear-gradient(180deg,#fff 0%,var(--c3) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  opacity:0;transform:translateY(30px);
+  animation:fadeUp 1s .35s forwards;
+}
+.hero h2{
+  font-size:18px;font-weight:600;letter-spacing:6px;color:var(--c1);
+  margin-bottom:24px;text-transform:uppercase;
+  opacity:0;transform:translateY(30px);
+  animation:fadeUp 1s .5s forwards;
+}
+.hero p{
+  font-size:16px;line-height:1.85;max-width:680px;margin:0 auto 44px;
+  color:rgba(255,255,255,.92);
+  opacity:0;transform:translateY(30px);
+  animation:fadeUp 1s .65s forwards;
+}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:880px;margin:0 auto;
+  opacity:0;transform:translateY(30px);
+  animation:fadeUp 1s .8s forwards;
+}
+.stat{
+  padding:22px 14px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.06);border-radius:14px;
+  backdrop-filter:blur(6px);
+  transition:all .35s;
+}
+.stat:hover{background:rgba(0,206,209,.18);border-color:var(--c1);transform:translateY(-4px);}
+.stat-num{
+  font-size:34px;font-weight:900;color:var(--c1);line-height:1;
+  text-shadow:0 0 18px rgba(0,206,209,.45);
+}
+.stat-label{font-size:13px;color:rgba(255,255,255,.85);margin-top:8px;letter-spacing:1px;}
+.scroll-hint{
+  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+  z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:rgba(255,255,255,.7);font-size:11px;letter-spacing:3px;
+}
+.scroll-hint .arrow{
+  width:22px;height:34px;border:2px solid rgba(255,255,255,.5);border-radius:12px;
+  position:relative;
+}
+.scroll-hint .arrow::after{
+  content:"";position:absolute;top:6px;left:50%;width:3px;height:7px;
+  background:var(--c1);border-radius:2px;transform:translateX(-50%);
+  animation:scrollDot 1.6s ease-in-out infinite;
+}
+@keyframes scrollDot{0%{top:6px;opacity:1;}100%{top:18px;opacity:0;}}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+
+/* ============ 通用板块 ============ */
+.section{padding:96px 44px;}
+.section-head{text-align:center;max-width:780px;margin:0 auto 56px;}
+.section-eyebrow{
+  display:inline-block;font-size:12px;letter-spacing:4px;font-weight:700;
+  color:var(--c2);text-transform:uppercase;margin-bottom:14px;
+  position:relative;padding:0 22px;
+}
+.section-eyebrow::before,.section-eyebrow::after{
+  content:"";position:absolute;top:50%;width:14px;height:1px;background:var(--c2);
+}
+.section-eyebrow::before{left:0;} .section-eyebrow::after{right:0;}
+.section-title{
+  font-size:42px;font-weight:800;line-height:1.15;color:var(--c8);letter-spacing:-.5px;
+}
+.section-title .accent{color:var(--c2);}
+.section-desc{margin-top:18px;font-size:15px;color:#5a6b7b;line-height:1.85;}
+
+/* ============ 游玩信息板块 ============ */
+#info{background:#f0f9fa;}
+.info-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1280px;margin:0 auto 28px;
+}
+.info-card{
+  position:relative;background:#fff;border-radius:18px;padding:36px 30px;
+  box-shadow:0 6px 24px rgba(0,51,102,.06);
+  border:1px solid rgba(0,139,139,.08);
+  overflow:hidden;
+  transition:transform .4s ease, box-shadow .4s ease;
+}
+.info-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--c1),var(--c2),var(--c5));
+  background-size:200% 100%;
+  animation:shine 3s linear infinite;
+}
+@keyframes shine{0%{background-position:0% 0;}100%{background-position:200% 0;}}
+.info-card:hover{transform:translateY(-8px);box-shadow:0 18px 44px rgba(0,51,102,.18);}
+.info-icon{
+  width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-size:26px;margin-bottom:22px;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  color:#fff;box-shadow:0 8px 20px rgba(0,139,139,.3);
+}
+.info-card h3{font-size:21px;font-weight:700;color:var(--c8);margin-bottom:12px;}
+.info-card p{font-size:14px;color:#5a6b7b;line-height:1.8;margin-bottom:14px;}
+.info-card ul{list-style:none;padding-top:8px;}
+.info-card li{
+  font-size:13.5px;color:#3a4a5a;padding:6px 0 6px 22px;position:relative;
+  border-bottom:1px dashed rgba(0,139,139,.15);
+}
+.info-card li:last-child{border-bottom:none;}
+.info-card li::before{
+  content:"";position:absolute;left:0;top:12px;width:8px;height:8px;
+  background:var(--c1);border-radius:50%;
+  box-shadow:0 0 8px var(--c1);
+}
+.tips-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1280px;margin:0 auto;
+}
+.tip-card{
+  background:#fff;border-radius:18px;padding:30px 32px;
+  border-left:5px solid var(--c1);
+  box-shadow:0 6px 24px rgba(0,51,102,.06);
+  transition:transform .4s ease, box-shadow .4s ease;
+}
+.tip-card.warn{border-left-color:var(--c6);}
+.tip-card.warn .tip-icon{background:linear-gradient(135deg,var(--c6),#ff9a76);}
+.tip-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,51,102,.16);}
+.tip-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.tip-icon{
+  width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:22px;color:#fff;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+}
+.tip-card h4{font-size:18px;font-weight:700;color:var(--c8);}
+.tip-card .tip-tag{font-size:11px;letter-spacing:2px;font-weight:700;text-transform:uppercase;color:var(--c2);}
+.tip-card.warn .tip-tag{color:var(--c6);}
+.tip-card p{font-size:14px;color:#5a6b7b;line-height:1.85;}
+.tip-card ul{list-style:none;margin-top:10px;}
+.tip-card li{font-size:13.5px;color:#3a4a5a;padding:5px 0 5px 18px;position:relative;}
+.tip-card li::before{content:"›";position:absolute;left:0;color:var(--c2);font-weight:700;}
+.tip-card.warn li::before{color:var(--c6);}
+
+/* ============ 美食板块 ============ */
+#food{background:#fff;}
+.food-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:26px;max-width:1280px;margin:0 auto;
+}
+.food-card{
+  background:#fff;border-radius:18px;overflow:hidden;
+  box-shadow:0 6px 22px rgba(0,51,102,.07);
+  border:1px solid rgba(0,139,139,.06);
+  transition:transform .4s ease, box-shadow .4s ease;
+}
+.food-card:hover{transform:translateY(-10px);box-shadow:0 22px 46px rgba(0,51,102,.2);}
+.food-img{position:relative;height:200px;overflow:hidden;}
+.food-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease;}
+.food-card:hover .food-img img{transform:scale(1.12);}
+.food-img::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 50%,rgba(0,31,63,.5) 100%);
+}
+.food-badge{
+  position:absolute;top:12px;left:12px;z-index:2;
+  font-size:11px;font-weight:700;color:#fff;letter-spacing:1px;
+  padding:5px 12px;border-radius:14px;
+  background:rgba(0,139,139,.85);backdrop-filter:blur(4px);
+}
+.food-body{padding:18px 20px 22px;}
+.food-body h4{font-size:17px;font-weight:700;color:var(--c8);margin-bottom:6px;}
+.food-en{font-size:11px;letter-spacing:1.5px;color:var(--c2);text-transform:uppercase;margin-bottom:10px;}
+.food-body p{font-size:13px;color:#5a6b7b;line-height:1.7;}
+.food-meta{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid #eef4f5;}
+.food-kcal{font-size:12px;color:var(--c2);font-weight:600;}
+.food-stars{color:var(--c6);font-size:13px;letter-spacing:1px;}
+
+/* ============ 风景画廊 ============ */
+#scenery{background:#f0f9fa;}
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;
+  gap:18px;max-width:1280px;margin:0 auto;
+}
+.gallery-item{
+  position:relative;border-radius:16px;overflow:hidden;
+  box-shadow:0 6px 22px rgba(0,51,102,.1);cursor:pointer;
+}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .9s ease;}
+.gallery-item:hover img{transform:scale(1.15);}
+.gallery-item .overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,31,63,0) 40%,rgba(0,31,63,.85) 100%);
+  opacity:.85;transition:opacity .4s;
+}
+.gallery-item:hover .overlay{opacity:1;}
+.gallery-cap{
+  position:absolute;left:18px;bottom:16px;right:18px;color:#fff;z-index:2;
+}
+.gallery-cap .idx{
+  font-size:11px;font-weight:700;letter-spacing:2px;color:var(--c1);
+}
+.gallery-cap h5{font-size:16px;font-weight:700;margin-top:4px;}
+.gallery-cap p{font-size:11.5px;color:rgba(255,255,255,.8);margin-top:3px;}
+/* 瀑布流混搭尺寸 */
+.g-tall{grid-row:span 2;}     /* portrait */
+.g-wide{grid-column:span 2;}  /* landscape */
+.g-big{grid-row:span 2;grid-column:span 2;}
+
+/* ============ 打卡圣地 ============ */
+#spots{background:#fff;}
+.spots-list{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:22px;}
+.spot-card{
+  display:grid;grid-template-columns:90px 280px 1fr auto;gap:30px;align-items:center;
+  background:#fff;border-radius:18px;padding:20px;
+  box-shadow:0 6px 22px rgba(0,51,102,.07);
+  border:1px solid rgba(0,139,139,.07);
+  transition:transform .4s ease, box-shadow .4s ease, border-color .4s ease;
+}
+.spot-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,51,102,.16);border-color:var(--c1);}
+.spot-num{
+  font-size:54px;font-weight:900;line-height:1;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  text-align:center;
+}
+.spot-img{height:140px;border-radius:12px;overflow:hidden;position:relative;}
+.spot-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease;}
+.spot-card:hover .spot-img img{transform:scale(1.1);}
+.spot-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,31,63,0) 50%,rgba(0,31,63,.4));}
+.spot-info h4{font-size:20px;font-weight:700;color:var(--c8);margin-bottom:4px;}
+.spot-info .en{font-size:11px;letter-spacing:2px;color:var(--c2);text-transform:uppercase;margin-bottom:10px;}
+.spot-info p{font-size:13.5px;color:#5a6b7b;line-height:1.75;}
+.spot-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.spot-tag{
+  font-size:11px;color:var(--c2);padding:3px 10px;border-radius:10px;
+  background:rgba(0,206,209,.12);font-weight:600;
+}
+.spot-cta{
+  display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 18px;
+}
+.spot-rating{font-size:13px;color:var(--c6);font-weight:700;letter-spacing:1px;}
+.spot-rating .score{font-size:22px;color:var(--c8);}
+.spot-btn{
+  font-size:13px;font-weight:600;color:#fff;background:var(--c2);
+  padding:9px 22px;border-radius:22px;transition:all .3s;white-space:nowrap;
+}
+.spot-btn:hover{background:var(--c1);transform:translateX(3px);}
+
+/* ============ 页脚 ============ */
+.footer{background:var(--c8);color:rgba(255,255,255,.75);padding:70px 44px 30px;}
+.footer-grid{
+  max-width:1280px;margin:0 auto;
+  display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:40px;
+}
+.footer-brand .logo{color:#fff;margin-bottom:18px;}
+.footer-brand p{font-size:13.5px;line-height:1.85;color:rgba(255,255,255,.7);}
+.footer-social{display:flex;gap:10px;margin-top:18px;}
+.footer-social a{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+  background:rgba(255,255,255,.08);color:#fff;transition:all .3s;
+}
+.footer-social a:hover{background:var(--c1);color:var(--c8);transform:translateY(-3px);}
+.footer-col h5{color:#fff;font-size:15px;font-weight:700;margin-bottom:18px;letter-spacing:.5px;}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:10px;}
+.footer-col a{font-size:13px;color:rgba(255,255,255,.7);transition:color .3s,padding-left .3s;}
+.footer-col a:hover{color:var(--c1);padding-left:4px;}
+.footer-news p{font-size:13px;color:rgba(255,255,255,.7);margin-bottom:14px;}
+.footer-news input{
+  width:100%;padding:11px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.06);color:#fff;font-size:13px;margin-bottom:10px;
+}
+.footer-news input::placeholder{color:rgba(255,255,255,.5);}
+.footer-news button{
+  width:100%;padding:11px;border:none;border-radius:10px;
+  background:var(--c1);color:var(--c8);font-size:13px;font-weight:700;cursor:pointer;
+  transition:all .3s;
+}
+.footer-news button:hover{background:#fff;}
+.footer-bottom{
+  max-width:1280px;margin:40px auto 0;padding-top:24px;
+  border-top:1px solid rgba(255,255,255,.1);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  font-size:12.5px;color:rgba(255,255,255,.55);
+}
+.footer-bottom .links{display:flex;gap:18px;}
+.footer-bottom a:hover{color:var(--c1);}
+
+/* ============ 入场动画 ============ */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease, transform .8s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.1s;}
+.reveal-delay-2{transition-delay:.2s;}
+.reveal-delay-3{transition-delay:.3s;}
+.reveal-delay-4{transition-delay:.4s;}
+
+/* ============ 响应式 ============ */
+@media (max-width:968px){
+  .navbar{padding:14px 22px;}
+  .navbar.scrolled{padding:10px 22px;}
+  .nav-links{display:none;}
+  .back-bar{padding:8px 22px;top:64px;}
+  .hero h1{font-size:54px;}
+  .hero-stats{grid-template-columns:repeat(2,1fr);}
+  .section{padding:72px 22px;}
+  .section-title{font-size:32px;}
+  .info-grid{grid-template-columns:1fr;}
+  .tips-row{grid-template-columns:1fr;}
+  .food-grid{grid-template-columns:repeat(2,1fr);}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px;}
+  .g-big{grid-column:span 2;grid-row:span 2;}
+  .g-wide{grid-column:span 2;}
+  .spot-card{grid-template-columns:60px 200px 1fr;gap:18px;}
+  .spot-cta{display:none;}
+  .spot-num{font-size:38px;}
+  .spot-img{height:120px;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:30px;}
+  .footer-brand{grid-column:span 2;}
+  .footer-news{grid-column:span 2;}
+}
+@media (max-width:600px){
+  .navbar{padding:12px 16px;}
+  .logo{font-size:16px;}
+  .nav-cta .btn-login{display:none;}
+  .back-bar{padding:6px 16px;top:58px;}
+  .back-btn{font-size:12px;padding:6px 12px;}
+  .hero h1{font-size:38px;}
+  .hero h2{font-size:13px;letter-spacing:3px;}
+  .hero p{font-size:14px;}
+  .hero-stats{grid-template-columns:1fr 1fr;gap:12px;}
+  .stat{padding:16px 8px;}
+  .stat-num{font-size:26px;}
+  .section{padding:60px 16px;}
+  .section-title{font-size:26px;}
+  .section-desc{font-size:13.5px;}
+  .food-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr;grid-auto-rows:200px;}
+  .g-big,.g-wide,.g-tall{grid-column:span 1;grid-row:span 1;}
+  .spot-card{grid-template-columns:1fr;text-align:center;}
+  .spot-num{font-size:30px;}
+  .spot-img{height:160px;}
+  .spot-info{text-align:center;}
+  .spot-tags{justify-content:center;}
+  .footer-grid{grid-template-columns:1fr;}
+  .footer-brand,.footer-news{grid-column:span 1;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== 顶部导航栏 ========== -->
+<nav class="navbar" id="navbar">
+  <div class="logo"><span class="dot"></span>GoGlobe<span class="sep">·</span>马尔代夫</div>
+  <ul class="nav-links">
+    <li><a href="#info">游玩信息</a></li>
+    <li><a href="#food">美食</a></li>
+    <li><a href="#scenery">风景画廊</a></li>
+    <li><a href="#spots">打卡圣地</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="#" class="btn-login">登录</a>
+    <a href="#" class="btn-register">注册</a>
+  </div>
+</nav>
+
+<!-- ========== 返回按钮 ========== -->
+<div class="back-bar" id="backBar">
+  <a href="maldives.html" class="back-btn">← 返回马尔代夫</a>
+</div>
+
+<!-- ========== Hero 区 ========== -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-tag">TOP DIVING · INDIAN OCEAN</span>
+    <h1>潜水与浮潜</h1>
+    <h2>DIVING &amp; SNORKELING · UNDERWATER WORLD</h2>
+    <p>潜入印度洋的蔚蓝心脏，在珊瑚花园与魔鬼鱼的群舞间，邂逅地球上最壮观的水下奇景。这里的海水清澈能见度达30米，水温常年保持在26-30°C，是潜水爱好者的终极天堂。</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">1,000+</div><div class="stat-label">鱼类品种</div></div>
+      <div class="stat"><div class="stat-num">200+</div><div class="stat-label">珊瑚种类</div></div>
+      <div class="stat"><div class="stat-num">30m</div><div class="stat-label">能见度</div></div>
+      <div class="stat"><div class="stat-num">26-30°C</div><div class="stat-label">水温</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="arrow"></div>
+  </div>
+</header>
+
+<!-- ========== 游玩信息板块 ========== -->
+<section class="section" id="info">
+  <div class="section-head reveal">
+    <span class="section-eyebrow">PLAY GUIDE</span>
+    <h2 class="section-title">潜水<span class="accent">游玩信息</span></h2>
+    <p class="section-desc">从认证要求到潜点选择，从安全守则到水下摄影技巧，为您提供完整的马尔代夫潜水攻略，让每一次下潜都安心而精彩。</p>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card reveal reveal-delay-1">
+      <div class="info-icon">◈</div>
+      <h3>潜水条件与认证</h3>
+      <p>马尔代夫潜点丰富，从浮潜到深潜均有覆盖。不同潜点对认证等级有不同要求。</p>
+      <ul>
+        <li>浮潜：无需认证，会游泳即可</li>
+        <li>体验潜水（DSD）：10岁以上，无需证书</li>
+        <li>开放水域（OWD）：深度限制18米</li>
+        <li>进阶潜水员（AOWD）：深度可达30米</li>
+        <li>需出示有效健康声明与潜水日志</li>
+      </ul>
+    </div>
+
+    <div class="info-card reveal reveal-delay-2">
+      <div class="info-icon">⚓</div>
+      <h3>潜水点与行程</h3>
+      <p>马尔代夫分内海、外海两类潜点，常见船宿与岛宿两种行程方式，可按需灵活选择。</p>
+      <ul>
+        <li>岛宿潜水：以度假岛为基地，日间出海</li>
+        <li>船宿潜水：7-14天环岛航线，覆盖远海</li>
+        <li>经典潜点：Manta Point、Fish Head、Maaya Thila</li>
+        <li>每日2-3潜，含夜潜体验</li>
+        <li>船宿价格：$1,500-$5,000 / 周</li>
+      </ul>
+    </div>
+
+    <div class="info-card reveal reveal-delay-3">
+      <div class="info-icon">☀</div>
+      <h3>最佳潜水时节</h3>
+      <p>马尔代夫属热带海洋气候，全年可潜，但季风会显著影响能见度与海洋生物出现概率。</p>
+      <ul>
+        <li>11月-4月（东北季风）：最佳季节</li>
+        <li>能见度：25-40米，水温28-30°C</li>
+        <li>5月-10月（西南季风）：仍有佳潜点</li>
+        <li>鲸鲨高发：8-11月，阿里环礁</li>
+        <li>魔鬼鱼高发：5-11月，Baa环礁</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tips-row">
+    <div class="tip-card warn reveal reveal-delay-1">
+      <div class="tip-head">
+        <div class="tip-icon">!</div>
+        <div>
+          <div class="tip-tag">SAFETY · 注意</div>
+          <h4>安全注意事项</h4>
+        </div>
+      </div>
+      <p>潜水虽美妙，安全永远是第一位。请严格遵守以下守则，确保每一次下潜都平安归来。</p>
+      <ul>
+        <li>下潜前24小时禁酒，禁飞前18小时禁潜</li>
+        <li>切勿触碰珊瑚与海洋生物，部分有毒</li>
+        <li>始终与潜伴结伴，保持目视距离</li>
+        <li>注意洋流变化，逆流出海顺流返回</li>
+        <li>携带水面信号浮标（SMB）与潜水刀</li>
+      </ul>
+    </div>
+
+    <div class="tip-card reveal reveal-delay-2">
+      <div class="tip-head">
+        <div class="tip-icon">📷</div>
+        <div>
+          <div class="tip-tag">PHOTO · 小贴士</div>
+          <h4>水下摄影小贴士</h4>
+        </div>
+      </div>
+      <p>马尔代夫水下色彩绚烂，掌握以下技巧，让你的水下作品惊艳朋友圈。</p>
+      <ul>
+        <li>建议使用广角镜头捕捉大场景与大型生物</li>
+        <li>靠近被摄体，减少水中悬浮颗粒干扰</li>
+        <li>使用红色滤光片补偿色彩流失</li>
+        <li>顺光拍摄，避免逆光剪影</li>
+        <li>稳住呼吸与浮力，避免惊扰生物</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 美食板块 ========== -->
+<section class="section" id="food">
+  <div class="section-head reveal">
+    <span class="section-eyebrow">AFTER DIVE</span>
+    <h2 class="section-title">潜水后<span class="accent">恢复美食</span></h2>
+    <p class="section-desc">潜水消耗大量能量，马尔代夫岛屿餐厅为您准备了兼具海岛风味与营养补充的恢复美食，让身体在鲜美中得到滋养。</p>
+  </div>
+
+  <div class="food-grid">
+    <div class="food-card reveal reveal-delay-1">
+      <div class="food-img">
+        <span class="food-badge">HIGH PROTEIN</span>
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20seafood%20platter%20fresh%20oyster%20shrimp%20sashimi%20tropical%20restaurant&image_size=square" alt="海鲜拼盘">
+      </div>
+      <div class="food-body">
+        <h4>海鲜拼盘</h4>
+        <div class="food-en">SEAFOOD PLATTER</div>
+        <p>龙虾、虎虾、生蚝与刺身拼配，富含优质蛋白与锌元素，迅速补充潜水消耗。</p>
+        <div class="food-meta">
+          <span class="food-kcal">≈ 480 kcal</span>
+          <span class="food-stars">★★★★★</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="food-card reveal reveal-delay-2">
+      <div class="food-img">
+        <span class="food-badge">HYDRATE</span>
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=fresh%20coconut%20water%20tropical%20beach%20Maldives%20ice%20cold&image_size=square" alt="椰子水">
+      </div>
+      <div class="food-body">
+        <h4>新鲜椰子水</h4>
+        <div class="food-en">FRESH COCONUT WATER</div>
+        <p>天然电解质饮料，富含钾钠镁，快速补水并恢复肌肉活力，潜水后首选。</p>
+        <div class="food-meta">
+          <span class="food-kcal">≈ 46 kcal</span>
+          <span class="food-stars">★★★★☆</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="food-card reveal reveal-delay-3">
+      <div class="food-img">
+        <span class="food-badge">OMEGA-3</span>
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=grilled%20yellowfin%20tuna%20steak%20Maldives%20lemon%20herbs%20gourmet&image_size=square" alt="烤金枪鱼">
+      </div>
+      <div class="food-body">
+        <h4>烤金枪鱼排</h4>
+        <div class="food-en">GRILLED TUNA STEAK</div>
+        <p>马尔代夫黄鳍金枪鱼，炭烤至外焦内嫩，富含Omega-3脂肪酸，护心健脑。</p>
+        <div class="food-meta">
+          <span class="food-kcal">≈ 320 kcal</span>
+          <span class="food-stars">★★★★★</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="food-card reveal reveal-delay-4">
+      <div class="food-img">
+        <span class="food-badge">VITAMIN</span>
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tropical%20fruit%20smoothie%20mango%20papaya%20pineapple%20Maldives%20beach%20bar&image_size=square" alt="热带水果冰沙">
+      </div>
+      <div class="food-body">
+        <h4>热带水果冰沙</h4>
+        <div class="food-en">TROPICAL FRUIT SMOOTHIE</div>
+        <p>芒果、木瓜、菠萝现榨冰沙，富含维生素C与天然果糖，清凉解暑补能量。</p>
+        <div class="food-meta">
+          <span class="food-kcal">≈ 180 kcal</span>
+          <span class="food-stars">★★★★☆</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="food-card reveal reveal-delay-1">
+      <div class="food-img">
+        <span class="food-badge">LUXURY</span>
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=lobster%20pasta%20cream%20sauce%20fine%20dining%20Maldives%20overwater%20restaurant&image_size=square" alt="龙虾意面">
+      </div>
+      <div class="food-body">
+        <h4>龙虾意面</h4>
+        <div class="food-en">LOBSTER PASTA</div>
+        <p>马尔代夫龙虾配奶油意面，碳水与蛋白双补，是潜水后豪华恢复之选。</p>
+        <div class="food-meta">
+          <span class="food-kcal">≈ 620 kcal</span>
+          <span class="food-stars">★★★★★</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="food-card reveal reveal-delay-2">
+      <div class="food-img">
+        <span class="food-badge">DETOX</span>
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=seaweed%20salad%20fresh%20greens%20sesame%20Asian%20healthy%20dish&image_size=square" alt="海藻沙拉">
+      </div>
+      <div class="food-body">
+        <h4>海藻沙拉</h4>
+        <div class="food-en">SEAWEED SALAD</div>
+        <p>多种海藻与时蔬拌制，富含碘与膳食纤维，清爽开胃，平衡潜水后代谢。</p>
+        <div class="food-meta">
+          <span class="food-kcal">≈ 120 kcal</span>
+          <span class="food-stars">★★★★☆</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="food-card reveal reveal-delay-3">
+      <div class="food-img">
+        <span class="food-badge">CALCIUM</span>
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=coconut%20milkshake%20creamy%20tropical%20dessert%20Maldives%20glass&image_size=square" alt="椰子奶昔">
+      </div>
+      <div class="food-body">
+        <h4>椰子奶昔</h4>
+        <div class="food-en">COCONUT MILKSHAKE</div>
+        <p>椰浆与鲜奶打制奶昔，富含中链脂肪酸与钙质，温润补充能量。</p>
+        <div class="food-meta">
+          <span class="food-kcal">≈ 280 kcal</span>
+          <span class="food-stars">★★★★☆</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="food-card reveal reveal-delay-4">
+      <div class="food-img">
+        <span class="food-badge">ENERGY</span>
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=energy%20bar%20nuts%20oats%20dried%20fruit%20healthy%20snack%20sports&image_size=square" alt="能量棒">
+      </div>
+      <div class="food-body">
+        <h4>岛民能量棒</h4>
+        <div class="food-en">ISLAND ENERGY BAR</div>
+        <p>燕麦、坚果与椰糖手工压制，便携高能，潜水间歇随时补充。</p>
+        <div class="food-meta">
+          <span class="food-kcal">≈ 210 kcal</span>
+          <span class="food-stars">★★★★☆</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 风景画廊板块 ========== -->
+<section class="section" id="scenery">
+  <div class="section-head reveal">
+    <span class="section-eyebrow">UNDERWATER GALLERY</span>
+    <h2 class="section-title">水下<span class="accent">风景画廊</span></h2>
+    <p class="section-desc">镜头下的马尔代夫海底世界，每一帧都是大自然的杰作。从珊瑚花园到深海巨灵，静静欣赏这片蔚蓝秘境。</p>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item g-big reveal">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Maldives%20panoramic%20coral%20reef%20vibrant%20colors%20underwater%20wide%20shot&image_size=landscape_16_9" alt="珊瑚礁全景">
+      <div class="overlay"></div>
+      <div class="gallery-cap">
+        <div class="idx">01 / PANORAMA</div>
+        <h5>珊瑚礁全景</h5>
+        <p>绵延数公里的彩色珊瑚带，构成海底的彩虹大道</p>
+      </div>
+    </div>
+
+    <div class="gallery-item g-tall reveal reveal-delay-1">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=manta%20ray%20school%20underwater%20Maldives%20graceful%20flying&image_size=portrait_4_3" alt="魔鬼鱼群">
+      <div class="overlay"></div>
+      <div class="gallery-cap">
+        <div class="idx">02 / MANTA</div>
+        <h5>魔鬼鱼群</h5>
+        <p>翼展4米的巨型魔鬼鱼优雅掠过</p>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal reveal-delay-2">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=whale%20shark%20encounter%20Maldives%20crystal%20blue%20water%20diver&image_size=square_hd" alt="鲸鲨偶遇">
+      <div class="overlay"></div>
+      <div class="gallery-cap">
+        <div class="idx">03 / WHALE SHARK</div>
+        <h5>鲸鲨偶遇</h5>
+        <p>与世界上最大鱼类的近距离邂逅</p>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal reveal-delay-3">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=sea%20turtle%20swimming%20Maldives%20clear%20water%20coral&image_size=square_hd" alt="海龟游泳">
+      <div class="overlay"></div>
+      <div class="gallery-cap">
+        <div class="idx">04 / TURTLE</div>
+        <h5>海龟游泳</h5>
+        <p>绿海龟悠然滑行于珊瑚之间</p>
+      </div>
+    </div>
+
+    <div class="gallery-item g-wide reveal">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tropical%20fish%20school%20colorful%20Maldives%20reef%20underwater&image_size=landscape_16_9" alt="热带鱼群">
+      <div class="overlay"></div>
+      <div class="gallery-cap">
+        <div class="idx">05 / FISH SCHOOL</div>
+        <h5>热带鱼群</h5>
+        <p>数千尾热带鱼组成流动的银色风暴</p>
+      </div>
+    </div>
+
+    <div class="gallery-item g-tall reveal reveal-delay-1">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=coral%20garden%20vibrant%20pink%20purple%20Maldives%20macro&image_size=portrait_4_3" alt="珊瑚花园">
+      <div class="overlay"></div>
+      <div class="gallery-cap">
+        <div class="idx">06 / GARDEN</div>
+        <h5>珊瑚花园</h5>
+        <p>脑珊瑚、鹿角珊瑚与海葵交织成园</p>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal reveal-delay-2">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=shipwreck%20dive%20Maldives%20underwater%20mystery%20coral%20covered&image_size=square_hd" alt="沉船探险">
+      <div class="overlay"></div>
+      <div class="gallery-cap">
+        <div class="idx">07 / WRECK</div>
+        <h5>沉船探险</h5>
+        <p>沉睡海底的船骸已成珊瑚家园</p>
+      </div>
+    </div>
+
+    <div class="gallery-item g-wide reveal reveal-delay-3">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=night%20dive%20bioluminescent%20glowing%20marine%20life%20Maldives%20dark%20blue&image_size=landscape_16_9" alt="夜潜发光生物">
+      <div class="overlay"></div>
+      <div class="gallery-cap">
+        <div class="idx">08 / NIGHT DIVE</div>
+        <h5>夜潜发光生物</h5>
+        <p>黑暗中的蓝色荧光，海底星辰大海</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 打卡圣地板块 ========== -->
+<section class="section" id="spots">
+  <div class="section-head reveal">
+    <span class="section-eyebrow">MUST VISIT</span>
+    <h2 class="section-title">潜水<span class="accent">打卡圣地</span></h2>
+    <p class="section-desc">五个马尔代夫最具代表性的潜水目的地，每一处都是震撼心灵的海洋奇遇，等待您来亲自解锁。</p>
+  </div>
+
+  <div class="spots-list">
+    <div class="spot-card reveal">
+      <div class="spot-num">01</div>
+      <div class="spot-img">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Manta%20Point%20Maldives%20North%20Male%20atoll%20manta%20ray%20cleaning%20station&image_size=landscape_4_3" alt="马累北礁">
+      </div>
+      <div class="spot-info">
+        <h4>马累北礁</h4>
+        <div class="en">MANTA POINT · NORTH MALE ATOLL</div>
+        <p>著名的魔鬼鱼清洁站，全年可见成群魔鬼鱼聚集于此接受清洁鱼的"美容服务"，是近距离观赏与拍摄魔鬼鱼的最佳潜点。</p>
+        <div class="spot-tags">
+          <span class="spot-tag">魔鬼鱼</span>
+          <span class="spot-tag">清洁站</span>
+          <span class="spot-tag">初级-中级</span>
+          <span class="spot-tag">深度 10-20m</span>
+        </div>
+      </div>
+      <div class="spot-cta">
+        <div class="spot-rating">★ <span class="score">4.9</span></div>
+        <a href="#" class="spot-btn">查看行程 →</a>
+      </div>
+    </div>
+
+    <div class="spot-card reveal">
+      <div class="spot-num">02</div>
+      <div class="spot-img">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Ari%20Atoll%20Maldives%20whale%20shark%20aggregation%20site%20sunlit%20blue&image_size=landscape_4_3" alt="阿里环礁">
+      </div>
+      <div class="spot-info">
+        <h4>阿里环礁</h4>
+        <div class="en">ARI ATOLL · WHALE SHARK HUB</div>
+        <p>全球最稳定的鲸鲨聚集地之一，8-11月间几乎每天都有邂逅鲸鲨的机会。这里也是大型远洋鱼类的天堂，金枪鱼与蝠鲼群常伴左右。</p>
+        <div class="spot-tags">
+          <span class="spot-tag">鲸鲨</span>
+          <span class="spot-tag">远洋生物</span>
+          <span class="spot-tag">中级</span>
+          <span class="spot-tag">深度 8-25m</span>
+        </div>
+      </div>
+      <div class="spot-cta">
+        <div class="spot-rating">★ <span class="score">5.0</span></div>
+        <a href="#" class="spot-btn">查看行程 →</a>
+      </div>
+    </div>
+
+    <div class="spot-card reveal">
+      <div class="spot-num">03</div>
+      <div class="spot-img">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Vaadhoo%20island%20bioluminescent%20beach%20glowing%20blue%20shore%20night%20Maldives&image_size=landscape_4_3" alt="Vaadhoo蓝眼泪海滩">
+      </div>
+      <div class="spot-info">
+        <h4>Vaadhoo蓝眼泪海滩</h4>
+        <div class="en">VAADHOO · BIOLUMINESCENT BEACH</div>
+        <p>世界闻名的"星辰之海"，夜幕下海浪拍岸时会泛起梦幻蓝色荧光，由发光浮游生物形成。日间浮潜珊瑚丰富，夜间赏星海，双重奇遇。</p>
+        <div class="spot-tags">
+          <span class="spot-tag">蓝眼泪</span>
+          <span class="spot-tag">夜间奇景</span>
+          <span class="spot-tag">浮潜</span>
+          <span class="spot-tag">夏末秋初</span>
+        </div>
+      </div>
+      <div class="spot-cta">
+        <div class="spot-rating">★ <span class="score">4.8</span></div>
+        <a href="#" class="spot-btn">查看行程 →</a>
+      </div>
+    </div>
+
+    <div class="spot-card reveal">
+      <div class="spot-num">04</div>
+      <div class="spot-img">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Baa%20Atoll%20UNESCO%20biosphere%20reserve%20Maldives%20manta%20ray%20feeding%20ground&image_size=landscape_4_3" alt="Baa环礁">
+      </div>
+      <div class="spot-info">
+        <h4>Baa环礁 UNESCO生物圈</h4>
+        <div class="en">BAA ATOLL · UNESCO BIOSPHERE RESERVE</div>
+        <p>联合国教科文组织认证的生物圈保护区，拥有全球最大的魔鬼鱼聚集觅食场Hanifaru Bay。5-11月间，数百尾魔鬼鱼与鲸鲨共舞的盛景震撼至极。</p>
+        <div class="spot-tags">
+          <span class="spot-tag">UNESCO</span>
+          <span class="spot-tag">生物圈</span>
+          <span class="spot-tag">魔鬼鱼群</span>
+          <span class="spot-tag">浮潜为主</span>
+        </div>
+      </div>
+      <div class="spot-cta">
+        <div class="spot-rating">★ <span class="score">5.0</span></div>
+        <a href="#" class="spot-btn">查看行程 →</a>
+      </div>
+    </div>
+
+    <div class="spot-card reveal">
+      <div class="spot-num">05</div>
+      <div class="spot-img">
+        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=night%20dive%20Maldives%20underwater%20torch%20light%20coral%20octopus&image_size=landscape_4_3" alt="夜潜体验">
+      </div>
+      <div class="spot-info">
+        <h4>夜潜体验</h4>
+        <div class="en">NIGHT DIVE EXPERIENCE</div>
+        <p>白天的珊瑚礁在夜晚焕然一新——章鱼、海鳗、龙虾纷纷出洞，珊瑚伸展触手捕食。手电光柱下的海底世界神秘而浪漫，是潜水老手不可错过的特别体验。</p>
+        <div class="spot-tags">
+          <span class="spot-tag">夜潜</span>
+          <span class="spot-tag">特殊生物</span>
+          <span class="spot-tag">进阶</span>
+          <span class="spot-tag">深度 12-18m</span>
+        </div>
+      </div>
+      <div class="spot-cta">
+        <div class="spot-rating">★ <span class="score">4.7</span></div>
+        <a href="#" class="spot-btn">查看行程 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 页脚 ========== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo"><span class="dot"></span>GoGlobe<span class="sep">·</span>马尔代夫</div>
+      <p>GoGlobe 旅行 — 为您定制全球高端海岛旅程。从潜水探险到奢华岛宿，从私密蜜月到家庭度假，开启专属于您的海洋梦幻之旅。</p>
+      <div class="footer-social">
+        <a href="#" title="微信">WeChat</a>
+        <a href="#" title="微博">Weibo</a>
+        <a href="#" title="Instagram">IG</a>
+        <a href="#" title="YouTube">YT</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>目的地</h5>
+      <ul>
+        <li><a href="maldives.html">马尔代夫</a></li>
+        <li><a href="#">巴厘岛</a></li>
+        <li><a href="#">塞舌尔</a></li>
+        <li><a href="#">斐济</a></li>
+        <li><a href="#">大堡礁</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>玩法</h5>
+      <ul>
+        <li><a href="#info">潜水攻略</a></li>
+        <li><a href="#food">海岛美食</a></li>
+        <li><a href="#scenery">风景画廊</a></li>
+        <li><a href="#spots">打卡圣地</a></li>
+        <li><a href="#">船宿行程</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>支持</h5>
+      <ul>
+        <li><a href="#">关于我们</a></li>
+        <li><a href="#">联系客服</a></li>
+        <li><a href="#">预订政策</a></li>
+        <li><a href="#">退改说明</a></li>
+        <li><a href="#">隐私条款</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-news">
+      <h5>订阅资讯</h5>
+      <p>订阅 GoGlobe 季刊，第一时间获取特惠潜水行程与海岛资讯。</p>
+      <input type="email" placeholder="您的邮箱地址">
+      <button type="button">立即订阅</button>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>© 2026 GoGlobe Travel · 马尔代夫 · 保留所有权利</div>
+    <div class="links">
+      <a href="#">服务条款</a>
+      <a href="#">隐私政策</a>
+      <a href="#">Cookie 设置</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ============ 导航栏与返回栏滚动变深色 ============
+const navbar = document.getElementById('navbar');
+const backBar = document.getElementById('backBar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) {
+    navbar.classList.add('scrolled');
+    backBar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+    backBar.classList.remove('scrolled');
+  }
+});
+
+// ============ IntersectionObserver 入场动画 ============
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ============ 平滑滚动到锚点 ============
+document.querySelectorAll('.nav-links a, .footer-col a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#') && href.length > 1) {
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }
+  });
+});
+
+// ============ 统计数据滚动计数动画 ============
+const statNums = document.querySelectorAll('.stat-num');
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const raw = el.textContent.trim();
+      // 简单脉冲效果
+      el.style.transition = 'transform .6s ease';
+      el.style.transform = 'scale(1.15)';
+      setTimeout(() => { el.style.transform = 'scale(1)'; }, 600);
+      statObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+statNums.forEach(el => statObserver.observe(el));
+
+// ============ 食物卡片视差微动 ============
+document.querySelectorAll('.food-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `translateY(-10px) rotateX(${ -y * 4 }deg) rotateY(${ x * 4 }deg)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+// ============ 返回按钮锚点平滑 ============
+document.querySelector('.back-btn').addEventListener('click', e => {
+  // 链接到 maldives.html，正常跳转
+});
+</script>
+
+</body>
+</html>

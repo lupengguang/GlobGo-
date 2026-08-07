@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>迈泰奥拉 Meteora · 希腊 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #0a2e5c;
+            --c2: #1a56a8;
+            --c3: #f8f9fc;
+            --c4: #d4a853;
+            --c5: #e8eef7;
+            --c6: #2563eb;
+            --c7: #071d3b;
+            --c8: #64748b;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Georgia', 'Songti SC', 'Noto Serif SC', serif;
+            background: var(--c3);
+            color: var(--c1);
+            overflow-x: hidden;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+            padding: 20px 48px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(10, 46, 92, 0.35); backdrop-filter: blur(14px);
+            transition: all 0.4s ease;
+        }
+        .header.scrolled { background: rgba(10, 46, 92, 0.95); padding: 12px 48px; }
+        .logo {
+            font-size: 1.35rem; font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa, #93c5fd);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 22px; }
+        .nav a {
+            color: rgba(248,249,252,0.88); text-decoration: none; font-size: 0.88rem;
+            padding: 8px 18px; background: rgba(248,249,252,0.05);
+            border: 1px solid rgba(147,197,253,0.22); border-radius: 22px;
+            backdrop-filter: blur(10px); transition: all 0.3s;
+        }
+        .nav a:hover { background: rgba(147,197,253,0.15); color: #93c5fd; border-color: rgba(147,197,253,0.5); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, #60a5fa, #93c5fd); color: var(--c1); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(96,165,250,0.4); }
+        .btn-secondary { background: transparent; color: var(--c3); border: 2px solid var(--c4); }
+        .btn-secondary:hover { background: var(--c4); color: var(--c1); }
+        .back {
+            position: fixed; top: 84px; left: 30px; z-index: 998;
+            padding: 10px 22px; background: rgba(10,46,92,0.65); backdrop-filter: blur(14px);
+            border: 1px solid rgba(147,197,253,0.25); border-radius: 28px;
+            color: var(--c3); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+            transition: all 0.3s;
+        }
+        .back:hover { background: rgba(10,46,92,0.85); border-color: var(--c4); transform: translateX(-5px); }
+
+        .hero {
+            min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(rgba(7,29,59,0.35), rgba(7,29,59,0.75)),
+                        url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Meteora%20monasteries%20Greece%20floating%20rocks%20cliff%20top%20Orthodox%20sunset%20golden%20light%20landscape&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+        }
+        .hero-inner { position: relative; z-index: 2; max-width: 950px; padding: 0 40px; text-align: center; animation: fadeUp 1.2s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 26px; margin-bottom: 22px;
+            background: rgba(212,168,83,0.15); border: 1px solid rgba(212,168,83,0.4);
+            border-radius: 28px; color: var(--c4); font-size: 0.82rem; letter-spacing: 4px;
+        }
+        .hero h1 { font-size: 3.6rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+        .hero h1 .zh { background: linear-gradient(135deg, var(--c3), var(--c4)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero h1 .en { font-size: 1.8rem; font-style: italic; color: rgba(248,249,252,0.65); display: block; margin-top: 8px; font-weight: 400; letter-spacing: 6px; }
+        .hero-desc { font-size: 1rem; color: rgba(248,249,252,0.78); line-height: 2; margin: 18px auto 0; max-width: 650px; }
+        .hero-stats { display: flex; gap: 32px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+        .hero-stat {
+            padding: 14px 28px; background: rgba(7,29,59,0.55); backdrop-filter: blur(10px);
+            border: 1px solid rgba(212,168,83,0.25); border-radius: 14px;
+        }
+        .hero-stat .num { font-size: 1.6rem; font-weight: 800; color: var(--c4); }
+        .hero-stat .lbl { font-size: 0.78rem; color: rgba(248,249,252,0.55); margin-top: 2px; }
+
+        .scroll { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: var(--c4); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 {
+            font-size: 2.4rem; font-weight: 800; margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .sec-head p { font-size: 0.9rem; color: var(--c8); }
+
+        .info { background: var(--c5); }
+        .info-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1300px; margin: 0 auto; }
+        .info-card {
+            background: white; border: 1px solid rgba(10,46,92,0.08);
+            border-radius: 18px; padding: 30px 26px; transition: all 0.4s; position: relative; overflow: hidden;
+            box-shadow: 0 4px 20px rgba(10,46,92,0.05);
+        }
+        .info-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--c4), var(--c6), transparent); opacity: 0; transition: opacity 0.4s;
+        }
+        .info-card:hover { transform: translateY(-6px); border-color: rgba(10,46,92,0.2); box-shadow: 0 16px 48px rgba(10,46,92,0.1); }
+        .info-card:hover::before { opacity: 1; }
+        .info-ico {
+            width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(212,168,83,0.1));
+            border: 1px solid rgba(37,99,235,0.15); border-radius: 16px; font-size: 1.7rem; margin-bottom: 18px;
+        }
+        .info-card h3 { font-size: 1.08rem; color: var(--c1); margin-bottom: 10px; }
+        .info-card p { font-size: 0.84rem; color: var(--c8); line-height: 1.9; }
+        .info-card .meta { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(10,46,92,0.06); }
+        .info-card .meta div { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 6px; }
+        .info-card .meta .k { color: rgba(10,46,92,0.5); }
+        .info-card .meta .v { color: var(--c1); font-weight: 600; }
+
+        .tips-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; max-width: 1300px; margin: 36px auto 0; }
+        .tip-card {
+            padding: 20px 24px; border-radius: 14px; border-left: 4px solid; display: flex; gap: 16px; align-items: flex-start;
+        }
+        .tip-card.warn { background: rgba(212,168,83,0.08); border-color: var(--c4); }
+        .tip-card.ok { background: rgba(37,99,235,0.06); border-color: var(--c6); }
+        .tip-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+        .tip-card h4 { font-size: 0.9rem; color: var(--c1); margin-bottom: 6px; }
+        .tip-card p { font-size: 0.8rem; color: var(--c8); line-height: 1.8; }
+
+        .food { background: var(--c3); }
+        .food-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1300px; margin: 0 auto; }
+        .food-card {
+            background: white; border: 1px solid rgba(10,46,92,0.06);
+            border-radius: 18px; overflow: hidden; transition: all 0.4s; cursor: pointer;
+            box-shadow: 0 4px 20px rgba(10,46,92,0.05);
+        }
+        .food-card:hover { transform: translateY(-8px); border-color: rgba(10,46,92,0.18); box-shadow: 0 20px 56px rgba(10,46,92,0.15); }
+        .food-img { height: 200px; position: relative; overflow: hidden; }
+        .food-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .food-card:hover .food-img img { transform: scale(1.12); }
+        .food-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(7,29,59,0.85)); }
+        .food-body { padding: 20px 22px 24px; }
+        .food-body h3 { font-size: 1.02rem; color: var(--c1); margin-bottom: 6px; }
+        .food-body .en { font-size: 0.74rem; color: rgba(10,46,92,0.4); font-style: italic; margin-bottom: 10px; }
+        .food-body p { font-size: 0.8rem; color: var(--c8); line-height: 1.8; margin-bottom: 12px; }
+        .food-price { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid rgba(10,46,92,0.06); }
+        .food-price .p { color: var(--c6); font-weight: 800; font-size: 1.05rem; }
+        .food-price .r { color: var(--c4); font-size: 0.78rem; }
+
+        .scenery { background: var(--c5); }
+        .scenery-masonry {
+            display: grid; grid-template-columns: repeat(4,1fr); grid-auto-rows: 200px; gap: 16px; max-width: 1400px; margin: 0 auto;
+        }
+        .s-item { position: relative; overflow: hidden; border-radius: 14px; cursor: pointer; transition: all 0.4s; }
+        .s-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
+        .s-item:hover { z-index: 2; transform: scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+        .s-item:hover img { transform: scale(1.08); }
+        .s-item::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(7,29,59,0.92));
+            opacity: 0.8; transition: opacity 0.4s;
+        }
+        .s-item:hover::after { opacity: 0.95; }
+        .s-cap {
+            position: absolute; bottom: 14px; left: 18px; right: 18px; z-index: 2;
+            transform: translateY(8px); opacity: 0.7; transition: all 0.4s;
+        }
+        .s-item:hover .s-cap { transform: translateY(0); opacity: 1; }
+        .s-cap h4 { font-size: 0.92rem; color: var(--c4); margin-bottom: 2px; }
+        .s-cap p { font-size: 0.74rem; color: rgba(248,249,252,0.75); }
+        .s-tall { grid-row: span 2; }
+        .s-wide { grid-column: span 2; }
+
+        .spots { background: var(--c3); }
+        .spots-list { display: flex; flex-direction: column; gap: 22px; max-width: 1100px; margin: 0 auto; }
+        .spot-card {
+            display: grid; grid-template-columns: 340px 1fr; gap: 0;
+            background: white; border: 1px solid rgba(10,46,92,0.06);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s;
+            box-shadow: 0 4px 20px rgba(10,46,92,0.05);
+        }
+        .spot-card:hover { border-color: rgba(10,46,92,0.18); transform: translateX(8px); box-shadow: -12px 12px 48px rgba(10,46,92,0.1); }
+        .spot-img { position: relative; min-height: 240px; }
+        .spot-img img { width: 100%; height: 100%; object-fit: cover; }
+        .spot-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, transparent, rgba(7,29,59,0.5)); }
+        .spot-num {
+            position: absolute; top: 16px; left: 16px; z-index: 2;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--c1), var(--c4));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; font-weight: 800; color: var(--c3);
+        }
+        .spot-body { padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; }
+        .spot-body h3 { font-size: 1.25rem; color: var(--c1); margin-bottom: 6px; }
+        .spot-body .en { font-size: 0.78rem; color: rgba(10,46,92,0.4); font-style: italic; margin-bottom: 14px; }
+        .spot-body p { font-size: 0.85rem; color: var(--c8); line-height: 1.9; margin-bottom: 16px; }
+        .spot-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .spot-tag {
+            padding: 5px 14px; background: rgba(37,99,235,0.07); border: 1px solid rgba(37,99,235,0.12);
+            border-radius: 16px; font-size: 0.72rem; color: var(--c6);
+        }
+        .spot-tag.hot { background: rgba(212,168,83,0.1); border-color: rgba(212,168,83,0.25); color: var(--c4); }
+
+        .foot { padding: 50px 56px 36px; background: var(--c7); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 28px; }
+        .foot-sec h5 { color: var(--c3); margin-bottom: 14px; font-size: 0.9rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 8px; }
+        .foot-sec a { color: rgba(248,249,252,0.5); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c4); }
+        .foot-bot { max-width: 1200px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(147,197,253,0.15); text-align: center; font-size: 0.78rem; color: rgba(248,249,252,0.4); }
+
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero h1 .en { font-size: 1.1rem; }
+            .info-grid, .food-grid { grid-template-columns: repeat(2,1fr); }
+            .scenery-masonry { grid-template-columns: repeat(2,1fr); grid-auto-rows: 180px; }
+            .s-wide { grid-column: span 2; }
+            .spot-card { grid-template-columns: 1fr; }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .section { padding: 70px 28px; }
+            .tips-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .food-grid { grid-template-columns: 1fr; }
+            .scenery-masonry { grid-template-columns: 1fr; }
+            .s-wide, .s-tall { grid-column: span 1; grid-row: span 1; }
+            .hero-stats { gap: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe · 希腊</div>
+        <nav><ul class="nav">
+            <li><a href="#info">游玩信息</a></li>
+            <li><a href="#food">美食</a></li>
+            <li><a href="#scenery">风景画廊</a></li>
+            <li><a href="#spots">打卡圣地</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="greece.html" class="back">← 返回希腊</a>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-tag">UNESCO · WORLD HERITAGE</div>
+            <h1><span class="zh">迈泰奥拉</span><span class="en">METEORA · HANGING MONASTERIES</span></h1>
+            <p class="hero-desc">悬于天空的修道院，在天然石柱上矗立数百年，被誉为"天上之城"。24 座东正教修道院点缀在泰萨利平原的岩石塔柱之间，是希腊最独特的世界遗产。</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="num">24</div><div class="lbl">座修道院</div></div>
+                <div class="hero-stat"><div class="num">400m</div><div class="lbl">石柱高度</div></div>
+                <div class="hero-stat"><div class="num">11</div><div class="lbl">座开放参观</div></div>
+                <div class="hero-stat"><div class="num">1988</div><div class="lbl">列入世遗</div></div>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <section class="section info" id="info">
+        <div class="sec-head sa">
+            <h2>游玩信息</h2>
+            <p>交通住宿 · 最佳时节 · 实用攻略，让你安全登顶天空之城</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card sa">
+                <div class="info-ico">🚗</div>
+                <h3>交通与到达</h3>
+                <p>从雅典乘 KTEL 巴士约 5 小时（€35-45）抵达卡兰巴卡（Kalambaka）。从塞萨洛尼基约 2 小时。卡兰巴卡镇到各修道院有定期巴士（€2/人）。自驾走 Egnatia Odos 公路更灵活。</p>
+                <div class="meta">
+                    <div><span class="k">雅典巴士</span><span class="v">约 5 小时 €35-45</span></div>
+                    <div><span class="k">塞萨洛尼基</span><span class="v">约 2 小时 €15-20</span></div>
+                    <div><span class="k">卡兰巴卡巴士</span><span class="v">€2-4/人</span></div>
+                    <div><span class="k">自驾距离</span><span class="v">约 340 km</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">🏨</div>
+                <h3>住宿推荐</h3>
+                <p>卡兰巴卡镇是住宿基地，距修道院群约 15 公里。推荐：Hotel Meteora（景观绝佳）、Divani Meteora Hotel 度假村、Boutique Hotel 精品。修道院附近也有小型旅馆。旺季需提前预订。</p>
+                <div class="meta">
+                    <div><span class="k">Hotel Meteora</span><span class="v">€180-350/晚</span></div>
+                    <div><span class="k">Divani 度假村</span><span class="v">€250-500/晚</span></div>
+                    <div><span class="k">精品酒店</span><span class="v">€120-200/晚</span></div>
+                    <div><span class="k">青旅床位</span><span class="v">€20-40/晚</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">📅</div>
+                <h3>最佳游玩时节</h3>
+                <p>春季（4-6月）和秋季（9-10月）是最佳季节，气候温和，色彩丰富。夏季（7-8月）炎热干燥，但日照充足可多参观。冬季（11-3月）有雪景，修道院更显神秘，但部分设施可能关闭。</p>
+                <div class="meta">
+                    <div><span class="k">春季</span><span class="v">4-6月 15-22°C</span></div>
+                    <div><span class="k">夏季</span><span class="v">7-8月 25-32°C</span></div>
+                    <div><span class="k">秋季</span><span class="v">9-10月 12-20°C</span></div>
+                    <div><span class="k">冬季</span><span class="v">11-3月 0-10°C</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-card warn sa"><div class="tip-icon">⚠️</div><div><h4>重要注意事项</h4><p>部分修道院需要攀爬石阶或绳梯，务必穿舒适的运动鞋。修道院参观需着装得体（长裤/长袖）。各修道院开放时间不同（通常 9:00-17:00），周一多关闭。"绳梯修道院"（Roussanou、Agios Nikolaos）需要爬绳梯，恐高者慎入。门票 €3/修道院。</p></div></div>
+            <div class="tip-card ok sa"><div class="tip-icon">📷</div><div><h4>摄影师小贴士</h4><p>日出时分的迈泰奥拉被晨雾环绕，宛如仙境；夕阳金色光线洒在石柱上是最佳拍摄时段；Great Meteoron 修道院的全景视角极佳；Varlaam 修道院的彩色壁画值得一拍；利用长焦镜头压缩石柱与修道院的纵深；广角镜头拍摄山谷全景。</p></div></div>
+        </div>
+    </section>
+
+    <section class="section food" id="food">
+        <div class="sec-head sa">
+            <h2>迈泰奥拉美食</h2>
+            <p>山城卡兰巴卡的希腊传统美食与山区特色，8 道招牌菜</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=roasted%20lamb%20with%20potatoes%20Greek%20mountain%20food%20traditional%20oven&image_size=square" alt="Lamb">
+                </div>
+                <div class="food-body">
+                    <h3>Kleftiko 烤羊</h3>
+                    <div class="en">Meteora Roasted Lamb</div>
+                    <p>山区特色慢火烤羊，肉质鲜嫩骨酥，配土豆、胡萝卜和牛至叶。卡兰巴卡镇的 Taverna Meteora 是品尝这道菜的最佳地点。山村风味与城市不同。</p>
+                    <div class="food-price"><span class="p">€16-22</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=pitaroudia%20Greek%20mountain%20pasta%20traditional%20dumpling%20tomato%20sauce&image_size=square" alt="Pitaroudia">
+                </div>
+                <div class="food-body">
+                    <h3>Pitaroudia 面饺</h3>
+                    <div class="en">Thessaly Traditional Pasta</div>
+                    <p>色萨利地区传统手工作面饺，以鸡蛋、牛奶和面粉制成，配番茄肉酱或贝夏梅尔酱烤制。是卡兰巴卡地区的独特美食，仅在山区才能品尝到正宗版本。</p>
+                    <div class="food-price"><span class="p">€10-14</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Greek%20mountain%20cheese%20saganaki%20flambé%20ouzo%20traditional%20appetizer&image_size=square" alt="Saganaki">
+                </div>
+                <div class="food-body">
+                    <h3>Saganaki 火焰奶酪</h3>
+                    <div class="en">Flambeed Cheese Saganaki</div>
+                    <p>希腊经典开胃菜，以羊奶酪（Kefalograviera）裹面煎制，上桌时淋上 Ouzo 酒点燃，火焰壮观。卡兰巴卡的小酒馆表演这道菜是不容错过的体验。</p>
+                    <div class="food-price"><span class="p">€8-12</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Greek%20almyra%20pork%20tenderloin%20mustard%20honey%20sauce%20mountain&image_size=square" alt="Almyra Pork">
+                </div>
+                <div class="food-body">
+                    <h3>Almyra 蜂蜜猪里脊</h3>
+                    <div class="en">Mountain Honey Pork</div>
+                    <p>山区特色猪里脊料理，以蜂蜜、芥末和香草腌制后煎烤。肉质鲜嫩，甜咸交织。卡兰巴卡的面包房 To Koutouki 提供这道山区独特美食。</p>
+                    <div class="food-price"><span class="p">€14-20</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Greek%20homemade%20bread%20olive%20oil%20mountain%20bakery%20traditional&image_size=square" alt="Bread">
+                </div>
+                <div class="food-body">
+                    <h3>山区手工面包</h3>
+                    <div class="en">Mountain Artisan Bread</div>
+                    <p>卡兰巴卡的乡村面包房以传统方式制作的酸种面包， crust 酥脆，内部柔软。配橄榄油、番茄和羊奶酪是希腊人最朴素也最美味的一餐。</p>
+                    <div class="food-price"><span class="p">€3-6</span><span class="r">⭐ 4.5 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Greek%20tsalafouti%20yogurt%20dessert%20honey%20nuts%20traditional%20sweet&image_size=square" alt="Tsalafouti">
+                </div>
+                <div class="food-body">
+                    <h3>Tsalafouti 酸奶甜品</h3>
+                    <div class="en">Mountain Yogurt Dessert</div>
+                    <p>色萨利地区传统酸奶甜品，以浓稠山羊酸奶配蜂蜜、核桃和肉桂。口感丝滑，甜而不腻，是迈泰奥拉山区的标志性甜点。</p>
+                    <div class="food-price"><span class="p">€5-8</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Greek%20mountain%20tea%20herbal%20olive%20oil%20oregano%20thyme%20wild&image_size=square" alt="Tea">
+                </div>
+                <div class="food-body">
+                    <h3>山区草药茶</h3>
+                    <div class="en">Mountain Herbal Tea</div>
+                    <p>迈泰奥拉山区盛产野生草药，蜂蜜与牛至叶茶是当地特产。修道院周边的小集市出售各种草药茶，冬季饮用可驱寒暖身。配蜂蜜是传统饮法。</p>
+                    <div class="food-price"><span class="p">€3-5</span><span class="r">⭐ 4.5 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Greek%20tsipouro%20grape%20distilled%20liquor%20traditional%20mountain%20drink&image_size=square" alt="Tsipouro">
+                </div>
+                <div class="food-body">
+                    <h3>Tsipouro 希腊烈酒</h3>
+                    <div class="en">Traditional Mountain Spirit</div>
+                    <p>希腊传统葡萄蒸馏酒，酒精浓度约 40%，类似土耳其 Raki。卡兰巴卡的小酒馆以 Tsipouro 配 meze（开胃小菜）为当地传统。要适量饮用。</p>
+                    <div class="food-price"><span class="p">€4-8/杯</span><span class="r">⭐ 4.5 / 5</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section scenery" id="scenery">
+        <div class="sec-head sa">
+            <h2>风景画廊</h2>
+            <p>用镜头捕捉迈泰奥拉的每个精彩瞬间</p>
+        </div>
+        <div class="scenery-masonry">
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Great%20Meteoron%20monastery%20Meteora%20Greece%20aerial%20sunset%20cliff&image_size=portrait_4_3" alt="Great Meteoron">
+                <div class="s-cap"><h4>🏛️ 大迈泰奥拉修道院</h4><p>迈泰奥拉最大最古老的修道院</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Varlaam%20monastery%20Meteora%20Greece%20cliff%20sunset%20golden&image_size=square_hd" alt="Varlaam Monastery">
+                <div class="s-cap"><h4>🏛️ Varlaam 修道院</h4><p>彩色壁画与木雕屏风</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Meteora%20monasteries%20Greece%20panoramic%20view%20valley%20mountains%20fog&image_size=landscape_16_9" alt="Meteora Panorama">
+                <div class="s-cap"><h4>🌄 迈泰奥拉全景</h4><p>晨雾中的天上之城</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Roussanou%20monastery%20Meteora%20Greece%20rope%20ladder%20cliff%20side&image_size=square_hd" alt="Roussanou">
+                <div class="s-cap"><h4>🪜 Roussanou 修道院</h4><p>需要绳梯攀爬的神秘</p></div>
+            </div>
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Agios%20Nikolaos%20monastery%20Meteora%20Greece%20rock%20pillar%20sunset&image_size=portrait_4_3" alt="Agios Nikolaos">
+                <div class="s-cap"><h4>🏛️ Agios Nikolaos</h4><p>最小最险峻的修道院</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Meteora%20sunset%20monasteries%20cliff%20pillars%20golden%20hour%20landscape&image_size=landscape_16_9" alt="Sunset Meteora">
+                <div class="s-cap"><h4>🌅 日落迈泰奥拉</h4><p>金色石柱上的修道院</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kalambaka%20town%20Greece%20Meteora%20base%20village%20traditional%20houses&image_size=square_hd" alt="Kalambaka">
+                <div class="s-cap"><h4>🏘️ 卡兰巴卡镇</h4><p>迈泰奥拉的门户小镇</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Agios%20Stephanos%20monastery%20Meteora%20Greece%20female%20monastery%20cross&image_size=square_hd" alt="Agios Stephanos">
+                <div class="s-cap"><h4>🏛️ Agios Stephanos</h4><p>唯一的女修道院</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section spots" id="spots">
+        <div class="sec-head sa">
+            <h2>迈泰奥拉打卡圣地</h2>
+            <p>迈泰奥拉必访 5 处顶级修道院，一次玩个够</p>
+        </div>
+        <div class="spots-list">
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">1</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Great%20Meteoron%20monastery%20Meteora%20Greece%20full%20view%20aerial%20cliff%20side&image_size=landscape_4_3" alt="Great Meteoron">
+                </div>
+                <div class="spot-body">
+                    <h3>大迈泰奥拉修道院</h3>
+                    <div class="en">Great Meteoron · 迈泰奥拉的王冠</div>
+                    <p>迈泰奥拉最大、最古老的修道院，始建于 1356 年。建在 415 米高的石柱顶上，是整个迈泰奥拉的标志性建筑。修道院拥有精美的彩色壁画、古老的藏书和壮丽的全景视角。参观需攀爬 146 级石阶。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 必访之首</span><span class="spot-tag">415m 石柱</span><span class="spot-tag">1356 年建</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">2</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Varlaam%20monastery%20Meteora%20Greece%20internal%20view%20wooden%20screen%20iconostasis&image_size=landscape_4_3" alt="Varlaam">
+                </div>
+                <div class="spot-body">
+                    <h3>Varlaam 修道院</h3>
+                    <div class="en">Monastery of Varlaam · 艺术瑰宝</div>
+                    <p>迈泰奥拉第二大修道院，建于 1517 年。以精美的彩色壁画和木雕屏风（Iconostasis）闻名。修道院的教堂内部装饰金碧辉煌，是研究拜占庭艺术的重要地点。可通过石阶步行到达。</p>
+                    <div class="spot-tags"><span class="spot-tag">🎨 彩色壁画</span><span class="spot-tag">木雕屏风</span><span class="spot-tag">1517 年建</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">3</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Roussanou%20monastery%20Meteora%20Greece%20rope%20ladder%20dangerous%20cliff&image_size=landscape_4_3" alt="Roussanou">
+                </div>
+                <div class="spot-body">
+                    <h3>Roussanou 修道院</h3>
+                    <div class="en">Monastery of Roussanou · 绳梯挑战</div>
+                    <p>迈泰奥拉最具挑战性的修道院之一，位于 380 米高的石柱上。以前只能通过绳梯到达，现在有石阶通道。修道院内部壁画精美，但最大特色是攀登过程带来的刺激感和全景视野。恐高者慎入。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 绳梯修道院</span><span class="spot-tag">380m 高</span><span class="spot-tag">刺激挑战</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">4</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Agios%20Nikolaos%20monastery%20Meteora%20Greece%20cliff%20pillar%20stairs&image_size=landscape_4_3" alt="Agios Nikolaos">
+                </div>
+                <div class="spot-body">
+                    <h3>Agios Nikolaos 修道院</h3>
+                    <div class="en">Monastery of Agios Nikolaos · 最小最险</div>
+                    <p>迈泰奥拉最小的修道院之一，建在独立的石柱顶端。通过一条狭窄的石阶路径连接主路。虽然规模不大，但以精美的 16 世纪壁画和独特的地理位置著称。人少清净，适合慢慢感受。</p>
+                    <div class="spot-tags"><span class="spot-tag">🏛️ 小型修道院</span><span class="spot-tag">16 世纪壁画</span><span class="spot-tag">清净参观</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">5</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Agios%20Stephanos%20monastery%20Meteora%20Greece%20female%20nunnery%20garden&image_size=landscape_4_3" alt="Agios Stephanos">
+                </div>
+                <div class="spot-body">
+                    <h3>Agios Stephanos 女修道院</h3>
+                    <div class="en">Agios Stephanos Nunnery · 唯一的女修道院</div>
+                    <p>迈泰奥拉唯一的女修道院，位于较低的石柱上，相对容易到达。修道院以宁静的氛围和精美的花园著称。修女们制作的手工编织品和草药产品是独特的纪念品。适合寻求安静与灵性的游客。</p>
+                    <div class="spot-tags"><span class="spot-tag">🌸 女修道院</span><span class="spot-tag">手工编织</span><span class="spot-tag">容易到达</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>我们的服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="vacation.html">度假套餐</a></li><li><a href="insurance.html">旅行保险</a></li><li><a href="visa.html">签证服务</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助中心</h5><ul><li><a href="faq.html">常见问题</a></li><li><a href="#">联系我们</a></li><li><a href="privacy.html">隐私政策</a></li><li><a href="terms.html">服务条款</a></li><li><a href="#">退款政策</a></li></ul></div>
+            <div class="foot-sec"><h5>关于我们</h5><ul><li><a href="about.html">公司介绍</a></li><li><a href="#">加入我们</a></li><li><a href="partners.html">合作伙伴</a></li><li><a href="#">新闻动态</a></li><li><a href="#">博客</a></li></ul></div>
+            <div class="foot-sec"><h5>联系我们</h5><ul><li><a href="#">客服热线</a></li><li><a href="#">邮件咨询</a></li><li><a href="#">在线聊天</a></li><li><a href="#">社交媒体</a></li><li><a href="#">办公室地址</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe. 保留所有权利。 | 希腊 · 迈泰奥拉</div>
+    </footer>
+
+    <script>
+        const hdr = document.getElementById('hdr');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) hdr.classList.add('scrolled');
+            else hdr.classList.remove('scrolled');
+        });
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+                if (en.isIntersecting) en.target.classList.add('on');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+    </script>
+</body>
+</html>

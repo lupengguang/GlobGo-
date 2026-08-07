@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>塔斯马尼亚州 TAS · 澳大利亚 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #2B5F4E; /* 深松林绿 */
+            --c2: #6B9E8A; /* 薄荷青绿 */
+            --c3: #D4E4DC; /* 冰川白 */
+            --c4: #1C2B28; /* 深墨绿 */
+            --c5: #0F1A18; /* 暗夜色 */
+            --c6: #8B4513; /* 温暖棕 */
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Georgia', 'Noto Serif SC', serif;
+            background: var(--c5);
+            color: var(--c3);
+            overflow-x: hidden;
+        }
+
+        /* 导航栏 */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+            padding: 18px 48px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(15, 26, 24, 0.45); backdrop-filter: blur(14px);
+            transition: all 0.4s ease;
+        }
+        .header.scrolled { background: rgba(15, 26, 24, 0.92); padding: 12px 48px; }
+        .logo {
+            font-size: 1.35rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--c2), var(--c1));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 22px; }
+        .nav a {
+            color: rgba(212,228,220,0.85); text-decoration: none; font-size: 0.88rem;
+            padding: 8px 18px; background: rgba(212,228,220,0.06);
+            border: 1px solid rgba(43,95,78,0.3); border-radius: 22px;
+            backdrop-filter: blur(10px); transition: all 0.3s;
+        }
+        .nav a:hover { background: rgba(43,95,78,0.15); color: var(--c2); border-color: rgba(43,95,78,0.5); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, var(--c1), var(--c2)); color: var(--c3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(43,95,78,0.4); }
+        .btn-secondary { background: transparent; color: var(--c3); border: 2px solid var(--c2); }
+        .btn-secondary:hover { background: var(--c2); color: var(--c5); }
+        .back {
+            position: fixed; top: 84px; left: 30px; z-index: 998;
+            padding: 10px 22px; background: rgba(15,26,24,0.65); backdrop-filter: blur(14px);
+            border: 1px solid rgba(43,95,78,0.25); border-radius: 28px;
+            color: var(--c3); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+            transition: all 0.3s;
+        }
+        .back:hover { background: rgba(43,95,78,0.2); border-color: var(--c2); transform: translateX(-5px); }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(rgba(15,26,24,0.35), rgba(15,26,24,0.8)),
+                        url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Cradle%20Mountain%20Tasmania%20aerial%20view%20cradle%20lake%20mountains%20misty%20forest%20UNESCO%20world%20heritage&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+        }
+        .hero-inner { position: relative; z-index: 2; max-width: 900px; padding: 0 40px; text-align: center; animation: fadeUp 1.2s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 26px; margin-bottom: 22px;
+            background: rgba(107,158,138,0.12); border: 1px solid rgba(107,158,138,0.35);
+            border-radius: 28px; color: var(--c2); font-size: 0.82rem; letter-spacing: 4px;
+        }
+        .hero h1 { font-size: 3.6rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+        .hero h1 .zh { background: linear-gradient(135deg, var(--c3), var(--c2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero h1 .en { font-size: 1.8rem; font-style: italic; color: rgba(212,228,220,0.6); display: block; margin-top: 8px; font-weight: 400; letter-spacing: 6px; }
+        .hero-desc { font-size: 1rem; color: rgba(212,228,220,0.7); line-height: 2; margin: 18px auto 0; max-width: 650px; }
+        .hero-stats { display: flex; gap: 36px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+        .hero-stat {
+            padding: 14px 28px; background: rgba(15,26,24,0.55); backdrop-filter: blur(10px);
+            border: 1px solid rgba(107,158,138,0.22); border-radius: 14px;
+        }
+        .hero-stat .num { font-size: 1.6rem; font-weight: 800; color: var(--c2); }
+        .hero-stat .lbl { font-size: 0.78rem; color: rgba(212,228,220,0.5); margin-top: 2px; }
+
+        /* 滚动提示 */
+        .scroll { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: var(--c2); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        /* 板块通用 */
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 {
+            font-size: 2.4rem; font-weight: 800; margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .sec-head p { font-size: 0.9rem; color: rgba(212,228,220,0.55); }
+
+        /* === 1. 游玩信息 === */
+        .info { background: linear-gradient(180deg, var(--c4) 0%, var(--c5) 100%); }
+        .info-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1300px; margin: 0 auto; }
+        .info-card {
+            background: rgba(212,228,220,0.03); border: 1px solid rgba(107,158,138,0.12);
+            border-radius: 18px; padding: 30px 26px; transition: all 0.4s; position: relative; overflow: hidden;
+        }
+        .info-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--c1), var(--c2), transparent); opacity: 0; transition: opacity 0.4s;
+        }
+        .info-card:hover { transform: translateY(-6px); border-color: rgba(107,158,138,0.32); box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
+        .info-card:hover::before { opacity: 1; }
+        .info-ico {
+            width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(43,95,78,0.25), rgba(107,158,138,0.15));
+            border: 1px solid rgba(107,158,138,0.22); border-radius: 16px; font-size: 1.7rem; margin-bottom: 18px;
+        }
+        .info-card h3 { font-size: 1.08rem; color: var(--c2); margin-bottom: 10px; }
+        .info-card p { font-size: 0.84rem; color: rgba(212,228,220,0.65); line-height: 1.9; }
+        .info-card .meta { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(107,158,138,0.08); }
+        .info-card .meta div { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 6px; }
+        .info-card .meta .k { color: rgba(212,228,220,0.45); }
+        .info-card .meta .v { color: rgba(212,228,220,0.8); font-weight: 600; }
+
+        /* 小提示卡片 */
+        .tips-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; max-width: 1300px; margin: 36px auto 0; }
+        .tip-card {
+            padding: 20px 24px; border-radius: 14px; border-left: 4px solid; display: flex; gap: 16px; align-items: flex-start;
+        }
+        .tip-card.warn { background: rgba(139,69,19,0.08); border-color: var(--c6); }
+        .tip-card.ok { background: rgba(43,95,78,0.08); border-color: var(--c2); }
+        .tip-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+        .tip-card h4 { font-size: 0.9rem; color: var(--c2); margin-bottom: 6px; }
+        .tip-card p { font-size: 0.8rem; color: rgba(212,228,220,0.62); line-height: 1.8; }
+
+        /* === 2. 美食信息 === */
+        .food { background: var(--c5); }
+        .food-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1300px; margin: 0 auto; }
+        .food-card {
+            background: rgba(212,228,220,0.03); border: 1px solid rgba(107,158,138,0.1);
+            border-radius: 18px; overflow: hidden; transition: all 0.4s; cursor: pointer;
+        }
+        .food-card:hover { transform: translateY(-8px); border-color: rgba(107,158,138,0.35); box-shadow: 0 20px 56px rgba(0,0,0,0.35); }
+        .food-img { height: 200px; position: relative; overflow: hidden; }
+        .food-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .food-card:hover .food-img img { transform: scale(1.12); }
+        .food-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(15,26,24,0.9)); }
+        .food-body { padding: 20px 22px 24px; }
+        .food-body h3 { font-size: 1.02rem; color: var(--c2); margin-bottom: 6px; }
+        .food-body .en { font-size: 0.74rem; color: rgba(212,228,220,0.4); font-style: italic; margin-bottom: 10px; }
+        .food-body p { font-size: 0.8rem; color: rgba(212,228,220,0.62); line-height: 1.8; margin-bottom: 12px; }
+        .food-price { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid rgba(107,158,138,0.08); }
+        .food-price .p { color: var(--c2); font-weight: 800; font-size: 1.05rem; }
+        .food-price .r { color: var(--c1); font-size: 0.78rem; }
+
+        /* === 3. 风景画廊 === */
+        .scenery { background: linear-gradient(180deg, var(--c5) 0%, var(--c4) 100%); }
+        .scenery-masonry {
+            display: grid; grid-template-columns: repeat(4,1fr); grid-auto-rows: 200px; gap: 16px; max-width: 1400px; margin: 0 auto;
+        }
+        .s-item { position: relative; overflow: hidden; border-radius: 14px; cursor: pointer; transition: all 0.4s; }
+        .s-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
+        .s-item:hover { z-index: 2; transform: scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+        .s-item:hover img { transform: scale(1.08); }
+        .s-item::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(15,26,24,0.92));
+            opacity: 0.8; transition: opacity 0.4s;
+        }
+        .s-item:hover::after { opacity: 0.95; }
+        .s-cap {
+            position: absolute; bottom: 14px; left: 18px; right: 18px; z-index: 2;
+            transform: translateY(8px); opacity: 0.7; transition: all 0.4s;
+        }
+        .s-item:hover .s-cap { transform: translateY(0); opacity: 1; }
+        .s-cap h4 { font-size: 0.92rem; color: var(--c2); margin-bottom: 2px; }
+        .s-cap p { font-size: 0.74rem; color: rgba(212,228,220,0.65); }
+        .s-tall { grid-row: span 2; }
+        .s-wide { grid-column: span 2; }
+
+        /* === 4. 打卡圣地 === */
+        .spots { background: var(--c5); }
+        .spots-list { display: flex; flex-direction: column; gap: 22px; max-width: 1100px; margin: 0 auto; }
+        .spot-card {
+            display: grid; grid-template-columns: 340px 1fr; gap: 0;
+            background: rgba(212,228,220,0.03); border: 1px solid rgba(107,158,138,0.1);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s;
+        }
+        .spot-card:hover { border-color: rgba(107,158,138,0.35); transform: translateX(8px); box-shadow: -12px 12px 48px rgba(0,0,0,0.3); }
+        .spot-img { position: relative; min-height: 240px; }
+        .spot-img img { width: 100%; height: 100%; object-fit: cover; }
+        .spot-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, transparent, rgba(15,26,24,0.6)); }
+        .spot-num {
+            position: absolute; top: 16px; left: 16px; z-index: 2;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; font-weight: 800; color: var(--c3);
+        }
+        .spot-body { padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; }
+        .spot-body h3 { font-size: 1.25rem; color: var(--c2); margin-bottom: 6px; }
+        .spot-body .en { font-size: 0.78rem; color: rgba(212,228,220,0.4); font-style: italic; margin-bottom: 14px; }
+        .spot-body p { font-size: 0.85rem; color: rgba(212,228,220,0.63); line-height: 1.9; margin-bottom: 16px; }
+        .spot-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .spot-tag {
+            padding: 5px 14px; background: rgba(107,158,138,0.07); border: 1px solid rgba(107,158,138,0.15);
+            border-radius: 16px; font-size: 0.72rem; color: rgba(107,158,138,0.85);
+        }
+        .spot-tag.hot { background: rgba(139,69,19,0.1); border-color: rgba(139,69,19,0.3); color: #E8A87C; }
+
+        /* Footer */
+        .foot { padding: 50px 56px 36px; border-top: 1px solid rgba(107,158,138,0.08); background: var(--c4); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 28px; }
+        .foot-sec h5 { color: var(--c2); margin-bottom: 14px; font-size: 0.9rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 8px; }
+        .foot-sec a { color: rgba(212,228,220,0.5); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c2); }
+        .foot-bot { max-width: 1200px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(212,228,220,0.06); text-align: center; font-size: 0.78rem; color: rgba(212,228,220,0.3); }
+
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero h1 .en { font-size: 1.1rem; }
+            .info-grid, .food-grid { grid-template-columns: repeat(2,1fr); }
+            .scenery-masonry { grid-template-columns: repeat(2,1fr); grid-auto-rows: 180px; }
+            .s-wide { grid-column: span 2; }
+            .spot-card { grid-template-columns: 1fr; }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .section { padding: 70px 28px; }
+            .tips-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .food-grid { grid-template-columns: 1fr; }
+            .scenery-masonry { grid-template-columns: 1fr; }
+            .s-wide, .s-tall { grid-column: span 1; grid-row: span 1; }
+            .hero-stats { gap: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe · 澳大利亚</div>
+        <nav><ul class="nav">
+            <li><a href="#info">游玩信息</a></li>
+            <li><a href="#food">美食</a></li>
+            <li><a href="#scenery">风景画廊</a></li>
+            <li><a href="#spots">打卡圣地</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="australia.html" class="back">← 返回澳大利亚</a>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-tag">TAS · AUSTRALIA</div>
+            <h1><span class="zh">塔斯马尼亚州</span><span class="en">TASMANIA</span></h1>
+            <p class="hero-desc">世界的尽头，南极的门户。Cradle Mountain 摇篮山的壮丽、Port Arthur 亚瑟港的历史、Freycinet 酒杯湾的梦幻，以及全岛仅存的袋狼与古老雨林，让塔斯马尼亚成为地球上最纯净的角落。</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="num">68,401</div><div class="lbl">面积(km²)</div></div>
+                <div class="hero-stat"><div class="num">霍巴特</div><div class="lbl">州府城市</div></div>
+                <div class="hero-stat"><div class="num">UNESCO</div><div class="lbl">世界自然遗产</div></div>
+                <div class="hero-stat"><div class="num">南极门户</div><div class="lbl">最南州</div></div>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <!-- 1. 游玩信息 -->
+    <section class="section info" id="info">
+        <div class="sec-head sa">
+            <h2>游玩信息</h2>
+            <p>交通住宿 · 最佳时节 · 实用攻略，让你不虚此行</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card sa">
+                <div class="info-ico">✈️</div>
+                <h3>交通与到达</h3>
+                <p>霍巴特国际机场（HBA）是塔斯马尼亚主要门户。州内主要城市有霍巴特、朗塞斯顿。推荐租车环岛自驾（约 7 天）。窄路多弯道，需注意野生动物出没。布鲁尼岛和 Maria 岛需乘渡轮。</p>
+                <div class="meta">
+                    <div><span class="k">主要机场</span><span class="v">HBA 霍巴特</span></div>
+                    <div><span class="k">HBA到市区</span><span class="v">约 20 km</span></div>
+                    <div><span class="k">租车费用</span><span class="v">AUD 80-150/天</span></div>
+                    <div><span class="k">环岛自驾</span><span class="v">约 7 天</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">🏨</div>
+                <h3>住宿推荐</h3>
+                <p>塔斯马尼亚住宿以精品客栈和生态度假村为主。推荐：霍巴特 Salamanca 区精品酒店、摇篮山旁的 Cradle Mountain Lodge、Freycinet 国家公园内的度假村、Bruny Island 生态住宿。</p>
+                <div class="meta">
+                    <div><span class="k">霍巴特精品</span><span class="v">AUD 180-400/晚</span></div>
+                    <div><span class="k">摇篮山Lodge</span><span class="v">AUD 250-480/晚</span></div>
+                    <div><span class="k">Freycinet度假村</span><span class="v">AUD 220-420/晚</span></div>
+                    <div><span class="k">Camping</span><span class="v">AUD 30-60/晚</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">📅</div>
+                <h3>最佳游玩时节</h3>
+                <p>夏季（12-2月）是塔斯马尼亚最温暖的季节，适合海滩和徒步。秋季（3-5月）色彩斑斓，适合摄影。冬季（6-8月）可体验摇篮山雪景和南半球最干净的星空。全年温差较大。</p>
+                <div class="meta">
+                    <div><span class="k">夏季</span><span class="v">12月-2月 海滩</span></div>
+                    <div><span class="k">秋季</span><span class="v">3月-5月 彩叶</span></div>
+                    <div><span class="k">冬季</span><span class="v">6月-8月 星空</span></div>
+                    <div><span class="k">春季</span><span class="v">9月-11月 花季</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-card warn sa"><div class="tip-icon">⚠️</div><div><h4>重要注意事项</h4><p>塔斯马尼亚是世界上最干净的地区之一，严格检疫规定：禁止携带任何新鲜食品、动植物产品入境。岛内野生动物多，自驾需特别注意袋狼、袋熊出没。冬季山区可能积雪，需备雪链。</p></div></div>
+            <div class="tip-card ok sa"><div class="tip-icon">💡</div><div><h4>摄影师小贴士</h4><p>摇篮山 Dove Lake 日出最佳；Freycinet 酒杯湾需徒步 1 小时；Bruny Island 的 The Neck 是经典机位；Port Arthur 历史建筑适合黄昏拍摄；Tasman 半岛的悬崖海岸光线在清晨最美。</p></div></div>
+        </div>
+    </section>
+
+    <!-- 2. 美食信息 -->
+    <section class="section food" id="food">
+        <div class="sec-head sa">
+            <h2>塔斯马尼亚美食</h2>
+            <p>从深海龙虾到手工奶酪，8 道招牌菜一网打尽</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Tasmanian%20rock%20lobster%20grilled%20seafood%20gourmet%20Tasmania%20Australia&image_size=square" alt="Rock Lobster">
+                </div>
+                <div class="food-body">
+                    <h3>塔斯马尼亚岩龙虾</h3>
+                    <div class="en">Tasmanian Rock Lobster</div>
+                    <p>塔斯马尼亚冷水海域产出的岩龙虾，肉质紧实鲜甜，是全岛最著名的美食。推荐在霍巴特的 Mures 餐厅或 Salamanca 市场品尝。通常以清蒸或蒜蓉黄油烤最为经典。</p>
+                    <div class="food-price"><span class="p">AUD 45-80/只</span><span class="r">⭐ 5.0 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Tasmanian%20cheese%20platter%20artisan%20dairy%20gourmet%20Australian%20cheese%20board&image_size=square" alt="Tasmanian Cheese">
+                </div>
+                <div class="food-body">
+                    <h3>塔斯马尼亚手工奶酪</h3>
+                    <div class="en">Tasmanian Artisan Cheese</div>
+                    <p>塔斯马尼亚的乳业以高品质闻名，尤其是 Bass Strait 沿岸的精品奶酪。推荐 Pyengana 奶酪厂的传统 Cheddar 和 Black Cow 的软质奶酪。Salamanca 市场可一站式品尝。</p>
+                    <div class="food-price"><span class="p">AUD 15-30/份</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Tasmanian%20salmon%20grilled%20Atlantic%20salmon%20seafood%20gourmet%20plate&image_size=square" alt="Salmon">
+                </div>
+                <div class="food-body">
+                    <h3>塔斯马尼亚三文鱼</h3>
+                    <div class="en">Tasmanian Atlantic Salmon</div>
+                    <p>麦夸里港的冷水三文鱼养殖场产出世界顶级品质。肉质细腻、脂肪含量适中，适合刺身、烤制或烟熏。推荐在 Hobart 的 Salmon & Seafood Co 直接从渔场购买新鲜空运产品。</p>
+                    <div class="food-price"><span class="p">AUD 28-45</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Tasmanian%20oysters%20fresh%20Pacific%20oyster%20raw%20seafood%20gourmet&image_size=square" alt="Oysters">
+                </div>
+                <div class="food-body">
+                    <h3>塔斯马尼亚生蚝</h3>
+                    <div class="en">Tasmanian Oysters</div>
+                    <p>塔斯马尼亚纯净海域产出的生蚝是全球顶级品质。Bruny Island 的生蚝养殖场提供现开现尝体验。推荐 Bruny Island Oyster Co 和 Bicheno 生蚝吧。每年 5-9 月是最佳品尝季。</p>
+                    <div class="food-price"><span class="p">AUD 2.5-4/只</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Tasmanian%20cider%20craft%20apple%20cider%20hard%20cider%20bottles%20gourmet&image_size=square" alt="Cider">
+                </div>
+                <div class="food-body">
+                    <h3>塔斯马尼亚苹果酒</h3>
+                    <div class="en">Tasmanian Cider</div>
+                    <p>塔斯马尼亚拥有悠久的苹果种植历史，现在已发展出澳洲最顶级的精酿苹果酒产业。推荐 Willie Smith's、Pipsqueak 等品牌。在 Hobart 酒吧可品鉴多款本地精酿。</p>
+                    <div class="food-price"><span class="p">AUD 12-18/瓶</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Wallaby%20steak%20grilled%20herb%20gourmet%20australian%20meat%20dish&image_size=square" alt="Wallaby">
+                </div>
+                <div class="food-body">
+                    <h3>小袋鼠肉排</h3>
+                    <div class="en">Wallaby Steak</div>
+                    <p>塔斯马尼亚独特的小袋鼠是本地特色食材，肉质比袋鼠更鲜嫩。推荐在 Hobart 的 T42 或 Peacock & Jones 餐厅尝试。通常以黑椒或迷迭香烤制。低脂高蛋白，口感细腻。</p>
+                    <div class="food-price"><span class="p">AUD 35-55</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Salamanca%20Market%20Hobart%20food%20stall%20gourmet%20produce%20Tasmania&image_size=square" alt="Salamanca Market">
+                </div>
+                <div class="food-body">
+                    <h3>Salamanca 集市</h3>
+                    <div class="en">Salamanca Market</div>
+                    <p>霍巴特最著名的周末集市，汇集全塔斯马尼亚的优质农产品和食品。从新鲜生蚝、手工奶酪到精酿苹果酒和蜂蜜，是一站式了解塔斯马尼亚美食文化的最佳场所。每周六开放。</p>
+                    <div class="food-price"><span class="p">免费入场</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Tasmanian%20honey%20tasmanian%20leatherwood%20honey%20golden%20raw%20gourmet&image_size=square" alt="Leatherwood Honey">
+                </div>
+                <div class="food-body">
+                    <h3>Leatherwood 蜂蜜</h3>
+                    <div class="en">Leatherwood Honey</div>
+                    <p>塔斯马尼亚独有的 Leatherwood 蜂蜜是世界上最稀有的蜂蜜之一，由生长在塔斯马尼亚雨林深处的 Leatherwood 树花酿制。口感浓郁、风味独特，被视为国宝级特产。</p>
+                    <div class="food-price"><span class="p">AUD 25-45/瓶</span><span class="r">⭐ 4.9 / 5</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 风景画廊 -->
+    <section class="section scenery" id="scenery">
+        <div class="sec-head sa">
+            <h2>风景画廊</h2>
+            <p>用镜头捕捉塔斯马尼亚的每个精彩瞬间</p>
+        </div>
+        <div class="scenery-masonry">
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Cradle%20Mountain%20Tasmania%20Dove%20Lake%20reflection%20sunrise%20misty%20forest%20aerial&image_size=portrait_4_3" alt="Cradle Mountain">
+                <div class="s-cap"><h4>🏔️ 摇篮山</h4><p>塔斯马尼亚最著名的山峰</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Freycinet%20Peninsula%20Wineglass%20Bay%20beach%20aerial%20view%20sunset&image_size=square_hd" alt="Wineglass Bay">
+                <div class="s-cap"><h4>🍷 酒杯湾</h4><p>全球十大最美海滩</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Port%20Arthur%20Tasmania%20ruins%20historic%20convict%20site%20UNESCO%20heritage&image_size=landscape_16_9" alt="Port Arthur">
+                <div class="s-cap"><h4>🏛️ 亚瑟港</h4><p>澳洲最著名的历史遗址</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Hobart%20city%20Salamanca%20buildings%20harbour%20sunset%20Tasmania&image_size=square_hd" alt="Hobart">
+                <div class="s-cap"><h4>🏙️ 霍巴特</h4><p>南极门户之城</p></div>
+            </div>
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Bruny%20Island%20beach%20coastline%20aerial%20Tasmania%20wilderness&image_size=portrait_4_3" alt="Bruny Island">
+                <div class="s-cap"><h4>🏝️ 布鲁尼岛</h4><p>野生生物与海滩天堂</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Tasman%20Peninsula%20cliffs%20coastal%20gorge%20blowhole%20Tasmania%20aerial&image_size=landscape_16_9" alt="Tasman Peninsula">
+                <div class="s-cap"><h4>🌋 塔斯曼半岛</h4><p>海蚀崖与洞穴奇观</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Russell%20Falls%20waterfall%20rainforest%20Tasmania%20UNESCO%20wilderness&image_size=square_hd" alt="Russell Falls">
+                <div class="s-cap"><h4>💧 Russell 瀑布</h4><p>塔斯马尼亚最高瀑布</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Lake%20St%20Clair%20Tasmania%20calm%20water%20reflection%20mountains%20UNESCO&image_size=square_hd" alt="Lake St Clair">
+                <div class="s-cap"><h4>🌊 St Clair 湖</h4><p>塔斯马尼亚最深的湖</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 打卡圣地 -->
+    <section class="section spots" id="spots">
+        <div class="sec-head sa">
+            <h2>塔斯马尼亚州打卡圣地</h2>
+            <p>TAS 必访 5 处顶级景点，一次玩个够</p>
+        </div>
+        <div class="spots-list">
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">1</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Cradle%20Mountain%20Tasmania%20Dove%20Lake%20reflection%20sunrise%20UNESCO%20world%20heritage&image_size=landscape_4_3" alt="Cradle Mountain">
+                </div>
+                <div class="spot-body">
+                    <h3>摇篮山</h3>
+                    <div class="en">Cradle Mountain · 塔斯马尼亚最著名地标</div>
+                    <p>塔斯马尼亚的灵魂地标，以摇篮形状的山峰和 Dove Lake 的倒影闻名。UNESCO 世界自然遗产。可步行至 Lake Dove（约 1 小时环线），或挑战 6 天的 Overland Track 徒步。冬季山顶积雪，夏季野花盛开。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 UNESCO 遗产</span><span class="spot-tag">Overland Track</span><span class="spot-tag">Dove Lake</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">2</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Port%20Arthur%20Tasmania%20historic%20ruins%20convict%20penal%20colony%20UNESCO&image_size=landscape_4_3" alt="Port Arthur">
+                </div>
+                <div class="spot-body">
+                    <h3>亚瑟港历史遗址</h3>
+                    <div class="en">Port Arthur Historic Site · UNESCO 世界遗产</div>
+                    <p>澳洲最著名的流放罪犯遗址，始建于 1830 年代，是英国殖民体系中最严酷的监狱之一。现在保留完好的废墟和博物馆让游客了解那段黑暗历史。附设幽灵观光之旅，是塔斯马尼亚最受欢迎的历史景点。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 UNESCO 遗产</span><span class="spot-tag">澳洲最古老监狱</span><span class="spot-tag">幽灵之旅</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">3</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Freycinet%20Peninsula%20Wineglass%20Bay%20beach%20paradise%20aerial%20view%20Tasmania&image_size=landscape_4_3" alt="Freycinet">
+                </div>
+                <div class="spot-body">
+                    <h3>菲辛纳半岛与酒杯湾</h3>
+                    <div class="en">Freycinet Peninsula · 全球十大海滩</div>
+                    <p>酒杯湾被誉为世界十大最美海滩之一，白色细沙与粉红花岗岩、碧蓝海水交相辉映。需徒步约 1 小时抵达（较陡）。Freycinet 国家公园内还有 Coles Bay 和 Wineglass Bay Lookout。冬季可能能看到海豚迁徙。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 全球十大海滩</span><span class="spot-tag">Freycinet NP</span><span class="spot-tag">徒步 1h</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">4</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Bruny%20Island%20Tasmania%20capes%20wildlife%20sea%20eagle%20beach%20aerial%20view&image_size=landscape_4_3" alt="Bruny Island">
+                </div>
+                <div class="spot-body">
+                    <h3>布鲁尼岛</h3>
+                    <div class="en">Bruny Island · 霍巴特以南 40 分钟渡轮</div>
+                    <p>霍巴特附近的野生生物天堂，以密集的野生动物闻名。岛上有三个角的观景台：Cape Bruny（最南端）、Cape Adventure 和 The Neck。可观赏沙袋鼠、企鹅、海豚和多种鸟类。推荐参加 Bruny Island 野生生物巡游。</p>
+                    <div class="spot-tags"><span class="spot-tag">🦘 野生生物</span><span class="spot-tag">企鹅栖息地</span><span class="spot-tag">渡轮 40min</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">5</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Hobart%20Salamanca%20Place%20historic%20buildings%20waterfront%20sunset%20Tasmania&image_size=landscape_4_3" alt="Hobart">
+                </div>
+                <div class="spot-body">
+                    <h3>霍巴特与 Salamanca</h3>
+                    <div class="en">Hobart · 澳洲第二古老城市</div>
+                    <p>霍巴特建于 1803 年，是澳洲第二古老的城市，以保存完好的殖民建筑著称。Salamanca Place 是城市的文化中心，四周环绕着 Georgian 风格的砂岩仓库。每年 12 月的 Hobart Summer Festival 是城市的盛事。</p>
+                    <div class="spot-tags"><span class="spot-tag">🏛️ 殖民建筑</span><span class="spot-tag">Salamanca</span><span class="spot-tag">南极出发港</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>我们的服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="vacation.html">度假套餐</a></li><li><a href="insurance.html">旅行保险</a></li><li><a href="visa.html">签证服务</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助中心</h5><ul><li><a href="faq.html">常见问题</a></li><li><a href="#">联系我们</a></li><li><a href="privacy.html">隐私政策</a></li><li><a href="terms.html">服务条款</a></li><li><a href="#">退款政策</a></li></ul></div>
+            <div class="foot-sec"><h5>关于我们</h5><ul><li><a href="about.html">公司介绍</a></li><li><a href="#">加入我们</a></li><li><a href="partners.html">合作伙伴</a></li><li><a href="#">新闻动态</a></li><li><a href="#">博客</a></li></ul></div>
+            <div class="foot-sec"><h5>联系我们</h5><ul><li><a href="#">客服热线</a></li><li><a href="#">邮件咨询</a></li><li><a href="#">在线聊天</a></li><li><a href="#">社交媒体</a></li><li><a href="#">办公室地址</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe. 保留所有权利。</div>
+    </footer>
+
+    <script>
+        const hdr = document.getElementById('hdr');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) hdr.classList.add('scrolled');
+            else hdr.classList.remove('scrolled');
+        });
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+                if (en.isIntersecting) en.target.classList.add('on');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+    </script>
+</body>
+</html>

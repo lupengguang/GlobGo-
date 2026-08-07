@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雅典卫城 Acropolis · 希腊 | GoGlobe 旅行</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --c1: #0a2e5c;
+            --c2: #1a56a8;
+            --c3: #f8f9fc;
+            --c4: #d4a853;
+            --c5: #e8eef7;
+            --c6: #2563eb;
+            --c7: #071d3b;
+            --c8: #64748b;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Georgia', 'Songti SC', 'Noto Serif SC', serif;
+            background: var(--c3);
+            color: var(--c1);
+            overflow-x: hidden;
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+            padding: 20px 48px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(10, 46, 92, 0.35); backdrop-filter: blur(14px);
+            transition: all 0.4s ease;
+        }
+        .header.scrolled { background: rgba(10, 46, 92, 0.95); padding: 12px 48px; }
+        .logo {
+            font-size: 1.35rem; font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa, #93c5fd);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header nav { position: absolute; left: 50%; transform: translateX(-50%); }
+        .nav { display: flex; list-style: none; gap: 22px; }
+        .nav a {
+            color: rgba(248,249,252,0.88); text-decoration: none; font-size: 0.88rem;
+            padding: 8px 18px; background: rgba(248,249,252,0.05);
+            border: 1px solid rgba(147,197,253,0.22); border-radius: 22px;
+            backdrop-filter: blur(10px); transition: all 0.3s;
+        }
+        .nav a:hover { background: rgba(147,197,253,0.15); color: #93c5fd; border-color: rgba(147,197,253,0.5); }
+        .auth { display: flex; gap: 12px; }
+        .btn { padding: 9px 22px; border-radius: 24px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, #60a5fa, #93c5fd); color: var(--c1); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(96,165,250,0.4); }
+        .btn-secondary { background: transparent; color: var(--c3); border: 2px solid var(--c4); }
+        .btn-secondary:hover { background: var(--c4); color: var(--c1); }
+        .back {
+            position: fixed; top: 84px; left: 30px; z-index: 998;
+            padding: 10px 22px; background: rgba(10,46,92,0.65); backdrop-filter: blur(14px);
+            border: 1px solid rgba(147,197,253,0.25); border-radius: 28px;
+            color: var(--c3); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+            transition: all 0.3s;
+        }
+        .back:hover { background: rgba(10,46,92,0.85); border-color: var(--c4); transform: translateX(-5px); }
+
+        .hero {
+            min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(rgba(7,29,59,0.35), rgba(7,29,59,0.75)),
+                        url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Acropolis%20Athens%20Parthenon%20ancient%20Greek%20temple%20sunset%20golden%20light%20marble%20columns%20blue%20sky&image_size=landscape_16_9');
+            background-size: cover; background-position: center;
+        }
+        .hero-inner { position: relative; z-index: 2; max-width: 950px; padding: 0 40px; text-align: center; animation: fadeUp 1.2s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-tag {
+            display: inline-block; padding: 8px 26px; margin-bottom: 22px;
+            background: rgba(212,168,83,0.15); border: 1px solid rgba(212,168,83,0.4);
+            border-radius: 28px; color: var(--c4); font-size: 0.82rem; letter-spacing: 4px;
+        }
+        .hero h1 { font-size: 3.6rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+        .hero h1 .zh { background: linear-gradient(135deg, var(--c3), var(--c4)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero h1 .en { font-size: 1.8rem; font-style: italic; color: rgba(248,249,252,0.65); display: block; margin-top: 8px; font-weight: 400; letter-spacing: 6px; }
+        .hero-desc { font-size: 1rem; color: rgba(248,249,252,0.78); line-height: 2; margin: 18px auto 0; max-width: 650px; }
+        .hero-stats { display: flex; gap: 32px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+        .hero-stat {
+            padding: 14px 28px; background: rgba(7,29,59,0.55); backdrop-filter: blur(10px);
+            border: 1px solid rgba(212,168,83,0.25); border-radius: 14px;
+        }
+        .hero-stat .num { font-size: 1.6rem; font-weight: 800; color: var(--c4); }
+        .hero-stat .lbl { font-size: 0.78rem; color: rgba(248,249,252,0.55); margin-top: 2px; }
+
+        .scroll { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: var(--c4); font-size: 1.8rem; animation: bounce 2s infinite; z-index: 2; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(15px); } }
+
+        .section { padding: 100px 56px; position: relative; }
+        .sec-head { text-align: center; margin-bottom: 60px; }
+        .sec-head h2 {
+            font-size: 2.4rem; font-weight: 800; margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .sec-head p { font-size: 0.9rem; color: var(--c8); }
+
+        .info { background: var(--c5); }
+        .info-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1300px; margin: 0 auto; }
+        .info-card {
+            background: white; border: 1px solid rgba(10,46,92,0.08);
+            border-radius: 18px; padding: 30px 26px; transition: all 0.4s; position: relative; overflow: hidden;
+            box-shadow: 0 4px 20px rgba(10,46,92,0.05);
+        }
+        .info-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--c4), var(--c6), transparent); opacity: 0; transition: opacity 0.4s;
+        }
+        .info-card:hover { transform: translateY(-6px); border-color: rgba(10,46,92,0.2); box-shadow: 0 16px 48px rgba(10,46,92,0.1); }
+        .info-card:hover::before { opacity: 1; }
+        .info-ico {
+            width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(212,168,83,0.1));
+            border: 1px solid rgba(37,99,235,0.15); border-radius: 16px; font-size: 1.7rem; margin-bottom: 18px;
+        }
+        .info-card h3 { font-size: 1.08rem; color: var(--c1); margin-bottom: 10px; }
+        .info-card p { font-size: 0.84rem; color: var(--c8); line-height: 1.9; }
+        .info-card .meta { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(10,46,92,0.06); }
+        .info-card .meta div { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 6px; }
+        .info-card .meta .k { color: rgba(10,46,92,0.5); }
+        .info-card .meta .v { color: var(--c1); font-weight: 600; }
+
+        .tips-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; max-width: 1300px; margin: 36px auto 0; }
+        .tip-card {
+            padding: 20px 24px; border-radius: 14px; border-left: 4px solid; display: flex; gap: 16px; align-items: flex-start;
+        }
+        .tip-card.warn { background: rgba(212,168,83,0.08); border-color: var(--c4); }
+        .tip-card.ok { background: rgba(37,99,235,0.06); border-color: var(--c6); }
+        .tip-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+        .tip-card h4 { font-size: 0.9rem; color: var(--c1); margin-bottom: 6px; }
+        .tip-card p { font-size: 0.8rem; color: var(--c8); line-height: 1.8; }
+
+        .food { background: var(--c3); }
+        .food-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; max-width: 1300px; margin: 0 auto; }
+        .food-card {
+            background: white; border: 1px solid rgba(10,46,92,0.06);
+            border-radius: 18px; overflow: hidden; transition: all 0.4s; cursor: pointer;
+            box-shadow: 0 4px 20px rgba(10,46,92,0.05);
+        }
+        .food-card:hover { transform: translateY(-8px); border-color: rgba(10,46,92,0.18); box-shadow: 0 20px 56px rgba(10,46,92,0.15); }
+        .food-img { height: 200px; position: relative; overflow: hidden; }
+        .food-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .food-card:hover .food-img img { transform: scale(1.12); }
+        .food-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(7,29,59,0.85)); }
+        .food-body { padding: 20px 22px 24px; }
+        .food-body h3 { font-size: 1.02rem; color: var(--c1); margin-bottom: 6px; }
+        .food-body .en { font-size: 0.74rem; color: rgba(10,46,92,0.4); font-style: italic; margin-bottom: 10px; }
+        .food-body p { font-size: 0.8rem; color: var(--c8); line-height: 1.8; margin-bottom: 12px; }
+        .food-price { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid rgba(10,46,92,0.06); }
+        .food-price .p { color: var(--c6); font-weight: 800; font-size: 1.05rem; }
+        .food-price .r { color: var(--c4); font-size: 0.78rem; }
+
+        .scenery { background: var(--c5); }
+        .scenery-masonry {
+            display: grid; grid-template-columns: repeat(4,1fr); grid-auto-rows: 200px; gap: 16px; max-width: 1400px; margin: 0 auto;
+        }
+        .s-item { position: relative; overflow: hidden; border-radius: 14px; cursor: pointer; transition: all 0.4s; }
+        .s-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
+        .s-item:hover { z-index: 2; transform: scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+        .s-item:hover img { transform: scale(1.08); }
+        .s-item::after {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(7,29,59,0.92));
+            opacity: 0.8; transition: opacity 0.4s;
+        }
+        .s-item:hover::after { opacity: 0.95; }
+        .s-cap {
+            position: absolute; bottom: 14px; left: 18px; right: 18px; z-index: 2;
+            transform: translateY(8px); opacity: 0.7; transition: all 0.4s;
+        }
+        .s-item:hover .s-cap { transform: translateY(0); opacity: 1; }
+        .s-cap h4 { font-size: 0.92rem; color: var(--c4); margin-bottom: 2px; }
+        .s-cap p { font-size: 0.74rem; color: rgba(248,249,252,0.75); }
+        .s-tall { grid-row: span 2; }
+        .s-wide { grid-column: span 2; }
+
+        .spots { background: var(--c3); }
+        .spots-list { display: flex; flex-direction: column; gap: 22px; max-width: 1100px; margin: 0 auto; }
+        .spot-card {
+            display: grid; grid-template-columns: 340px 1fr; gap: 0;
+            background: white; border: 1px solid rgba(10,46,92,0.06);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s;
+            box-shadow: 0 4px 20px rgba(10,46,92,0.05);
+        }
+        .spot-card:hover { border-color: rgba(10,46,92,0.18); transform: translateX(8px); box-shadow: -12px 12px 48px rgba(10,46,92,0.1); }
+        .spot-img { position: relative; min-height: 240px; }
+        .spot-img img { width: 100%; height: 100%; object-fit: cover; }
+        .spot-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, transparent, rgba(7,29,59,0.5)); }
+        .spot-num {
+            position: absolute; top: 16px; left: 16px; z-index: 2;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--c1), var(--c4));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; font-weight: 800; color: var(--c3);
+        }
+        .spot-body { padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; }
+        .spot-body h3 { font-size: 1.25rem; color: var(--c1); margin-bottom: 6px; }
+        .spot-body .en { font-size: 0.78rem; color: rgba(10,46,92,0.4); font-style: italic; margin-bottom: 14px; }
+        .spot-body p { font-size: 0.85rem; color: var(--c8); line-height: 1.9; margin-bottom: 16px; }
+        .spot-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .spot-tag {
+            padding: 5px 14px; background: rgba(37,99,235,0.07); border: 1px solid rgba(37,99,235,0.12);
+            border-radius: 16px; font-size: 0.72rem; color: var(--c6);
+        }
+        .spot-tag.hot { background: rgba(212,168,83,0.1); border-color: rgba(212,168,83,0.25); color: var(--c4); }
+
+        .foot { padding: 50px 56px 36px; background: var(--c7); }
+        .foot-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5,1fr); gap: 28px; }
+        .foot-sec h5 { color: var(--c3); margin-bottom: 14px; font-size: 0.9rem; }
+        .foot-sec ul { list-style: none; }
+        .foot-sec li { margin-bottom: 8px; }
+        .foot-sec a { color: rgba(248,249,252,0.5); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+        .foot-sec a:hover { color: var(--c4); }
+        .foot-bot { max-width: 1200px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(147,197,253,0.15); text-align: center; font-size: 0.78rem; color: rgba(248,249,252,0.4); }
+
+        .sa { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .sa.on { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 968px) {
+            .header nav { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero h1 .en { font-size: 1.1rem; }
+            .info-grid, .food-grid { grid-template-columns: repeat(2,1fr); }
+            .scenery-masonry { grid-template-columns: repeat(2,1fr); grid-auto-rows: 180px; }
+            .s-wide { grid-column: span 2; }
+            .spot-card { grid-template-columns: 1fr; }
+            .foot-grid { grid-template-columns: repeat(2,1fr); }
+            .section { padding: 70px 28px; }
+            .tips-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .food-grid { grid-template-columns: 1fr; }
+            .scenery-masonry { grid-template-columns: 1fr; }
+            .s-wide, .s-tall { grid-column: span 1; grid-row: span 1; }
+            .hero-stats { gap: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="hdr">
+        <div class="logo">GoGlobe · 希腊</div>
+        <nav><ul class="nav">
+            <li><a href="#info">游玩信息</a></li>
+            <li><a href="#food">美食</a></li>
+            <li><a href="#scenery">风景画廊</a></li>
+            <li><a href="#spots">打卡圣地</a></li>
+        </ul></nav>
+        <div class="auth">
+            <a href="login.html" class="btn btn-secondary">登录</a>
+            <a href="register.html" class="btn btn-primary">注册</a>
+        </div>
+    </div>
+    <a href="greece.html" class="back">← 返回希腊</a>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-tag">UNESCO · WORLD HERITAGE</div>
+            <h1><span class="zh">雅典卫城</span><span class="en">ACROPOLIS OF ATHENS</span></h1>
+            <p class="hero-desc">西方文明的摇篮，公元前 5 世纪由伯利克里下令建造。帕台农神庙矗立千年，伊瑞克提翁神庙以少女石柱闻名，雅典最神圣的岩石山丘上承载着古希腊的辉煌与智慧。</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="num">2,400+</div><div class="lbl">年历史</div></div>
+                <div class="hero-stat"><div class="num">156m</div><div class="lbl">海拔高度</div></div>
+                <div class="hero-stat"><div class="num">5000+</div><div class="lbl">日访客</div></div>
+                <div class="hero-stat"><div class="num">1987</div><div class="lbl">列入世遗</div></div>
+            </div>
+        </div>
+        <div class="scroll">⌄</div>
+    </section>
+
+    <section class="section info" id="info">
+        <div class="sec-head sa">
+            <h2>游玩信息</h2>
+            <p>交通住宿 · 最佳时节 · 实用攻略，让你深度体验卫城魅力</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card sa">
+                <div class="info-ico">🚇</div>
+                <h3>交通与到达</h3>
+                <p>地铁 2 号线直达 Acropoli 站，步行仅需 5 分钟。从 Syntagma 市中心步行约 15 分钟。建议购买雅典交通日票（€4.5），涵盖地铁、公交和电车。卫城周边有完善的步行道。</p>
+                <div class="meta">
+                    <div><span class="k">最近地铁站</span><span class="v">Acropoli（2号线）</span></div>
+                    <div><span class="k">步行时间</span><span class="v">5-15 分钟</span></div>
+                    <div><span class="k">交通日票</span><span class="v">€4.5 / 人</span></div>
+                    <div><span class="k">出租车</span><span class="v">市区约 €8-15</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">🏨</div>
+                <h3>住宿推荐</h3>
+                <p>卫城脚下的 Plaka 老区是最佳住宿区域，充满希腊风情。推荐：Plaka Boutique 精品酒店、Electra Palace 酒店（卫城景观）、Athens Plaka Hostel 青旅。Syntagma 区有更多中高端选择。</p>
+                <div class="meta">
+                    <div><span class="k">Electra Palace</span><span class="v">€200-400/晚</span></div>
+                    <div><span class="k">Plaka 精品酒店</span><span class="v">€120-250/晚</span></div>
+                    <div><span class="k">Syntagma 五星</span><span class="v">€250-500/晚</span></div>
+                    <div><span class="k">青旅床位</span><span class="v">€25-45/晚</span></div>
+                </div>
+            </div>
+            <div class="info-card sa">
+                <div class="info-ico">📅</div>
+                <h3>最佳游玩时节</h3>
+                <p>春季（3-5月）和秋季（9-11月）是最佳季节，气温舒适宜人， crowds 较少。夏季（6-8月）炎热干燥，清晨或傍晚参观最舒适。冬季（12-2月）温和多雨，但游客最少，适合深度探索。</p>
+                <div class="meta">
+                    <div><span class="k">春季</span><span class="v">3-5月 20-25°C</span></div>
+                    <div><span class="k">夏季</span><span class="v">6-8月 30-38°C</span></div>
+                    <div><span class="k">秋季</span><span class="v">9-11月 22-28°C</span></div>
+                    <div><span class="k">冬季</span><span class="v">12-2月 10-15°C</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-card warn sa"><div class="tip-icon">⚠️</div><div><h4>重要注意事项</h4><p>夏季务必携带充足饮水和防晒霜，岩石表面在阳光下非常灼热。建议清晨 8 点开园时入场，避开正午高温。卫城台阶陡峭，穿舒适的运动鞋。部分区域禁止拍照闪光灯。购票排队可能超过 1 小时，建议网上预订。</p></div></div>
+            <div class="tip-card ok sa"><div class="tip-icon">📷</div><div><h4>摄影师小贴士</h4><p>帕台农神庙在上午 9-10 点光线最佳，石柱阴影优美；卫城日落（约 20:00-21:00）金光洒在大理石上如梦似幻；从 Philopappos 山拍摄卫城全景是经典机位；夜间灯光下的卫城格外庄严；利用长焦镜头压缩游客人群。</p></div></div>
+        </div>
+    </section>
+
+    <section class="section food" id="food">
+        <div class="sec-head sa">
+            <h2>雅典卫城美食</h2>
+            <p>Plaka 老区的希腊传统美食与爱琴海风味，8 道招牌菜</p>
+        </div>
+        <div class="food-grid">
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=moussaka%20traditional%20Greek%20lasagna%20layered%20eggplant%20potato%20bechamel&image_size=square" alt="Moussaka">
+                </div>
+                <div class="food-body">
+                    <h3>Moussaka 穆萨卡</h3>
+                    <div class="en">Greek Moussaka</div>
+                    <p>希腊国菜，由茄子、土豆、肉末和贝夏梅尔酱层层叠放焗烤而成。Plaka 老区的 Taverna Plaka 提供最正宗的版本，入口即化的奶油质感令人难忘。</p>
+                    <div class="food-price"><span class="p">€12-18</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=souvlaki%20Greek%20grilled%20meat%20skewer%20pita%20bread%20tzatziki&image_size=square" alt="Souvlaki">
+                </div>
+                <div class="food-body">
+                    <h3>Souvlaki 烤肉卷</h3>
+                    <div class="en">Greek Souvlaki</div>
+                    <p>希腊最著名的街头小吃，将烤肉片包裹在温热的皮塔饼中，配酸奶黄瓜酱（tzatziki）、番茄和洋葱。推荐 Kostas 和 Savvas 两家老字号，雅典人的日常快餐。</p>
+                    <div class="food-price"><span class="p">€4-8</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Greek%20salad%20feta%20cheese%20olives%20tomato%20cucumber%20onion%20healthy&image_size=square" alt="Greek Salad">
+                </div>
+                <div class="food-body">
+                    <h3>Greek Salad 希腊沙拉</h3>
+                    <div class="en">Horiatiki Salata</div>
+                    <p>乡村沙拉，以番茄、黄瓜、洋葱、橄榄和羊奶酪（Feta）为主要原料，淋上橄榄油和牛至叶。是希腊餐桌上的必备开胃菜，清爽健康。</p>
+                    <div class="food-price"><span class="p">€8-12</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=grilled%20octopus%20Greek%20seafood%20lemon%20oregano%20olive%20oil%20gourmet&image_size=square" alt="Grilled Octopus">
+                </div>
+                <div class="food-body">
+                    <h3>烤章鱼</h3>
+                    <div class="en">Grilled Octopus</div>
+                    <p>爱琴海的新鲜章鱼，以炭火烤至外脆内嫩，淋上柠檬橄榄油和牛至叶。在 Plaka 海边的小酒馆 Taverna Tou Psara 可以品尝到最新鲜的版本。</p>
+                    <div class="food-price"><span class="p">€15-22</span><span class="r">⭐ 4.8 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=pastitsio%20Greek%20pasta%20bake%20macaroni%20beef%20casserole%20traditional&image_size=square" alt="Pastitsio">
+                </div>
+                <div class="food-body">
+                    <h3>Pastitsio 希腊焗面</h3>
+                    <div class="en">Greek Pastitsio</div>
+                    <p>希腊版的千层面，以管状意面、肉末番茄酱和贝夏梅尔酱烤制。层层分明的口感，浓郁的奶酪香气，是希腊家庭聚餐的传统主菜。</p>
+                    <div class="food-price"><span class="p">€10-16</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=loukoumades%20Greek%20honey%20doughnuts%20walnut%20dessert%20sweet&image_size=square" alt="Loukoumades">
+                </div>
+                <div class="food-body">
+                    <h3>Loukoumades 蜂蜜甜甜圈</h3>
+                    <div class="en">Greek Honey Doughnuts</div>
+                    <p>希腊传统甜点，将小面团油炸后淋上蜂蜜糖浆，撒上核桃碎和肉桂。金黄酥脆的外壳与柔软内里的完美结合，是雅典街头的经典甜品。</p>
+                    <div class="food-price"><span class="p">€5-8</span><span class="r">⭐ 4.6 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Greek%20wine%20retsina%20assyrtiko%20white%20wine%20Santorini%20vineyard&image_size=square" alt="Greek Wine">
+                </div>
+                <div class="food-body">
+                    <h3>希腊葡萄酒</h3>
+                    <div class="en">Greek Wine Culture</div>
+                    <p>希腊是欧洲最古老的葡萄酒产区之一，Assyrtiko（白）和Agiorgitiko（红）是标志性品种。卫城周边的酒吧提供本地酒庄酒，搭配希腊奶酪拼盘堪称绝配。</p>
+                    <div class="food-price"><span class="p">€6-12/杯</span><span class="r">⭐ 4.7 / 5</span></div>
+                </div>
+            </div>
+            <div class="food-card sa">
+                <div class="food-img">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Greek%20coffee%20traditional%20turkish%20coffee%20cup%20foam%20hot%20drink&image_size=square" alt="Greek Coffee">
+                </div>
+                <div class="food-body">
+                    <h3>希腊咖啡与甜点</h3>
+                    <div class="en">Greek Coffee & Dessert</div>
+                    <p>希腊咖啡（Ellinikos Kafes）以浓郁的泡沫和细腻口感著称。Plaka 老区的 Little Tree 和 Kimou 精品咖啡馆提供现代版希腊咖啡体验，搭配本地糕点。</p>
+                    <div class="food-price"><span class="p">€4-10</span><span class="r">⭐ 4.5 / 5</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section scenery" id="scenery">
+        <div class="sec-head sa">
+            <h2>风景画廊</h2>
+            <p>用镜头捕捉雅典卫城的每个精彩瞬间</p>
+        </div>
+        <div class="scenery-masonry">
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Parthenon%20Athens%20Acropolis%20ancient%20Greek%20temple%20columns%20blue%20sky%20aerial&image_size=portrait_4_3" alt="Parthenon">
+                <div class="s-cap"><h4>🏛️ 帕台农神庙</h4><p>卫城的皇冠宝石</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Erechtheion%20Athens%20Acropolis%20caryatids%20ancient%20Greek%20temple&image_size=square_hd" alt="Erechtheion">
+                <div class="s-cap"><h4>🏛️ 伊瑞克提翁神庙</h4><p>少女石柱闻名</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Acropolis%20Athens%20sunset%20golden%20hour%20Parthenon%20skyline%20view&image_size=landscape_16_9" alt="Acropolis Sunset">
+                <div class="s-cap"><h4>🌅 卫城日落</h4><p>金色大理石的辉煌</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Odeon%20of%20Herodes%20Atticus%20Athens%20ancient%20theater%20stone%20seats&image_size=square_hd" alt="Herodes Atticus">
+                <div class="s-cap"><h4>🎭 希律剧场</h4><p>千年音乐厅</p></div>
+            </div>
+            <div class="s-item s-tall sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Acropolis%20Athens%20aerial%20view%20Drone%20city%20skyline%20Parthenon%20day&image_size=portrait_4_3" alt="Acropolis Aerial">
+                <div class="s-cap"><h4>🛩️ 卫城全景</h4><p>雅典城市制高点</p></div>
+            </div>
+            <div class="s-item s-wide sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Plaka%20Athens%20old%20town%20neoclassical%20buildings%20streets%20sunset&image_size=landscape_16_9" alt="Plaka District">
+                <div class="s-cap"><h4>🏘️ Plaka 老区</h4><p>雅典最古老的街区</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Propylaea%20Acropolis%20Athens%20ancient%20gateway%20entrance%20monumental&image_size=square_hd" alt="Propylaea">
+                <div class="s-cap"><h4>🚪 卫城山门</h4><p>宏伟的古代入口</p></div>
+            </div>
+            <div class="s-item sa">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Athens%20night%20skyline%20Acropolis%20illuminated%20modern%20city%20lights&image_size=square_hd" alt="Athens Night">
+                <div class="s-cap"><h4>🌃 雅典夜景</h4><p>古今交汇的都市</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section spots" id="spots">
+        <div class="sec-head sa">
+            <h2>雅典卫城打卡圣地</h2>
+            <p>卫城必访 5 处顶级景点，一次玩个够</p>
+        </div>
+        <div class="spots-list">
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">1</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Parthenon%20Athens%20Acropolis%20front%20view%20Doric%20columns%20golden%20sunset&image_size=landscape_4_3" alt="Parthenon">
+                </div>
+                <div class="spot-body">
+                    <h3>帕台农神庙</h3>
+                    <div class="en">The Parthenon · 卫城的皇冠宝石</div>
+                    <p>建于公元前 438 年，是希腊建筑艺术的巅峰之作。以多立克柱式为主体，供奉雅典娜女神。46 根大理石柱环绕四周，建筑比例堪称完美。即使历经地震、战争和岁月侵蚀，依然气势恢宏。日落时分的帕台农神庙是一生必看的画面。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 必访之首</span><span class="spot-tag">多立克柱式</span><span class="spot-tag">雅典娜神庙</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">2</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Erechtheion%20Athens%20Acropolis%20Caryatids%20maidens%20columns%20ancient%20temple&image_size=landscape_4_3" alt="Erechtheion">
+                </div>
+                <div class="spot-body">
+                    <h3>伊瑞克提翁神庙</h3>
+                    <div class="en">The Erechtheion · 少女石柱之谜</div>
+                    <p>卫城最神秘的建筑，以六根少女石柱（Caryatids）支撑南廊而举世闻名。相传这里是雅典娜与波塞冬争夺雅典的圣地。神庙内有雅典娜木像和波塞冬的三叉戟痕迹。少女石柱的原版现藏于卫城博物馆，现场为复制品。</p>
+                    <div class="spot-tags"><span class="spot-tag hot">🔥 少女石柱</span><span class="spot-tag">多神圣地</span><span class="spot-tag">Ionic 柱式</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">3</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Odeon%20of%20Herodes%20Atticus%20Athens%20ancient%20theater%20night%20illuminated&image_size=landscape_4_3" alt="Herodes Atticus">
+                </div>
+                <div class="spot-body">
+                    <h3>希律·阿提库斯剧场</h3>
+                    <div class="en">Odeon of Herodes Atticus · 千年音乐厅</div>
+                    <p>建于公元 161 年，由罗马富商希律·阿提库斯为纪念其妻而建。能容纳 5000 名观众，是古代雅典最重要的音乐场所。今日仍在使用，每年雅典艺术节在此上演精彩的音乐会和戏剧。黑色大理石舞台和精致的建筑细节令人惊叹。</p>
+                    <div class="spot-tags"><span class="spot-tag">🎭 古代剧场</span><span class="spot-tag">5000 座</span><span class="spot-tag">年度艺术节</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">4</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Acropolis%20Museum%20Athens%20modern%20glass%20building%20parthenon%20sculptures&image_size=landscape_4_3" alt="Acropolis Museum">
+                </div>
+                <div class="spot-body">
+                    <h3>卫城博物馆</h3>
+                    <div class="en">Acropolis Museum · 文明瑰宝的归宿</div>
+                    <p>2009 年开放的现代化博物馆，收藏了卫城所有出土文物。最著名的展品包括帕台农神庙的雕刻装饰（Elgin Marbles 石膏复制品）、伊瑞克提翁的少女石柱原件、以及大量瓶画和雕塑。博物馆玻璃地板下可见古代遗址。</p>
+                    <div class="spot-tags"><span class="spot-tag">🏛️ 4000+ 件文物</span><span class="spot-tag">玻璃地板</span><span class="spot-tag">博物馆 €5</span></div>
+                </div>
+            </div>
+
+            <div class="spot-card sa">
+                <div class="spot-img">
+                    <div class="spot-num">5</div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Plaka%20Athens%20old%20town%20neoclassical%20houses%20blue%20doors%20streets&image_size=landscape_4_3" alt="Plaka">
+                </div>
+                <div class="spot-body">
+                    <h3>Plaka 古城区</h3>
+                    <div class="en">Plaka Old Town · 雅典的灵魂</div>
+                    <p>卫城脚下的历史街区，是雅典最古老最迷人的区域。以新古典主义建筑、蓝色门窗、小花盆点缀的蜿蜒街道著称。白天是购物和拍照的天堂，夜晚酒馆和餐厅热闹非凡。Syntagma 广场步行 15 分钟即可到达。</p>
+                    <div class="spot-tags"><span class="spot-tag">🏘️ 历史街区</span><span class="spot-tag">新古典主义</span><span class="spot-tag">夜生活丰富</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="foot">
+        <div class="foot-grid">
+            <div class="foot-sec"><h5>目的地</h5><ul><li><a href="asia.html">亚洲</a></li><li><a href="europe.html">欧洲</a></li><li><a href="americas.html">美洲</a></li><li><a href="oceania.html">大洋洲</a></li><li><a href="africa.html">非洲</a></li></ul></div>
+            <div class="foot-sec"><h5>我们的服务</h5><ul><li><a href="flights.html">航班预订</a></li><li><a href="hotels.html">酒店预订</a></li><li><a href="vacation.html">度假套餐</a></li><li><a href="insurance.html">旅行保险</a></li><li><a href="visa.html">签证服务</a></li></ul></div>
+            <div class="foot-sec"><h5>帮助中心</h5><ul><li><a href="faq.html">常见问题</a></li><li><a href="#">联系我们</a></li><li><a href="privacy.html">隐私政策</a></li><li><a href="terms.html">服务条款</a></li><li><a href="#">退款政策</a></li></ul></div>
+            <div class="foot-sec"><h5>关于我们</h5><ul><li><a href="about.html">公司介绍</a></li><li><a href="#">加入我们</a></li><li><a href="partners.html">合作伙伴</a></li><li><a href="#">新闻动态</a></li><li><a href="#">博客</a></li></ul></div>
+            <div class="foot-sec"><h5>联系我们</h5><ul><li><a href="#">客服热线</a></li><li><a href="#">邮件咨询</a></li><li><a href="#">在线聊天</a></li><li><a href="#">社交媒体</a></li><li><a href="#">办公室地址</a></li></ul></div>
+        </div>
+        <div class="foot-bot">© 2026 GoGlobe. 保留所有权利。 | 希腊 · 雅典卫城</div>
+    </footer>
+
+    <script>
+        const hdr = document.getElementById('hdr');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) hdr.classList.add('scrolled');
+            else hdr.classList.remove('scrolled');
+        });
+
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+                if (en.isIntersecting) en.target.classList.add('on');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.sa').forEach(el => io.observe(el));
+    </script>
+</body>
+</html>
